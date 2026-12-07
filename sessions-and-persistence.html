@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long sessions and persistence, stated exactly | Runseal</title>
+<meta name="description" content="Runseal session and persistence semantics with no marketing fog: the MVP has no sessions and wipes every run, and the production spec defines pause, resume, snapshot and fork in exact terms.">
+<link rel="canonical" href="https://runseal.tech/sessions-and-persistence.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Long sessions and persistence, stated exactly | Runseal">
+<meta property="og:description" content="Runseal session and persistence semantics with no marketing fog: the MVP has no sessions and wipes every run, and the production spec defines pause, resume, snapshot and fork in exact terms.">
+<meta property="og:image" content="https://runseal.tech/assets/og-mascot.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.warn{border-color:var(--bad)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long can a run last in the Runseal MVP?", "acceptedAnswer": {"@type": "Answer", "text": "A run lasts 10 seconds by default in the local MVP runner, and the limit is a per call setting with a hard wall clock kill. There are no long running sessions in the MVP at all. Session length belongs to the production spec on this page, and it is labeled as a spec, not a live feature."}}, {"@type": "Question", "name": "Does anything persist between runs?", "acceptedAnswer": {"@type": "Answer", "text": "No. The working directory is created fresh for each run and wiped when the run ends. The only artifacts that persist are the verifiable receipt and the metering ledger line, which is the point: the evidence persists, the machine does not."}}, {"@type": "Question", "name": "What does pause mean at Runseal?", "acceptedAnswer": {"@type": "Answer", "text": "In the production spec, pause means a snapshot of memory plus filesystem, and resume restores both or fails loudly. The MVP has no pause, because the MVP has no sessions. We define the word now so there is exactly one meaning to hold us to later."}}]}</script></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="trust-center.html">Trust center</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Semantics, in writing</span><h1>Long sessions and persistence, stated exactly</h1>
+
+<p class="lead">In the Runseal MVP there are no sessions and nothing persists between runs. Every call is one run: a fresh temporary directory, a hard wall clock timeout (10 seconds by default in the local runner, set per call), and the directory is wiped when the run ends. The only things that survive a run are its verifiable receipt and its line in the metering ledger. Anything else you have read about pause, resume and snapshots on this page is the production spec, labeled as such, that we intend to be held to.</p>
+<h2>Why this page exists</h2>
+<p>Persistence is the minefield of this category. One vendor's pause keeps memory and files, another's stop throws processes away, a third has no pause at all and calls a filesystem snapshot the same word. Teams find out which meaning they bought after a stopped sandbox comes back empty. We would rather define every word before we sell it.</p>
+<h2>The vocabulary, defined here and nowhere else</h2>
+<table><tr><th>Word</th><th>What it means at Runseal</th><th>What it often means elsewhere</th></tr>
+<tr><td>Run</td><td>One execution: code, inputs, environment, outputs, one receipt. Runs are the atomic unit. A run cannot be paused.</td><td>Often blurred with session, so timeouts surprise people.</td></tr>
+<tr><td>Session</td><td>Production only: an explicit, named object with a timeout set at creation. No hidden default kill. Every command resets the idle timer, and that behavior is part of the spec, not a forum answer.</td><td>E2B's default is a 5 minute timeout with kill on timeout, and commands do not reset it.</td></tr>
+<tr><td>Pause</td><td>Production only: a snapshot of memory plus filesystem. Resume restores both, or fails loudly and says why. Never a silent downgrade to filesystem only.</td><td>Anything from full memory state to "your files are probably still there".</td></tr>
+<tr><td>Snapshot</td><td>A content addressed image of a paused session, identified by the same hash that appears in the receipt of the run that resumes from it.</td><td>A backup with no identity you can check.</td></tr>
+<tr><td>Fork</td><td>Production only: copy on write branching from a snapshot, so two runs share a past and diverge. Each fork gets its own receipt naming the snapshot it came from.</td><td>A full copy, billed like one too.</td></tr>
+<tr><td>Receipt</td><td>The record that outlives everything above. Retention is a plan property: 30 days on Hobby, forever on Pro, up to 7 years on Audit.</td><td>A log line, retained 30 days if you are lucky.</td></tr></table>
+<h2>The production session spec, in plain terms</h2>
+<div class="card"><ul>
+<li>Timeouts are explicit: set at creation, visible in the API response, printed in the first receipt of the session.</li>
+<li>No session dies silently. A timeout produces a final receipt with the timeout as its exit reason.</li>
+<li>Pause retention windows are stated per plan before you pay, the same table as receipt retention.</li>
+<li>A resume that cannot restore memory state does not pretend. It fails, and the failure is the receipt.</li>
+</ul></div>
+<p>See also: <a href="deterministic-replay.html">deterministic replay</a>, the other half of reproducibility, and the <a href="trust-center.html">trust center</a> for what any of this proves.</p>
+
+<h2>Questions, answered straight</h2><div class="card"><h3>How long can a run last in the Runseal MVP?</h3><p>A run lasts 10 seconds by default in the local MVP runner, and the limit is a per call setting with a hard wall clock kill. There are no long running sessions in the MVP at all. Session length belongs to the production spec on this page, and it is labeled as a spec, not a live feature.</p></div><div class="card"><h3>Does anything persist between runs?</h3><p>No. The working directory is created fresh for each run and wiped when the run ends. The only artifacts that persist are the verifiable receipt and the metering ledger line, which is the point: the evidence persists, the machine does not.</p></div><div class="card"><h3>What does pause mean at Runseal?</h3><p>In the production spec, pause means a snapshot of memory plus filesystem, and resume restores both or fails loudly. The MVP has no pause, because the MVP has no sessions. We define the word now so there is exactly one meaning to hold us to later.</p></div>
+</main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> &middot; <a href="trust-center.html">Trust center</a> &middot; <a href="security-and-isolation.html">Security</a> &middot; <a href="sessions-and-persistence.html">Sessions</a> &middot; <a href="egress-and-secrets.html">Egress and secrets</a> &middot; <a href="deterministic-replay.html">Replay</a></span></footer>
+</body></html>

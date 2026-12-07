@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The evidence pack spec: seven parts, one Merkle root | Runseal</title>
+<meta name="description" content="The Runseal evidence pack specified in public: hash chained receipts, grader isolation proof, null agent equals 0, hygiene attestation, egress log, trajectory flags, one command reproducibility.">
+<link rel="canonical" href="https://runseal.tech/evidence-pack.html">
+<meta property="og:type" content="website"><meta property="og:title" content="The evidence pack spec: seven parts, one Merkle root | Runseal">
+<meta property="og:description" content="The Runseal evidence pack specified in public: hash chained receipts, grader isolation proof, null agent equals 0, hygiene attestation, egress log, trajectory flags, one command reproducibility.">
+<meta property="og:image" content="https://runseal.tech/assets/og-evidence-pack.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is in a Runseal evidence pack?", "acceptedAnswer": {"@type": "Answer", "text": "Seven parts: the hash chained per run receipts, the grader isolation proof, the null agent equals 0 proof, the environment hygiene attestation, the egress log, the trajectory export with reward hack flags, and the one command reproducibility bundle. The whole pack binds under one Merkle root."}}, {"@type": "Question", "name": "Who is the evidence pack for?", "acceptedAnswer": {"@type": "Answer", "text": "Three readers at once: your customer, who wants to know the score is real; your security reviewer, who wants subprocessors, retention and isolation answered with artifacts; and your future self, re-running the exact run when a score is disputed in six months."}}, {"@type": "Question", "name": "Can the pack be checked without Runseal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Verification is offline with the open source, zero dependency verifier, and replay needs only the bundle. The pack is designed to survive its vendor, which is what makes it evidence instead of a dashboard screenshot."}}]}</script><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.qs{columns:2;font-size:14px;color:var(--mut)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}.qs{columns:1}}
+</style></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">The deliverable</span><h1>The evidence pack: what a sealed benchmark actually ships</h1>
+<p class="lead">An evidence pack is the single exportable bundle a Runseal run, benchmark or pilot produces: every receipt hash chained, the grader isolation proven, the null agent scoring 0, the environment hygiene attested, the egress logged, the trajectory flagged, and one command that re-runs the exact run from the bundle.</p>
+<h2>The seven parts, exactly</h2>
+<div class="card"><ol>
+<li><strong>Hash chained receipt per run.</strong> Task ID, dataset and commit hash, image digest, model and harness versions, start and end, exit status, code, inputs, environment and outputs hashed into one Merkle root, sealed host side with Ed25519, chained into the transparency log.</li>
+<li><strong>Grader isolation proof.</strong> The evaluator runs outside the agent's sandbox and the record shows it: test files mounted read only after the agent's turn, grader environment fingerprint distinct from the agent's, both sealed.</li>
+<li><strong>Null agent equals 0 proof.</strong> A run of the same harness with a null agent, sealed the same way, scoring exactly 0. If a harness scores a null agent above 0, the pack shows that too, which is the Berkeley RDI lesson turned into a standing check.</li>
+<li><strong>Environment hygiene attestation.</strong> Git history stripped to the base commit, no gold patch and no test patch inside the agent's image, no secrets injected into the sandbox. Each property is a sealed field, not a promise.</li>
+<li><strong>Egress log.</strong> Every outbound connection attempted, allowed and denied, with destinations. Upstream repos and mirrors are denied by default, so the git history and answer key routes die visibly, in the record.</li>
+<li><strong>Trajectory and reward hack flags.</strong> The full command and file trajectory export, with flagged patterns: test tampering, answer key access attempts, grader file writes, history mining. Flags are computed from the trajectory, and the trajectory is in the pack for your own judges.</li>
+<li><strong>One command reproducibility bundle.</strong> One command re-runs the exact run from the receipt and reports MATCH or DIVERGED. The pack carries everything the re-run needs except the model, whose version is a sealed field.</li>
+</ol></div>
+<h2>Why a pack, not a dashboard</h2>
+<p>A dashboard is a claim rendered nicely. A pack is an object: it can be attached to a contract, forwarded to a security review, archived for the retention period, and checked by a party who has never heard of Runseal. It is simultaneously the pilot deliverable, the security review answer and the sales demo, which is why it is specified here in public, in full.</p>
+<p><a class="btn" href="pilot.html">The pilot that produces one on your benchmark</a></p>
+<p><a class="btn" href="index.html#playground">Run your first sealed run in the playground, no signup</a></p><h2>Questions, answered first</h2><p><strong>What is in a Runseal evidence pack?</strong><br>Seven parts: the hash chained per run receipts, the grader isolation proof, the null agent equals 0 proof, the environment hygiene attestation, the egress log, the trajectory export with reward hack flags, and the one command reproducibility bundle. The whole pack binds under one Merkle root.</p><p><strong>Who is the evidence pack for?</strong><br>Three readers at once: your customer, who wants to know the score is real; your security reviewer, who wants subprocessors, retention and isolation answered with artifacts; and your future self, re-running the exact run when a score is disputed in six months.</p><p><strong>Can the pack be checked without Runseal?</strong><br>Yes. Verification is offline with the open source, zero dependency verifier, and replay needs only the bundle. The pack is designed to survive its vendor, which is what makes it evidence instead of a dashboard screenshot.</p></main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+</body></html>

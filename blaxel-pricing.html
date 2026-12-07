@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blaxel pricing compared: the rate, the floor and the hidden lines | Runseal</title>
+<meta name="description" content="Blaxel pricing from the December 2026 research ($0.166 billed on allocated memory, active time, floor $200 credit to start), compared line by line with Runseal at $0.128 the standard shape and Pro $49/mo.">
+<link rel="canonical" href="https://runseal.tech/blaxel-pricing.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Blaxel pricing compared: the rate, the floor and the hidden lines | Runseal">
+<meta property="og:description" content="Blaxel pricing from the December 2026 research ($0.166 billed on allocated memory, active time, floor $200 credit to start), compared line by line with Runseal at $0.128 the standard shape and Pro $49/mo.">
+<meta property="og:image" content="https://runseal.tech/assets/og-blaxel-pricing.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Runseal cost less than Blaxel?", "acceptedAnswer": {"@type": "Answer", "text": "On the standard shape, yes for most of this grid: Runseal is $0.128 per 2 vCPU / 4 GiB hour and Pro is $49/mo, against Blaxel at $0.166 billed on allocated memory, active time with a floor of $200 credit to start. Where Blaxel is cheaper on a line, the page above says so in plain words."}}, {"@type": "Question", "name": "What does Runseal add that no sandbox on this page sells?", "acceptedAnswer": {"@type": "Answer", "text": "A verifiable receipt on every run: code, inputs, environment and outputs hashed into one Merkle root, sealed host side with Ed25519, chained into a transparency log, and checkable free, offline, forever, by anyone you hand it to."}}, {"@type": "Question", "name": "Is the receipt an add on or a tier?", "acceptedAnswer": {"@type": "Answer", "text": "Neither. Receipts are included at every tier including the free Hobby plan, and verification is free forever. Runseal monetizes retention, evidence packs and compliance exports, never the receipt itself."}}]}</script><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.qs{columns:2;font-size:14px;color:var(--mut)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}.qs{columns:1}}
+</style></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Blaxel pricing</span><h1>Blaxel pricing, and what the same money buys at Runseal</h1>
+<p class="lead">Allocated memory billing is Blaxel's trap: provision for the peak and pay for the peak all day. Runseal prices the standard shape at $0.128 with metering computed from actual vCPU and GiB seconds, and the number is inside the signed record, not just the invoice.</p>
+<div class="card"><p><strong>The one sentence answer:</strong> for Blaxel users, Runseal is the pricing comparison that adds a verifiable receipt to every run: billing for what a run consumed, and a record of what it did.</p></div>
+<h2>The numbers, dated</h2>
+<table><tr><th></th><th>Blaxel</th><th>Runseal</th></tr>
+<tr><td>Standard shape, 2 vCPU / 4 GiB, 1 hour</td><td>$0.166 billed on allocated memory, active time</td><td>$0.128</td></tr>
+<tr><td>Unit rates</td><td>See vendor page</td><td>$0.040 per vCPU hour, $0.012 per GiB hour</td></tr>
+<tr><td>Plan floor</td><td>$200 credit to start</td><td>Hobby $0 with a one time $20 credit, Pro $49/mo</td></tr>
+<tr><td>Per run cost evidence</td><td>Invoice lines</td><td>The metered amount is inside the run's own receipt</td></tr></table>
+<p>Competitor figures from the Runseal market research, December 2026, standard shape 2 vCPU / 4 GiB / 1 hour fully busy unless noted. Check the vendor pricing page before you buy anything, including ours.</p>
+<p><a class="btn" href="index.html#playground">Run your first sealed run in the playground, no signup</a></p><h2>Keep reading on Blaxel</h2><p><a href="blaxel-alternative.html">Blaxel Alternative</a> · <a href="blaxel-vs-runseal.html">Blaxel vs Runseal</a> · <a href="blaxel-limits.html">Blaxel Limits</a> · <a href="migrate-from-blaxel.html">Blaxel Migration</a></p><h2>Questions, answered first</h2><p><strong>Does Runseal cost less than Blaxel?</strong><br>On the standard shape, yes for most of this grid: Runseal is $0.128 per 2 vCPU / 4 GiB hour and Pro is $49/mo, against Blaxel at $0.166 billed on allocated memory, active time with a floor of $200 credit to start. Where Blaxel is cheaper on a line, the page above says so in plain words.</p><p><strong>What does Runseal add that no sandbox on this page sells?</strong><br>A verifiable receipt on every run: code, inputs, environment and outputs hashed into one Merkle root, sealed host side with Ed25519, chained into a transparency log, and checkable free, offline, forever, by anyone you hand it to.</p><p><strong>Is the receipt an add on or a tier?</strong><br>Neither. Receipts are included at every tier including the free Hobby plan, and verification is free forever. Runseal monetizes retention, evidence packs and compliance exports, never the receipt itself.</p></main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+</body></html>

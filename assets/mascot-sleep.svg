@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240" width="260" height="240" role="img" aria-label="Runseal mascot sleeping, a hibernated sandbox">
+  <!-- ground -->
+  <rect x="22" y="188" width="216" height="6" rx="3" fill="#0A2E22"/>
+  <!-- tail flippers, right -->
+  <ellipse cx="222" cy="152" rx="22" ry="10" transform="rotate(-32 222 152)" fill="#0A2E22"/>
+  <ellipse cx="226" cy="168" rx="20" ry="9" transform="rotate(-8 226 168)" fill="#0A2E22"/>
+  <!-- body, lying crescent -->
+  <path d="M38 186 C30 156 54 134 96 130 L148 128 C184 128 210 142 214 160 C217 174 206 184 190 185 Z" fill="#2DE1A7"/>
+  <!-- head, resting at left -->
+  <circle cx="59" cy="150" r="26" fill="#2DE1A7"/>
+  <ellipse cx="41" cy="154" rx="6.4" ry="4.8" fill="#0B0F14"/>
+  <!-- closed eye -->
+  <path d="M50 142 C55 147 62 147 67 142" fill="none" stroke="#0B0F14" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- resting flipper on the body -->
+  <ellipse cx="118" cy="168" rx="21" ry="9" transform="rotate(-10 118 168)" fill="#0A2E22"/>
+  <!-- sleep marks -->
+  <text x="146" y="100" font-family="-apple-system,'Segoe UI',Inter,Roboto,sans-serif" font-size="22" font-weight="800" fill="#2DE1A7" opacity="0.95">Z</text>
+  <text x="166" y="76" font-family="-apple-system,'Segoe UI',Inter,Roboto,sans-serif" font-size="29" font-weight="800" fill="#2DE1A7" opacity="0.6">Z</text>
+  <text x="192" y="46" font-family="-apple-system,'Segoe UI',Inter,Roboto,sans-serif" font-size="37" font-weight="800" fill="#2DE1A7" opacity="0.32">Z</text>
+</svg>

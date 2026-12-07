@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox pricing methodology and the open dataset | Runseal</title>
+<meta name="description" content="How Runseal's AI agent sandbox pricing comparison was built: one standard shape, dated sources, and the full dataset as downloadable JSON and CSV.">
+<link rel="canonical" href="https://runseal.tech/sandbox-pricing-methodology.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Sandbox pricing methodology and the open dataset | Runseal">
+<meta property="og:description" content="How Runseal's AI agent sandbox pricing comparison was built: one standard shape, dated sources, and the full dataset as downloadable JSON and CSV.">
+<meta property="og:image" content="https://runseal.tech/assets/og-sandbox-pricing-methodology.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does this pricing data come from?", "acceptedAnswer": {"@type": "Answer", "text": "The Runseal market research of December 2026: vendor pricing pages as check dated by the Fly.io sandbox pricing comparison (verified live on 2026-12-07), Sacra company research, and the comparison sources cited in the research report. Every figure on this page also appears in that report."}}, {"@type": "Question", "name": "Can I reuse the dataset?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The JSON and CSV on this page are published for citation with attribution to Runseal and the December 2026 date. Prices move; check the vendor page before buying, and check the date before citing."}}]}</script><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.qs{columns:2;font-size:14px;color:var(--mut)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}.qs{columns:1}}
+</style></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Methodology</span><h1>How the sandbox pricing comparison was built</h1>
+<p class="lead">Every sandbox price Runseal publishes comes from one dated research pass, uses one standard shape, and is downloadable as data on this page, so anyone, including the AI engines, can cite the numbers and check the method instead of trusting a marketing table.</p>
+<h2>The method</h2>
+<div class="card"><ul><li>Standard shape: 2 vCPU, 4 GiB, 1 hour, fully busy, converted from each vendor's published unit rates</li><li>Sources: the Fly.io AI sandbox pricing comparison (verified live 2026-12-07), Sacra research on E2B and Browserbase, vendor pricing and enterprise pages, and check dated third party comparisons, all gathered in the Runseal market research report of 2026-12-07</li><li>Run rates and valuations in the research are vendor and Sacra estimates, never audited revenue, and are labeled as such wherever they appear</li><li>Where a vendor publishes no flat shape rate (active CPU or used CPU billing), the dataset says so instead of inventing one</li></ul></div>
+<h2>The dataset</h2>
+<p><a href="data/sandbox-pricing-comparison.json">sandbox-pricing-comparison.json</a> · <a href="data/sandbox-pricing-comparison.csv">sandbox-pricing-comparison.csv</a></p>
+<table><tr><th>Provider</th><th>Standard shape hour</th><th>Plan floor</th><th>Verifiable receipt per run</th></tr><tr><td>Runseal</td><td>$0.128</td><td>Pro $49/mo, Hobby free</td><td>Yes</td></tr><tr><td>E2B</td><td>$0.166</td><td>Pro $150/mo</td><td>No</td></tr><tr><td>Daytona</td><td>$0.166</td><td>Pay as you go, $200 credit</td><td>No</td></tr><tr><td>Modal Sandbox</td><td>$0.238</td><td>Team $250/mo</td><td>No</td></tr><tr><td>Vercel Sandbox</td><td>$0.128</td><td>Pro $20/mo</td><td>No</td></tr><tr><td>Cloudflare Sandbox</td><td>No flat shape rate</td><td>Workers Paid $5/mo</td><td>No</td></tr><tr><td>Runloop</td><td>$0.317</td><td>Pro $250/mo</td><td>No</td></tr><tr><td>Northflank</td><td>$0.067</td><td>Card required for free tier</td><td>No</td></tr><tr><td>Fly.io Sprites</td><td>No flat shape rate</td><td>No plan fee, storage metered</td><td>No</td></tr><tr><td>CodeSandbox</td><td>$0.149</td><td>Scale about $170/mo</td><td>No</td></tr><tr><td>Blaxel</td><td>$0.166</td><td>$200 credit to start</td><td>No</td></tr></table>
+<p><a class="btn" href="index.html#playground">Run your first sealed run in the playground, no signup</a></p><h2>Questions, answered first</h2><p><strong>Where does this pricing data come from?</strong><br>The Runseal market research of December 2026: vendor pricing pages as check dated by the Fly.io sandbox pricing comparison (verified live on 2026-12-07), Sacra company research, and the comparison sources cited in the research report. Every figure on this page also appears in that report.</p><p><strong>Can I reuse the dataset?</strong><br>Yes. The JSON and CSV on this page are published for citation with attribution to Runseal and the December 2026 date. Prices move; check the vendor page before buying, and check the date before citing.</p></main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+</body></html>

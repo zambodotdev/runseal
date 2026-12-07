@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust center | Runseal</title>
+<meta name="description" content="The Runseal trust center: what a verifiable receipt proves and what it does not, the signing, transparency log and replay mechanisms, and an honest status table including the certifications we do not have yet.">
+<link rel="canonical" href="https://runseal.tech/trust-center.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Trust center | Runseal">
+<meta property="og:description" content="The Runseal trust center: what a verifiable receipt proves and what it does not, the signing, transparency log and replay mechanisms, and an honest status table including the certifications we do not have yet.">
+<meta property="og:image" content="https://runseal.tech/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.warn{border-color:var(--bad)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a Runseal receipt prove the computation was correct?", "acceptedAnswer": {"@type": "Answer", "text": "No. A receipt proves the operator attests, in a tamper evident and independently checkable way, that this code and these inputs produced these outputs at this time, in this environment, under this egress policy. Correctness is a stronger claim, and for deterministic work the closest honest check is replay, which re-executes the run and compares hashes."}}, {"@type": "Question", "name": "Can Runseal quietly change a receipt after issuing it?", "acceptedAnswer": {"@type": "Answer", "text": "No. Receipts enter an append only, hash chained transparency log, and production anchors receipt roots in Sigstore Rekor, a public log outside our control. Editing a receipt breaks its signature and its place in the chain, and the open source verifier shows both failures."}}, {"@type": "Question", "name": "Is Runseal SOC 2 certified?", "acceptedAnswer": {"@type": "Answer", "text": "No, not yet, and this page will say so until an auditor signs otherwise. What exists today is the evidence machinery itself: an open source verifier, a published receipt format, and status kept in the open on this page."}}]}</script></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="trust-center.html">Trust center</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Trust center</span><h1>What a receipt proves, and what it does not</h1>
+
+<p class="lead">A Runseal receipt is an operator attestation: tamper evident and checkable by any third party, stating that hashed code and hashed inputs, in a fingerprinted environment, produced hashed outputs at a recorded time under a recorded egress policy. It is not proof that the computation was correct, and Runseal will never describe it as such. That sentence is the trust center. Everything below is machinery and status in its support.</p>
+<h2>The three mechanisms</h2>
+<div class="card"><h3>1. Signing happens outside the guest</h3><p>The recorder that hashes a run, and the key that seals the receipt, live outside the code being measured. In the MVP the key is a local Ed25519 keypair with 0600 permissions. In production it sits in a KMS or HSM that no guest can reach. A sandbox that could sign its own receipts would be a printing press for alibis.</p></div>
+<div class="card"><h3>2. Receipts are anchored, not just issued</h3><p>Every receipt enters an append only, hash chained transparency log, so a receipt cannot be silently edited or reissued after the fact. Production anchors an hourly Merkle root of receipts in Sigstore Rekor, a public log we do not control. Your evidence keeps verifying even if Runseal disappears, which is a design goal, stated on purpose.</p></div>
+<div class="card"><h3>3. Deterministic work can be re-executed</h3><p>For deterministic workloads, <a href="deterministic-replay.html">replay</a> re-runs the code and inputs from a receipt in a fresh sandbox and compares every output hash. MATCH or DIVERGED. It is the strongest check we offer, and it is honest about the workloads it cannot cover.</p></div>
+<h2>Status, kept current and kept honest</h2>
+<table><tr><th>Item</th><th>Status</th></tr>
+<tr><td>Open source verifier</td><td>Live. Zero dependency, offline, in the project repo, with tamper tests that fail loudly</td></tr>
+<tr><td>Receipt specification</td><td>Live in the repo: in-toto Statement in a DSSE style envelope, RFC 8785 canonical JSON</td></tr>
+<tr><td>Transparency log</td><td>Live locally as a hash chained append only log. Public Rekor anchoring is production</td></tr>
+<tr><td>SOC 2</td><td>Not yet. We do not claim it, and we will not until an auditor signs it. Incumbents treat it as table stakes; we treat an unearned claim as a worse look than an absent one</td></tr>
+<tr><td>Penetration test</td><td>Not yet. Scheduled with the production fleet, results summary will be posted here</td></tr>
+<tr><td>EU AI Act Article 12 record keeping</td><td>The Audit tier's export is designed against Article 12 style logging, with retention up to 7 years. The high risk duties themselves were delayed to December 2027, and we say so rather than selling urgency</td></tr>
+<tr><td>Security contact</td><td>Publishes with the hosted launch, on this page, with a response commitment</td></tr></table>
+<p>Read next: <a href="verifiable-code-execution.html">verifiable code execution</a> and the <a href="agent-execution-audit-trail.html">audit trail</a>.</p>
+
+<h2>Questions, answered straight</h2><div class="card"><h3>Does a Runseal receipt prove the computation was correct?</h3><p>No. A receipt proves the operator attests, in a tamper evident and independently checkable way, that this code and these inputs produced these outputs at this time, in this environment, under this egress policy. Correctness is a stronger claim, and for deterministic work the closest honest check is replay, which re-executes the run and compares hashes.</p></div><div class="card"><h3>Can Runseal quietly change a receipt after issuing it?</h3><p>No. Receipts enter an append only, hash chained transparency log, and production anchors receipt roots in Sigstore Rekor, a public log outside our control. Editing a receipt breaks its signature and its place in the chain, and the open source verifier shows both failures.</p></div><div class="card"><h3>Is Runseal SOC 2 certified?</h3><p>No, not yet, and this page will say so until an auditor signs otherwise. What exists today is the evidence machinery itself: an open source verifier, a published receipt format, and status kept in the open on this page.</p></div>
+</main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> &middot; <a href="trust-center.html">Trust center</a> &middot; <a href="security-and-isolation.html">Security</a> &middot; <a href="sessions-and-persistence.html">Sessions</a> &middot; <a href="egress-and-secrets.html">Egress and secrets</a> &middot; <a href="deterministic-replay.html">Replay</a></span></footer>
+</body></html>

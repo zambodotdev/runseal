@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription active: welcome to Runseal | Runseal</title>
+<meta name="description" content="Your Runseal subscription is active. Get your API key and seal your first run.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://runseal.tech/checkout-success.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Subscription active: welcome to Runseal | Runseal">
+<meta property="og:description" content="Your Runseal subscription is active. Get your API key and seal your first run.">
+<meta property="og:image" content="https://runseal.tech/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}}
+</style></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Payment confirmed</span><h1>Your subscription is active</h1>
+<p class="lead">PayPal confirmed your Runseal plan. Your receipts are retained from this run forward, verification stays free forever, and your launch price is locked for 24 months.</p>
+<h2>Seal your first run</h2>
+<div class="card"><pre>from runseal import Sandbox
+
+sb = Sandbox.create()
+result = sb.run_code("print(6 * 7)")
+print(result.text)          # 42
+print(result.receipt.id)    # the verifiable receipt for this run</pre>
+<p>Your API key is in the welcome email PayPal's confirmation points to, and in your account page. Anyone you hand a receipt to can check it free at <a href="index.html#verify">the verifier</a>, offline, without an account.</p></div>
+<h2>What happens next</h2>
+<div class="card"><ul><li>Usage is metered at $0.040 per vCPU hour and $0.012 per GiB hour, invoiced monthly, and every receipt carries its own exact billable amount</li><li>Manage or cancel the subscription any time in your PayPal account, no email to support required</li><li>Coming from E2B, Daytona or Modal? The <a href="switch.html">switch guide</a> is one import change</li></ul></div>
+<p><a class="btn" href="index.html#playground">Run the playground</a></p></main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+</body></html>

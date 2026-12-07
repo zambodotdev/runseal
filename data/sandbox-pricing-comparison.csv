@@ -1,0 +1,12 @@
+provider,standard_shape_usd_hr,vcpu_usd_hr,gib_usd_hr,plan_floor,isolation,verifiable_receipt_per_run,note
+Runseal,0.128,0.04,0.012,"Pro $49/mo, Hobby free","Firecracker (production), subprocess MVP",True,
+E2B,0.166,0.0504,0.0162,Pro $150/mo,Firecracker,False,
+Daytona,0.166,0.0504,0.0162,"Pay as you go, $200 credit","Container default, VM classes",False,
+Modal Sandbox,0.238,0.1419,0.024,Team $250/mo,gVisor,False,
+Vercel Sandbox,0.128,,0.0212,Pro $20/mo,Firecracker,False,"Rate is per active CPU hour plus provisioned GB hour, not a flat shape price"
+Cloudflare Sandbox,,0.072,0.009,Workers Paid $5/mo,Container at edge,False,"Active vCPU billing, no flat shape rate published"
+Runloop,0.317,0.108,0.0252,Pro $250/mo,Own hypervisor microVM,False,
+Northflank,0.067,0.01667,0.00833,Card required for free tier,"Kata / Cloud Hypervisor, gVisor GPU",False,
+Fly.io Sprites,,0.0385,0.021875,"No plan fee, storage metered",Firecracker,False,Used CPU billing plus storage at about $0.50 per GB month hot
+CodeSandbox,0.149,,,Scale about $170/mo,Firecracker,False,"Billed per minute, rounded up"
+Blaxel,0.166,,,$200 credit to start,Firecracker,False,"Billed on allocated memory, active time"

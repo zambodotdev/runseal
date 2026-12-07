@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox pricing compared, with a receipts column | Runseal</title>
+<meta name="description" content="AI sandbox pricing compared on one standard shape with dated math: Runseal, E2B, Daytona, Modal, Runloop, Northflank, plus Runseal plans and founding pricing.">
+<link rel="canonical" href="https://runseal.tech/sandbox-pricing-compared.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Sandbox pricing compared, with a receipts column | Runseal">
+<meta property="og:description" content="AI sandbox pricing compared on one standard shape with dated math: Runseal, E2B, Daytona, Modal, Runloop, Northflank, plus Runseal plans and founding pricing.">
+<meta property="og:image" content="https://runseal.tech/assets/og-pricing.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.qs{columns:2;font-size:14px;color:var(--mut)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}.qs{columns:1}}
+</style></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Pricing, dated December 2026</span><h1>Sandbox pricing compared</h1>
+<p class="lead">Every comparison page in this category uses the same trick: pick the shape that flatters the author. We use the standard shape, 2 vCPU and 4 GiB for one fully busy hour, show the plan floor next to it, and add the column nobody else can fill in: a verifiable receipt on every run, included at every tier.</p>
+<table><tr><th>Provider</th><th>Standard shape, 2 vCPU / 4 GiB, 1 hour</th><th>Plan floor</th><th>Verifiable receipt per run</th></tr>
+<tr><td>Runseal</td><td>$0.128</td><td>Pro $49/mo</td><td>Yes, included at every tier</td></tr>
+<tr><td>E2B</td><td>$0.166</td><td>Pro $150/mo</td><td>No. Signed lifecycle webhooks on Enterprise only</td></tr>
+<tr><td>Daytona</td><td>$0.166</td><td>Pay as you go, $200 credit</td><td>No</td></tr>
+<tr><td>Modal Sandbox</td><td>$0.238</td><td>Team $250/mo</td><td>No</td></tr>
+<tr><td>Runloop</td><td>$0.317</td><td>Pro $250/mo</td><td>No</td></tr>
+<tr><td>Northflank</td><td>$0.067</td><td>Card required for free tier</td><td>No</td></tr></table>
+<p style="color:var(--mut);font-size:14px">Competitor figures from the Runseal market research, December 2026, standard shape, fully busy. Full dataset with sources: <a href="sandbox-pricing-methodology.html">methodology and downloads</a>. Check the vendor pricing page before you buy anything, including ours.</p>
+
+<h2>Runseal plans</h2>
+<p><label style="cursor:pointer"><input type="checkbox" id="annual-toggle"> Annual billing (two months free)</label></p>
+<div class="card"><h3 style="margin-top:0">Hobby, free</h3>
+<p>$0, no card. A monthly allowance of sandbox hours and sealed receipts that resets every month and hard caps at the limit, plus a one time $20 credit to start. You set a billing limit on the account: at the cap, runs pause, and nothing ever surprise bills. Receipts kept 30 days. For first runs, the verifier and the playground.</p></div>
+<div class="card"><h3 style="margin-top:0">Pro, <span class="price" data-m="$49/mo" data-a="$490/yr (two months free)">$49/mo</span> plus usage</h3>
+<p>Receipts kept forever, priority queues, the migrate tool and the re-score tool. For agent builders in production.</p>
+<p><a class="btn pay-slot" href="#" data-paypal-slot="pro">Subscribe with PayPal</a></p></div>
+<div class="card" style="border:2px solid var(--acc)"><p><span class="tag">Featured: where eval teams start</span></p><h3 style="margin-top:0">Eval, <span class="price" data-m="$299/mo" data-a="$2,990/yr (two months free)">$299/mo</span> plus usage</h3>
+<p>Everything in Pro, plus evidence packs, 1 year receipt retention, grader isolation attestations, the null agent check built into every harness run, and private benchmark support. For eval, RL and data teams whose scores have customers attached.</p>
+<p><a class="btn pay-slot" href="#" data-paypal-slot="eval">Subscribe with PayPal</a></p></div>
+<div class="card"><h3 style="margin-top:0">Audit / Enterprise, <span class="price" data-m="$999/mo, annual" data-a="$11,988/yr">$999/mo, annual</span> and up</h3>
+<p>Up to 7 years retention, Article 12 evidence export, BYOC and VPC shapes, DPA, named support. Checkout is the pilot below: a priced pilot is a button a champion can forward, a contact sales form is not.</p>
+<p><a class="btn pay-slot" href="#" data-paypal-slot="audit">Subscribe with PayPal</a></p></div>
+<p>Usage is $0.040 per vCPU hour and $0.012 per GiB hour at every tier, and every receipt shows its own exact billable amount, metered per run. Subscriptions run through PayPal. Usage runs on the metered per run ledger and is settled with a monthly PayPal invoice link, stated plainly because PayPal links cannot meter usage, and we would rather say so than hide it.</p>
+
+<h2>What will my workload cost?</h2>
+<div class="card"><p>Presets: <button class="btn preset" data-t="20" data-m="2">Playground session</button> <button class="btn preset" data-t="500" data-m="6">Nightly eval, 500 tasks</button> <button class="btn preset" data-t="10000" data-m="4">RL rollout batch, 10k tasks</button></p>
+<p><label>Tasks <input id="calc-tasks" type="number" value="500" min="1" style="width:110px"></label> <label>Minutes per task <input id="calc-mins" type="number" value="6" min="1" style="width:80px"></label> <button class="btn" id="calc-go">Calculate</button></p>
+<p id="calc-out" style="margin-bottom:0">Standard shape math at $0.128 per sandbox hour, before plan.</p></div>
+
+<h2>Founding 20</h2>
+<div class="card"><p>The first 20 paid organizations lock launch pricing for 24 months. No strikethrough theater: launch prices are below this market and will rise, so the lock is real consideration, and the counter that matters is the one in our billing system, not a number on this page. The pilot below credits in full either way.</p></div>
+
+<h2>Start with the pilot</h2>
+<div class="card"><p><strong>$5,000 fixed, 14 days, 100% credited to an Audit annual.</strong> We reproduce at least 3 reward hack exploits on your current setup, contain and receipt them on Runseal, and re-run your benchmark with a full evidence pack. If the pack misses the agreed exploits, the fee is refunded.</p>
+<p><a class="btn" href="pilot.html">The pilot offer</a> &nbsp; <a class="btn" href="evidence-pack.html">The evidence pack spec</a></p></div>
+
+<p>Before you pay anything: <a href="index.html#verify">verify a real receipt</a>, free, offline, no account. That is the whole pitch in one click.</p>
+<p style="color:var(--mut)">Checkout buttons are PayPal payment link slots: the prices, plans and terms on this page are final, and the buttons activate the moment the PayPal links land. There is no card form on this site.</p>
+<script>
+// PayPal payment link slots. Filled from PAYMENTS.md the moment Brennan
+// creates the links in PayPal. Empty means the button stays a labeled slot.
+const PAYPAL_LINKS = { pro: "", eval: "", audit: "" };
+document.querySelectorAll(".pay-slot").forEach(b => {
+  const url = PAYPAL_LINKS[b.dataset.paypalSlot];
+  if (url) { b.href = url; } else { b.addEventListener("click", e => e.preventDefault()); }
+});
+const tgl = document.getElementById("annual-toggle");
+tgl.addEventListener("change", () => document.querySelectorAll(".price").forEach(s => { s.textContent = tgl.checked ? s.dataset.a : s.dataset.m; }));
+function calc() {
+  const tasks = parseFloat(document.getElementById("calc-tasks").value) || 0;
+  const mins = parseFloat(document.getElementById("calc-mins").value) || 0;
+  const hours = tasks * mins / 60;
+  document.getElementById("calc-out").textContent =
+    tasks.toLocaleString() + " tasks x " + mins + " min = " + hours.toFixed(1) +
+    " sandbox hours at the standard shape = $" + (hours * 0.128).toFixed(2) +
+    " in usage, plus your plan. Every run's receipt shows its own exact share.";
+}
+document.getElementById("calc-go").addEventListener("click", calc);
+document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => {
+  document.getElementById("calc-tasks").value = b.dataset.t;
+  document.getElementById("calc-mins").value = b.dataset.m; calc();
+}));
+calc();
+</script>
+</main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+</body></html>

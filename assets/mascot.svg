@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Runseal mascot, a harbor seal with a verifiable receipt stamp">
+  <!-- body -->
+  <path d="M120 24 C167 24 195 61 197 109 C199 163 167 212 120 212 C73 212 41 163 43 109 C45 61 73 24 120 24 Z" fill="#2DE1A7"/>
+  <!-- resting flipper, left -->
+  <ellipse cx="50" cy="184" rx="25" ry="12" transform="rotate(16 50 184)" fill="#0A2E22"/>
+  <!-- raised flipper, right: the top stroke of the check the body completes -->
+  <ellipse cx="196" cy="92" rx="26" ry="12" transform="rotate(-38 196 92)" fill="#0A2E22"/>
+  <!-- eyes -->
+  <circle cx="93" cy="102" r="7.5" fill="#0B0F14"/>
+  <circle cx="147" cy="102" r="7.5" fill="#0B0F14"/>
+  <circle cx="90.5" cy="99.5" r="2.3" fill="#EEF7F2"/>
+  <circle cx="144.5" cy="99.5" r="2.3" fill="#EEF7F2"/>
+  <!-- muzzle -->
+  <ellipse cx="120" cy="147" rx="37" ry="27" fill="#EEF7F2"/>
+  <ellipse cx="120" cy="133" rx="11" ry="7.5" fill="#0B0F14"/>
+  <path d="M120 141 L120 151" stroke="#0B0F14" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 151 C113 159 105 159 100 153 M120 151 C127 159 135 159 140 153" fill="none" stroke="#0B0F14" stroke-width="3" stroke-linecap="round"/>
+  <!-- whisker dots -->
+  <circle cx="98" cy="146" r="1.8" fill="#0B0F14"/><circle cx="106" cy="153" r="1.8" fill="#0B0F14"/><circle cx="97" cy="156" r="1.8" fill="#0B0F14"/>
+  <circle cx="142" cy="146" r="1.8" fill="#0B0F14"/><circle cx="134" cy="153" r="1.8" fill="#0B0F14"/><circle cx="143" cy="156" r="1.8" fill="#0B0F14"/>
+  <!-- stamp badge: the seal ring from the logo, carried by the mascot -->
+  <circle cx="176" cy="184" r="29" fill="#0B0F14" stroke="#2DE1A7" stroke-width="5"/>
+  <path d="M162 184 L172 194 L191 169" fill="none" stroke="#2DE1A7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="176" cy="158.5" r="2.6" fill="#2DE1A7"/><circle cx="176" cy="209.5" r="2.6" fill="#2DE1A7"/>
+  <circle cx="150.5" cy="184" r="2.6" fill="#2DE1A7"/><circle cx="201.5" cy="184" r="2.6" fill="#2DE1A7"/>
+</svg>

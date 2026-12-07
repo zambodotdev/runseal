@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox for Anthropic Computer Use: code execution with a verifiable receipt | Runseal</title>
+<meta name="description" content="Runseal is the sandbox for Anthropic Computer Use agents: isolated code execution where every run returns a verifiable receipt your users can check.">
+<link rel="canonical" href="https://runseal.tech/sandbox-for-anthropic-computer-use.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Sandbox for Anthropic Computer Use: code execution with a verifiable receipt | Runseal">
+<meta property="og:description" content="Runseal is the sandbox for Anthropic Computer Use agents: isolated code execution where every run returns a verifiable receipt your users can check.">
+<meta property="og:image" content="https://runseal.tech/assets/og-sandbox-for-anthropic-computer-use.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What sandbox should a Anthropic Computer Use agent use to run code?", "acceptedAnswer": {"@type": "Answer", "text": "One whose runs can be checked afterwards. Anthropic Computer Use agents produce work other people rely on, so the sandbox should return a verifiable receipt per run, not just output. Runseal does, at $0.128 per standard shape hour, with a free verifier."}}, {"@type": "Question", "name": "Does Runseal replace Anthropic Computer Use?", "acceptedAnswer": {"@type": "Answer", "text": "No. Runseal replaces the sandbox underneath Anthropic Computer Use. The framework, the prompts and the orchestration stay; the execution gains evidence."}}]}</script><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.qs{columns:2;font-size:14px;color:var(--mut)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}.qs{columns:1}}
+</style></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Framework</span><h1>A sandbox for Anthropic Computer Use agents that seals every run</h1>
+<p class="lead">A Anthropic Computer Use agent that runs code needs a sandbox whose output can be checked later, and Runseal is that sandbox: every run returns a verifiable receipt binding code, inputs, environment and outputs, checkable free by anyone, at $0.128 per standard shape hour.</p>
+<h2>The gap in the Anthropic Computer Use stack today</h2><p>Computer use agents act through a desktop, which multiplies the evidence problem: code, clicks and screenshots across two stacks, with two vendors' logs and no unified record of what the agent did.</p>
+<h2>How the integration works</h2><div class="card"><p>Runseal's receipt schema already carries browser and desktop events beside code execution in one hashed record, so the computer use trail becomes a single checkable artifact instead of a story told by two dashboards.</p></div>
+<h2>The shape of the call</h2><pre>from runseal import Sandbox
+
+sb = Sandbox.create()
+result = sb.run_code("print(6 * 7)")
+print(result.text)      # 42
+print(result.receipt)   # the verifiable receipt for this run</pre>
+<p><a class="btn" href="index.html#playground">Run your first sealed run in the playground, no signup</a></p><h2>Questions, answered first</h2><p><strong>What sandbox should a Anthropic Computer Use agent use to run code?</strong><br>One whose runs can be checked afterwards. Anthropic Computer Use agents produce work other people rely on, so the sandbox should return a verifiable receipt per run, not just output. Runseal does, at $0.128 per standard shape hour, with a free verifier.</p><p><strong>Does Runseal replace Anthropic Computer Use?</strong><br>No. Runseal replaces the sandbox underneath Anthropic Computer Use. The framework, the prompts and the orchestration stay; the execution gains evidence.</p><h2>Questions this page answers</h2><ul class="qs"><li>anthropic computer use sandbox</li><li>anthropic computer use code execution sandbox</li><li>anthropic computer use code interpreter sandbox</li><li>how to run agent code safely with anthropic computer use</li><li>anthropic computer use run untrusted code</li><li>anthropic computer use sandbox integration</li><li>anthropic computer use sandbox example</li><li>anthropic computer use sandbox tutorial</li><li>best sandbox for anthropic computer use agents</li><li>anthropic computer use eval sandbox</li><li>anthropic computer use agent execution audit trail</li><li>which sandbox works with anthropic computer use</li></ul></main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+</body></html>

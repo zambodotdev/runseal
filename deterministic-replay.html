@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deterministic replay: MATCH or DIVERGED | Runseal</title>
+<meta name="description" content="Runseal deterministic replay re-executes a run from its verifiable receipt and compares every output hash, printing MATCH or DIVERGED. Live in the CLI today, with the limits stated plainly.">
+<link rel="canonical" href="https://runseal.tech/deterministic-replay.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Deterministic replay: MATCH or DIVERGED | Runseal">
+<meta property="og:description" content="Runseal deterministic replay re-executes a run from its verifiable receipt and compares every output hash, printing MATCH or DIVERGED. Live in the CLI today, with the limits stated plainly.">
+<meta property="og:image" content="https://runseal.tech/assets/og-mascot.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.warn{border-color:var(--bad)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does replay check, exactly?", "acceptedAnswer": {"@type": "Answer", "text": "Replay re-executes the code and inputs bound into a receipt in a fresh sandbox, then compares stdout, stderr, exit code and output file hashes against the original receipt. Every field must match for a MATCH verdict; any difference is reported as DIVERGED with the fields named."}}, {"@type": "Question", "name": "My run uses randomness. Will replay fail it?", "acceptedAnswer": {"@type": "Answer", "text": "Replay will report DIVERGED, and that is the honest answer, not a failure of the tool. A run whose outputs depend on randomness, clocks or the network cannot be re-executed identically. Replay is built for deterministic work: evals, scoring, transforms and benchmarks."}}, {"@type": "Question", "name": "Does any other sandbox offer replay?", "acceptedAnswer": {"@type": "Answer", "text": "As of the December 2026 research behind this site, no major sandbox offers deterministic replay or a re-execution guarantee. Fork and snapshot exist elsewhere; re-execution with a verdict did not, which is why it is in our core and not on a roadmap."}}]}</script></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="trust-center.html">Trust center</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Replay</span><h1>Deterministic replay: MATCH or DIVERGED</h1>
+
+<p class="lead">Deterministic replay re-executes a run from its receipt, in a fresh sandbox, and compares the results hash by hash. Runseal ships it in the CLI today: <code>runseal replay receipt.json</code> prints MATCH or DIVERGED, and the test suite covers both outcomes. It is the strongest integrity check in this category, and no major sandbox offers it.</p>
+<h2>How it works</h2>
+<div class="card"><ol>
+<li>The receipt carries, or binds by hash, the code and the inputs of the original run.</li>
+<li>Replay starts a fresh sandbox, feeds it exactly that code and those inputs, and runs it.</li>
+<li>Stdout, stderr, exit code and output file hashes are recomputed and compared against the receipt, field by field.</li>
+<li>Any difference, in any field, is a DIVERGED verdict with the differing fields named. There is no partial credit and no softer word.</li>
+</ol></div>
+<h2>The honest limits</h2>
+<p>Replay is meaningful for deterministic workloads: same code, same inputs, same outputs. A run that reads a clock, draws randomness, or calls the network will diverge, and replay will say DIVERGED rather than pretend otherwise. The suite proves this with a run that prints random bytes: it diverges, on purpose, every time. Eval harnesses, scoring functions, data transforms and benchmark tasks are usually deterministic by design, which is exactly the work this check exists for.</p>
+<h2>Where it goes in production</h2>
+<p>Production replay bundles pin the whole environment, not just the code: receipt plus image digest plus inputs plus egress policy, re-executed on the same image. On the Eval tier, evidence packs ship with replay status per run, so a benchmark's buyer gets a pack where every entry either matches on re-execution or is marked diverged with the reason visible.</p>
+<p>See it in context on the <a href="eval-integrity.html">eval integrity</a> page, and check the underlying receipts yourself in the <a href="index.html#verify">verifier</a>.</p>
+
+<h2>Questions, answered straight</h2><div class="card"><h3>What does replay check, exactly?</h3><p>Replay re-executes the code and inputs bound into a receipt in a fresh sandbox, then compares stdout, stderr, exit code and output file hashes against the original receipt. Every field must match for a MATCH verdict; any difference is reported as DIVERGED with the fields named.</p></div><div class="card"><h3>My run uses randomness. Will replay fail it?</h3><p>Replay will report DIVERGED, and that is the honest answer, not a failure of the tool. A run whose outputs depend on randomness, clocks or the network cannot be re-executed identically. Replay is built for deterministic work: evals, scoring, transforms and benchmarks.</p></div><div class="card"><h3>Does any other sandbox offer replay?</h3><p>As of the December 2026 research behind this site, no major sandbox offers deterministic replay or a re-execution guarantee. Fork and snapshot exist elsewhere; re-execution with a verdict did not, which is why it is in our core and not on a roadmap.</p></div>
+</main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> &middot; <a href="trust-center.html">Trust center</a> &middot; <a href="security-and-isolation.html">Security</a> &middot; <a href="sessions-and-persistence.html">Sessions</a> &middot; <a href="egress-and-secrets.html">Egress and secrets</a> &middot; <a href="deterministic-replay.html">Replay</a></span></footer>
+</body></html>

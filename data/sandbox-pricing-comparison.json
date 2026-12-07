@@ -1,0 +1,114 @@
+{
+  "title": "AI agent sandbox pricing comparison",
+  "publisher": "Runseal",
+  "date": "2026-12-07",
+  "standard_shape": "2 vCPU / 4 GiB / 1 hour, fully busy",
+  "methodology": "https://runseal.tech/sandbox-pricing-methodology.html",
+  "license": "Cite freely with attribution to Runseal and the date above",
+  "providers": [
+    {
+      "provider": "Runseal",
+      "standard_shape_usd_hr": 0.128,
+      "vcpu_usd_hr": 0.04,
+      "gib_usd_hr": 0.012,
+      "plan_floor": "Pro $49/mo, Hobby free",
+      "isolation": "Firecracker (production), subprocess MVP",
+      "verifiable_receipt_per_run": true
+    },
+    {
+      "provider": "E2B",
+      "standard_shape_usd_hr": 0.166,
+      "vcpu_usd_hr": 0.0504,
+      "gib_usd_hr": 0.0162,
+      "plan_floor": "Pro $150/mo",
+      "isolation": "Firecracker",
+      "verifiable_receipt_per_run": false
+    },
+    {
+      "provider": "Daytona",
+      "standard_shape_usd_hr": 0.166,
+      "vcpu_usd_hr": 0.0504,
+      "gib_usd_hr": 0.0162,
+      "plan_floor": "Pay as you go, $200 credit",
+      "isolation": "Container default, VM classes",
+      "verifiable_receipt_per_run": false
+    },
+    {
+      "provider": "Modal Sandbox",
+      "standard_shape_usd_hr": 0.238,
+      "vcpu_usd_hr": 0.1419,
+      "gib_usd_hr": 0.024,
+      "plan_floor": "Team $250/mo",
+      "isolation": "gVisor",
+      "verifiable_receipt_per_run": false
+    },
+    {
+      "provider": "Vercel Sandbox",
+      "standard_shape_usd_hr": 0.128,
+      "vcpu_usd_hr": null,
+      "gib_usd_hr": 0.0212,
+      "plan_floor": "Pro $20/mo",
+      "isolation": "Firecracker",
+      "verifiable_receipt_per_run": false,
+      "note": "Rate is per active CPU hour plus provisioned GB hour, not a flat shape price"
+    },
+    {
+      "provider": "Cloudflare Sandbox",
+      "standard_shape_usd_hr": null,
+      "vcpu_usd_hr": 0.072,
+      "gib_usd_hr": 0.009,
+      "plan_floor": "Workers Paid $5/mo",
+      "isolation": "Container at edge",
+      "verifiable_receipt_per_run": false,
+      "note": "Active vCPU billing, no flat shape rate published"
+    },
+    {
+      "provider": "Runloop",
+      "standard_shape_usd_hr": 0.317,
+      "vcpu_usd_hr": 0.108,
+      "gib_usd_hr": 0.0252,
+      "plan_floor": "Pro $250/mo",
+      "isolation": "Own hypervisor microVM",
+      "verifiable_receipt_per_run": false
+    },
+    {
+      "provider": "Northflank",
+      "standard_shape_usd_hr": 0.067,
+      "vcpu_usd_hr": 0.01667,
+      "gib_usd_hr": 0.00833,
+      "plan_floor": "Card required for free tier",
+      "isolation": "Kata / Cloud Hypervisor, gVisor GPU",
+      "verifiable_receipt_per_run": false
+    },
+    {
+      "provider": "Fly.io Sprites",
+      "standard_shape_usd_hr": null,
+      "vcpu_usd_hr": 0.0385,
+      "gib_usd_hr": 0.021875,
+      "plan_floor": "No plan fee, storage metered",
+      "isolation": "Firecracker",
+      "verifiable_receipt_per_run": false,
+      "note": "Used CPU billing plus storage at about $0.50 per GB month hot"
+    },
+    {
+      "provider": "CodeSandbox",
+      "standard_shape_usd_hr": 0.149,
+      "vcpu_usd_hr": null,
+      "gib_usd_hr": null,
+      "plan_floor": "Scale about $170/mo",
+      "isolation": "Firecracker",
+      "verifiable_receipt_per_run": false,
+      "note": "Billed per minute, rounded up"
+    },
+    {
+      "provider": "Blaxel",
+      "standard_shape_usd_hr": 0.166,
+      "vcpu_usd_hr": null,
+      "gib_usd_hr": null,
+      "plan_floor": "$200 credit to start",
+      "isolation": "Firecracker",
+      "verifiable_receipt_per_run": false,
+      "note": "Billed on allocated memory, active time"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and isolation: exactly what the MVP is, and is not | Runseal</title>
+<meta name="description" content="Runseal isolation stated exactly: the MVP is a limited subprocess and is not Firecracker or safe for hostile code, and production is Firecracker microVMs with the environment fingerprint sealed into every receipt.">
+<link rel="canonical" href="https://runseal.tech/security-and-isolation.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Security and isolation: exactly what the MVP is, and is not | Runseal">
+<meta property="og:description" content="Runseal isolation stated exactly: the MVP is a limited subprocess and is not Firecracker or safe for hostile code, and production is Firecracker microVMs with the environment fingerprint sealed into every receipt.">
+<meta property="og:image" content="https://runseal.tech/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.warn{border-color:var(--bad)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the Runseal MVP Firecracker?", "acceptedAnswer": {"@type": "Answer", "text": "No. The MVP is a subprocess with resource limits in a temporary directory, and every surface of this project says so, including the environment fingerprint sealed into its own receipts, which reads subprocess-rlimit-tempdir (MVP, not Firecracker). Firecracker is the production architecture."}}, {"@type": "Question", "name": "Should I run untrusted code on the MVP?", "acceptedAnswer": {"@type": "Answer", "text": "No. The MVP exists to prove the receipt system end to end: hashing, sealing, verification, replay. Its isolation is a fence against accidents and runaway loops, not a wall against a hostile workload. Hostile code is what the production microVM fleet is for."}}, {"@type": "Question", "name": "How can a customer verify an isolation claim?", "acceptedAnswer": {"@type": "Answer", "text": "From the receipt. It binds the environment fingerprint, including runtime versions and isolation mode, so the claim travels with the evidence and can be checked by the open source verifier, offline, by anyone."}}]}</script></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="trust-center.html">Trust center</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Security, stated exactly</span><h1>Exactly what the MVP is, and is not</h1>
+
+<p class="lead">The Runseal MVP is a subprocess with resource limits in a fresh temporary directory. It is not a virtual machine, not a container, and not Firecracker, and you should not run hostile code on it. Production Runseal is Firecracker microVMs with a kernel per run, a recorder outside the guest, and a signer the guest cannot reach. This page keeps those two sentences separate, in writing, permanently.</p>
+<h2>The MVP, mechanism by mechanism</h2>
+<table><tr><th>Mechanism</th><th>What it does</th><th>What it does not do</th></tr>
+<tr><td>Subprocess execution</td><td>Runs Python or JavaScript as a child process and captures stdout, stderr and output files</td><td>Provides no kernel boundary of its own</td></tr>
+<tr><td>Resource limits (rlimit)</td><td>Caps CPU seconds, address space and open files (64) per run, where the OS allows</td><td>Stops a determined escape. It is a fence, not a wall</td></tr>
+<tr><td>Fresh temporary directory</td><td>Every run starts empty and the directory is wiped afterwards</td><td>Isolate one run's files from the host beyond ordinary filesystem permissions</td></tr>
+<tr><td>Minimal environment</td><td>No inherited environment variables, so no host secrets are visible to code</td><td>Protect a host that is already compromised</td></tr>
+<tr><td>Deny-all egress</td><td>Proxy variables point at a dead address; the policy is sealed into the receipt</td><td>Replace a network firewall on the host</td></tr>
+<tr><td>Hard wall clock timeout</td><td>Kills runaway code, 10 seconds by default, set per call</td><td>Make long work possible. Sessions are a production feature</td></tr></table>
+<h2>Production isolation, and how you will check it</h2>
+<p>The comparative research on this category found something uncomfortable: isolation claims are unverifiable by customers today. Vendors disagree with their own docs about whether a default class gets its own kernel, and a gVisor deny pattern bypass made the rounds in March 2026. Our answer is not a better adjective. Every production receipt binds the exact environment fingerprint: image digest, kernel version, Firecracker version and host class. If we ever run your code on something weaker than the spec, the receipt itself is the evidence of it.</p>
+<div class="card"><ul>
+<li>Firecracker microVMs, own kernel per run, on bare metal we operate</li>
+<li>Recorder and signer outside the guest; signing key in a KMS or HSM</li>
+<li>Default deny egress with the broker described on the <a href="egress-and-secrets.html">egress and secrets</a> page</li>
+<li>Receipts anchored in a public transparency log, so a receipt cannot be quietly reissued</li>
+</ul></div>
+<p>The full status of every claim on this page lives in the <a href="trust-center.html">trust center</a>.</p>
+
+<h2>Questions, answered straight</h2><div class="card"><h3>Is the Runseal MVP Firecracker?</h3><p>No. The MVP is a subprocess with resource limits in a temporary directory, and every surface of this project says so, including the environment fingerprint sealed into its own receipts, which reads subprocess-rlimit-tempdir (MVP, not Firecracker). Firecracker is the production architecture.</p></div><div class="card"><h3>Should I run untrusted code on the MVP?</h3><p>No. The MVP exists to prove the receipt system end to end: hashing, sealing, verification, replay. Its isolation is a fence against accidents and runaway loops, not a wall against a hostile workload. Hostile code is what the production microVM fleet is for.</p></div><div class="card"><h3>How can a customer verify an isolation claim?</h3><p>From the receipt. It binds the environment fingerprint, including runtime versions and isolation mode, so the claim travels with the evidence and can be checked by the open source verifier, offline, by anyone.</p></div>
+</main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> &middot; <a href="trust-center.html">Trust center</a> &middot; <a href="security-and-isolation.html">Security</a> &middot; <a href="sessions-and-persistence.html">Sessions</a> &middot; <a href="egress-and-secrets.html">Egress and secrets</a> &middot; <a href="deterministic-replay.html">Replay</a></span></footer>
+</body></html>

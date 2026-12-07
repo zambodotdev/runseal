@@ -1,0 +1,28 @@
+# Runseal robots. Every crawler is welcome, including the AI crawlers
+# named below. The verifier is free and the receipts are the marketing.
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://runseal.tech/sitemap.xml

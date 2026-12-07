@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runseal templates: eval harness, RL rollouts, coding agents, data analysis | Runseal</title>
+<meta name="description" content="Starter templates for the patterns that print: eval harnesses, RL rollout workers, coding agents and data analysis agents, every one receipt on by default.">
+<link rel="canonical" href="https://runseal.tech/templates.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Runseal templates: eval harness, RL rollouts, coding agents, data analysis | Runseal">
+<meta property="og:description" content="Starter templates for the patterns that print: eval harnesses, RL rollout workers, coding agents and data analysis agents, every one receipt on by default.">
+<meta property="og:image" content="https://runseal.tech/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.qs{columns:2;font-size:14px;color:var(--mut)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}.qs{columns:1}}
+</style></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Templates</span><h1>Templates for the workloads that pay</h1>
+<div class="card"><h2 style="margin-top:0">Eval harness</h2><p>Score a task set, receipt per item, evidence pack per run. <a href="template-eval-harness.html">Open the eval harness template</a></p></div>
+<div class="card"><h2 style="margin-top:0">RL rollout worker</h2><p>Thousands of identical environments, cheap reset, replay checked samples. <a href="template-rl-rollouts.html">Open the RL rollout template</a></p></div>
+<div class="card"><h2 style="margin-top:0">Coding agent</h2><p>Let an agent edit and run code, and hand the customer a receipt for what it actually did. <a href="template-coding-agent.html">Open the coding agent template</a></p></div>
+<div class="card"><h2 style="margin-top:0">Data analysis agent</h2><p>The classic code interpreter pattern, with the numbers in the answer backed by a receipt. <a href="template-data-analysis.html">Open the data analysis template</a></p></div><h2>Launch templates: benchmarks and frameworks</h2>
+<div class="card"><h3><a href="template-swe-bench.html">SWE-bench style eval with grader isolation</a></h3><p>The Berkeley RDI fix as a template: grader outside the sandbox, null agent check included.</p></div>
+<div class="card"><h3><a href="template-terminal-bench.html">Terminal-Bench style run with trajectory export</a></h3><p>Wrapper games land in the trajectory as flags instead of passing silently.</p></div>
+<div class="card"><h3><a href="template-openai-agents.html">OpenAI Agents SDK provider package</a></h3><p>The external package route OpenAI documents, in code shape.</p></div>
+<div class="card"><h3><a href="template-langchain-deep-agents.html">LangChain Deep Agents provider</a></h3><p>The self serve entry point route: dcode --sandbox runseal.</p></div>
+<div class="card"><h3><a href="template-crewai.html">CrewAI custom tool package</a></h3><p>Exec, python and receipt tools as our own package, since in tree is closed.</p></div>
+<div class="card"><h3><a href="template-mcp.html">MCP server configuration</a></h3><p>create_sandbox, run, verify_receipt and export_evidence_pack as tools.</p></div>
+</main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+</body></html>

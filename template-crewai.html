@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrewAI with the Runseal custom tool package | Runseal</title>
+<meta name="description" content="CrewAI with the Runseal custom tool package: runnable code that ends in a verified receipt, with the honest status of every package it touches stated on the page.">
+<link rel="canonical" href="https://runseal.tech/template-crewai.html">
+<meta property="og:type" content="website"><meta property="og:title" content="CrewAI with the Runseal custom tool package | Runseal">
+<meta property="og:description" content="CrewAI with the Runseal custom tool package: runnable code that ends in a verified receipt, with the honest status of every package it touches stated on the page.">
+<meta property="og:image" content="https://runseal.tech/assets/og-template-crewai.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the CrewAI with the Runseal custom tool package template runnable today?", "acceptedAnswer": {"@type": "Answer", "text": "The Runseal core it runs on is runnable today (the open source runner, the receipts, the verifier). Where a framework package is still a spec, the template page says so in its first paragraph and the code shows the exact target shape, so nothing here borrows credibility it has not earned."}}, {"@type": "Question", "name": "What does a run of this template produce?", "acceptedAnswer": {"@type": "Answer", "text": "Output, a trajectory where the pattern supports it, and a verifiable receipt: the run's code, inputs, environment and outputs sealed host side, checkable free with the open source verifier."}}]}</script><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.qs{columns:2;font-size:14px;color:var(--mut)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}.qs{columns:1}}
+</style></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Template</span><h1>CrewAI with the Runseal custom tool package</h1>
+<p class="lead">The runnable shape for CrewAI after its in tree door closed: a custom tool package, crewai-runseal, subclassing BaseTool with exec, python and receipt tools in the E2B tool pattern, published as Runseal's own package with its own docs. Package status: spec, shipping in the launch sequence.</p>
+<h2>The code</h2><pre># package: crewai-runseal (spec, custom tool route)
+from crewai import Agent, Task, Crew
+from crewai_runseal import RunsealPythonTool, RunsealReceiptTool
+
+coder = Agent(role="eval runner", tools=[RunsealPythonTool(), RunsealReceiptTool()])
+task = Task(description="run the benchmark shard and return its receipt id",
+            agent=coder)
+print(Crew(agents=[coder], tasks=[task]).kickoff())</pre>
+<h2>Why it is shaped this way</h2><div class="card"><p>Each crew task seals its own run, so a crew's final deliverable links a chain of receipts a reviewer can walk, task by task.</p></div>
+<p>Run it in the playground pattern first (no signup), then on your own benchmark through the <a href="pilot.html">pilot</a> if the score has a customer attached to it.</p>
+<p><a class="btn" href="index.html#playground">Run your first sealed run in the playground, no signup</a></p><h2>Questions, answered first</h2><p><strong>Is the CrewAI with the Runseal custom tool package template runnable today?</strong><br>The Runseal core it runs on is runnable today (the open source runner, the receipts, the verifier). Where a framework package is still a spec, the template page says so in its first paragraph and the code shows the exact target shape, so nothing here borrows credibility it has not earned.</p><p><strong>What does a run of this template produce?</strong><br>Output, a trajectory where the pattern supports it, and a verifiable receipt: the run's code, inputs, environment and outputs sealed host side, checkable free with the open source verifier.</p></main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+</body></html>

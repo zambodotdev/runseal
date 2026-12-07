@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox persistence: files and memory that vanish | Runseal</title>
+<meta name="description" content="Sandbox persistence: files and memory that vanish: why it happens, the fix pattern, and how Runseal's receipt native design answers it, with the MVP truth stated plainly.">
+<link rel="canonical" href="https://runseal.tech/fix-sandbox-persistence.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Sandbox persistence: files and memory that vanish | Runseal">
+<meta property="og:description" content="Sandbox persistence: files and memory that vanish: why it happens, the fix pattern, and how Runseal's receipt native design answers it, with the MVP truth stated plainly.">
+<meta property="og:image" content="https://runseal.tech/assets/og-fix-sandbox-persistence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What actually causes this problem?", "acceptedAnswer": {"@type": "Answer", "text": "Every vendor's pause means something different."}}, {"@type": "Question", "name": "How does Runseal answer it, in one line?", "acceptedAnswer": {"@type": "Answer", "text": "Publish the semantics in a table with one meaning per word, and fail loudly instead of downgrading silently."}}]}</script><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.qs{columns:2;font-size:14px;color:var(--mut)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}.qs{columns:1}}
+</style></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Problem, fixed</span><h1>Sandbox persistence: files and memory that vanish</h1>
+<p class="lead">Every vendor's pause means something different. Runseal's answer, in one line: publish the semantics in a table with one meaning per word, and fail loudly instead of downgrading silently.</p>
+<h2>Why it happens</h2><p>Every vendor's pause means something different. One keeps memory and files, one keeps files only after a failed retry falls back silently, one loses the process entirely, one has no pause at all. Teams discover their vendor's meaning in production, at the worst moment, from a missing file.</p>
+<h2>The fix pattern</h2><div class="card"><p>Publish the semantics in a table with one meaning per word, and fail loudly instead of downgrading silently. Runseal's spec: pause restores memory and filesystem or errors, and the receipt records which semantics a run actually got.</p></div>
+<p>Every claim on this page is either true of the open source MVP in the repo today, or labeled production spec, in line with the trust center. Nothing here is a roadmap promise dressed as a feature.</p>
+<p><a class="btn" href="index.html#playground">Run your first sealed run in the playground, no signup</a></p><h2>Questions, answered first</h2><p><strong>What actually causes this problem?</strong><br>Every vendor's pause means something different.</p><p><strong>How does Runseal answer it, in one line?</strong><br>Publish the semantics in a table with one meaning per word, and fail loudly instead of downgrading silently.</p><h2>Questions this page answers</h2><ul class="qs"><li>how do i fix sandbox files disappearing between sessions</li><li>why does sandbox files disappearing between sessions</li><li>how to prevent sandbox files disappearing between sessions</li><li>sandbox files disappearing between sessions</li><li>best way to handle sandbox files disappearing between sessions</li><li>how do i fix sandbox pause losing process memory</li><li>why does sandbox pause losing process memory</li><li>how to prevent sandbox pause losing process memory</li><li>sandbox pause losing process memory</li><li>best way to handle sandbox pause losing process memory</li><li>how do i fix sandbox snapshot not restoring environment variables</li><li>why does sandbox snapshot not restoring environment variables</li><li>how to prevent sandbox snapshot not restoring environment variables</li><li>sandbox snapshot not restoring environment variables</li><li>best way to handle sandbox snapshot not restoring environment variables</li></ul></main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+</body></html>

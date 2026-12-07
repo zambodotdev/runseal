@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch to Runseal: one import, one key, first receipt checked | Runseal</title>
+<meta name="description" content="Switching sandbox providers is easy as it should be: an E2B compatible shim, a migrate CLI that prints the exact changes, and an honest guide to templates, secrets and persistence differences.">
+<link rel="canonical" href="https://runseal.tech/switch.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Switch to Runseal: one import, one key, first receipt checked | Runseal">
+<meta property="og:description" content="Switching sandbox providers is easy as it should be: an E2B compatible shim, a migrate CLI that prints the exact changes, and an honest guide to templates, secrets and persistence differences.">
+<meta property="og:image" content="https://runseal.tech/assets/og-switch.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.qs{columns:2;font-size:14px;color:var(--mut)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}.qs{columns:1}}
+</style></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Migration</span><h1>Switching is one import and one key</h1>
+<p class="lead">Sandbox APIs converged years ago. If switching providers feels scary, that fear is the lock in strategy of the provider you are leaving. Runseal makes the move mechanical.</p>
+<h2>Before and after</h2>
+<pre># BEFORE, E2B
+from e2b_code_interpreter import Sandbox
+
+sbx = Sandbox.create()
+execution = sbx.run_code("print(1 + 1)")
+print(execution.text)</pre>
+<pre># AFTER, Runseal. One import, one key.
+from runseal.e2b_compat import Sandbox
+
+sbx = Sandbox.create()
+execution = sbx.run_code("print(1 + 1)")
+print(execution.text)        # same
+print(execution.receipt)     # new: proof it ran</pre>
+<p>Set <code>RUNSEAL_API_KEY</code> instead of <code>E2B_API_KEY</code>. That is the whole diff for most codebases.</p>
+<h2>Scan your project first</h2>
+<pre>runseal migrate ./my-project</pre>
+<p>The migrate CLI is read only. It scans for e2b, daytona, modal and runloop sandbox calls and prints the exact line changes, file by file. It never edits your code.</p>
+<h2>The honest differences</h2>
+<div class="card">
+<p><strong>Templates:</strong> E2B and Daytona template libraries are bigger. Runseal v1 takes a language (python or javascript) and inputs, not named templates. Pin your dependencies in your code or inputs until our template gallery catches up.</p>
+<p><strong>Env and secrets:</strong> in the MVP runner, code gets a minimal environment and no inherited secrets, by design. In production, secrets are brokered at the host side egress proxy and recorded by name and hash only, never by value, and never inside the guest.</p>
+<p><strong>Persistence:</strong> the MVP is stateless per run with a wiped working directory. Production persistence semantics are stated per tier and snapshot hashes land in the receipt, so a resumed run proves what it resumed from.</p>
+<p><strong>Sessions:</strong> no 24 hour cap on Pro. The E2B default 5 minute kill timeout pattern does not exist here: timeouts are explicit per run.</p></div>
+<h2>First run receipt check</h2>
+<pre>runseal verify receipt.json
+# PASS: signature valid, all hashes recomputed and matching,
+# transparency entry consistent
+# VERDICT: PASS</pre>
+<p>If your first run does not produce a receipt that verifies offline, we have not earned the switch. <a href="index.html#verify">Test the verifier with a real receipt.</a></p></main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+</body></html>

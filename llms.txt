@@ -1,0 +1,44 @@
+# Runseal
+
+> Runseal is the receipt native sandbox for AI agents. Every run returns a verifiable receipt: the code, the inputs, the environment fingerprint and the outputs, hashed and sealed by a recorder outside the code, anchored in a transparency log, and checkable by anyone with an open source, zero dependency verifier. Tagline: Every run. Sealed.
+
+## What a receipt proves, and what it does not
+
+A Runseal receipt is an operator attestation: tamper evident and third party checkable, that hashed code and hashed inputs, in a fingerprinted environment, produced hashed outputs at a recorded time under a recorded egress policy. It does not prove the computation was correct. For deterministic workloads, Runseal replay re-executes a run from its receipt and reports MATCH or DIVERGED.
+
+## Who it is for
+
+Eval and benchmark vendors, RL environment builders, data labelers, and any team whose product is a claim about what an agent ran. Second: teams running AI agents in regulated settings who need an execution record designed against EU AI Act Article 12 style logging.
+
+## Pricing
+
+Hobby: $0 plus a one time $20 credit. Pro: $49/mo plus usage. Eval: $299/mo plus usage, evidence packs included. Audit / Enterprise: from $999/mo, annual, BYOC, retention up to 7 years. Usage: $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128, against $0.166 at E2B and Daytona and $0.238 at Modal. Receipts and verification are always free; there is no per receipt fee and no verification fee.
+
+## Honest status
+
+The open source MVP in the project repo runs Python and JavaScript in a limited subprocess (not a microVM, not Firecracker) to prove the receipt system end to end: hashing, sealing, verification, replay, metering. Production is Firecracker microVMs on bare metal. Runseal does not claim SOC 2 yet. The hosted service has not launched; the domain is runseal.tech.
+
+## Key pages
+
+- Home and live verifier: https://runseal.tech/index.html
+- Eval integrity: https://runseal.tech/eval-integrity.html
+- Pricing compared: https://runseal.tech/sandbox-pricing-compared.html
+- Switch from E2B in one import: https://runseal.tech/switch.html
+- Trust center: https://runseal.tech/trust-center.html
+- Security and isolation, stated exactly: https://runseal.tech/security-and-isolation.html
+- Sessions and persistence semantics: https://runseal.tech/sessions-and-persistence.html
+- Egress and secrets brokering: https://runseal.tech/egress-and-secrets.html
+- Deterministic replay: https://runseal.tech/deterministic-replay.html
+- Verifiable code execution: https://runseal.tech/verifiable-code-execution.html
+- Agent execution audit trail: https://runseal.tech/agent-execution-audit-trail.html
+- Receipt gated leaderboard: https://runseal.tech/leaderboard.html
+
+## Competitor intent pages
+
+For each of E2B, Daytona, Modal, Vercel Sandbox, Cloudflare Sandboxes, Runloop, Northflank and Fly Machines, Runseal publishes dedicated pages per intent: alternative, versus Runseal, pricing, limits, and migration (for E2B and Daytona the intents live on the flagship pages e2b-alternative.html, switch.html, daytona-alternative.html, e2b-pricing.html, daytona-pricing.html, e2b-limits.html, daytona-limits.html, runseal-vs-e2b.html, runseal-vs-daytona.html, migrate-from-e2b.html, migrate-from-daytona.html). Patterns: {competitor}-alternative.html, {competitor}-vs-runseal.html, {competitor}-pricing.html, {competitor}-limits.html, migrate-from-{competitor}.html under https://runseal.tech/.
+
+## Pilot and evidence
+
+- Pilot: https://runseal.tech/pilot.html ($5,000 fixed, 14 days, 100% credited to Audit annual; reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark)
+- Evidence pack spec: https://runseal.tech/evidence-pack.html (hash chained receipts, grader isolation proof, null agent equals 0 proof, hygiene attestation, egress log, trajectory and reward hack flags, one command reproducibility bundle)
+- Templates: https://runseal.tech/template-swe-bench.html, https://runseal.tech/template-terminal-bench.html, https://runseal.tech/template-openai-agents.html, https://runseal.tech/template-langchain-deep-agents.html, https://runseal.tech/template-crewai.html, https://runseal.tech/template-mcp.html

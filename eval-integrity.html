@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eval integrity: prove your benchmark actually ran | Runseal</title>
+<meta name="description" content="Eval and RL integrity for data vendors and labs: a verifiable receipt and replay bundle for every rollout and benchmark run, plus whole benchmark evidence packs.">
+<link rel="canonical" href="https://runseal.tech/eval-integrity.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Eval integrity: prove your benchmark actually ran | Runseal">
+<meta property="og:description" content="Eval and RL integrity for data vendors and labs: a verifiable receipt and replay bundle for every rollout and benchmark run, plus whole benchmark evidence packs.">
+<meta property="og:image" content="https://runseal.tech/assets/og-eval.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.qs{columns:2;font-size:14px;color:var(--mut)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}.qs{columns:1}}
+</style></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">The wedge</span><h1>Prove the benchmark actually ran</h1>
+<p class="lead">If you sell eval results, RL environments or labeled data, your whole product is a claim: these runs happened, unmodified, on these inputs. Today that claim rests on logs your customer cannot check. One contaminated or faked benchmark ends the business. Runseal makes every run carry its own proof.</p>
+<h2>What eval teams get</h2>
+<div class="card"><ul><li>A verifiable receipt per rollout, run or labeling task</li><li>Replay bundles: receipt plus pinned inputs, re-executed and compared, MATCH or DIVERGED</li><li>Evidence packs on the Eval tier: a whole benchmark under one Merkle root, exportable to your customer in one file</li><li>A public leaderboard that only accepts entries with a valid receipt</li></ul></div>
+<h2>Why buyers pay for this</h2>
+<p>Runloop charges the highest unit price in the market, $0.317 per standard shape hour, by attaching eval tooling to commodity compute. Proof is worth more than tooling. Runseal Eval is $299/mo plus usage at $0.040 per vCPU hour and $0.012 per GiB hour.</p>
+<p><a class="btn" href="leaderboard.html">See the receipt gated leaderboard</a></p></main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+</body></html>

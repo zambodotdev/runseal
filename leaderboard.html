@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The receipt gated benchmark leaderboard | Runseal</title>
+<meta name="description" content="A public benchmark leaderboard where every entry must carry a valid verifiable receipt. No receipt, no listing. First static edition.">
+<link rel="canonical" href="https://runseal.tech/leaderboard.html">
+<meta property="og:type" content="website"><meta property="og:title" content="The receipt gated benchmark leaderboard | Runseal">
+<meta property="og:description" content="A public benchmark leaderboard where every entry must carry a valid verifiable receipt. No receipt, no listing. First static edition.">
+<meta property="og:image" content="https://runseal.tech/assets/og-leaderboard.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg"><style>
+:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
+.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.qs{columns:2;font-size:14px;color:var(--mut)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:31px}.qs{columns:1}}
+</style></head>
+<body>
+<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
+<main><span class="tag">Receipt gated</span><h1>The leaderboard that checks receipts</h1>
+<p class="lead">Every benchmark leaderboard on the internet runs on trust me. This one runs on verification. An entry is listed only if its verifiable receipt checks out: code, inputs, environment and outputs, sealed and rechecked. No receipt, no listing. A receipt that fails, no listing, and we say why.</p>
+<h2>First edition</h2>
+<table><tr><th>Entry</th><th>Task set</th><th>Score</th><th>Receipt</th><th>Replay</th></tr>
+<tr><td>runseal-demo-eval</td><td>arithmetic eval, 50 items (in repo example)</td><td>0.94 accuracy</td><td>Valid, sample receipt ships in this site under assets/sample-receipt.json</td><td>MATCH</td></tr></table>
+<p style="color:var(--mut)">This is the static first edition with one real, locally produced entry. Submissions open with the hosted service: send the receipt, we verify it in public, then it lists. Faked numbers cannot survive the gate because the gate is math, not moderation.</p>
+<h2>How to submit later</h2>
+<div class="card"><ol><li>Run your benchmark on any Runseal tier, Hobby is free</li><li>Keep the receipt per run and the evidence pack root for the set</li><li>Submit the pack. We run the open source verifier and the replay check</li><li>Entries list with score, receipt status and replay status, forever recheckable</li></ol></div></main>
+<footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+</body></html>
