@@ -12,62 +12,210 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0b0f14"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the LangChain Deep Agents with the Runseal sandbox provider template runnable today?", "acceptedAnswer": {"@type": "Answer", "text": "The Runseal core it runs on is runnable today (the open source runner, the receipts, the verifier). Where a framework package is still a spec, the template page says so in its first paragraph and the code shows the exact target shape, so nothing here borrows credibility it has not earned."}}, {"@type": "Question", "name": "What does a run of this template produce?", "acceptedAnswer": {"@type": "Answer", "text": "Output, a trajectory where the pattern supports it, and a verifiable receipt: the run's code, inputs, environment and outputs sealed host side, checkable free with the open source verifier."}}]}</script><style>
-:root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
-a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
-main{max-width:1060px;margin:0 auto;padding:28px 22px 70px}h1{font-size:42px;line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
-h2{font-size:26px;margin:38px 0 10px;letter-spacing:-.01em}p,li{color:#cfe0d7}.lead{font-size:19px;color:var(--mut)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
-table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--acc2)}
-code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0f;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;color:#d8f5e8}
-.btn{display:inline-block;background:var(--acc);color:#06231a;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none}
-.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
-.qs{columns:2;font-size:14px;color:var(--mut)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
-@media(max-width:640px){h1{font-size:31px}.qs{columns:1}}
-
-/* UX pass layer: system polish. Palette per BRAND.md. */
-:root{--panel2:#0d141c}
+<meta name="theme-color" content="#07090c"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the LangChain Deep Agents with the Runseal sandbox provider template runnable today?", "acceptedAnswer": {"@type": "Answer", "text": "The Runseal core it runs on is runnable today (the open source runner, the receipts, the verifier). Where a framework package is still a spec, the template page says so in its first paragraph and the code shows the exact target shape, so nothing here borrows credibility it has not earned."}}, {"@type": "Question", "name": "What does a run of this template produce?", "acceptedAnswer": {"@type": "Answer", "text": "Output, a trajectory where the pattern supports it, and a verifiable receipt: the run's code, inputs, environment and outputs sealed host side, checkable free with the open source verifier."}}]}</script><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Runseal design system, 2026-12-07 redesign.
+   Reference class: Linear / Vercel / Stripe. One stylesheet for every
+   page on runseal.tech, injected by tools/apply_redesign.py and held
+   as the CSS constant in both page generators, so one edit here
+   propagates everywhere. */
+:root{
+  --bg:#07090c; --bg2:#05070a;
+  --panel:#0c1015; --panel-hi:#10151c; --code:#080b0e;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.05);
+  --txt:#f2f5f3; --body:#b7c2bb; --mut:#8a968f; --faint:#626d66;
+  --acc:#2de1a7; --acc-ink:#05241a; --acc-dim:rgba(45,225,167,.08); --acc-line:rgba(45,225,167,.38);
+  --bad:#ff6b6b;
+  --r-lg:16px; --r-md:12px; --r-sm:10px;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background-image:radial-gradient(1100px 480px at 50% -120px,rgba(45,225,167,.05),transparent 70%);background-repeat:no-repeat}
-::selection{background:#2de1a7;color:#06231a}
-:focus-visible{outline:2px solid #2de1a7;outline-offset:2px}
-header{border-bottom:1px solid #1e2c38}
-header nav a,footer a{text-decoration:none}
-header nav a{color:#eef7f2;font-weight:600;font-size:15px;padding:6px 9px;border-radius:8px}
-header nav a:hover{background:#101820;color:#2de1a7}
-footer a:hover{color:#2de1a7;text-decoration:underline;text-underline-offset:3px}
-a{text-underline-offset:3px}
-.btn{transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease;box-shadow:0 1px 0 rgba(0,0,0,.4)}
-.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(45,225,167,.16)}
-.btn:active{transform:translateY(0);box-shadow:none}
-.btn.ghost{background:transparent;color:#2de1a7;border:1px solid #2de1a7}
-.btn.ghost:hover{background:rgba(45,225,167,.08)}
-.card{background:linear-gradient(180deg,#111a23,#101820);box-shadow:0 12px 32px rgba(0,0,0,.30);transition:border-color .16s ease}
-.card:hover{border-color:#2a3f4f}
-.tag{text-transform:uppercase;letter-spacing:.09em;font-size:11.5px;font-weight:700;padding:4px 12px;background:rgba(45,225,167,.06)}
-table{border-collapse:separate;border-spacing:0;border:1px solid #1e2c38;border-radius:12px;overflow:hidden}
-th,td{border:0;border-bottom:1px solid #1e2c38}
-tr:last-child>td,tr:last-child>th{border-bottom:0}
-th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
-table tr:hover>td{background:rgba(45,225,167,.03)}
-table tr.us>td{background:rgba(45,225,167,.07)}
-table tr.us>td:first-child{color:#2de1a7;font-weight:700;box-shadow:inset 3px 0 0 #2de1a7}
-input[type=number],input[type=text],input[type=email]{background:#070b0f;border:1px solid #1e2c38;color:#eef7f2;border-radius:9px;padding:8px 11px;font:inherit}
-input[type=checkbox]{accent-color:#2de1a7;width:17px;height:17px;vertical-align:-3px}
-.chip{display:inline-block;border:1px solid #2de1a7;color:#2de1a7;background:rgba(45,225,167,.07);border-radius:999px;padding:1px 11px;font-size:13px;font-weight:700;white-space:nowrap}
-.skip{position:absolute;left:-9999px;top:0;background:#2de1a7;color:#06231a;font-weight:700;padding:10px 16px;border-radius:0 0 10px 0;z-index:60;text-decoration:none}
-.skip:focus{left:0}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);background-attachment:fixed;color:var(--txt);font:16.5px/1.65 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--acc);color:var(--acc-ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+a{color:var(--acc);text-decoration-color:rgba(45,225,167,.4);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--acc)}
 img{max-width:100%}
-::-webkit-scrollbar{width:11px;height:11px}
-::-webkit-scrollbar-track{background:#0b0f14}
-::-webkit-scrollbar-thumb{background:#22384a;border-radius:8px;border:2px solid #0b0f14}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-@media print{body{background:#fff!important;color:#000!important;background-image:none!important}header,footer,.btn,button,.skip{display:none!important}.card,pre,textarea,table,th,td{border-color:#bbb!important;background:#fff!important;color:#000!important;box-shadow:none!important}a{color:#000!important}}
-header{flex-wrap:wrap}
+strong{color:var(--txt)}
+
+/* Header: sticky, blurred, hairline. Content aligned to the 1120 container. */
+header{position:sticky;top:0;z-index:50;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:13px max(24px,calc(50% - 536px));
+  background:rgba(7,9,12,.78);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--line2)}
 header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
-@media(max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
-/* end UX pass layer */
+header nav a,footer a{text-decoration:none}
+header nav a{color:var(--body);font-weight:500;font-size:14.5px;padding:6px 10px;border-radius:8px;transition:color .15s ease,background-color .15s ease}
+header nav a:hover{background:rgba(255,255,255,.05);color:var(--txt)}
+header .brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt);font-weight:700;letter-spacing:.14em;font-size:15px}
+footer{max-width:1120px;margin:0 auto;padding:28px 24px 40px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--mut);font-size:14px;border-top:1px solid var(--line2)}
+footer a{color:var(--mut)}
+footer a:hover{color:var(--acc)}
+main{max-width:1120px;margin:0 auto;padding:8px 24px 96px}
+
+/* Type system */
+h1{font-size:clamp(2.45rem,4.6vw,3.35rem);line-height:1.08;letter-spacing:-.032em;font-weight:700;margin:18px 0 16px}
+h2{font-size:1.72rem;line-height:1.2;letter-spacing:-.022em;font-weight:650;margin:72px 0 14px}
+h3{font-size:1.06rem;line-height:1.35;letter-spacing:-.012em;font-weight:600;margin:8px 0 6px}
+p,li{color:var(--body)}
+p{margin:0 0 16px}
+.lead{font-size:1.22rem;line-height:1.58;color:#a9b6ad;max-width:780px;letter-spacing:-.008em}
+.small{color:var(--mut);font-size:14px}
+code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;color:#d9e4de}
+pre code{background:none;border:0;padding:0}
+pre,textarea{font-family:var(--mono)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;overflow:auto;color:#d9e4de;font-size:13.5px;line-height:1.7;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+textarea{width:100%;background:var(--code);color:#d9e4de;border:1px solid var(--line);border-radius:var(--r-md);padding:16px;min-height:130px;font-size:13.5px;line-height:1.65;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+textarea:focus{border-color:var(--acc-line);outline:none}
+textarea.receipt{min-height:230px}
+input[type=number],input[type=text],input[type=email]{background:var(--code);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:9px 12px;font:inherit;font-size:15px}
+input:focus{border-color:var(--acc-line);outline:none}
+
+/* Buttons: primary mint, ghost neutral, clear tiers */
+.btn{display:inline-block;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15.5px;padding:11px 22px;border-radius:var(--r-sm);text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--font);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease,color .16s ease;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(45,225,167,.22),inset 0 1px 0 rgba(255,255,255,.25);text-decoration:none}
+.btn:active{transform:translateY(0);box-shadow:none}
+.btn.ghost{background:rgba(255,255,255,.02);color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2);color:var(--txt)}
+.btn.preset{background:rgba(255,255,255,.02);color:var(--body);border:1px solid var(--line);font-size:13.5px;font-weight:500;padding:7px 14px;box-shadow:none}
+.btn.preset:hover{border-color:var(--acc-line);color:var(--acc);transform:none}
+
+/* Tags and chips */
+.tag{display:inline-block;border:1px solid var(--acc-line);color:var(--acc);background:var(--acc-dim);border-radius:999px;padding:4px 13px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.09em}
+.chip{display:inline-block;border:1px solid var(--acc-line);color:var(--acc);background:var(--acc-dim);border-radius:999px;padding:2px 12px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+
+/* Cards and grids: layered surface, top highlight, soft depth */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 42%),var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 16px 40px rgba(0,0,0,.30);margin:18px 0;transition:border-color .16s ease}
+.card:hover{border-color:rgba(255,255,255,.14)}
+.card p:last-child{margin-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.grid .card{margin:0}
+.hero-card{background:linear-gradient(160deg,rgba(45,225,167,.07),rgba(255,255,255,0) 55%),var(--panel);border-color:var(--acc-line)}
+.warn{border-color:rgba(255,107,107,.45)}
+.scenario{background:linear-gradient(160deg,rgba(255,107,107,.05),rgba(255,255,255,0) 55%),var(--panel);border-color:rgba(255,107,107,.28)}
+
+/* Tables: refined header, row hairlines, tabular numbers */
+table{width:100%;border-collapse:separate;border-spacing:0;margin:20px 0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.012)}
+th,td{border:0;border-bottom:1px solid var(--line2);padding:13px 16px;text-align:left;vertical-align:top}
+th{background:rgba(255,255,255,.025);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+td{color:var(--body);font-size:15px}
+tr:last-child>td{border-bottom:0}
+table tr:hover>td{background:rgba(255,255,255,.018)}
+table tr.us>td{background:var(--acc-dim)}
+table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px 0 0 var(--acc)}
+
+/* Query lists on generated pages */
+.qs{columns:2;font-size:14px;color:var(--mut);line-height:1.9}
+.skip{position:absolute;left:-9999px;top:0;background:var(--acc);color:var(--acc-ink);font-weight:600;padding:10px 16px;border-radius:0 0 10px 0;z-index:60;text-decoration:none}
+.skip:focus{left:0}
+
+/* Hero (homepage): copy left, the receipt itself right */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:56px;align-items:center;padding:84px 0 56px}
+.hero::before{content:"";position:absolute;inset:-40px -120px auto -120px;height:560px;pointer-events:none;
+  background:
+    radial-gradient(620px 340px at 24% 8%,rgba(45,225,167,.075),transparent 70%),
+    linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);
+  background-size:auto,56px 56px,56px 56px;
+  -webkit-mask-image:radial-gradient(720px 460px at 50% 0%,#000 30%,transparent 78%);mask-image:radial-gradient(720px 460px at 50% 0%,#000 30%,transparent 78%)}
+.hero>*{position:relative}
+.hero h1{font-size:clamp(3rem,5.6vw,4.4rem);line-height:1.03;margin:20px 0 20px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lead{font-size:1.24rem;max-width:560px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 18px}
+.hero-ctas .btn{padding:13px 26px;font-size:16px}
+
+/* The receipt window: the product as the hero visual */
+.receipt-card{position:relative;border-radius:var(--r-lg);background:linear-gradient(180deg,#0e141b,#090d11);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 90px rgba(0,0,0,.55),0 4px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);padding:0;overflow:hidden}
+.receipt-card::before{content:"";position:absolute;inset:0;border-radius:var(--r-lg);background:radial-gradient(420px 200px at 85% -40px,rgba(45,225,167,.13),transparent 70%);pointer-events:none}
+.receipt-card::after{content:"";position:absolute;inset:0;border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px rgba(45,225,167,.05);pointer-events:none}
+.rc-bar{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line2);background:rgba(255,255,255,.02)}
+.rc-dot{width:10px;height:10px;border-radius:50%;background:#232c34;border:1px solid rgba(255,255,255,.06)}
+.rc-title{margin-left:8px;font-family:var(--mono);font-size:12.5px;color:var(--mut);letter-spacing:.02em}
+.rc-bar .chip{margin-left:auto}
+.rc-body{padding:16px 20px 8px}
+.rc-head{display:flex;justify-content:space-between;align-items:center;font-weight:600;letter-spacing:.01em;margin-bottom:6px}
+.rc-row{display:flex;gap:16px;font-family:var(--mono);font-size:12.8px;line-height:1.5;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.055)}
+.rc-row span{color:var(--faint);min-width:118px;flex:none}
+.rc-row code{background:none;border:0;padding:0;color:#cfdcd4;font-size:12.8px;overflow-wrap:anywhere}
+.rc-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 20px 18px;font-size:13.5px}
+.rc-foot .mono{font-family:var(--mono);font-size:12.5px;color:var(--mut)}
+
+/* Proof strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:26px 0 6px;border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 50%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
+.strip>div{padding:18px 20px;border-left:1px solid var(--line2)}
+.strip>div:first-child{border-left:0}
+.strip strong{display:block;font-size:1.42rem;letter-spacing:-.02em;color:var(--txt);line-height:1.2;font-variant-numeric:tabular-nums}
+.strip span{color:var(--mut);font-size:13.5px}
+
+/* Playground and verifier */
+.pane-label{display:block;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:20px 0 8px}
+#demo-code{min-height:240px;font-size:13.5px;line-height:1.7;tab-size:2}
+#demo-receipt{white-space:pre-wrap;word-break:break-all}
+.verdict{font-weight:700;font-size:20px;letter-spacing:-.01em}
+.pass{color:var(--acc)}
+.fail{color:var(--bad)}
+.stamp{display:inline-block;font-family:var(--mono);font-weight:700;letter-spacing:.14em;font-size:20px;padding:5px 16px 6px;border:2.5px solid;border-radius:9px;transform:rotate(-6deg);margin:12px 0 4px;animation:stampin .3s cubic-bezier(.2,2.2,.4,1) both}
+.stamp.pass{color:var(--acc);border-color:var(--acc)}
+.stamp.fail{color:var(--bad);border-color:var(--bad)}
+@keyframes stampin{from{opacity:0;transform:rotate(-6deg) scale(1.6)}to{opacity:1;transform:rotate(-6deg) scale(1)}}
+
+/* Pricing: segmented billing toggle (a real control, no raw checkbox) */
+.seg{display:inline-flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seg .opt{padding:8px 20px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--mut);transition:background-color .15s ease,color .15s ease;white-space:nowrap}
+.seg .opt .save{font-size:11.5px;font-weight:700;color:var(--acc);background:var(--acc-dim);border-radius:999px;padding:2px 8px;margin-left:7px;vertical-align:1px}
+.seg .opt-m{background:rgba(255,255,255,.07);color:var(--txt)}
+.seg:has(#annual-toggle:checked) .opt-m{background:transparent;color:var(--mut)}
+.seg:has(#annual-toggle:checked) .opt-a{background:rgba(255,255,255,.07);color:var(--txt)}
+.seg:has(#annual-toggle:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+
+/* Pricing: plan cards */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0 8px;align-items:stretch}
+.plans .card{margin:0;display:flex;flex-direction:column;padding:26px 24px}
+.plan-tier{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--mut)}
+.plan-price{display:flex;align-items:baseline;gap:3px;margin:12px 0 2px;font-variant-numeric:tabular-nums}
+.plan-price .price,.plan-price .amount{font-size:2.65rem;font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--txt)}
+.plan-price .per{font-size:1rem;font-weight:500;color:var(--mut)}
+.plan-bill{font-size:13px;color:var(--faint);margin:0 0 16px}
+.plan-plus{font-size:13.5px;color:var(--mut);margin:3px 0 1px}
+.plan-feats{list-style:none;margin:4px 0 20px;padding:0}
+.plan-feats li{position:relative;padding:5px 0 5px 26px;font-size:14.5px;line-height:1.5;color:var(--body)}
+.plan-feats li::before{content:"";position:absolute;left:5px;top:7px;width:6px;height:11px;border-right:2.2px solid var(--acc);border-bottom:2.2px solid var(--acc);transform:rotate(42deg)}
+.plan-feats .feat-tag{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.plan-desc{font-size:14.5px;line-height:1.6}
+.plans .featured{border-color:var(--acc-line);background:linear-gradient(180deg,rgba(45,225,167,.075),rgba(45,225,167,0) 46%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 60px rgba(45,225,167,.10);transform:translateY(-8px)}
+.plan-badge{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--acc-ink);background:var(--acc);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.pay-area{margin-top:auto}
+.pay-area .small{font-size:12.5px;line-height:1.55}
+.founding{background:linear-gradient(160deg,rgba(45,225,167,.06),rgba(255,255,255,0) 55%),var(--panel);border-color:var(--acc-line)}
+#calc-out{font-size:19px;font-weight:650;color:var(--txt);line-height:1.5;letter-spacing:-.01em}
+#calc-tasks,#calc-mins{margin:0 6px}
+
+/* Scrollbars */
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#22303a;border-radius:8px;border:2px solid var(--bg)}
+
+@media(max-width:1080px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plans .featured{transform:none}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:36px;padding:56px 0 40px}}
+@media(max-width:640px){
+  h1{font-size:2.1rem}.hero h1{font-size:2.65rem}
+  h2{margin-top:52px}
+  .qs{columns:1}
+  .plans{grid-template-columns:1fr}
+  .strip>div{border-left:0;border-top:1px solid var(--line2)}
+  .strip>div:first-child{border-top:0}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .rc-row span{min-width:96px}
+  main{padding-bottom:64px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}header,footer,.btn,button,.skip{display:none!important}.card,pre,textarea,table,th,td{border-color:#bbb!important;background:#fff!important;color:#000!important;box-shadow:none!important}a{color:#000!important}}
 </style><!-- ANALYTICS-CONFIG: the single analytics config block for this page.
      GA4_MEASUREMENT_ID and CLARITY_PROJECT_ID are set as the two values
      below when the accounts are created (same values in
