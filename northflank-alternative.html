@@ -126,7 +126,8 @@ table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px
 .skip:focus{left:0}
 
 /* Hero (homepage): install line, copy left, the receipt itself right */
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:64px;align-items:center;padding:88px 0 64px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:center;padding:104px 0 84px}
+.hero-copy{max-width:940px}
 .hero::before{content:"";position:absolute;inset:-40px -120px auto -120px;height:560px;pointer-events:none;transform:translateY(var(--py,0px));
   background:
     radial-gradient(620px 340px at 24% 8%,rgba(45,225,167,.05),transparent 70%),
@@ -142,7 +143,28 @@ table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px
 .hero-ctas .btn{padding:13px 26px;font-size:16px}
 
 /* Install line: the hero's first line, a terminal bar with copy */
-.install{display:flex;align-items:center;gap:12px;max-width:520px;background:var(--code);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 12px 12px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.install{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:600px;background:var(--code);border:1px solid var(--line);border-radius:var(--r-md);padding:0;margin:0 0 38px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);overflow:hidden}
+.install-row{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;min-width:0}
+.install-row + .install-row{border-top:1px solid var(--line2)}
+.install-row.dim .prompt{color:var(--faint)}
+.install-row.dim code{color:var(--mut);font-size:13.5px}
+.install-note{font-size:12.5px;color:var(--faint);white-space:nowrap}
+.hero h1{animation:rcin .7s cubic-bezier(.22,1,.36,1) both}
+.hero .lead{animation:rcin .7s cubic-bezier(.22,1,.36,1) .12s both}
+.hero-verdict{display:flex;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:13.5px;color:var(--mut);margin:28px 0 26px}
+.hv-file{color:var(--body)}
+.hv-step{animation:rcin .5s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0s)}
+.hv-step::before{content:"·";margin:0 10px;color:var(--faint)}
+.hv-step .tick{color:var(--acc);font-weight:600}
+.stamp.sm{font-size:11px;padding:4px 9px;letter-spacing:.12em;border-radius:5px}
+.hv-chip{margin:0 0 0 14px;animation-delay:1.2s}
+.hv-chip::after{animation-delay:1.25s}
+.hero-links{display:inline-flex;gap:26px;margin-left:10px}
+.hero-links a{color:var(--body);text-decoration:none;font-weight:500;font-size:15.5px;position:relative;padding:8px 0}
+.hero-links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.hero-links a:hover{color:var(--txt)}
+.hero-links a:hover::after{transform:scaleX(1)}
+.receipt-feature{max-width:780px;margin:0 auto;padding:4px 0 28px}
 .install .prompt{font-family:var(--mono);font-size:14px;color:var(--acc);font-weight:600;flex:none}
 .install code{flex:1;background:none;border:0;padding:0;font-size:14.5px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .install-copy{flex:none;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--body);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background-color .15s ease}
@@ -239,18 +261,18 @@ table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px
 :root{--ease:cubic-bezier(.22,1,.36,1)}
 html.mtn .rv{opacity:0;transform:translateY(12px)}
 html.mtn .rv.in{opacity:1;transform:translateY(0);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.hero .rc-row{animation:rcin .6s var(--ease) both}
-.hero .rc-row:nth-child(1){animation-delay:.18s}
-.hero .rc-row:nth-child(2){animation-delay:.25s}
-.hero .rc-row:nth-child(3){animation-delay:.32s}
-.hero .rc-row:nth-child(4){animation-delay:.39s}
-.hero .rc-row:nth-child(5){animation-delay:.46s}
-.hero .rc-row:nth-child(6){animation-delay:.53s}
-.hero .rc-row:nth-child(7){animation-delay:.60s}
-.hero .rc-row:nth-child(8){animation-delay:.67s}
-.hero .rc-row:nth-child(9){animation-delay:.74s}
+.rc-row{animation:rcin .6s var(--ease) both}
+.rc-row:nth-child(1){animation-delay:.18s}
+.rc-row:nth-child(2){animation-delay:.25s}
+.rc-row:nth-child(3){animation-delay:.32s}
+.rc-row:nth-child(4){animation-delay:.39s}
+.rc-row:nth-child(5){animation-delay:.46s}
+.rc-row:nth-child(6){animation-delay:.53s}
+.rc-row:nth-child(7){animation-delay:.60s}
+.rc-row:nth-child(8){animation-delay:.67s}
+.rc-row:nth-child(9){animation-delay:.74s}
 @keyframes rcin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-.hero .receipt-card .chip{animation:chipin .5s var(--ease) .98s both}
+.receipt-card .chip{animation:chipin .5s var(--ease) .98s both}
 @keyframes chipin{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:scale(1)}}
 .install .caret{display:inline-block;width:8px;height:15px;background:var(--acc);vertical-align:-2px;margin-left:3px;animation:blink 1.05s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -305,6 +327,7 @@ header nav a:hover::after{transform:scaleX(1)}
   .tblwrap{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent 100%)}
   .tblwrap table{display:table}
 }
+@media(max-width:640px){.install-note{display:none}.hero{padding:72px 0 60px}.hero-links{margin-left:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.splash{display:none!important}}
 @media print{body{background:#fff!important;color:#000!important}header,footer,.btn,button,.skip{display:none!important}.card,pre,textarea,table,th,td{border-color:#bbb!important;background:#fff!important;color:#000!important;box-shadow:none!important}a{color:#000!important}}
 </style><!-- ANALYTICS-CONFIG: the single analytics config block for this page.
@@ -342,18 +365,20 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   };
 })();
 </script>
+<script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
-<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a><a class="btn-head" href="index.html#playground">Start free</a></nav></header>
+<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="verify.html">Verify a receipt</a><a class="btn-head" href="playground.html">Start free</a></nav></header>
 <main id="main"><span class="tag">Northflank alternative</span><h1>A Northflank alternative that proves what ran</h1>
 <p class="lead">Northflank is the price leader among serious vendors at $0.067 a shape hour, and we will not pretend otherwise on this page. What that price buys is a platform account, a card on file before the free tier, and runs that leave no evidence. Runseal at $0.128 is the sandbox you pick when the run has to be proven, not just run cheaply, and the receipt is included at every tier.</p>
-<p style="margin:18px 0 4px"><a class="btn" href="index.html#playground">Try the live demo</a> &nbsp; <a class="btn ghost" href="sandbox-pricing-compared.html">See pricing</a></p>
+<p style="margin:18px 0 4px"><a class="btn" href="playground.html">Try the live demo</a> &nbsp; <a class="btn ghost" href="sandbox-pricing-compared.html">See pricing</a></p>
 <div class="card"><p><strong>The one sentence answer:</strong> for Northflank users, Runseal is the alternative that adds a verifiable receipt to every run: evidence included, for a few cents more than the cheapest compute in the category.</p></div>
 <h2>What Northflank does well, conceded</h2><p>Northflank's strength is the cheapest standard shape among the majors and a real bring your own cloud story, with SOC 2 Type II. If that is the whole of your requirement, stay. Teams switch when the requirement grows a second clause: and prove it.</p>
 <h2>The documented limits</h2><div class="card"><ul><li>It is a full platform: services, databases, jobs and GPUs, with sandboxes as one surface. The API you integrate is platform shaped, not a focused sandbox API.</li><li>BYOC means the meter has two hands: Northflank's per node charge plus your own cloud bill and the ops that come with running nodes in your account.</li><li>A card is required even for the free tier, a small friction that filters out exactly the quick eval a developer runs at midnight.</li><li>Cheap compute, zero evidence: no per run receipt, no replay, nothing to hand an auditor beyond platform logs.</li></ul></div>
 <h2>The shape of the switch</h2><p>Runseal Pro is $49/mo plus usage at $0.040 per vCPU hour and $0.012 per GiB hour, $0.128 the standard shape, receipts included at every tier. Competitor figures from the Runseal market research, December 2026, standard shape 2 vCPU / 4 GiB / 1 hour fully busy unless noted. Check the vendor pricing page before you buy anything, including ours.</p>
-<p><a class="btn" href="index.html#playground">Run your first sealed run in the playground, no signup</a></p><h2>Keep reading on Northflank</h2><p><a href="northflank-vs-runseal.html">Northflank vs Runseal</a> · <a href="northflank-pricing.html">Northflank Pricing</a> · <a href="northflank-limits.html">Northflank Limits</a> · <a href="migrate-from-northflank.html">Northflank Migration</a></p><h2>Questions, answered first</h2><p><strong>Does Runseal cost less than Northflank?</strong><br>On the standard shape, yes for most of this grid: Runseal is $0.128 per 2 vCPU / 4 GiB hour and Pro is $49/mo, against Northflank at $0.067 with a floor of Card required even for the free tier. Where Northflank is cheaper on a line, the page above says so in plain words.</p><p><strong>What does Runseal add that no sandbox on this page sells?</strong><br>A verifiable receipt on every run: code, inputs, environment and outputs hashed into one Merkle root, sealed host side with Ed25519, chained into a transparency log, and checkable free, offline, forever, by anyone you hand it to.</p><h2>Questions this page answers</h2><ul class="qs"><li>best northflank alternative</li><li>cheaper alternative to northflank</li><li>northflank alternative with audit trail</li></ul></main>
+<p><a class="btn" href="playground.html">Run your first sealed run in the playground, no signup</a></p><h2>Keep reading on Northflank</h2><p><a href="northflank-vs-runseal.html">Northflank vs Runseal</a> · <a href="northflank-pricing.html">Northflank Pricing</a> · <a href="northflank-limits.html">Northflank Limits</a> · <a href="migrate-from-northflank.html">Northflank Migration</a></p><h2>Questions, answered first</h2><p><strong>Does Runseal cost less than Northflank?</strong><br>On the standard shape, yes for most of this grid: Runseal is $0.128 per 2 vCPU / 4 GiB hour and Pro is $49/mo, against Northflank at $0.067 with a floor of Card required even for the free tier. Where Northflank is cheaper on a line, the page above says so in plain words.</p><p><strong>What does Runseal add that no sandbox on this page sells?</strong><br>A verifiable receipt on every run: code, inputs, environment and outputs hashed into one Merkle root, sealed host side with Ed25519, chained into a transparency log, and checkable free, offline, forever, by anyone you hand it to.</p><h2>Questions this page answers</h2><ul class="qs"><li>best northflank alternative</li><li>cheaper alternative to northflank</li><li>northflank alternative with audit trail</li></ul></main>
 <footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+<script src="assets/motion.js"></script>
 </body></html>

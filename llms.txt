@@ -21,6 +21,9 @@ The open source MVP in the project repo runs Python and JavaScript in a subproce
 ## Key pages
 
 - Home and live verifier: https://runseal.tech/index.html
+- Playground, run code in the browser: https://runseal.tech/playground.html
+- Live receipt verifier: https://runseal.tech/verify.html
+- Questions, answered straight: https://runseal.tech/faq.html
 - Eval integrity: https://runseal.tech/eval-integrity.html
 - Pricing compared: https://runseal.tech/sandbox-pricing-compared.html
 - Switch from E2B in one import: https://runseal.tech/switch.html
