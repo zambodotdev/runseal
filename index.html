@@ -104,7 +104,6 @@ header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 @media(max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 /* end UX pass layer */
 </style>
-<!-- Launch placeholders, see INDEXING.md: google-site-verification meta tag, Bing msvalidate.01 meta tag. Values are added the day runseal.tech resolves. -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -119,8 +118,8 @@ header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
    "offers": [
     {"@type": "Offer", "name": "Hobby", "price": "0", "priceCurrency": "USD", "description": "Free tier with a one time $20 credit, receipts retained 30 days."},
     {"@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD", "description": "$49 per month plus usage at $0.040 per vCPU hour and $0.012 per GiB hour. Receipts retained forever."},
-    {"@type": "Offer", "name": "Eval", "price": "299", "priceCurrency": "USD", "description": "$299 per month plus usage, evidence packs included, receipts retained 1 year."},
-    {"@type": "Offer", "name": "Audit / Enterprise", "price": "999", "priceCurrency": "USD", "description": "From $999 per month, annual, retention up to 7 years, Article 12 style export, BYOC."}
+    {"@type": "Offer", "name": "Eval", "price": "299", "priceCurrency": "USD", "description": "$299 per month plus usage at $0.040 per vCPU hour and $0.012 per GiB hour. Receipts retained 1 year."},
+    {"@type": "Offer", "name": "Audit / Enterprise", "price": "999", "priceCurrency": "USD", "description": "From $999 per month, annual, by agreement. Retention up to 7 years."}
    ]},
   {"@type": "FAQPage", "mainEntity": [
    {"@type": "Question", "name": "Does a receipt prove the computation was correct?",
@@ -156,7 +155,7 @@ header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 <div class="rc-row"><span>code_sha256</span><code>25231dc113afbe39...</code></div>
 <div class="rc-row"><span>stdout</span><code>accuracy: 0.94</code></div>
 <div class="rc-row"><span>exit_code</span><code>0</code></div>
-<div class="rc-row"><span>egress_policy</span><code>deny-all-mvp</code></div>
+<div class="rc-row"><span>egress</span><code>deny-all, enforced by network namespace</code></div>
 <p class="small" style="margin:10px 0 0">A real receipt, minted by the local runner. The full sample ships with this site. <a href="#verify">Verify it below</a>, no account needed.</p>
 </div>
 </div>
@@ -237,9 +236,9 @@ print(execution.receipt)   # new: proof it ran</pre>
 <table><tr><th>Plan</th><th>Price</th><th>Receipt retention</th></tr>
 <tr><td>Hobby</td><td>$0, plus a one time $20 credit</td><td>30 days</td></tr>
 <tr><td>Pro</td><td>$49/mo plus usage</td><td>Forever</td></tr>
-<tr><td>Eval</td><td>$299/mo plus usage, evidence packs included</td><td>1 year</td></tr>
-<tr><td>Audit / Enterprise</td><td>$999/mo and up, annual</td><td>Up to 7 years, Article 12 style export, BYOC</td></tr></table>
-<p>Usage is $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU and 4 GiB hour costs $0.128 here, against $0.166 at E2B and Daytona and $0.238 at Modal. Founding customers lock launch pricing for 24 months. Every receipt shows its own exact billable amount, so your proof and your invoice are the same document. Full comparison on the <a href="sandbox-pricing-compared.html">pricing page</a>.</p>
+<tr><td>Eval</td><td>$299/mo plus usage</td><td>1 year</td></tr>
+<tr><td>Audit / Enterprise</td><td>$999/mo and up, annual, by agreement</td><td>Up to 7 years</td></tr></table>
+<p>Usage is $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU and 4 GiB hour costs $0.128 here, against $0.166 at E2B and Daytona and $0.380 at Modal (recomputed from Modal's published unit rates; see the methodology page). Founding customers lock launch pricing for 24 months. Every receipt shows its own exact billable amount, so your proof and your invoice are the same document. Full comparison on the <a href="sandbox-pricing-compared.html">pricing page</a>.</p>
 <p class="small">No payment flow is wired yet. When it is, it will be PayPal only.</p>
 </section>
 

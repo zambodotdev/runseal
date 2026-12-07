@@ -74,12 +74,12 @@ header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 <header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
 <nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
 <main id="main"><span class="tag">Template</span><h1>LangChain Deep Agents with the Runseal sandbox provider</h1>
-<p class="lead">The runnable shape for the fully self serve LangChain route: a package registering a SandboxProvider under the deepagents_code.sandbox_providers entry point, after which the provider is available as dcode --sandbox runseal with no listing gate and no one's permission. Package status: spec, shipping in the launch sequence.</p>
+<p class="lead">The runnable shape for the fully self serve LangChain route: a package registering a SandboxProvider under the deepagents_code.sandbox_providers entry point, after which the provider would be available as dcode --sandbox runseal with no listing gate and no one's permission. Package status: spec, not yet installable, shipping in the launch sequence.</p>
 <h2>The code</h2><pre># pyproject.toml of the provider package (langchain-runseal)
 # [project.entry-points."deepagents_code.sandbox_providers"]
 # runseal = "langchain_runseal:RunsealSandboxProvider"
 
-# then, on any machine with the package installed:
+# then, once the package ships and is installed (spec, not yet installable):
 #   dcode --sandbox runseal "run the nightly eval"
 # every session the agent opens is a Runseal sandbox with receipts</pre>
 <h2>Why it is shaped this way</h2><div class="card"><p>Deep Agents is the fastest real listing in the framework world because there is no listing: the entry point is the integration, and this template is its exact shape.</p></div>

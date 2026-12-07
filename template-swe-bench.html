@@ -77,16 +77,29 @@ header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 <p class="lead">A runnable SWE-bench style eval where the grader lives outside the agent's sandbox, the test files mount read only after the turn, and every task returns a verifiable receipt. This is the Berkeley RDI fix as a template: agent and evaluator in the same container is how a 10 line conftest hook scored 100% with zero tasks solved.</p>
 <h2>The code</h2><pre>from runseal import Sandbox
 
-# the grader is defined outside the agent sandbox and never enters it
-def grade(task, patch):
-    g = Sandbox.create(role="grader")
-    return g.run_code(task.grader, inputs={"patch": patch})
+# the agent code runs first; your harness goes inside it and ends by
+# writing the patch it produced as an output file
+agent_code = '''
+# your agent harness runs here, against the task
+open("patch.diff", "w").write(patch_text)  # the patch the agent produced
+'''
 
-for task in dataset:  # your SWE-bench style task set
-    sb = Sandbox.create()
-    work = sb.run_code(task.agent_prompt, inputs=task.inputs)
-    result = grade(task, work.outputs["patch.diff"])
-    print(task.id, result.text, result.receipt.id)  # every score, receipted</pre>
+agent = Sandbox.create()
+work = agent.run_code(agent_code)            # the agent writes patch.diff
+patch = work.outputs["patch.diff"].text      # output file contents come back on the execution
+
+# the grader runs in its own sandbox and never shares one with the agent;
+# it reads the patch from inputs.json, applies it to a clean checkout and scores it
+grader_code = '''
+import json
+patch = json.load(open("inputs.json"))["patch"]
+print(score(patch))  # apply to a clean checkout, run the task tests, print the score
+'''
+
+grader = Sandbox.create()
+result = grader.run_code(grader_code, inputs={"patch": patch})
+receipt = result.receipt                     # the sealed envelope, a dict
+print(result.stdout)                           # the score, receipted by the envelope above</pre>
 <h2>Why it is shaped this way</h2><div class="card"><p>The null agent check ships in the template: run it with an empty patch set first and the pack must show 0, or the harness, not the agent, is what gets fixed.</p></div>
 <p>Run it in the playground pattern first (no signup), then on your own benchmark through the <a href="pilot.html">pilot</a> if the score has a customer attached to it.</p>
 <p><a class="btn" href="index.html#playground">Run your first sealed run in the playground, no signup</a></p><h2>Questions, answered first</h2><p><strong>Is the SWE-bench style eval with grader isolation template runnable today?</strong><br>The Runseal core it runs on is runnable today (the open source runner, the receipts, the verifier). Where a framework package is still a spec, the template page says so in its first paragraph and the code shows the exact target shape, so nothing here borrows credibility it has not earned.</p><p><strong>What does a run of this template produce?</strong><br>Output, a trajectory where the pattern supports it, and a verifiable receipt: the run's code, inputs, environment and outputs sealed host side, checkable free with the open source verifier.</p></main>

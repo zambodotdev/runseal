@@ -74,14 +74,23 @@ header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 <header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
 <nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
 <main id="main"><span class="tag">Framework</span><h1>A sandbox for OpenAI Agents SDK agents that seals every run</h1>
-<p class="lead">A OpenAI Agents SDK agent that runs code needs a sandbox whose output can be checked later, and Runseal is that sandbox: every run returns a verifiable receipt binding code, inputs, environment and outputs, checkable free by anyone, at $0.128 per standard shape hour.</p>
+<p class="lead">A OpenAI Agents SDK agent that runs code needs a sandbox whose output can be checked later. The Runseal client for the Agents SDK is a package spec, a BaseSandboxClient shaped client under construction, not yet installable. What works today is the local runner: pip install runsealtech (the import name stays runseal), and every run returns a verifiable receipt binding code, inputs, environment and outputs, checkable free by anyone, at $0.128 per standard shape hour.</p>
 <h2>The gap in the OpenAI Agents SDK stack today</h2><p>The Agents SDK made sandbox choice a configuration line with its hosted sandbox clients in April 2026, listing seven providers. Every one of them returns compute. None returns proof.</p>
-<h2>How the integration works</h2><div class="card"><p>Runseal targets that client interface shape: swap the hosted client, keep the agent, and the sandbox session starts returning receipts the SDK's own tracing cannot produce.</p></div>
-<h2>The shape of the call</h2><pre>from runseal import Sandbox
+<h2>How the integration works</h2><div class="card"><p>Status: package spec, shipping in the launch sequence. Runseal targets that client interface shape: when the client ships, you swap the hosted client, keep the agent, and the sandbox session starts returning receipts the SDK's own tracing cannot produce.</p></div>
+<h2>The shape of the call</h2><p>Status: package spec. This is the BaseSandboxClient shaped client under construction, not yet installable:</p><pre># package: runseal-openai-agents (spec)
+from agents import Runner
+from agents.sandbox import SandboxRunConfig
+from runseal_openai import RunsealSandboxClient
+
+config = SandboxRunConfig(client=RunsealSandboxClient())
+result = Runner.run_sync(agent, "run the eval task", run_config=config)
+# every sandbox session inside the run returns Runseal receipts</pre>
+<p>What works today is the local runner, the same receipt loop with no framework package in between:</p><pre># pip install runsealtech (the import name stays runseal)
+from runseal import Sandbox
 
 sb = Sandbox.create()
 result = sb.run_code("print(6 * 7)")
-print(result.text)      # 42
+print(result.stdout)      # 42
 print(result.receipt)   # the verifiable receipt for this run</pre>
 <p><a class="btn" href="index.html#playground">Run your first sealed run in the playground, no signup</a></p><h2>Questions, answered first</h2><p><strong>What sandbox should a OpenAI Agents SDK agent use to run code?</strong><br>One whose runs can be checked afterwards. OpenAI Agents SDK agents produce work other people rely on, so the sandbox should return a verifiable receipt per run, not just output. Runseal does, at $0.128 per standard shape hour, with a free verifier.</p><p><strong>Does Runseal replace OpenAI Agents SDK?</strong><br>No. Runseal replaces the sandbox underneath OpenAI Agents SDK. The framework, the prompts and the orchestration stay; the execution gains evidence.</p><h2>Questions this page answers</h2><ul class="qs"><li>openai agents sdk sandbox</li><li>openai agents sdk code interpreter sandbox</li><li>how to run agent code safely with openai agents sdk</li><li>openai agents sdk run untrusted code</li><li>openai agents sdk sandbox example</li><li>openai agents sdk sandbox tutorial</li><li>best sandbox for openai agents sdk agents</li><li>openai agents sdk agent execution audit trail</li><li>which sandbox works with openai agents sdk</li></ul></main>
 <footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>

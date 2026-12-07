@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subscription active: welcome to Runseal | Runseal</title>
-<meta name="description" content="Your Runseal subscription is active. Get your API key and seal your first run.">
+<title>Payment confirmed: welcome to Runseal | Runseal</title>
+<meta name="description" content="Your Runseal payment is confirmed. Seal your first run and check any receipt free.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://runseal.tech/checkout-success.html">
-<meta property="og:type" content="website"><meta property="og:title" content="Subscription active: welcome to Runseal | Runseal">
-<meta property="og:description" content="Your Runseal subscription is active. Get your API key and seal your first run.">
+<meta property="og:type" content="website"><meta property="og:title" content="Payment confirmed: welcome to Runseal | Runseal">
+<meta property="og:description" content="Your Runseal payment is confirmed. Seal your first run and check any receipt free.">
 <meta property="og:image" content="https://runseal.tech/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg">
@@ -80,9 +80,10 @@ header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 
 sb = Sandbox.create()
 result = sb.run_code("print(6 * 7)")
-print(result.text)          # 42
-print(result.receipt.id)    # the verifiable receipt for this run</pre>
-<p>Your API key is in the welcome email PayPal's confirmation points to, and in your account page. Anyone you hand a receipt to can check it free at <a href="index.html#verify">the verifier</a>, offline, without an account.</p></div>
+print(result.stdout)        # 42
+open("receipt.json", "w").write(result.receipt_json())
+# then check it: runseal verify receipt.json</pre>
+<p>There is no API key yet: the runner is local and open source today, and the hosted API is in production. Your payment locks your founding terms, and we email you at the address on your PayPal receipt when your tier opens. Anyone you hand a receipt to can check it free at <a href="verify.html">the verifier</a>, offline, without an account.</p></div>
 <h2>What happens next</h2>
 <div class="card"><ul><li>Usage is metered at $0.040 per vCPU hour and $0.012 per GiB hour, invoiced monthly, and every receipt carries its own exact billable amount</li><li>Manage or cancel the subscription any time in your PayPal account, no email to support required</li><li>Coming from E2B, Daytona or Modal? The <a href="switch.html">switch guide</a> is one import change</li></ul></div>
 <p><a class="btn" href="index.html#playground">Run the playground</a></p></main>

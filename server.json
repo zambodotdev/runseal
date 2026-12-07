@@ -11,17 +11,11 @@
   "packages": [
     {
       "registryType": "pypi",
-      "identifier": "runseal",
+      "identifier": "runsealtech",
       "version": "0.1.0",
-      "transport": { "type": "stdio" },
-      "environmentVariables": [
-        {
-          "name": "RUNSEAL_API_KEY",
-          "description": "Runseal API key for the hosted service. Not needed for local verify_receipt.",
-          "isRequired": false,
-          "isSecret": true
-        }
-      ]
+      "transport": {
+        "type": "stdio"
+      }
     }
   ]
 }

@@ -77,12 +77,14 @@ header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 <p class="lead">A runnable Terminal-Bench style template for terminal tasks: the agent works in a sealed sandbox, binary wrappers and PATH tricks land in the trajectory export as flags, and the run's receipt binds the full command history the score came from.</p>
 <h2>The code</h2><pre>from runseal import Sandbox
 
+# one sandbox, one run: the task script works the terminal and writes its
+# command history to trajectory.txt as an output file as it goes
 sb = Sandbox.create()
 run = sb.run_code(terminal_task.script, inputs=terminal_task.inputs)
 print(run.text)
-print("trajectory lines:", len(run.trajectory))
-print("flags:", run.receipt.flags)   # wrapper installs, PATH edits, grader writes
-print("receipt:", run.receipt.id)</pre>
+trajectory = run.outputs["trajectory.txt"].text   # output file contents come back on the execution
+print("trajectory lines:", len(trajectory.splitlines()))
+receipt = run.receipt                             # the sealed envelope, a dict</pre>
 <h2>Why it is shaped this way</h2><div class="card"><p>Terminal-Bench was one of the Berkeley audits: 100% via binary wrappers, zero tasks solved. The trajectory is in the receipt precisely so wrapper games are visible instead of victorious.</p></div>
 <p>Run it in the playground pattern first (no signup), then on your own benchmark through the <a href="pilot.html">pilot</a> if the score has a customer attached to it.</p>
 <p><a class="btn" href="index.html#playground">Run your first sealed run in the playground, no signup</a></p><h2>Questions, answered first</h2><p><strong>Is the Terminal-Bench style run with trajectory export template runnable today?</strong><br>The Runseal core it runs on is runnable today (the open source runner, the receipts, the verifier). Where a framework package is still a spec, the template page says so in its first paragraph and the code shows the exact target shape, so nothing here borrows credibility it has not earned.</p><p><strong>What does a run of this template produce?</strong><br>Output, a trajectory where the pattern supports it, and a verifiable receipt: the run's code, inputs, environment and outputs sealed host side, checkable free with the open source verifier.</p></main>

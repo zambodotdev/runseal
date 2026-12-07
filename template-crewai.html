@@ -80,7 +80,7 @@ from crewai import Agent, Task, Crew
 from crewai_runseal import RunsealPythonTool, RunsealReceiptTool
 
 coder = Agent(role="eval runner", tools=[RunsealPythonTool(), RunsealReceiptTool()])
-task = Task(description="run the benchmark shard and return its receipt id",
+task = Task(description="run the benchmark shard and return its receipt",
             agent=coder)
 print(Crew(agents=[coder], tasks=[task]).kickoff())</pre>
 <h2>Why it is shaped this way</h2><div class="card"><p>Each crew task seals its own run, so a crew's final deliverable links a chain of receipts a reviewer can walk, task by task.</p></div>

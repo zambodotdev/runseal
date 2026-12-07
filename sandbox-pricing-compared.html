@@ -93,25 +93,30 @@ header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 <tr class="us"><td>Runseal</td><td>$0.128</td><td>Pro $49/mo</td><td>Yes, included at every tier</td></tr>
 <tr><td>E2B</td><td>$0.166</td><td>Pro $150/mo</td><td>No. Signed lifecycle webhooks on Enterprise only</td></tr>
 <tr><td>Daytona</td><td>$0.166</td><td>Pay as you go, $200 credit</td><td>No</td></tr>
-<tr><td>Modal Sandbox</td><td>$0.238</td><td>Team $250/mo</td><td>No</td></tr>
+<tr><td>Modal Sandbox</td><td>$0.380</td><td>Team $250/mo</td><td>No</td></tr>
 <tr><td>Runloop</td><td>$0.317</td><td>Pro $250/mo</td><td>No</td></tr>
-<tr><td>Northflank</td><td>$0.067</td><td>Card required for free tier</td><td>No</td></tr></table>
+<tr><td>Northflank</td><td>$0.067</td><td>Card required for free tier</td><td>No</td></tr>
+<tr><td>Vercel Sandbox</td><td>$0.128, a tie with Runseal</td><td>Pro $20/mo</td><td>No</td></tr>
+<tr><td>CodeSandbox</td><td>$0.149</td><td>Scale about $170/mo</td><td>No</td></tr>
+<tr><td>Blaxel</td><td>$0.166</td><td>$200 credit to start</td><td>No</td></tr>
+<tr><td>Cloudflare Sandbox</td><td>No flat shape rate (active CPU billing)</td><td>Workers Paid $5/mo</td><td>No</td></tr>
+<tr><td>Fly.io Sprites</td><td>No flat shape rate (used CPU billing)</td><td>No plan fee, storage metered</td><td>No</td></tr></table>
 <p style="color:var(--mut);font-size:14px">Competitor figures from the Runseal market research, December 2026, standard shape, fully busy. Full dataset with sources: <a href="sandbox-pricing-methodology.html">methodology and downloads</a>. Check the vendor pricing page before you buy anything, including ours.</p>
 
 <h2>Runseal plans</h2>
 <p><label style="cursor:pointer"><input type="checkbox" id="annual-toggle"> Annual billing (two months free)</label></p>
 <div class="plans">
 <div class="card"><h3 style="margin-top:0">Hobby, free</h3>
-<p>$0, no card. A monthly allowance of sandbox hours and sealed receipts that resets every month and hard caps at the limit, plus a one time $20 credit to start. You set a billing limit on the account: at the cap, runs pause, and nothing ever surprise bills. Receipts kept 30 days. For first runs, the verifier and the playground.</p></div>
+<p>$0, no card. 10 concurrent runs, 1 hour sessions, receipts on every run, the playground and the verifier. On the hosted service (production), Hobby also carries a small monthly resetting allowance of sandbox hours and sealed receipts with a hard cap and a user set billing limit: at the cap, runs pause, and nothing ever surprise bills. The allowance size is published when the hosted service launches; the local open source runner is free and unlimited today. Plus a one time $20 credit toward hosted usage. Receipts kept 30 days.</p></div>
 <div class="card"><h3 style="margin-top:0">Pro, <span class="price" data-m="$49/mo" data-a="$490/yr (two months free)">$49/mo</span> plus usage</h3>
-<p>Receipts kept forever, priority queues, the migrate tool and the re-score tool. For agent builders in production.</p>
+<p>Live today in the local runner: receipts on every run, kept forever, replay, the migrate tool and the re-score tool. On the hosted service (production): 100 concurrent, no session cap, replay bundles, egress allowlists, brokered secrets. For agent builders in production.</p>
 <p><a class="btn pay-slot" href="#" data-paypal-slot="pro">Subscribe with PayPal</a></p></div>
 <div class="card featured" style="border:2px solid var(--acc)"><p><span class="tag">Featured: where eval teams start</span></p><h3 style="margin-top:0">Eval, <span class="price" data-m="$299/mo" data-a="$2,990/yr (two months free)">$299/mo</span> plus usage</h3>
-<p>Everything in Pro, plus evidence packs, 1 year receipt retention, grader isolation attestations, the null agent check built into every harness run, and private benchmark support. For eval, RL and data teams whose scores have customers attached.</p>
+<p>Everything in Pro, plus 1 year receipt retention. On the hosted service (production): evidence packs (a whole benchmark under one Merkle root), grader isolation attestations, the null agent check built into harness runs, SSO, private templates, priority concurrency. For eval, RL and data teams whose scores have customers attached.</p>
 <p><a class="btn pay-slot" href="#" data-paypal-slot="eval">Subscribe with PayPal</a></p></div>
 <div class="card"><h3 style="margin-top:0">Audit / Enterprise, <span class="price" data-m="$999/mo, annual" data-a="$11,988/yr">$999/mo, annual</span> and up</h3>
-<p>Up to 7 years retention, Article 12 evidence export, BYOC and VPC shapes, DPA, named support. Checkout is the pilot below: a priced pilot is a button a champion can forward, a contact sales form is not.</p>
-<p><a class="btn pay-slot" href="#" data-paypal-slot="audit">Subscribe with PayPal</a></p></div>
+<p>Sold by agreement, never as a public buy button. The agreement covers the production terms: retention up to 7 years, Article 12 style evidence export, BYOC and VPC shapes, region pinning, DPA, named support. The way in is the pilot below: a priced pilot is a button a champion can forward, a contact sales form is not.</p>
+<p><a class="btn" href="pilot.html">Start with the pilot</a></p></div>
 </div>
 <p>Usage is $0.040 per vCPU hour and $0.012 per GiB hour at every tier, and every receipt shows its own exact billable amount, metered per run. Subscriptions run through PayPal. Usage runs on the metered per run ledger and is settled with a monthly PayPal invoice link, stated plainly because PayPal links cannot meter usage, and we would rather say so than hide it.</p>
 
@@ -128,14 +133,28 @@ header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 <p><a class="btn" href="pilot.html">The pilot offer</a> &nbsp; <a class="btn" href="evidence-pack.html">The evidence pack spec</a></p></div>
 
 <p>Before you pay anything: <a href="index.html#verify">verify a real receipt</a>, free, offline, no account. That is the whole pitch in one click.</p>
-<p style="color:var(--mut)">Checkout buttons are PayPal payment link slots: the prices, plans and terms on this page are final, and the buttons activate the moment the PayPal links land. There is no card form on this site.</p>
+<p style="color:var(--mut)">Checkout buttons are PayPal payment link slots: the prices, plans and terms on this page are final, and a button activates the moment its PayPal link lands. Until then every button says so, right on the button: checkout opens at launch. There is no card form on this site, and the Audit tier is never a public button at all; it is sold by agreement, through the pilot.</p>
 <script>
-// PayPal payment link slots. Filled from PAYMENTS.md the moment Brennan
-// creates the links in PayPal. Empty means the button stays a labeled slot.
+// PayPal payment link slots, per PAYMENTS.md. Filled the moment the
+// links are created in PayPal. An empty slot renders the honest state
+// on the button itself, "Checkout opens at launch", never a dead
+// click. The audit slot exists here because PAYMENTS.md defines it;
+// it is deliberately never rendered as a public buy button, because
+// Audit is sold by agreement first (see the Audit card above).
 const PAYPAL_LINKS = { pro: "", eval: "", audit: "" };
 document.querySelectorAll(".pay-slot").forEach(b => {
   const url = PAYPAL_LINKS[b.dataset.paypalSlot];
-  if (url) { b.href = url; } else { b.addEventListener("click", e => e.preventDefault()); }
+  if (url) { b.href = url; return; }
+  b.textContent = "Checkout opens at launch";
+  b.setAttribute("aria-disabled", "true");
+  b.style.opacity = "0.75";
+  b.style.cursor = "default";
+  b.addEventListener("click", e => e.preventDefault());
+  const note = document.createElement("p");
+  note.className = "small";
+  note.style.color = "var(--mut)";
+  note.textContent = "PayPal checkout for this plan opens at launch. The price and terms on this page are final.";
+  b.closest("p").after(note);
 });
 const tgl = document.getElementById("annual-toggle");
 tgl.addEventListener("change", () => document.querySelectorAll(".price").forEach(s => { s.textContent = tgl.checked ? s.dataset.a : s.dataset.m; }));
