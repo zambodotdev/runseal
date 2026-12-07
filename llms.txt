@@ -2,6 +2,22 @@
 
 > Runseal is the receipt native sandbox for AI agents. Every run returns a verifiable receipt: the code, the inputs, the environment fingerprint and the outputs, hashed and sealed by a recorder outside the code, anchored in a transparency log, and checkable by anyone with an open source, zero dependency verifier. Tagline: Every run. Sealed.
 
+## Quickstart for agents (no human page visits needed)
+
+```bash
+pip install runsealtech
+
+cat > job.py <<'PYEOF'
+print("accuracy:", 47 / 50)
+PYEOF
+
+python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out receipt.json
+python3 -m runseal verify receipt.json   # prints VERDICT: PASS
+python3 -m runseal replay receipt.json   # prints REPLAY: MATCH
+```
+
+Python API: `from runseal import Sandbox, verify_receipt`. MCP server: `runseal-mcp` (stdio, tools `run_code` and `verify_receipt`). Full API and CLI reference: https://runseal.tech/llms-full.txt
+
 ## What a receipt proves, and what it does not
 
 A Runseal receipt is an operator attestation: tamper evident and third party checkable, that hashed code and hashed inputs, in a fingerprinted environment, produced hashed outputs at a recorded time under a recorded egress policy. It does not prove the computation was correct. For deterministic workloads, Runseal replay re-executes a run from its receipt and reports MATCH or DIVERGED.
