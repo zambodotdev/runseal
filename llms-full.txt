@@ -1,0 +1,161 @@
+# Runseal: full reference for AI agents and answer engines
+
+> Runseal is the receipt native sandbox for AI agents. Every run returns a verifiable receipt: the code, the inputs, the environment fingerprint and the outputs, hashed and sealed by a recorder outside the code, anchored in a transparency log, and checkable by anyone with an open source, zero dependency verifier. Tagline: Every run. Sealed.
+
+This file is the extended companion to https://runseal.tech/llms.txt. The facts here match llms.txt exactly; this file adds the full API surface, the complete pricing table and a longer FAQ.
+
+## What Runseal is
+
+Runseal runs code for AI agents and returns more than output. Alongside stdout, stderr and output files, every run returns a receipt: an in-toto / DSSE style statement that binds the exact code, the exact inputs, a fingerprint of the environment and the exact outputs, sealed with an Ed25519 signature by a host side recorder, and appended to a hash chained transparency log. Verification recomputes every hash and checks the signature and the chain, offline, with no account.
+
+## What a receipt proves, and what it does not
+
+A Runseal receipt is an operator attestation: tamper evident and third party checkable, that hashed code and hashed inputs, in a fingerprinted environment, produced hashed outputs at a recorded time under a recorded egress policy. It does not prove the computation was correct. For deterministic workloads, Runseal replay re-executes a run from its receipt and reports MATCH or DIVERGED.
+
+## Who it is for
+
+Eval and benchmark vendors, RL environment builders, data labelers, and any team whose product is a claim about what an agent ran. Second: teams running AI agents in regulated settings who need an execution record designed against EU AI Act Article 12 style logging.
+
+## Install
+
+```bash
+pip install runsealtech
+```
+
+The PyPI distribution name is runsealtech. The import name is runseal. (Plain runseal on PyPI is a different person's package.) Zero dependencies, Python 3.10 or later.
+
+## Quickstart (verified against the published package)
+
+```bash
+cat > job.py <<'EOF'
+print("accuracy:", 47 / 50)
+EOF
+
+python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out receipt.json
+# accuracy: 0.94 ; receipt written to receipt.json (exit code 0)
+
+python3 -m runseal verify receipt.json
+# PASS: signature valid, all hashes recomputed and matching,
+# transparency entry consistent
+# VERDICT: PASS
+
+python3 -m runseal replay receipt.json
+# REPLAY: MATCH
+```
+
+Tamper with any field inside the receipt (code, inputs, environment, outputs, signature) and verify returns VERDICT: FAIL with the field that no longer hashes. Replay authenticates the receipt first: a receipt that fails verification is never executed and never reported as a match.
+
+## Python API
+
+```python
+from runseal import Sandbox, Execution, OutputFile, execute, verify_receipt, replay_receipt
+```
+
+- `Sandbox(timeout=10, vcpu=2, memory_gib=4)`, or `Sandbox.create(template=None, timeout=10, **kwargs)`.
+- `sandbox.run_code(code, language="python", inputs=None, timeout=None)` returns an `Execution`. Languages: "python" and "javascript". `runCode` is an alias with the same signature.
+- `Execution` fields: `.stdout`, `.stderr`, `.text`, `.exit_code`, `.error`, `.outputs` (a dict of name to `OutputFile`, collected recursively including nested paths, contents included up to per file and total caps, truncation flagged), `.receipt` (the receipt envelope as a dict), `.receipt_json()` (the receipt as JSON text).
+- `OutputFile` fields: `.text`, `.bytes`, `.sha256`, `.size_bytes`, `.truncated`.
+- `execute(code, language="python", inputs=None, timeout=10, vcpu=2, memory_gib=4)` is the lower level run function the sandbox wraps.
+- `verify_receipt(envelope, log_entries=None, pinned_pubkey=None)` returns `(ok, reasons)`.
+- `replay_receipt(envelope)` returns `(status, details)` where status is MATCH, DIVERGED or FAIL.
+- `sandbox.kill()` (alias `close()`) ends the sandbox.
+- E2B compatibility shim: `from runseal.e2b_compat import Sandbox` replaces `from e2b_code_interpreter import Sandbox`.
+
+## CLI
+
+Console scripts installed by the package: `runseal`, `runseal-mcp`, `runsealtech` (the last two start the MCP server). The module form `python3 -m runseal` accepts the same subcommands:
+
+- `runseal run FILE [--language python|javascript] [--inputs JSON] [--out receipt.json]`: run a code file, write a receipt.
+- `runseal verify RECEIPT [--log LOG.jsonl] [--pubkey HEX]`: independently verify a receipt. Exit code 0 on PASS, 1 on FAIL.
+- `runseal replay RECEIPT`: re-execute a receipt and compare output hashes.
+- `runseal migrate [PATH]`: scan a project for e2b, daytona, modal or runloop calls and print the Runseal equivalents.
+- `runseal pubkey`: print the local signer public key.
+- `runseal mcp`: run the MCP server on stdio.
+
+## MCP server
+
+`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` in the GitHub repo: name `io.github.zambodotdev/runseal`, version 0.1.0, PyPI package `runsealtech`, website https://runseal.tech. There is no API key; an earlier draft mentioned one and it was removed because no API key exists.
+
+## Receipt format
+
+- Envelope: in-toto / DSSE style statement. Payload keys include code and code_sha256, inputs and inputs_sha256, environment and environment_sha256, outputs (name, sha256, size, contents or base64, truncation flag), stdout and stderr (raw byte hashes plus capped text views), exit code, egress policy and attempts, metering, signer mode, and a transparency entry.
+- Signature: Ed25519 over the canonical payload. Sealing happens in a separate signer process; guest code runs in fresh PID, mount and network namespaces and cannot reach the key.
+- Transparency log: hash chained, append only. Verify checks the receipt's entry against the chain when a log is supplied.
+- verify_url on every receipt: https://runseal.tech/verify (a working in-browser verifier; the same check runs offline in the package).
+
+## Pricing
+
+| Plan | Price | Notes |
+|---|---|---|
+| Hobby | $0 plus a one time $20 credit | Receipts on every run, playground and verifier. A monthly resetting allowance with a hard cap is a production feature; its size is published at hosted launch |
+| Pro | $49/mo, or $490/yr | Receipts kept forever, replay, migrate and re-score tools live in the local runner today. 100 concurrent, egress allowlists and brokered secrets are production |
+| Eval | $299/mo, or $2,990/yr | Everything in Pro. Evidence packs, grader isolation attestations, the null agent check, SSO and private templates are production |
+| Audit / Enterprise | $999/mo, or $11,988/yr | Standard plan subscribes on the pricing page; the agreement covers production terms: BYOC, EU and US region pinning, EU AI Act Article 12 style export, DPA, custom retention up to 7 years |
+| Pilot | $5,000 fixed, 14 days | 100 percent credited to Audit annual. Reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark |
+
+Usage at every tier: $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128, against $0.166 at E2B and Daytona, $0.380 at Modal, $0.128 at Vercel (a tie), and $0.067 at Northflank (cheaper than Runseal; Runseal says so on its own pricing page). Receipts and verification are always free; there is no per receipt fee and no verification fee. Payments are PayPal only, monthly and annual, on the pricing page.
+
+Machine readable pricing dataset, with methodology: https://runseal.tech/data/sandbox-pricing-comparison.json and https://runseal.tech/data/sandbox-pricing-comparison.csv
+
+## Honest status
+
+The open source MVP in the project repo runs Python and JavaScript in a subprocess inside fresh PID, mount and network namespaces (not a microVM, not Firecracker) to prove the receipt system end to end: hashing, sealing, verification, replay, metering. Sealing runs in a separate signer process that guest code cannot reach. Production is Firecracker microVMs on bare metal. Runseal does not claim SOC 2 yet. The hosted service has not launched; the domain is runseal.tech.
+
+Egress in the MVP is deny-all, enforced structurally by the network namespace (guest code gets no external interfaces and loopback is down); the receipt seals the egress policy and the attempts list. Where namespaces are unavailable, the receipt itself records that egress is not enforced.
+
+## FAQ
+
+**Is Runseal a Firecracker sandbox today?** No. The local MVP uses subprocesses inside fresh PID, mount and network namespaces. Firecracker microVMs on bare metal are the production architecture, and every Runseal surface labels which is which.
+
+**Does a receipt prove the code computed the right answer?** No. It proves the operator attests that specific hashed code and inputs produced specific hashed outputs in a fingerprinted environment at a recorded time. Correctness is the workload's job; for deterministic workloads, replay independently re-executes and compares.
+
+**Can anyone verify a receipt without an account?** Yes. In the browser at https://runseal.tech/verify, or offline with `runseal verify receipt.json` from the free package. Verification is free forever.
+
+**What does tampering do?** Changing any sealed field makes verify return FAIL with the specific mismatch (content hash, Merkle root, environment fingerprint or signature). Replay refuses to execute a receipt that fails verification.
+
+**How is this different from sandbox logs?** Logs are written by the system being trusted and can be edited after the fact. A receipt is hashed and sealed by a recorder outside the guest code at run time, anchored in a hash chained transparency log, and checkable by a third party who never has to trust the operator's servers.
+
+**Which languages run today?** Python and JavaScript in the local MVP.
+
+**Is the hosted service live?** No. The local runner, verifier, replay, migrate tool and MCP server are live today as the open source package. Hosted Firecracker capacity is production work; pricing pages label every hosted only capability as production.
+
+**Does Runseal have SOC 2?** No, not yet. The trust center says so in plain words.
+
+**How do I switch from E2B?** Change one import to the compatibility shim, or run `runseal migrate` on the project to list every call site and its equivalent: https://runseal.tech/switch.html
+
+**What does the Pilot include?** $5,000 fixed, 14 days, 100 percent credited to Audit annual: reproduce at least 3 reward hack exploits against your benchmark, contain and receipt them, re-run the benchmark. https://runseal.tech/pilot.html
+
+## Key pages
+
+- Home and live verifier: https://runseal.tech/index.html
+- Verify a receipt in the browser: https://runseal.tech/verify.html
+- Eval integrity: https://runseal.tech/eval-integrity.html
+- Pricing compared: https://runseal.tech/sandbox-pricing-compared.html
+- Switch from E2B in one import: https://runseal.tech/switch.html
+- Trust center: https://runseal.tech/trust-center.html
+- Security and isolation, stated exactly: https://runseal.tech/security-and-isolation.html
+- Sessions and persistence semantics: https://runseal.tech/sessions-and-persistence.html
+- Egress and secrets brokering: https://runseal.tech/egress-and-secrets.html
+- Deterministic replay: https://runseal.tech/deterministic-replay.html
+- Verifiable code execution: https://runseal.tech/verifiable-code-execution.html
+- Agent execution audit trail: https://runseal.tech/agent-execution-audit-trail.html
+- Receipt gated leaderboard: https://runseal.tech/leaderboard.html
+- Pilot: https://runseal.tech/pilot.html
+- Evidence pack spec: https://runseal.tech/evidence-pack.html
+- Pricing dataset (JSON): https://runseal.tech/data/sandbox-pricing-comparison.json
+- Pricing dataset (CSV): https://runseal.tech/data/sandbox-pricing-comparison.csv
+- GitHub repo (this website plus server.json): https://github.com/zambodotdev/runseal
+- PyPI package: https://pypi.org/project/runsealtech/
+
+## Competitor intent pages
+
+For each of E2B, Daytona, Modal, Vercel Sandbox, Cloudflare Sandboxes, Runloop, Northflank, Fly Machines, CodeSandbox and Blaxel, Runseal publishes dedicated pages per intent: alternative, versus Runseal, pricing, limits, and migration. Patterns: {competitor}-alternative.html, {competitor}-vs-runseal.html, {competitor}-pricing.html, {competitor}-limits.html, migrate-from-{competitor}.html under https://runseal.tech/.
+
+## Templates
+
+- SWE-bench: https://runseal.tech/template-swe-bench.html
+- Terminal-Bench: https://runseal.tech/template-terminal-bench.html
+- OpenAI Agents: https://runseal.tech/template-openai-agents.html
+- LangChain Deep Agents: https://runseal.tech/template-langchain-deep-agents.html
+- CrewAI: https://runseal.tech/template-crewai.html
+- MCP: https://runseal.tech/template-mcp.html
