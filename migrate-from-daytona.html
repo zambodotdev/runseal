@@ -8,7 +8,11 @@
 <meta property="og:description" content="How to migrate from Daytona to Runseal: the exact code changes, the honest effort, and the first verifiable receipt at the end of it.">
 <meta property="og:image" content="https://runseal.tech/assets/og-migrate-from-daytona.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/logo.svg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Runseal cost less than Daytona?", "acceptedAnswer": {"@type": "Answer", "text": "On the standard shape, yes for most of this grid: Runseal is $0.128 per 2 vCPU / 4 GiB hour and Pro is $49/mo, against Daytona at $0.166 with a floor of Pay as you go, $200 credit. Where Daytona is cheaper on a line, the page above says so in plain words."}}, {"@type": "Question", "name": "What does Runseal add that no sandbox on this page sells?", "acceptedAnswer": {"@type": "Answer", "text": "A verifiable receipt on every run: code, inputs, environment and outputs hashed into one Merkle root, sealed host side with Ed25519, chained into a transparency log, and checkable free, offline, forever, by anyone you hand it to."}}, {"@type": "Question", "name": "How long does the migration actually take?", "acceptedAnswer": {"@type": "Answer", "text": "For SDK shaped code, an afternoon: the scanner or guide rewrites creation and exec calls, and the API shapes were kept deliberately close. Budget the real time for templates and environment definitions, not for call sites."}}]}</script><style>
+<link rel="icon" href="assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0f14"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Runseal cost less than Daytona?", "acceptedAnswer": {"@type": "Answer", "text": "On the standard shape, yes for most of this grid: Runseal is $0.128 per 2 vCPU / 4 GiB hour and Pro is $49/mo, against Daytona at $0.166 with a floor of Pay as you go, $200 credit. Where Daytona is cheaper on a line, the page above says so in plain words."}}, {"@type": "Question", "name": "What does Runseal add that no sandbox on this page sells?", "acceptedAnswer": {"@type": "Answer", "text": "A verifiable receipt on every run: code, inputs, environment and outputs hashed into one Merkle root, sealed host side with Ed25519, chained into a transparency log, and checkable free, offline, forever, by anyone you hand it to."}}, {"@type": "Question", "name": "How long does the migration actually take?", "acceptedAnswer": {"@type": "Answer", "text": "For SDK shaped code, an afternoon: the scanner or guide rewrites creation and exec calls, and the API shapes were kept deliberately close. Budget the real time for templates and environment definitions, not for call sites."}}]}</script><style>
 :root{--bg:#0b0f14;--panel:#101820;--line:#1e2c38;--txt:#eef7f2;--mut:#9db4a9;--acc:#2de1a7;--acc2:#0a2e22}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Inter,Roboto,sans-serif}
 a{color:var(--acc)}header,footer{max-width:1060px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
@@ -21,11 +25,55 @@ code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}pre{background:#070b0
 .tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
 .qs{columns:2;font-size:14px;color:var(--mut)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:640px){h1{font-size:31px}.qs{columns:1}}
+
+/* UX pass layer: system polish. Palette per BRAND.md. */
+:root{--panel2:#0d141c}
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(1100px 480px at 50% -120px,rgba(45,225,167,.05),transparent 70%);background-repeat:no-repeat}
+::selection{background:#2de1a7;color:#06231a}
+:focus-visible{outline:2px solid #2de1a7;outline-offset:2px}
+header{border-bottom:1px solid #1e2c38}
+header nav a,footer a{text-decoration:none}
+header nav a{color:#eef7f2;font-weight:600;font-size:15px;padding:6px 9px;border-radius:8px}
+header nav a:hover{background:#101820;color:#2de1a7}
+footer a:hover{color:#2de1a7;text-decoration:underline;text-underline-offset:3px}
+a{text-underline-offset:3px}
+.btn{transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease;box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(45,225,167,.16)}
+.btn:active{transform:translateY(0);box-shadow:none}
+.btn.ghost{background:transparent;color:#2de1a7;border:1px solid #2de1a7}
+.btn.ghost:hover{background:rgba(45,225,167,.08)}
+.card{background:linear-gradient(180deg,#111a23,#101820);box-shadow:0 12px 32px rgba(0,0,0,.30);transition:border-color .16s ease}
+.card:hover{border-color:#2a3f4f}
+.tag{text-transform:uppercase;letter-spacing:.09em;font-size:11.5px;font-weight:700;padding:4px 12px;background:rgba(45,225,167,.06)}
+table{border-collapse:separate;border-spacing:0;border:1px solid #1e2c38;border-radius:12px;overflow:hidden}
+th,td{border:0;border-bottom:1px solid #1e2c38}
+tr:last-child>td,tr:last-child>th{border-bottom:0}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+table tr:hover>td{background:rgba(45,225,167,.03)}
+table tr.us>td{background:rgba(45,225,167,.07)}
+table tr.us>td:first-child{color:#2de1a7;font-weight:700;box-shadow:inset 3px 0 0 #2de1a7}
+input[type=number],input[type=text],input[type=email]{background:#070b0f;border:1px solid #1e2c38;color:#eef7f2;border-radius:9px;padding:8px 11px;font:inherit}
+input[type=checkbox]{accent-color:#2de1a7;width:17px;height:17px;vertical-align:-3px}
+.chip{display:inline-block;border:1px solid #2de1a7;color:#2de1a7;background:rgba(45,225,167,.07);border-radius:999px;padding:1px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:0;background:#2de1a7;color:#06231a;font-weight:700;padding:10px 16px;border-radius:0 0 10px 0;z-index:60;text-decoration:none}
+.skip:focus{left:0}
+img{max-width:100%}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#0b0f14}
+::-webkit-scrollbar-thumb{background:#22384a;border-radius:8px;border:2px solid #0b0f14}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important;background-image:none!important}header,footer,.btn,button,.skip{display:none!important}.card,pre,textarea,table,th,td{border-color:#bbb!important;background:#fff!important;color:#000!important;box-shadow:none!important}a{color:#000!important}}
+header{flex-wrap:wrap}
+header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+@media(max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* end UX pass layer */
 </style></head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
 <nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="index.html#verify">Verify a receipt</a></nav></header>
-<main><span class="tag">Migration</span><h1>Migrate from Daytona to Runseal</h1>
+<main id="main"><span class="tag">Migration</span><h1>Migrate from Daytona to Runseal</h1>
 <p class="lead">Leaving Daytona means translating its SDK honestly: Daytona objects, snapshot params and process.code_run do not map one to one onto anyone, including us. The scanner flags the creation sites, the guide below rewrites them by hand, and what you gain for the afternoon of work is a receipt on every run and isolation claims that are printed inside the evidence instead of the marketing.</p>
 <div class="card"><p><strong>The one sentence answer:</strong> for Daytona users, Runseal is the migration path that adds a verifiable receipt to every run: isolation and history you can check, instead of a container default and a dashboard.</p></div>
 <h2>Real scanner output</h2><p>Run against a small Daytona shaped demo project on 2026-12-07, unedited except for nothing at all:</p><pre>Found 2 sandbox call site(s) to change:
