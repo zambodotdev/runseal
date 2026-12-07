@@ -134,6 +134,41 @@ header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
  ]
 }
 </script>
+<!-- ANALYTICS-CONFIG: the single analytics config block for this page.
+     GA4_MEASUREMENT_ID and CLARITY_PROJECT_ID are set as the two values
+     below when the accounts are created (same values in
+     tools/generate_pages.py and tools/generate_scale_pages.py, so one
+     edit propagates). Empty means not configured yet: no loader fires,
+     and rsTrack calls are safe no-ops. No cookies beyond what GA4 and
+     Clarity set themselves, no fingerprinting. -->
+<script>
+window.RUNSEAL_ANALYTICS = { ga4: "", clarity: "zpjwu4ccm6" };
+(function () {
+  var cfg = window.RUNSEAL_ANALYTICS;
+  if (cfg.ga4) {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + cfg.ga4;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", cfg.ga4);
+  }
+  if (cfg.clarity) {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var c = document.createElement("script");
+    c.async = true;
+    c.src = "https://www.clarity.ms/tag/" + cfg.clarity;
+    document.head.appendChild(c);
+  }
+  window.rsTrack = function (name, params) {
+    params = params || {};
+    try { if (window.gtag && cfg.ga4) { gtag("event", name, params); } } catch (e) {}
+    try { if (window.clarity && cfg.clarity) { clarity("set", name, params.tier || params.page || "1"); } } catch (e) {}
+  };
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -272,6 +307,7 @@ function canonical(obj){
 }
 let lastDemoReceipt = null;
 document.getElementById("demo-run").addEventListener("click", async () => {
+  rsTrack("playground_run_started", {page: "home"});
   document.getElementById("demo-empty").style.display = "none";
   const code = document.getElementById("demo-code").value;
   const lines = [];
@@ -297,6 +333,7 @@ document.getElementById("demo-run").addEventListener("click", async () => {
   r.textContent = JSON.stringify(receipt, null, 2);
   document.getElementById("demo-receipt-wrap").style.display = "block";
   document.getElementById("verify-input").value = JSON.stringify(receipt, null, 2);
+  rsTrack("receipt_minted", {page: "home"});
 });
 async function loadSample(){
   try {
@@ -309,6 +346,7 @@ async function loadSample(){
 }
 document.getElementById("load-sample").addEventListener("click", loadSample);
 document.getElementById("tamper").addEventListener("click", () => {
+  rsTrack("tamper_demo_run", {page: "home"});
   const el = document.getElementById("verify-input");
   try {
     const j = JSON.parse(el.value);
@@ -327,11 +365,11 @@ function b64decodeJson(b64){
 document.getElementById("verify-btn").addEventListener("click", async () => {
   const box = document.getElementById("verify-result");
   let j; try { j = JSON.parse(document.getElementById("verify-input").value); }
-  catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">FAIL: not valid JSON. Paste a receipt, or load the sample above.</p>'; return; }
+  catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">FAIL: not valid JSON. Paste a receipt, or load the sample above.</p>'; rsTrack("verify_fail", {page: "home", reason: "json"}); return; }
   const checks = [];
   let p = j;
   let envelope = null;
-  if (j.payload) { envelope = j; try { p = b64decodeJson(j.payload).predicate; } catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">FAIL: envelope payload does not decode</p>'; return; } }
+  if (j.payload) { envelope = j; try { p = b64decodeJson(j.payload).predicate; } catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">FAIL: envelope payload does not decode</p>'; rsTrack("verify_fail", {page: "home", reason: "payload"}); return; } }
   const pairs = [
     ["code_sha256", p.code ?? "", p.code_sha256],
     ["stdout_sha256", p.stdout ?? "", p.stdout_sha256],
@@ -362,6 +400,7 @@ document.getElementById("verify-btn").addEventListener("click", async () => {
     } catch(e) { checks.push("SKIP ed25519 signature (WebCrypto Ed25519 unavailable in this browser, use the CLI verifier)"); }
   }
   box.innerHTML = '<span class="stamp ' + (ok ? "pass" : "fail") + '">' + (ok ? "PASS" : "FAIL") + '</span>' + '<p class="verdict ' + (ok ? "pass" : "fail") + '">' + (ok ? "VERDICT: PASS" : "VERDICT: FAIL") + "</p><pre>" + checks.join("\n") + "</pre>";
+  rsTrack(ok ? "verify_pass" : "verify_fail", {page: "home"});
 });
 </script>
 </body></html>

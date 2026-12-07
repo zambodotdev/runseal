@@ -74,7 +74,42 @@ header{flex-wrap:wrap}
 header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 @media(max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 /* end UX pass layer */
-</style></head>
+</style><!-- ANALYTICS-CONFIG: the single analytics config block for this page.
+     GA4_MEASUREMENT_ID and CLARITY_PROJECT_ID are set as the two values
+     below when the accounts are created (same values in
+     tools/generate_pages.py and tools/generate_scale_pages.py, so one
+     edit propagates). Empty means not configured yet: no loader fires,
+     and rsTrack calls are safe no-ops. No cookies beyond what GA4 and
+     Clarity set themselves, no fingerprinting. -->
+<script>
+window.RUNSEAL_ANALYTICS = { ga4: "", clarity: "zpjwu4ccm6" };
+(function () {
+  var cfg = window.RUNSEAL_ANALYTICS;
+  if (cfg.ga4) {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + cfg.ga4;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", cfg.ga4);
+  }
+  if (cfg.clarity) {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var c = document.createElement("script");
+    c.async = true;
+    c.src = "https://www.clarity.ms/tag/" + cfg.clarity;
+    document.head.appendChild(c);
+  }
+  window.rsTrack = function (name, params) {
+    params = params || {};
+    try { if (window.gtag && cfg.ga4) { gtag("event", name, params); } } catch (e) {}
+    try { if (window.clarity && cfg.clarity) { clarity("set", name, params.tier || params.page || "1"); } } catch (e) {}
+  };
+})();
+</script>
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
@@ -112,4 +147,9 @@ document.querySelectorAll(".pay-slot").forEach(b => {
 </script>
 <p><a class="btn" href="index.html#playground">Run your first sealed run in the playground, no signup</a></p><h2>Questions, answered first</h2><p><strong>What does the Runseal pilot cost and how long does it run?</strong><br>$5,000 fixed, 14 days. One page agreement, written success criteria before any money moves, and a day 7 interim receipt pack so you can kill it early with evidence either way.</p><p><strong>What happens to the $5,000 if we convert?</strong><br>All of it credits to an Audit annual ($11,988). Conversion day is a $6,988 balance, not a second sale. If the pilot misses its written criteria, the pay if it works term applies: the fee is refunded.</p><p><strong>Why is the pilot priced instead of free?</strong><br>Free pilots convert at a fraction of paid ones across the B2B data market, because nobody staffs them. A priced pilot with your benchmark, your exploits and your sign off chain gets your eval lead's actual week. The price is deliberately under the $5k to $50k POC band, sized to a team lead's signature.</p></main>
 <footer><span>Runseal. Every run. Sealed.</span><span><a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span></footer>
+<script>
+document.querySelectorAll(".pay-slot").forEach(b => {
+  b.addEventListener("click", () => rsTrack("pilot_cta_click", {page: "pilot"}));
+});
+</script>
 </body></html>

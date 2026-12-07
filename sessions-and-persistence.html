@@ -69,7 +69,42 @@ header{flex-wrap:wrap}
 header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 @media(max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 /* end UX pass layer */
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long can a run last in the Runseal MVP?", "acceptedAnswer": {"@type": "Answer", "text": "A run lasts 10 seconds by default in the local MVP runner, and the limit is a per call setting with a hard wall clock kill. There are no long running sessions in the MVP at all. Session length belongs to the production spec on this page, and it is labeled as a spec, not a live feature."}}, {"@type": "Question", "name": "Does anything persist between runs?", "acceptedAnswer": {"@type": "Answer", "text": "No. The working directory is created fresh for each run and wiped when the run ends. The only artifacts that persist are the verifiable receipt and the metering ledger line, which is the point: the evidence persists, the machine does not."}}, {"@type": "Question", "name": "What does pause mean at Runseal?", "acceptedAnswer": {"@type": "Answer", "text": "In the production spec, pause means a snapshot of memory plus filesystem, and resume restores both or fails loudly. The MVP has no pause, because the MVP has no sessions. We define the word now so there is exactly one meaning to hold us to later."}}]}</script></head>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long can a run last in the Runseal MVP?", "acceptedAnswer": {"@type": "Answer", "text": "A run lasts 10 seconds by default in the local MVP runner, and the limit is a per call setting with a hard wall clock kill. There are no long running sessions in the MVP at all. Session length belongs to the production spec on this page, and it is labeled as a spec, not a live feature."}}, {"@type": "Question", "name": "Does anything persist between runs?", "acceptedAnswer": {"@type": "Answer", "text": "No. The working directory is created fresh for each run and wiped when the run ends. The only artifacts that persist are the verifiable receipt and the metering ledger line, which is the point: the evidence persists, the machine does not."}}, {"@type": "Question", "name": "What does pause mean at Runseal?", "acceptedAnswer": {"@type": "Answer", "text": "In the production spec, pause means a snapshot of memory plus filesystem, and resume restores both or fails loudly. The MVP has no pause, because the MVP has no sessions. We define the word now so there is exactly one meaning to hold us to later."}}]}</script><!-- ANALYTICS-CONFIG: the single analytics config block for this page.
+     GA4_MEASUREMENT_ID and CLARITY_PROJECT_ID are set as the two values
+     below when the accounts are created (same values in
+     tools/generate_pages.py and tools/generate_scale_pages.py, so one
+     edit propagates). Empty means not configured yet: no loader fires,
+     and rsTrack calls are safe no-ops. No cookies beyond what GA4 and
+     Clarity set themselves, no fingerprinting. -->
+<script>
+window.RUNSEAL_ANALYTICS = { ga4: "", clarity: "zpjwu4ccm6" };
+(function () {
+  var cfg = window.RUNSEAL_ANALYTICS;
+  if (cfg.ga4) {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + cfg.ga4;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", cfg.ga4);
+  }
+  if (cfg.clarity) {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var c = document.createElement("script");
+    c.async = true;
+    c.src = "https://www.clarity.ms/tag/" + cfg.clarity;
+    document.head.appendChild(c);
+  }
+  window.rsTrack = function (name, params) {
+    params = params || {};
+    try { if (window.gtag && cfg.ga4) { gtag("event", name, params); } } catch (e) {}
+    try { if (window.clarity && cfg.clarity) { clarity("set", name, params.tier || params.page || "1"); } } catch (e) {}
+  };
+})();
+</script>
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>

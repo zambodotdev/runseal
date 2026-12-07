@@ -69,7 +69,42 @@ header{flex-wrap:wrap}
 header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 @media(max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 /* end UX pass layer */
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does replay check, exactly?", "acceptedAnswer": {"@type": "Answer", "text": "Replay re-executes the code and inputs bound into a receipt in a fresh sandbox, then compares stdout, stderr, exit code and output file hashes against the original receipt. Every field must match for a MATCH verdict; any difference is reported as DIVERGED with the fields named."}}, {"@type": "Question", "name": "My run uses randomness. Will replay fail it?", "acceptedAnswer": {"@type": "Answer", "text": "Replay will report DIVERGED, and that is the honest answer, not a failure of the tool. A run whose outputs depend on randomness, clocks or the network cannot be re-executed identically. Replay is built for deterministic work: evals, scoring, transforms and benchmarks."}}, {"@type": "Question", "name": "Does any other sandbox offer replay?", "acceptedAnswer": {"@type": "Answer", "text": "As of the December 2026 research behind this site, no major sandbox offers deterministic replay or a re-execution guarantee. Fork and snapshot exist elsewhere; re-execution with a verdict did not, which is why it is in our core and not on a roadmap."}}]}</script></head>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does replay check, exactly?", "acceptedAnswer": {"@type": "Answer", "text": "Replay re-executes the code and inputs bound into a receipt in a fresh sandbox, then compares stdout, stderr, exit code and output file hashes against the original receipt. Every field must match for a MATCH verdict; any difference is reported as DIVERGED with the fields named."}}, {"@type": "Question", "name": "My run uses randomness. Will replay fail it?", "acceptedAnswer": {"@type": "Answer", "text": "Replay will report DIVERGED, and that is the honest answer, not a failure of the tool. A run whose outputs depend on randomness, clocks or the network cannot be re-executed identically. Replay is built for deterministic work: evals, scoring, transforms and benchmarks."}}, {"@type": "Question", "name": "Does any other sandbox offer replay?", "acceptedAnswer": {"@type": "Answer", "text": "As of the December 2026 research behind this site, no major sandbox offers deterministic replay or a re-execution guarantee. Fork and snapshot exist elsewhere; re-execution with a verdict did not, which is why it is in our core and not on a roadmap."}}]}</script><!-- ANALYTICS-CONFIG: the single analytics config block for this page.
+     GA4_MEASUREMENT_ID and CLARITY_PROJECT_ID are set as the two values
+     below when the accounts are created (same values in
+     tools/generate_pages.py and tools/generate_scale_pages.py, so one
+     edit propagates). Empty means not configured yet: no loader fires,
+     and rsTrack calls are safe no-ops. No cookies beyond what GA4 and
+     Clarity set themselves, no fingerprinting. -->
+<script>
+window.RUNSEAL_ANALYTICS = { ga4: "", clarity: "zpjwu4ccm6" };
+(function () {
+  var cfg = window.RUNSEAL_ANALYTICS;
+  if (cfg.ga4) {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + cfg.ga4;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", cfg.ga4);
+  }
+  if (cfg.clarity) {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var c = document.createElement("script");
+    c.async = true;
+    c.src = "https://www.clarity.ms/tag/" + cfg.clarity;
+    document.head.appendChild(c);
+  }
+  window.rsTrack = function (name, params) {
+    params = params || {};
+    try { if (window.gtag && cfg.ga4) { gtag("event", name, params); } } catch (e) {}
+    try { if (window.clarity && cfg.clarity) { clarity("set", name, params.tier || params.page || "1"); } } catch (e) {}
+  };
+})();
+</script>
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
