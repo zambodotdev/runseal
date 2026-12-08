@@ -298,6 +298,14 @@ def _guest_command(cmd, hide_dir, marker_path=None, bind_dirs=()):
         'if [ -f "/etc/$f" ]; then cp "/etc/$f" "$NR/etc/$f" 2>/dev/null; '
         'chmod 644 "$NR/etc/$f" 2>/dev/null; fi; done; '
     )
+    # The minimal /etc is a plain directory on the new root, so
+    # without this the guest could write into it (it caught exactly
+    # that in CI, where the tests run as a non-root user whose uid
+    # owns the directory). Bind it onto itself and remount read-only,
+    # the same pattern as the system directories above. Nothing
+    # after this segment writes into /etc.
+    seg.append('mount --bind "$NR/etc" "$NR/etc" || exit 97; ')
+    seg.append('mount -o remount,ro,bind "$NR/etc" || exit 97; ')
     seg.append('mkdir "$NR/proc" || exit 97; ')
     seg.append('mount -t proc proc "$NR/proc" || exit 97; ')
     seg.append('mkdir "$NR/dev" || exit 97; ')
