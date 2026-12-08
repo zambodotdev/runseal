@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://runseal.tech/template-eval-harness.html">
 <meta property="og:type" content="website"><meta property="og:title" content="Eval harness template | Runseal">
 <meta property="og:description" content="Run a task set where every item gets a verifiable receipt and the whole set gets one evidence root.">
-<meta property="og:image" content="https://runseal.tech/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image" content="https://runseal.tech/assets/og-template-eval-harness.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -590,7 +590,7 @@ for code, expect in tasks:
     ok, _reason = verify_receipt(result.receipt)
     print("score:", result.stdout.strip() == expect, "| receipt valid:", ok)</pre>
 <h2>Why it is shaped this way</h2>
-<div class="card"><p>Every template is receipt on by default. There is no flag to find, no enterprise tier to unlock, no log to beg support for. The receipt is the run. Score each item inside the sandbox, verify each receipt as it lands, and a challenged score is a recheck, not an argument. The set level evidence pack ships as a CLI step in 0.3.0, the version now in build.</p></div>
+<div class="card"><p>Every template is receipt on by default. There is no flag to find, no enterprise tier to unlock, no log to beg support for. The receipt is the run. Score each item inside the sandbox, verify each receipt as it lands, and a challenged score is a recheck, not an argument. The set level evidence pack ships as a CLI step in 0.3.0, live on PyPI now.</p></div>
 <h2>Questions, answered first</h2>
 <p><strong>Is the eval harness template runnable today?</strong><br>Yes. It runs on the open source local runner as written, offline, and every run returns its receipt. Hosted execution is the production tier; nothing on this page borrows credibility it has not earned.</p>
 <p><strong>What does a run of this template produce?</strong><br>Output, and a verifiable receipt: the run's code, inputs, environment and outputs sealed host side, checkable free with the open source verifier.</p>
