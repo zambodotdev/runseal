@@ -117,7 +117,28 @@ def sealed_scorer(grader_code=None, grader_file=None, language="python",
 
     try:
         from inspect_ai.scorer import accuracy, scorer, stderr
-
-        return scorer(metrics=[accuracy(), stderr()], name="runseal_sealed")(score)
     except ImportError:
         return score
+
+    # inspect_ai's @scorer decorator wraps a factory: the decorated
+    # callable is invoked and must return the async score callable,
+    # which the decorator then tags with registry info and metrics.
+    # Decorating the async function itself makes inspect call it as
+    # the factory and reject the coroutine it gets back (TypeError:
+    # "not declared as an async callable"), so the factory below
+    # takes the resolved configuration and returns score.
+    def _factory(
+        grader_code=grader_code,
+        language=language,
+        grader_language=grader_language,
+        timeout=timeout,
+    ):
+        return score
+
+    create = scorer(metrics=[accuracy(), stderr()], name="runseal_sealed")(_factory)
+    return create(
+        grader_code=grader_code,
+        language=language,
+        grader_language=grader_language,
+        timeout=timeout,
+    )

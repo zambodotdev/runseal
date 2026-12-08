@@ -2,13 +2,13 @@
 
 > Runseal is the receipt-native sandbox for verifiable eval proof. Every run returns a verifiable receipt: the code, the inputs, the environment fingerprint and the outputs, hashed and sealed by a recorder outside the code, anchored in a transparency log, and checkable by anyone with an open source, zero dependency verifier. Tagline: Every run. Sealed. Built by Brennan Zambo.
 
-Last updated: 2026-12-08. Current package: runsealtech 0.5.2. This file is curated for agents: the high-signal pages only. The full reference is https://runseal.tech/llms-full.txt
+Last updated: 2026-12-08. Current package: runsealtech 0.5.3. This file is curated for agents: the high-signal pages only. The full reference is https://runseal.tech/llms-full.txt
 
 ## The five things Runseal leads with
 
 1. Proof on every run. Every run returns a receipt anyone can check offline with a free open source checker, with no account. No other sandbox does this. Live today in the package.
 2. Evals that cannot be gamed. The grader runs outside the sandbox, after the agent finishes, so the agent cannot reach or rewrite it. The receipt records the score and any refusal. Live today in the package as --grader.
-3. Completeness proofs. Pre-register the run (tasks, grader, count) in a signed manifest before anything runs; the evidence pack then proves no run was dropped, per agent for swarms as well as overall. Live today in the package (0.5.2).
+3. Completeness proofs. Pre-register the run (tasks, grader, count) in a signed manifest before anything runs; the evidence pack then proves no run was dropped, per agent for swarms as well as overall. Live today in the package (0.5.3).
 4. Replay with a straight answer. Rerun any receipt and get MATCH, or DIVERGED with the field that moved. Live today.
 5. Switch in minutes. The Python SDK uses the same calls as the most popular sandbox SDK, and `runseal migrate` scans a repo and prints the suggested replacement calls (it never edits your files). Live today for e2b, daytona, modal and runloop code.
 
@@ -66,7 +66,7 @@ Full pricing: https://runseal.tech/sandbox-pricing-compared
 
 ## Honest status
 
-The open source package (runsealtech 0.5.2) runs Python and JavaScript in a subprocess inside fresh PID, mount and network namespaces on Linux (not a microVM, not Firecracker) to prove the receipt system end to end: hashing, sealing, verification, replay, metering. Sealing runs in a separate signer process that guest code cannot reach. Guest runs get no network access today. The hosted service (Firecracker microVMs, accounts, an API, a remote MCP endpoint) has not launched; pages label hosted capabilities Coming. Runseal does not claim SOC 2 yet. The domain is runseal.tech.
+The open source package (runsealtech 0.5.3) runs Python and JavaScript in a subprocess inside fresh PID, mount and network namespaces on Linux (not a microVM, not Firecracker) to prove the receipt system end to end: hashing, sealing, verification, replay, metering. Sealing runs in a separate signer process that guest code cannot reach. Guest runs get no network access today. The hosted service (Firecracker microVMs, accounts, an API, a remote MCP endpoint) has not launched; pages label hosted capabilities Coming. Runseal does not claim SOC 2 yet. The domain is runseal.tech.
 
 ## Docs
 
