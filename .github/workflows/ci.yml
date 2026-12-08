@@ -1,5 +1,15 @@
 name: CI
 
+# These jobs deliberately use the runner image's system Python
+# (/usr/bin/python3), not actions/setup-python. Runseal's guest
+# processes are launched with the host interpreter inside a mount
+# namespace whose loader path is the system's; the setup-python
+# toolcache builds keep libpython in a private directory that is
+# not on that path, so every guest would die with exit 127
+# ("libpython3.x.so.1.0: cannot open shared object file"). A normal
+# system Python install, which is how the package is used in
+# production, works. Verified against run 48047400217.
+
 on:
   push:
     branches: [main]
@@ -7,70 +17,53 @@ on:
 
 jobs:
   unit:
-    name: unit tests (python ${{ matrix.python }})
+    name: unit tests (system python)
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
       - name: Allow unprivileged user namespaces (Ubuntu 24.04 AppArmor default blocks them)
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Show the system Python
+        run: python3 --version && python3 -m pip --version
       - name: Install the package
-        run: pip install -e .
+        run: python3 -m pip install --break-system-packages -e .
       - name: Run the full test suite
-        run: python -m unittest discover -s tests
+        run: python3 -m unittest discover -s tests
 
   adapters:
     name: framework adapters (Inspect, promptfoo, DeepEval, lm-eval)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-      - run: pip install -e .
-      - run: python -m unittest tests.test_050.TestInspectAdapter tests.test_050.TestPromptfooAdapter tests.test_050.TestDeepEvalAdapter tests.test_050.TestLmEvalAdapter
+      - run: python3 -m pip install --break-system-packages -e .
+      - run: python3 -m unittest tests.test_050.TestInspectAdapter tests.test_050.TestPromptfooAdapter tests.test_050.TestDeepEvalAdapter tests.test_050.TestLmEvalAdapter
 
   parallel:
     name: parallel runs and evidence packs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-      - run: pip install -e .
-      - run: python -m unittest tests.test_concurrent_stage tests.test_fix040
+      - run: python3 -m pip install --break-system-packages -e .
+      - run: python3 -m unittest tests.test_concurrent_stage tests.test_fix040
 
   exit-mcp:
     name: exit-code passthrough and MCP honesty
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-      - run: pip install -e .
-      - run: python -m unittest tests.test_050.TestExitPassthrough tests.test_050.TestMcpHonesty
+      - run: python3 -m pip install --break-system-packages -e .
+      - run: python3 -m unittest tests.test_050.TestExitPassthrough tests.test_050.TestMcpHonesty
 
   examples:
     name: examples run green
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-      - run: pip install -e .
-      - run: python examples/eval_with_receipt.py
-      - run: python examples/pack_tamper.py
-      - run: python examples/redteam_demo.py
+      - run: python3 -m pip install --break-system-packages -e .
+      - run: python3 examples/eval_with_receipt.py
+      - run: python3 examples/pack_tamper.py
+      - run: python3 examples/redteam_demo.py
