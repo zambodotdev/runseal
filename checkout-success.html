@@ -591,7 +591,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main"><span class="chip">Payment confirmed</span><div class="seal-mark" aria-hidden="true"><img src="assets/logo.svg" alt=""></div><h1>Payment received</h1>
 <p class="lead">PayPal confirmed your payment. If you subscribed, your plan is active now and lives in your PayPal settings, where you can cancel anytime. If you paid one time, the pilot or a one time plan payment, you are paid in full and there is nothing to cancel. Either way, verification stays free forever.</p>
-<p>What the payment buys: the Runseal plan or pilot you picked on the pricing page. Starter is $12/mo, Pro is $49/mo or $490/yr, Eval is $299/mo. A one time payment is the monthly plan price paid once ($12, $49 or $299), and it buys one month of that plan. This page cannot tell which one you picked. Your PayPal receipt can: it names the exact item and amount, and it is the record of what you bought.</p>
+<p>What the payment buys: the Runseal plan or pilot you picked on the pricing page. Starter is $12/mo, Pro is $49/mo or $490/yr, Eval is $299/mo. A one time payment buys a fixed term with no auto-renew: the monthly price paid once ($12, $49 or $299) buys one month of that plan, and the Pro annual payment ($490) buys one year. This page cannot tell which one you picked. Your PayPal receipt can: it names the exact item and amount, and it is the record of what you bought.</p>
 <h2>Seal your first run</h2>
 <div class="card"><pre>from runseal import Sandbox
 
@@ -601,7 +601,7 @@ print(result.stdout)  # 42
 receipt = result.receipt_json()
 open("receipt.json", "w").write(receipt)
 # check it: runseal verify receipt.json</pre>
-<p>There is no API key yet: the runner is local and open source today, and the hosted API is still being built. Your payment is recorded against the email address on your PayPal receipt, and we email that address when your tier opens. Anyone you hand a receipt to can check it free at <a href="verify">the verifier</a>, offline, without an account.</p></div>
+<p>There is no API key yet: the runner is local and open source today, and the receipt registry is live; the hosted runner is still being built. Your payment is recorded against the email address on your PayPal receipt, and we email that address when your tier opens. Anyone you hand a receipt to can check it free at <a href="verify">the verifier</a>, offline, without an account.</p></div>
 <h2>What happens next</h2>
 <div class="card"><ul><li>Hosted usage is the published rate card, $0.040 per vCPU hour and $0.012 per GiB hour, and is not billed today; when hosted compute opens it is invoiced monthly, and every receipt carries its own exact billable amount</li><li>Subscriptions are managed or cancelled any time in your PayPal account, no email to support required. One time payments need nothing further</li><li>Coming from E2B, Daytona or Modal? The <a href="switch">switch guide</a> is one import change</li><li>Your paperwork: <a href="terms">the terms</a> and <a href="refunds">the refund policy</a>. The format your payment buys, proven in public: <a href="flagship-audit">the flagship audit</a></li></ul></div>
 <p><a class="btn" href="playground">Run the playground</a> &nbsp; <a class="btn ghost" href="guides">Read the guides</a></p></main>
