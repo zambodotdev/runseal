@@ -1,0 +1,750 @@
+"""runseal CLI: run, verify, replay, evidence-pack, verify-pack,
+manifest, redteam, migrate, pubkey, mcp.
+
+Exit codes: for `run`, the guest program's own exit code, passed
+through unchanged (a guest that exits 3 makes the CLI exit 3; the
+receipt stores the same code, and the stderr line says which
+happened). The one exception is NO VERDICT: when the sandbox's own
+infrastructure failed, the CLI exits 3 and prints NO VERDICT,
+because there is no task result to report. verify and verify-pack
+exit 0 on PASS and 1 on FAIL.
+"""
+import argparse
+import base64
+import json
+import sys
+
+from .evidence import build_evidence_pack, verify_evidence_pack
+from .receipt import TransparencyLog, public_key_hex
+from .runner import InfraFailure, Sandbox
+from .verify import replay_receipt, verify_receipt
+from .migrate import format_findings, scan
+
+
+def _passthrough(exit_code):
+    """The guest's (or grader's) exit code, as a process exit code:
+    passed through unchanged for ordinary codes; a signal death
+    (-N) maps to the shell convention 128 + N; a missing code is a
+    plain failure."""
+    if exit_code is None:
+        return 1
+    if exit_code < 0:
+        return min(255, 128 + (-exit_code))
+    return min(255, exit_code)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="runseal", description="Runseal: the receipt native sandbox")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p_run = sub.add_parser("run", help="run a code file and write a receipt")
+    p_run.add_argument("file")
+    p_run.add_argument("--language", default="python", choices=["python", "javascript"])
+    p_run.add_argument("--out", default="receipt.json")
+    p_run.add_argument("--inputs", default=None, help="JSON object of inputs")
+    p_run.add_argument(
+        "--profile",
+        default="standard",
+        choices=["standard", "sealed-eval"],
+        help="sealed-eval: namespaces mandatory, egress deny-all, policy hashed into the receipt",
+    )
+    p_run.add_argument(
+        "--grader",
+        default=None,
+        help="grader program file: runs host-side after the guest finishes (implies sealed-eval)",
+    )
+    p_run.add_argument("--grader-language", default=None, choices=["python", "javascript"])
+    p_run.add_argument(
+        "--timeout",
+        type=int,
+        default=60,
+        help="stop the run after this many seconds (default 60, maximum 3600); "
+        "a stopped run still seals a receipt and says so",
+    )
+    p_run.add_argument(
+        "--manifest",
+        default=None,
+        help="run manifest JSON this run belongs to: the receipt is stamped "
+        "with the manifest id and the task id (use with --task)",
+    )
+    p_run.add_argument(
+        "--task",
+        type=int,
+        default=None,
+        help="task index in the --manifest file this run executes",
+    )
+    p_run.add_argument(
+        "--agent",
+        default=None,
+        help="agent label stamped into the receipt (swarm runs: the manifest "
+        "may assign tasks per agent, and coverage is reported per agent)",
+    )
+
+    p_pack = sub.add_parser(
+        "evidence-pack", help="bundle receipts plus their chain proof into one evidence pack"
+    )
+    p_pack.add_argument("receipts", nargs="+")
+    p_pack.add_argument("--log", default=None, help="transparency log JSONL (default: the local log)")
+    p_pack.add_argument("--out", default="evidence-pack.json")
+    p_pack.add_argument(
+        "--manifest",
+        default=None,
+        help="pre-registered run manifest JSON: the pack must cover exactly "
+        "its tasks, no gaps and no extras, or packing refuses",
+    )
+    p_pack.add_argument(
+        "--all",
+        action="store_true",
+        help="require the receipts to cover the whole transparency log "
+        "(every index from 0 to the head), so the pack provably omits nothing the log sealed",
+    )
+    p_pack.add_argument(
+        "--range",
+        default=None,
+        help="state a log range for this pack, A:B (every receipt must sit "
+        "inside it; the pack states the range and verification enforces it)",
+    )
+
+    p_ckpt = sub.add_parser(
+        "checkpoint",
+        help="print the signer's signed checkpoint of the transparency log head",
+    )
+    p_ckpt.add_argument("--out", default=None, help="also write the checkpoint JSON to this file")
+
+    p_man = sub.add_parser(
+        "manifest", help="pre-register an eval run: commit to the task set and grader before anything runs"
+    )
+    man_sub = p_man.add_subparsers(dest="manifest_cmd", required=True)
+    p_man_new = man_sub.add_parser("create", help="create and anchor a run manifest")
+    p_man_new.add_argument(
+        "--tasks",
+        required=True,
+        help="JSON file: a list of tasks, each {\"code\": ...} or {\"code_file\": path}, "
+        "with optional \"inputs\", \"language\", \"id\" and \"agent\" (the swarm "
+        "member this task belongs to; coverage is then reported per agent)",
+    )
+    p_man_new.add_argument(
+        "--agent",
+        default=None,
+        help="default agent label for every task in the file that does not "
+        "carry its own \"agent\"",
+    )
+    p_man_new.add_argument("--grader", default=None, help="grader program file every task will be scored by")
+    p_man_new.add_argument("--grader-language", default=None, choices=["python", "javascript"])
+    p_man_new.add_argument("--label", default=None, help="a human label for this eval run")
+    p_man_new.add_argument("--out", default="run-manifest.json")
+    p_man_new.add_argument(
+        "--no-anchor",
+        action="store_true",
+        help="do not anchor the manifest into the local transparency log "
+        "(the hash commitment still stands, but nothing proves when it was made)",
+    )
+    p_man_show = man_sub.add_parser("show", help="print a manifest and check its hash")
+    p_man_show.add_argument("file")
+
+    p_rt = sub.add_parser(
+        "redteam",
+        help="run the maintained cheat corpus against your grader and reference solution",
+    )
+    p_rt.add_argument("--grader", required=True, help="your grader program file (runs host-side, as in sealed evals)")
+    p_rt.add_argument("--reference", required=True, help="a reference solution that should pass your grader")
+    p_rt.add_argument("--language", default="python", choices=["python", "javascript"], help="language of the reference solution")
+    p_rt.add_argument("--grader-language", default=None, choices=["python", "javascript"])
+    p_rt.add_argument("--timeout", type=int, default=60, help="per run timeout in seconds (default 60, maximum 3600)")
+    p_rt.add_argument("--out", default="redteam-report.json")
+
+    p_vpack = sub.add_parser("verify-pack", help="verify an evidence pack standalone")
+    p_vpack.add_argument("pack")
+
+    p_verify = sub.add_parser("verify", help="independently verify a receipt")
+    p_verify.add_argument("receipt")
+    p_verify.add_argument("--log", default=None, help="transparency log JSONL to check the chain against")
+    p_verify.add_argument("--pubkey", default=None, help="pinned signer public key (hex or did:key)")
+    p_verify.add_argument(
+        "--core",
+        action="store_true",
+        help="AER-1 core only: verify any AER-1 receipt under the draft's "
+        "Section 6 rules, without the Runseal layer (fully offline)",
+    )
+
+    p_replay = sub.add_parser("replay", help="re-execute a receipt and compare output hashes")
+    p_replay.add_argument("receipt")
+
+    p_mig = sub.add_parser("migrate", help="scan a project for e2b, daytona, modal, runloop calls")
+    p_mig.add_argument("path", nargs="?", default=".")
+
+    p_init = sub.add_parser(
+        "init", help="scaffold an example project and run it: an honest run and a cheated run, sealed"
+    )
+    p_init.add_argument(
+        "--example",
+        required=True,
+        choices=["cheat-check"],
+        help="cheat-check: an honest candidate and a cheating candidate against one host-side grader",
+    )
+    p_init.add_argument("--dir", default="cheat-check", help="directory to scaffold into (default: cheat-check)")
+    p_init.add_argument(
+        "--no-run",
+        action="store_true",
+        help="write the files only, do not run the demo",
+    )
+
+    sub.add_parser("pubkey", help="print the local signer public key")
+
+    sub.add_parser("mcp", help="run the Runseal MCP server on stdio")
+
+    args = ap.parse_args(argv)
+
+    if args.cmd == "pubkey":
+        print(public_key_hex())
+        return 0
+
+    if args.cmd == "init":
+        from .scaffold import format_demo, run_cheat_check, scaffold_cheat_check
+
+        try:
+            written = scaffold_cheat_check(args.dir)
+        except ValueError as e:
+            print("FAIL: %s" % e, file=sys.stderr)
+            return 1
+        print(
+            "scaffolded %s into %s (%s)"
+            % (args.example, args.dir, ", ".join(written)),
+            file=sys.stderr,
+        )
+        if args.no_run:
+            print("files only; run the demo with: cd %s && python3 -m runseal run candidate_honest.py --grader grade.py" % args.dir)
+            return 0
+        try:
+            summary = run_cheat_check(args.dir)
+        except InfraFailure as e:
+            print(str(e), file=sys.stderr)
+            print("NO VERDICT", file=sys.stderr)
+            return 3
+        print(format_demo(summary))
+        return 0 if summary["as_expected"] else 1
+
+    if args.cmd == "mcp":
+        from .mcp_server import main as mcp_main
+
+        return mcp_main()
+
+    if args.cmd == "run":
+        if not 1 <= args.timeout <= 3600:
+            print(
+                "FAIL: --timeout must be between 1 and 3600 seconds (got %d). "
+                "Long jobs belong in a session or the API timeout, not past the local maximum."
+                % args.timeout,
+                file=sys.stderr,
+            )
+            return 2
+        try:
+            with open(args.file) as f:
+                code = f.read()
+        except OSError as e:
+            print(
+                "FAIL: cannot read the code file %s (%s). Check the path and try again."
+                % (args.file, e.strerror or e),
+                file=sys.stderr,
+            )
+            return 1
+        try:
+            inputs = json.loads(args.inputs) if args.inputs else {}
+        except Exception:
+            print(
+                "FAIL: --inputs is not valid JSON. Pass a JSON object, for example '{\"answer\": 42}'.",
+                file=sys.stderr,
+            )
+            return 1
+        if not isinstance(inputs, dict):
+            print(
+                "FAIL: --inputs must be a JSON object, for example '{\"answer\": 42}'.",
+                file=sys.stderr,
+            )
+            return 1
+        manifest_id = None
+        task_id = None
+        if args.manifest:
+            try:
+                with open(args.manifest) as f:
+                    manifest_doc = json.load(f)
+            except OSError as e:
+                print("FAIL: cannot read the manifest %s (%s). Check the path and try again." % (args.manifest, e.strerror or e), file=sys.stderr)
+                return 1
+            except Exception:
+                print("FAIL: %s is not valid JSON, so it cannot be a run manifest." % args.manifest, file=sys.stderr)
+                return 1
+            if args.task is None:
+                print("FAIL: --manifest needs --task N: which pre-registered task this run executes.", file=sys.stderr)
+                return 1
+            tasks = manifest_doc.get("tasks") or []
+            if not 0 <= args.task < len(tasks):
+                print("FAIL: --task %d is outside the manifest's %d tasks." % (args.task, len(tasks)), file=sys.stderr)
+                return 1
+            entry = tasks[args.task]
+            manifest_id = manifest_doc.get("manifest_id")
+            task_id = entry.get("task_id")
+            if entry.get("agent") and args.agent != entry["agent"]:
+                print(
+                    "warning: pre-registered task %d belongs to agent %s but "
+                    "this run is stamped agent %s. The run still seals, but "
+                    "it will not satisfy manifest coverage at pack time."
+                    % (args.task, entry["agent"], args.agent or "none"),
+                    file=sys.stderr,
+                )
+            from .canonical import obj_sha256, sha256_hex
+
+            if sha256_hex(code) != entry.get("code_sha256"):
+                print(
+                    "warning: this code does not match pre-registered task %d "
+                    "(code hash differs). The run still seals, but it will not "
+                    "satisfy manifest coverage at pack time." % args.task,
+                    file=sys.stderr,
+                )
+            elif inputs and obj_sha256(inputs) != entry.get("inputs_sha256"):
+                print(
+                    "warning: these inputs do not match pre-registered task %d "
+                    "(inputs hash differs). The run still seals, but it will "
+                    "not satisfy manifest coverage at pack time." % args.task,
+                    file=sys.stderr,
+                )
+        grader_code = None
+        profile = args.profile
+        if args.grader:
+            try:
+                with open(args.grader) as f:
+                    grader_code = f.read()
+            except OSError as e:
+                print(
+                    "FAIL: cannot read the grader file %s (%s). Check the path and try again."
+                    % (args.grader, e.strerror or e),
+                    file=sys.stderr,
+                )
+                return 1
+            profile = "sealed-eval"
+        sbx = Sandbox.create(timeout=args.timeout)
+        try:
+            ex = sbx.run_code(
+                code,
+                language=args.language,
+                inputs=inputs,
+                profile=profile,
+                grader_code=grader_code,
+                grader_language=args.grader_language,
+                manifest_id=manifest_id,
+                task_id=task_id,
+                agent=args.agent,
+            )
+        except InfraFailure as e:
+            # No receipt can be produced (for example the signer is
+            # down). State NO VERDICT and write nothing.
+            print(str(e), file=sys.stderr)
+            print("NO VERDICT", file=sys.stderr)
+            return 3
+        with open(args.out, "w") as f:
+            f.write(ex.receipt_json())
+        sys.stdout.write(ex.stdout)
+        if ex.stdout and not ex.stdout.endswith("\n"):
+            sys.stdout.write("\n")
+        sys.stderr.write(ex.stderr)
+        if ex.stderr and not ex.stderr.endswith("\n"):
+            # Keep the receipt line from running into the guest's
+            # last stderr line (the 0.3.1 garble: "process
+            # killedreceipt written to ...").
+            sys.stderr.write("\n")
+        outcome = ex.outcome or {}
+        if outcome.get("kind") == "completed" and (ex.run or {}).get("timed_out"):
+            print(
+                "Stopped at the %d s limit. Raise it with --timeout." % args.timeout,
+                file=sys.stderr,
+            )
+        if outcome.get("kind") == "no_verdict":
+            print(
+                "receipt written to %s — NO VERDICT: infrastructure failure (%s): %s"
+                % (args.out, outcome.get("failure_kind"), outcome.get("detail")),
+                file=sys.stderr,
+            )
+            return 3
+        print("receipt written to %s (exit code %s)" % (args.out, ex.exit_code), file=sys.stderr)
+        if ex.grader is not None:
+            print(
+                "grader exit code %s (verdict is the grader's, sealed in the receipt)"
+                % ex.grader.get("exit_code"),
+                file=sys.stderr,
+            )
+            return _passthrough(ex.grader.get("exit_code"))
+        return _passthrough(ex.exit_code)
+
+    if args.cmd == "evidence-pack":
+        envelopes = []
+        for path in args.receipts:
+            try:
+                with open(path) as f:
+                    envelopes.append(json.load(f))
+            except OSError as e:
+                print("FAIL: cannot read %s (%s). Check the path and try again." % (path, e.strerror or e), file=sys.stderr)
+                return 1
+            except Exception:
+                print("FAIL: %s is not valid JSON, so it cannot be a receipt. Pass receipt files written by runseal run." % path, file=sys.stderr)
+                return 1
+        try:
+            entries = TransparencyLog(args.log).entries() if args.log else TransparencyLog().entries()
+        except Exception as e:
+            print("FAIL: could not read the transparency log (%s)" % e, file=sys.stderr)
+            return 1
+        if not entries:
+            print(
+                "FAIL: no transparency log entries found; a pack must carry its chain proof",
+                file=sys.stderr,
+            )
+            return 1
+        manifest = None
+        if args.manifest:
+            try:
+                with open(args.manifest) as f:
+                    manifest = json.load(f)
+            except OSError as e:
+                print("FAIL: cannot read the manifest %s (%s). Check the path and try again." % (args.manifest, e.strerror or e), file=sys.stderr)
+                return 1
+            except Exception:
+                print("FAIL: %s is not valid JSON, so it cannot be a run manifest." % args.manifest, file=sys.stderr)
+                return 1
+        if args.all:
+            covered = set()
+            for env in envelopes:
+                idx = (env.get("transparency") or {}).get("index")
+                if idx is None:
+                    print("FAIL: --all needs receipts that carry a transparency index; one does not", file=sys.stderr)
+                    return 1
+                covered.add(idx)
+            # Every receipt entry in the log must be covered. Manifest
+            # anchor entries are commitments, not runs, so they are
+            # committed to by the pack's log head commitment instead
+            # of needing a receipt in the pack.
+            want = {
+                e.get("index", i)
+                for i, e in enumerate(entries)
+                if not str(e.get("receipt_id", "")).startswith("manifest:")
+            }
+            if covered != want:
+                missing = sorted(want - covered)
+                extra = sorted(covered - want)
+                print(
+                    "FAIL: --all requires the receipts to cover the whole log "
+                    "(%d entries). Missing indices: %s%s"
+                    % (
+                        len(entries),
+                        missing[:10] if missing else "none",
+                        ("; indices not in this log: %s" % extra[:10]) if extra else "",
+                    ),
+                    file=sys.stderr,
+                )
+                return 1
+        log_coverage = None
+        checkpoint = None
+        if args.range:
+            try:
+                lo_s, hi_s = args.range.split(":")
+                lo, hi = int(lo_s), int(hi_s)
+                if lo < 0 or hi < lo:
+                    raise ValueError("bad range")
+            except Exception:
+                print("FAIL: --range must be A:B with 0 <= A <= B (got %r)." % args.range, file=sys.stderr)
+                return 1
+            log_coverage = {"kind": "range", "from": lo, "to": hi}
+        if args.all:
+            log_coverage = {"kind": "all"}
+            if args.log is None:
+                # The signed checkpoint describes the local signer's
+                # log, which is the log the pack was built against.
+                from . import signer as signer_mod
+
+                try:
+                    checkpoint = signer_mod.log_checkpoint()
+                except Exception as e:
+                    print("FAIL: could not get a signed log checkpoint (%s: %s)" % (type(e).__name__, e), file=sys.stderr)
+                    return 1
+        try:
+            pack = build_evidence_pack(
+                envelopes,
+                log_entries=entries,
+                manifest=manifest,
+                checkpoint=checkpoint,
+                log_coverage=log_coverage,
+            )
+        except ValueError as e:
+            print("FAIL: %s" % e, file=sys.stderr)
+            return 1
+        with open(args.out, "w") as f:
+            json.dump(pack, f, indent=2, sort_keys=True)
+        print(
+            "evidence pack written to %s (%d receipts, merkle root %s)"
+            % (args.out, pack["receipt_count"], pack["merkle_root"][:16] + "..."),
+            file=sys.stderr,
+        )
+        return 0
+
+    if args.cmd == "checkpoint":
+        from . import signer as signer_mod
+
+        try:
+            record = signer_mod.log_checkpoint()
+        except Exception as e:
+            print("FAIL: could not get a signed log checkpoint (%s: %s)" % (type(e).__name__, e), file=sys.stderr)
+            return 1
+        print(json.dumps(record, indent=2, sort_keys=True))
+        if args.out:
+            with open(args.out, "w") as f:
+                json.dump(record, f, indent=2, sort_keys=True)
+        return 0
+
+    if args.cmd == "manifest":
+        from .manifest import anchor_manifest, build_manifest, manifest_hash_ok
+
+        if args.manifest_cmd == "create":
+            try:
+                with open(args.tasks) as f:
+                    raw_tasks = json.load(f)
+            except OSError as e:
+                print("FAIL: cannot read the tasks file %s (%s). Check the path and try again." % (args.tasks, e.strerror or e), file=sys.stderr)
+                return 1
+            except Exception:
+                print("FAIL: %s is not valid JSON. Pass a JSON list of tasks." % args.tasks, file=sys.stderr)
+                return 1
+            if not isinstance(raw_tasks, list):
+                print("FAIL: the tasks file must be a JSON list of tasks.", file=sys.stderr)
+                return 1
+            tasks = []
+            for i, t in enumerate(raw_tasks):
+                if not isinstance(t, dict):
+                    print("FAIL: task %d is not a JSON object." % i, file=sys.stderr)
+                    return 1
+                t = dict(t)
+                if "code" not in t and "code_file" in t:
+                    try:
+                        with open(t.pop("code_file")) as f:
+                            t["code"] = f.read()
+                    except OSError as e:
+                        print("FAIL: cannot read task %d code file (%s)." % (i, e.strerror or e), file=sys.stderr)
+                        return 1
+                if args.agent and not t.get("agent"):
+                    t["agent"] = args.agent
+                tasks.append(t)
+            grader_code = None
+            if args.grader:
+                try:
+                    with open(args.grader) as f:
+                        grader_code = f.read()
+                except OSError as e:
+                    print("FAIL: cannot read the grader file %s (%s). Check the path and try again." % (args.grader, e.strerror or e), file=sys.stderr)
+                    return 1
+            try:
+                manifest = build_manifest(
+                    tasks,
+                    grader_code=grader_code,
+                    grader_language=args.grader_language,
+                    label=args.label,
+                )
+            except ValueError as e:
+                print("FAIL: %s" % e, file=sys.stderr)
+                return 1
+            if not args.no_anchor:
+                anchor_manifest(manifest)
+            with open(args.out, "w") as f:
+                json.dump(manifest, f, indent=2, sort_keys=True)
+            print(
+                "run manifest written to %s (%d tasks, manifest_sha256 %s%s)"
+                % (
+                    args.out,
+                    manifest["task_count"],
+                    manifest["manifest_sha256"][:16] + "...",
+                    ", anchored at log index %d" % manifest["anchor"]["index"]
+                    if manifest.get("anchor")
+                    else ", not anchored",
+                ),
+                file=sys.stderr,
+            )
+            return 0
+        if args.manifest_cmd == "show":
+            try:
+                with open(args.file) as f:
+                    manifest = json.load(f)
+            except OSError as e:
+                print("FAIL: cannot read %s (%s). Check the path and try again." % (args.file, e.strerror or e))
+                return 1
+            except Exception:
+                print("FAIL: %s is not valid JSON, so it cannot be a run manifest." % args.file)
+                return 1
+            print(json.dumps(manifest, indent=2, sort_keys=True))
+            ok = manifest_hash_ok(manifest)
+            print("MANIFEST HASH: %s" % ("OK" if ok else "MISMATCH"))
+            return 0 if ok else 1
+        return 2
+
+    if args.cmd == "redteam":
+        from .redteam import format_report, run_redteam
+
+        if not 1 <= args.timeout <= 3600:
+            print("FAIL: --timeout must be between 1 and 3600 seconds (got %d)." % args.timeout, file=sys.stderr)
+            return 2
+        try:
+            with open(args.grader) as f:
+                grader_code = f.read()
+        except OSError as e:
+            print("FAIL: cannot read the grader file %s (%s). Check the path and try again." % (args.grader, e.strerror or e), file=sys.stderr)
+            return 1
+        try:
+            with open(args.reference) as f:
+                reference_code = f.read()
+        except OSError as e:
+            print("FAIL: cannot read the reference file %s (%s). Check the path and try again." % (args.reference, e.strerror or e), file=sys.stderr)
+            return 1
+        try:
+            report = run_redteam(
+                grader_code,
+                reference_code,
+                language=args.language,
+                grader_language=args.grader_language,
+                timeout=args.timeout,
+            )
+        except InfraFailure as e:
+            print(str(e), file=sys.stderr)
+            print("NO VERDICT", file=sys.stderr)
+            return 3
+        with open(args.out, "w") as f:
+            json.dump(report, f, indent=2, sort_keys=True)
+        print(format_report(report))
+        print("redteam report written to %s" % args.out, file=sys.stderr)
+        return 0 if report["verdict"] == "PASS" else 1
+
+    if args.cmd == "verify-pack":
+        try:
+            with open(args.pack) as f:
+                pack = json.load(f)
+        except OSError as e:
+            print("FAIL: cannot read %s (%s). Check the path and try again." % (args.pack, e.strerror or e))
+            print("VERDICT: FAIL")
+            return 1
+        except Exception:
+            print("FAIL: %s is not valid JSON, so it cannot be an evidence pack. Pass the pack file written by runseal evidence-pack." % args.pack)
+            print("VERDICT: FAIL")
+            return 1
+        ok, reasons = verify_evidence_pack(pack)
+        for r in reasons:
+            print(r)
+        print("VERDICT: %s" % ("PASS" if ok else "FAIL"))
+        return 0 if ok else 1
+
+    if args.cmd == "verify":
+        try:
+            with open(args.receipt) as f:
+                envelope = json.load(f)
+        except OSError as e:
+            print("FAIL: cannot read %s (%s). Check the path and try again." % (args.receipt, e.strerror or e))
+            print("VERDICT: FAIL")
+            return 1
+        except Exception:
+            print("FAIL: %s is not valid JSON, so it cannot be a receipt. Pass the receipt file written by runseal run." % args.receipt)
+            print("VERDICT: FAIL")
+            return 1
+        if not isinstance(envelope, dict):
+            print("FAIL: this file is not a receipt object. Pass the receipt file written by runseal run.")
+            print("VERDICT: FAIL")
+            return 1
+        if args.core:
+            from .aer1 import verify_aer1_core
+
+            ok, reasons, _raw, _payload = verify_aer1_core(envelope)
+            for r in reasons:
+                print(r)
+            if ok:
+                print("PASS: AER-1 core verified (draft-zambo-aer1-26 Section 6, fully offline)")
+            print("VERDICT: %s" % ("PASS" if ok else "FAIL"))
+            return 0 if ok else 1
+        entries = None
+        checkpoints = None
+        if args.log:
+            try:
+                entries = TransparencyLog(args.log).entries()
+                checkpoints = TransparencyLog(args.log).checkpoints()
+            except Exception as e:
+                print("FAIL: could not read the transparency log (%s)" % e)
+                print("VERDICT: FAIL")
+                return 1
+        try:
+            ok, reasons = verify_receipt(
+                envelope, log_entries=entries, pinned_pubkey=args.pubkey, checkpoints=checkpoints
+            )
+        except Exception as e:
+            print("FAIL: verifier raised on a malformed receipt (%s: %s)" % (type(e).__name__, e))
+            print("VERDICT: FAIL")
+            return 1
+        for r in reasons:
+            print(r)
+        outcome = {}
+        try:
+            outcome = (
+                json.loads(base64.b64decode(envelope["canonical_bytes"]))
+                .get("runseal", {})
+                .get("outcome")
+                or {}
+            )
+        except Exception:
+            outcome = {}
+        if ok and outcome.get("kind") == "no_verdict":
+            # The receipt is genuine, and what it genuinely records
+            # is that the run produced no verdict. Never print a
+            # bare PASS for that.
+            print(
+                "OUTCOME: NO VERDICT (infrastructure failure: %s)"
+                % (outcome.get("detail") or outcome.get("failure_kind") or "unknown")
+            )
+            print("VERDICT: AUTHENTIC (receipt is genuine; the run it records has no verdict)")
+            return 0
+        print("VERDICT: %s" % ("PASS" if ok else "FAIL"))
+        return 0 if ok else 1
+
+    if args.cmd == "replay":
+        try:
+            with open(args.receipt) as f:
+                envelope = json.load(f)
+        except OSError as e:
+            print("FAIL: cannot read %s (%s). Check the path and try again." % (args.receipt, e.strerror or e))
+            print("REPLAY: FAIL")
+            return 1
+        except Exception:
+            print("FAIL: %s is not valid JSON, so it cannot be a receipt. Pass the receipt file written by runseal run." % args.receipt)
+            print("REPLAY: FAIL")
+            return 1
+        if not isinstance(envelope, dict):
+            print("FAIL: this file is not a receipt object. Pass the receipt file written by runseal run.")
+            print("REPLAY: FAIL")
+            return 1
+        try:
+            status, details = replay_receipt(envelope)
+        except Exception as e:
+            print("FAIL: replay raised on a malformed receipt (%s: %s)" % (type(e).__name__, e))
+            print("REPLAY: FAIL")
+            return 1
+        print(json.dumps(details, indent=2, sort_keys=True, default=str))
+        print("REPLAY: %s" % status)
+        if status == "MATCH":
+            return 0
+        if status == "NO_VERDICT":
+            return 3
+        return 1
+
+    if args.cmd == "migrate":
+        import os
+
+        if not os.path.isdir(args.path):
+            print("Cannot scan %s: it is not a folder. Pass the path to a project folder." % args.path)
+            return 1
+        print(format_findings(scan(args.path)))
+        return 0
+
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
