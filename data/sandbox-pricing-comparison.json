@@ -11,7 +11,7 @@
       "standard_shape_usd_hr": 0.128,
       "vcpu_usd_hr": 0.04,
       "gib_usd_hr": 0.012,
-      "plan_floor": "Pro $49/mo, Hobby free",
+      "plan_floor": "Hobby free, Starter $12/mo, Pro $49/mo",
       "isolation": "Firecracker (production), subprocess MVP",
       "verifiable_receipt_per_run": true
     },
