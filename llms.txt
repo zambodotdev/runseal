@@ -35,7 +35,9 @@ Python API: `from runseal import Sandbox, verify_receipt`. MCP server: `runseal-
 
 ## What a receipt proves, and what it does not
 
-A Runseal receipt is an AER-1 receipt (AER-1 is the open receipt standard created by Brennan Zambo; conformance to AER-1 draft 26 ships in runsealtech 0.3.0 and later). It is an operator attestation: tamper evident and third party checkable, that hashed code and hashed inputs, in a fingerprinted environment, produced hashed outputs at a recorded time under a recorded egress policy. It does not prove the computation was correct. For deterministic workloads, Runseal replay re-executes a run from its receipt and reports MATCH or DIVERGED.
+A Runseal receipt is an AER-1 receipt (AER-1 is the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26); conformance to AER-1 draft 26 ships in runsealtech 0.3.0 and later). It is an operator attestation: tamper evident and third party checkable, that hashed code and hashed inputs, in a fingerprinted environment, produced hashed outputs at a recorded time under a recorded egress policy. It does not prove the computation was correct. For deterministic workloads, Runseal replay re-executes a run from its receipt and reports MATCH or DIVERGED.
+
+The Runseal profile mapping (the shared AER-1 core, the committed runseal extension member, how this profile differs from the AER-1 tool-call profile, and the interop position toward draft-sahu and in-toto) is published in the repo as AER1-PROFILE.md. A worked sealed-eval audit with downloadable receipts and an evidence pack: https://runseal.tech/flagship-audit.html . The pilot charter: https://runseal.tech/pilot-charter.html
 
 ## Who it is for
 
@@ -43,7 +45,7 @@ Eval and benchmark vendors, RL environment builders, data labelers, and any team
 
 ## Pricing
 
-Hobby: $0 plus a one time $20 credit toward hosted usage. Pro: $49/mo plus usage. Eval: $299/mo plus usage (evidence packs bundle and verify locally today in the free package; the hosted pack service is a production Eval capability). Audit / Enterprise: from $999/mo (BYOC and retention up to 7 years are production Audit capabilities). Every feature on the pricing page is tagged Live (runs today in the package or on this site) or Coming (arrives with the hosted service). Usage: $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128. Receipts and verification are always free; there is no per receipt fee and no verification fee.
+Hobby: $0 plus a one time $20 credit toward hosted usage. Pro: $49/mo plus usage. Eval: $299/mo plus usage (evidence packs bundle and verify locally today in the free package; the hosted pack service is a production Eval capability). Audit / Enterprise: from $999/mo (BYOC and retention up to 7 years are production Audit capabilities). Every feature on the pricing page is tagged Live (runs today in the package or on this site) or Coming (arrives with the hosted service). Usage: $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128 on Runseal's published hosted rate card (hosted compute is not live today; the local package is what runs today). Receipts and verification are always free; there is no per receipt fee and no verification fee.
 Full pricing: https://runseal.tech/sandbox-pricing-compared.html
 
 ## Honest status

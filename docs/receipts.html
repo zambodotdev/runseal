@@ -577,7 +577,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h1>Receipts</h1>
 <p>Every Runseal run returns a receipt. This page states exactly what that receipt is, what it records, how anyone can check it, and where its proof stops. Read the limits as carefully as the claims: a receipts product that overstates its own receipts would be a bad joke, so this page does not.</p>
 <h2>A Runseal receipt is an AER-1 receipt</h2>
-<p>AER-1 is the open receipt standard created by Brennan Zambo. A Runseal receipt is an AER-1 receipt, not a private format you need Runseal to interpret. Conformance to AER-1 draft 26 ships in <code>runsealtech</code> 0.3.0 and later, including the current 0.3.1. Because the format is open, other tools can read and check these receipts, and your evidence does not depend on this company staying alive to be believed.</p>
+<p>AER-1 is the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26). A Runseal receipt is an AER-1 receipt, not a private format you need Runseal to interpret. Conformance to AER-1 draft 26 ships in <code>runsealtech</code> 0.3.0 and later, including the current 0.3.1. Because the format is open, other tools can read and check these receipts, and your evidence does not depend on this company staying alive to be believed.</p>
 <p>In Python, the receipt for a run is one call away:</p>
 <pre><code>from runseal import Sandbox
 
@@ -594,6 +594,8 @@ sbx.kill()</code></pre>
 <p>Anyone can check a receipt offline, free, with no account. Three routes, same check:</p>
 <pre><code>python3 -m runseal verify receipt.json   # prints VERDICT: PASS</code></pre>
 <p>The browser verifier at <a href="/verify.html">Verify a receipt</a>, for a receipt you were handed and want checked before you install anything. And the standalone <code>aer1_verify</code> tool, for checking AER-1 receipts outside the Runseal package entirely.</p>
+<h2>The Runseal profile</h2>
+<p>A Runseal receipt is the AER-1 core plus one committed extension member holding the run record: the inputs and their hash, per-file output hashes under one Merkle root, the environment fingerprint, the egress policy and its hash, metering, and the grader record when a grader ran. The signature the core treats as optional is required here, and it comes from a separate signer process the guest cannot reach. The full mapping, including how this profile differs from the AER-1 tool-call profile and the interop position toward draft-sahu and in-toto, is published in the repo: <a href="https://github.com/zambodotdev/runseal/blob/main/AER1-PROFILE.md">AER1-PROFILE.md</a>.</p>
 <p>Two <code>verify</code> options matter. <code>--pubkey</code> pins a signer key, so verification only passes for receipts sealed with that key: use it when you know whose runs you are willing to trust. <code>--core</code> checks any AER-1 receipt under the AER-1 draft rules only, without the Runseal specific parts: use it for receipts from other AER-1 tools.</p>
 <pre><code>python3 -m runseal verify receipt.json --pubkey KEY
 python3 -m runseal verify other-receipt.json --core</code></pre>
