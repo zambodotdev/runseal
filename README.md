@@ -180,7 +180,7 @@ inside the committed payload, under a `runseal` member.
 Conformance is checked against the standalone AER-1 reference
 verifier and the reference corpus, not only Runseal's own verifier
 (tests/test_aer1.py). The field-by-field mapping is AER1-PROFILE.md
-in this repo and https://runseal.tech/docs/receipts.html.
+in this repo and https://runseal.tech/docs/receipts.
 
 Receipts from runsealtech 0.2.x and earlier used a different
 envelope shape. That was a build error; 0.3.0 corrected the format
@@ -191,7 +191,7 @@ a plain explanation.
 
 The local package, receipts and verification are free, forever.
 Paid plans (Pro $49/mo, Eval $299/mo) and the pilot are sold on
-the site: https://runseal.tech/pricing.html. Payments are PayPal
+the site: https://runseal.tech/pricing. Payments are PayPal
 only.
 
 ## License

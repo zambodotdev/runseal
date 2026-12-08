@@ -3,7 +3,7 @@
   "publisher": "Runseal",
   "date": "2026-12-07",
   "standard_shape": "2 vCPU / 4 GiB / 1 hour, fully busy",
-  "methodology": "https://runseal.tech/sandbox-pricing-methodology.html",
+  "methodology": "https://runseal.tech/sandbox-pricing-methodology",
   "license": "Cite freely with attribution to Runseal and the date above",
   "providers": [
     {

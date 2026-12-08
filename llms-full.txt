@@ -11,7 +11,7 @@ Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt
 5. Receipts that travel: evidence packs bundle a whole set of runs under one checksum that any third party can re-verify. Live today.
 
 Docs: https://runseal.tech/docs/
-Answers: https://runseal.tech/answers/what-is-an-execution-receipt.html
+Answers: https://runseal.tech/answers/what-is-an-execution-receipt
 
 # Runseal: full reference for AI agents and answer engines
 
@@ -95,7 +95,7 @@ Console scripts installed by the package: `runseal`, `runseal-mcp`, `runsealtech
 
 ## Receipt format
 
-- Format: an AER-1 receipt (schema version "0.4"), not the retired 0.2.x envelope. The outer object carries the AER-1 core members: output commitment, Section 3.1 metadata hash, Section 3.3 input hash, canonical byte length, signatures, transparency anchor and execution context. The canonical payload records inputs (code, language, the call inputs, each hashed), outputs (stdout, stderr, exit code, output files and their Merkle root), issuer claims, and a `runseal` member carrying the environment, isolation, egress record and policy hash, metering, the grader record, the outcome and a verify_url (https://runseal.tech/verify, which serves the browser verifier at https://runseal.tech/verify.html).
+- Format: an AER-1 receipt (schema version "0.4"), not the retired 0.2.x envelope. The outer object carries the AER-1 core members: output commitment, Section 3.1 metadata hash, Section 3.3 input hash, canonical byte length, signatures, transparency anchor and execution context. The canonical payload records inputs (code, language, the call inputs, each hashed), outputs (stdout, stderr, exit code, output files and their Merkle root), issuer claims, and a `runseal` member carrying the environment, isolation, egress record and policy hash, metering, the grader record, the outcome and a verify_url (https://runseal.tech/verify, which serves the browser verifier at https://runseal.tech/verify).
 - Signature: Ed25519 under the AER-1 signature profile, over the canonical bytes. Sealing happens in a separate signer process; guest code runs in fresh PID, mount and network namespaces and cannot reach the key.
 - Transparency log: hash chained, append only. Verify checks the receipt's entry against the chain when a log is supplied.
 
@@ -141,34 +141,34 @@ Egress in the local runner is deny-all, enforced structurally by the network nam
 
 **Does Runseal have SOC 2?** No, not yet. The trust center says so in plain words.
 
-**How do I switch from E2B?** Change one import to the compatibility shim, or run `runseal migrate` on the project to list every call site and its equivalent: https://runseal.tech/switch.html
+**How do I switch from E2B?** Change one import to the compatibility shim, or run `runseal migrate` on the project to list every call site and its equivalent: https://runseal.tech/switch
 
-**What does the Pilot include?** $5,000 fixed, 14 days, 100 percent credited to Audit annual: reproduce at least 3 reward hack exploits against your benchmark, contain and receipt them, re-run the benchmark. https://runseal.tech/pilot.html
+**What does the Pilot include?** $5,000 fixed, 14 days, 100 percent credited to Audit annual: reproduce at least 3 reward hack exploits against your benchmark, contain and receipt them, re-run the benchmark. https://runseal.tech/pilot
 
 ## Key pages
 
-- Home: https://runseal.tech/index.html
-- Verify a receipt in the browser: https://runseal.tech/verify.html
-- Playground: https://runseal.tech/playground.html
+- Home: https://runseal.tech/
+- Verify a receipt in the browser: https://runseal.tech/verify
+- Playground: https://runseal.tech/playground
 - Docs: https://runseal.tech/docs/
-- Execution receipts: https://runseal.tech/execution-receipts.html
-- Eval integrity: https://runseal.tech/eval-integrity.html
-- Pricing compared: https://runseal.tech/sandbox-pricing-compared.html
-- Switch from E2B in one import: https://runseal.tech/switch.html
-- Trust center: https://runseal.tech/trust-center.html
-- Security and isolation, stated exactly: https://runseal.tech/security-and-isolation.html
-- Sessions and persistence semantics: https://runseal.tech/sessions-and-persistence.html
-- Egress and secrets brokering: https://runseal.tech/egress-and-secrets.html
-- Deterministic replay: https://runseal.tech/deterministic-replay.html
-- Verifiable code execution: https://runseal.tech/verifiable-code-execution.html
-- Agent execution audit trail: https://runseal.tech/agent-execution-audit-trail.html
-- Receipt gated leaderboard: https://runseal.tech/leaderboard.html
-- Pilot: https://runseal.tech/pilot.html
-- Evidence pack spec: https://runseal.tech/evidence-pack.html
-- Terms: https://runseal.tech/terms.html
-- Privacy: https://runseal.tech/privacy.html
-- Refunds: https://runseal.tech/refunds.html
-- Acceptable use: https://runseal.tech/acceptable-use.html
+- Execution receipts: https://runseal.tech/execution-receipts
+- Eval integrity: https://runseal.tech/eval-integrity
+- Pricing compared: https://runseal.tech/sandbox-pricing-compared
+- Switch from E2B in one import: https://runseal.tech/switch
+- Trust center: https://runseal.tech/trust-center
+- Security and isolation, stated exactly: https://runseal.tech/security-and-isolation
+- Sessions and persistence semantics: https://runseal.tech/sessions-and-persistence
+- Egress and secrets brokering: https://runseal.tech/egress-and-secrets
+- Deterministic replay: https://runseal.tech/deterministic-replay
+- Verifiable code execution: https://runseal.tech/verifiable-code-execution
+- Agent execution audit trail: https://runseal.tech/agent-execution-audit-trail
+- Receipt gated leaderboard: https://runseal.tech/leaderboard
+- Pilot: https://runseal.tech/pilot
+- Evidence pack spec: https://runseal.tech/evidence-pack
+- Terms: https://runseal.tech/terms
+- Privacy: https://runseal.tech/privacy
+- Refunds: https://runseal.tech/refunds
+- Acceptable use: https://runseal.tech/acceptable-use
 - Pricing dataset (JSON): https://runseal.tech/data/sandbox-pricing-comparison.json
 - Pricing dataset (CSV): https://runseal.tech/data/sandbox-pricing-comparison.csv
 - Security contact (RFC 9116): https://runseal.tech/.well-known/security.txt
@@ -181,22 +181,22 @@ Egress in the local runner is deny-all, enforced structurally by the network nam
 
 One consolidated, sourced comparison page per provider. The old per-intent URLs redirect to these.
 
-- E2B: https://runseal.tech/alternatives/e2b.html
-- Daytona: https://runseal.tech/alternatives/daytona.html
-- Modal: https://runseal.tech/alternatives/modal.html
-- Vercel Sandbox: https://runseal.tech/alternatives/vercel.html
-- Cloudflare Sandboxes: https://runseal.tech/alternatives/cloudflare.html
-- Runloop (shut down November 13, 2026): https://runseal.tech/alternatives/runloop.html
-- Northflank: https://runseal.tech/alternatives/northflank.html
-- CodeSandbox: https://runseal.tech/alternatives/codesandbox.html
-- Blaxel: https://runseal.tech/alternatives/blaxel.html
-- Fly Sprites: https://runseal.tech/alternatives/fly-sprites.html
+- E2B: https://runseal.tech/alternatives/e2b
+- Daytona: https://runseal.tech/alternatives/daytona
+- Modal: https://runseal.tech/alternatives/modal
+- Vercel Sandbox: https://runseal.tech/alternatives/vercel
+- Cloudflare Sandboxes: https://runseal.tech/alternatives/cloudflare
+- Runloop (shut down November 13, 2026): https://runseal.tech/alternatives/runloop
+- Northflank: https://runseal.tech/alternatives/northflank
+- CodeSandbox: https://runseal.tech/alternatives/codesandbox
+- Blaxel: https://runseal.tech/alternatives/blaxel
+- Fly Sprites: https://runseal.tech/alternatives/fly-sprites
 
 Real migration tooling exists for E2B, Daytona, Modal and Runloop (the migrate command scans those call sites). Other providers have an honest manual path on their page.
 
 ## Templates
 
-- SWE-bench: https://runseal.tech/template-swe-bench.html
-- Terminal-Bench: https://runseal.tech/template-terminal-bench.html
-- OpenAI Agents: https://runseal.tech/template-openai-agents.html
-- LangChain Deep Agents: https://runseal.tech/template-langchain-deep-agents.html
+- SWE-bench: https://runseal.tech/template-swe-bench
+- Terminal-Bench: https://runseal.tech/template-terminal-bench
+- OpenAI Agents: https://runseal.tech/template-openai-agents
+- LangChain Deep Agents: https://runseal.tech/template-langchain-deep-agents

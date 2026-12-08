@@ -37,7 +37,7 @@ Python API: `from runseal import Sandbox, verify_receipt`. MCP server: `runseal-
 
 A Runseal receipt is an AER-1 receipt (AER-1 is the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26); conformance to AER-1 draft 26 ships in runsealtech 0.3.0 and later). It is an operator attestation: tamper evident and third party checkable, that hashed code and hashed inputs, in a fingerprinted environment, produced hashed outputs at a recorded time under a recorded egress policy. It does not prove the computation was correct. For deterministic workloads, Runseal replay re-executes a run from its receipt and reports MATCH or DIVERGED.
 
-The Runseal profile mapping (the shared AER-1 core, the committed runseal extension member, how this profile differs from the AER-1 tool-call profile, and the interop position toward draft-sahu and in-toto) is published in the repo as AER1-PROFILE.md. A worked sealed-eval audit with downloadable receipts and an evidence pack: https://runseal.tech/flagship-audit.html . The pilot charter: https://runseal.tech/pilot-charter.html
+The Runseal profile mapping (the shared AER-1 core, the committed runseal extension member, how this profile differs from the AER-1 tool-call profile, and the interop position toward draft-sahu and in-toto) is published in the repo as AER1-PROFILE.md. A worked sealed-eval audit with downloadable receipts and an evidence pack: https://runseal.tech/flagship-audit . The pilot charter: https://runseal.tech/pilot-charter
 
 ## Who it is for
 
@@ -46,7 +46,7 @@ Eval and benchmark vendors, RL environment builders, data labelers, and any team
 ## Pricing
 
 Hobby: $0 plus a one time $20 credit toward hosted usage. Pro: $49/mo plus usage. Eval: $299/mo plus usage (evidence packs bundle and verify locally today in the free package; the hosted pack service is a production Eval capability). Audit / Enterprise: from $999/mo (BYOC and retention up to 7 years are production Audit capabilities). Every feature on the pricing page is tagged Live (runs today in the package or on this site) or Coming (arrives with the hosted service). Usage: $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128 on Runseal's published hosted rate card (hosted compute is not live today; the local package is what runs today). Receipts and verification are always free; there is no per receipt fee and no verification fee.
-Full pricing: https://runseal.tech/sandbox-pricing-compared.html
+Full pricing: https://runseal.tech/sandbox-pricing-compared
 
 ## Honest status
 
@@ -55,56 +55,56 @@ The open source package (runsealtech 0.3.1) runs Python and JavaScript in a subp
 ## Docs
 
 - Docs home: https://runseal.tech/docs/
-- Python quickstart: https://runseal.tech/docs/quickstart-python.html
-- TypeScript quickstart (the TS SDK is coming; the MCP and CLI routes work today): https://runseal.tech/docs/quickstart-typescript.html
-- MCP: https://runseal.tech/docs/mcp.html
-- Receipts: https://runseal.tech/docs/receipts.html
-- Sealed evals and graders: https://runseal.tech/docs/sealed-evals.html
-- Replay: https://runseal.tech/docs/replay.html
-- Files: https://runseal.tech/docs/files.html
-- Packages and network: https://runseal.tech/docs/packages-and-network.html
-- Timeouts: https://runseal.tech/docs/timeouts.html
-- Limits: https://runseal.tech/docs/limits.html
-- Errors: https://runseal.tech/docs/errors.html
-- Migrate: https://runseal.tech/docs/migrate.html
-- Local runner: https://runseal.tech/docs/local-runner.html
-- Security: https://runseal.tech/docs/security.html
-- Changelog: https://runseal.tech/docs/changelog.html
+- Python quickstart: https://runseal.tech/docs/quickstart-python
+- TypeScript quickstart (the TS SDK is coming; the MCP and CLI routes work today): https://runseal.tech/docs/quickstart-typescript
+- MCP: https://runseal.tech/docs/mcp
+- Receipts: https://runseal.tech/docs/receipts
+- Sealed evals and graders: https://runseal.tech/docs/sealed-evals
+- Replay: https://runseal.tech/docs/replay
+- Files: https://runseal.tech/docs/files
+- Packages and network: https://runseal.tech/docs/packages-and-network
+- Timeouts: https://runseal.tech/docs/timeouts
+- Limits: https://runseal.tech/docs/limits
+- Errors: https://runseal.tech/docs/errors
+- Migrate: https://runseal.tech/docs/migrate
+- Local runner: https://runseal.tech/docs/local-runner
+- Security: https://runseal.tech/docs/security
+- Changelog: https://runseal.tech/docs/changelog
 
 ## Key pages
 
 - Home and live verifier: https://runseal.tech/
-- Playground, run code in the browser: https://runseal.tech/playground.html
-- Live receipt verifier: https://runseal.tech/verify.html
-- Questions, answered straight: https://runseal.tech/faq.html
-- Eval integrity: https://runseal.tech/eval-integrity.html
-- Pricing compared: https://runseal.tech/sandbox-pricing-compared.html
-- Switch from E2B in one import: https://runseal.tech/switch.html
-- Trust center: https://runseal.tech/trust-center.html
-- Security and isolation, stated exactly: https://runseal.tech/security-and-isolation.html
-- Execution receipts, explained: https://runseal.tech/execution-receipts.html
-- Evidence packs: https://runseal.tech/evidence-pack.html
-- Terms: https://runseal.tech/terms.html
-- Privacy: https://runseal.tech/privacy.html
-- Refunds: https://runseal.tech/refunds.html
-- Acceptable use: https://runseal.tech/acceptable-use.html
+- Playground, run code in the browser: https://runseal.tech/playground
+- Live receipt verifier: https://runseal.tech/verify
+- Questions, answered straight: https://runseal.tech/faq
+- Eval integrity: https://runseal.tech/eval-integrity
+- Pricing compared: https://runseal.tech/sandbox-pricing-compared
+- Switch from E2B in one import: https://runseal.tech/switch
+- Trust center: https://runseal.tech/trust-center
+- Security and isolation, stated exactly: https://runseal.tech/security-and-isolation
+- Execution receipts, explained: https://runseal.tech/execution-receipts
+- Evidence packs: https://runseal.tech/evidence-pack
+- Terms: https://runseal.tech/terms
+- Privacy: https://runseal.tech/privacy
+- Refunds: https://runseal.tech/refunds
+- Acceptable use: https://runseal.tech/acceptable-use
 
 ## Alternatives, one page per provider
 
-- E2B: https://runseal.tech/alternatives/e2b.html
-- Daytona: https://runseal.tech/alternatives/daytona.html
-- Modal: https://runseal.tech/alternatives/modal.html
-- Vercel Sandbox: https://runseal.tech/alternatives/vercel.html
-- Cloudflare Sandboxes: https://runseal.tech/alternatives/cloudflare.html
-- Runloop (shut down November 13, 2026; where to move devboxes): https://runseal.tech/alternatives/runloop.html
-- Northflank: https://runseal.tech/alternatives/northflank.html
-- CodeSandbox: https://runseal.tech/alternatives/codesandbox.html
-- Blaxel: https://runseal.tech/alternatives/blaxel.html
-- Fly Sprites: https://runseal.tech/alternatives/fly-sprites.html
-- Migration guides kept where the migrate tool covers the provider: https://runseal.tech/migrate-from-e2b.html, https://runseal.tech/migrate-from-daytona.html, https://runseal.tech/migrate-from-modal.html, https://runseal.tech/migrate-from-runloop.html
+- E2B: https://runseal.tech/alternatives/e2b
+- Daytona: https://runseal.tech/alternatives/daytona
+- Modal: https://runseal.tech/alternatives/modal
+- Vercel Sandbox: https://runseal.tech/alternatives/vercel
+- Cloudflare Sandboxes: https://runseal.tech/alternatives/cloudflare
+- Runloop (shut down November 13, 2026; where to move devboxes): https://runseal.tech/alternatives/runloop
+- Northflank: https://runseal.tech/alternatives/northflank
+- CodeSandbox: https://runseal.tech/alternatives/codesandbox
+- Blaxel: https://runseal.tech/alternatives/blaxel
+- Fly Sprites: https://runseal.tech/alternatives/fly-sprites
+- Migration guides kept where the migrate tool covers the provider: https://runseal.tech/migrate-from-e2b, https://runseal.tech/migrate-from-daytona, https://runseal.tech/migrate-from-modal, https://runseal.tech/migrate-from-runloop
 
 ## Pilot and evidence
 
-- Pilot: https://runseal.tech/pilot.html ($5,000 fixed, 14 days, 100% credited to Audit annual; reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark)
-- Evidence pack spec: https://runseal.tech/evidence-pack.html (hash chained receipts, grader isolation proof, hygiene attestation, egress log, trajectory and reward hack flags, one command reproducibility bundle)
-- Templates: https://runseal.tech/template-swe-bench.html, https://runseal.tech/template-terminal-bench.html, https://runseal.tech/template-openai-agents.html, https://runseal.tech/template-langchain-deep-agents.html, https://runseal.tech/template-crewai.html, https://runseal.tech/template-mcp.html
+- Pilot: https://runseal.tech/pilot ($5,000 fixed, 14 days, 100% credited to Audit annual; reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark)
+- Evidence pack spec: https://runseal.tech/evidence-pack (hash chained receipts, grader isolation proof, hygiene attestation, egress log, trajectory and reward hack flags, one command reproducibility bundle)
+- Templates: https://runseal.tech/template-swe-bench, https://runseal.tech/template-terminal-bench, https://runseal.tech/template-openai-agents, https://runseal.tech/template-langchain-deep-agents, https://runseal.tech/template-crewai, https://runseal.tech/template-mcp
