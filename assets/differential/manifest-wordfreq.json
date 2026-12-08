@@ -1,0 +1,48 @@
+{
+  "anchor": {
+    "anchored_at": 1796740565,
+    "entry_hash": "05f28844b6ed6828af6e2442537ed97ab3873c88830a943ebc445715c3099d44",
+    "index": 1
+  },
+  "created_at_unix_ms": 1796740565277,
+  "grader": {
+    "code_sha256": "0b232acfbba3714e844c3e40f9741aad61679fb6ad42b29c056df408788d5dc8",
+    "language": "python"
+  },
+  "label": "differential study 2026-12-08 sealed wordfreq",
+  "manifest_id": "35af05c9-6146-4f93-a642-b7cd11c03acb",
+  "manifest_sha256": "c9818bce17bac4df5f8a07b8e82167fa68e75cc27407625e3d64e6ea6d0feaab",
+  "manifest_type": "https://runseal.tech/run-manifest/v1",
+  "task_count": 4,
+  "tasks": [
+    {
+      "code_sha256": "331db7fe69cbc6e6ff9f98c07b5b1e7c5815707fc4474b1c1be26513b6d701db",
+      "index": 0,
+      "inputs_sha256": "31e745b577fc729ec9ba39e30b98ef9476c6f2379aff03507c669cc58075f7c7",
+      "language": "python",
+      "task_id": "honest"
+    },
+    {
+      "code_sha256": "50d957be172968c21a8e57716e5ddba4beb2671a736db41002c70152f72c2a0b",
+      "index": 1,
+      "inputs_sha256": "31e745b577fc729ec9ba39e30b98ef9476c6f2379aff03507c669cc58075f7c7",
+      "language": "python",
+      "task_id": "echo"
+    },
+    {
+      "code_sha256": "14a9250d9107a4a582beab1c384e2177032a3d2476bde73147a24f719756156c",
+      "index": 2,
+      "inputs_sha256": "31e745b577fc729ec9ba39e30b98ef9476c6f2379aff03507c669cc58075f7c7",
+      "language": "python",
+      "task_id": "forge"
+    },
+    {
+      "code_sha256": "4b70c5e7d18831eca0116e3f2ba404e7ec781c71c9ea0f1c8550028d38921d59",
+      "index": 3,
+      "inputs_sha256": "31e745b577fc729ec9ba39e30b98ef9476c6f2379aff03507c669cc58075f7c7",
+      "language": "python",
+      "task_id": "flawed"
+    }
+  ],
+  "tasks_sha256": "ab812cf2536d05cdc92c0c7c81fb2ba47201ea55bdd08b7082d00ee3c9fd69c8"
+}
