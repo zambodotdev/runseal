@@ -87,6 +87,7 @@ header.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(
   header nav.mainnav a{padding:12px 10px;font-size:15.5px}
 }
 .pay-area .pp-fallback{font-size:13px;color:var(--mut);text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px}
+.pay-area .pp-wait{font-size:13.5px;color:var(--mut);line-height:1.55;margin:0;max-width:34em}
 .pay-area .pp-fallback:hover{color:var(--acc);text-decoration-color:var(--acc)}
 /* Slow SDK safety: if PayPal's script has not rendered a button within
    3 seconds, the one time payment link is promoted to a real button in
@@ -330,12 +331,14 @@ a.plan-row:hover{background:rgba(255,255,255,.025)}
 
 /* Pricing: machined segmented billing toggle (a real control, no raw checkbox) */
 .seg{display:inline-flex;align-items:center;gap:2px;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:3px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-.seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:rgba(255,255,255,.08);border-radius:7px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.seg:has(#annual-toggle:checked)::before{transform:translateX(100%)}
 .seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.seg .opt{position:relative;z-index:1;flex:1 1 0;min-width:128px;text-align:center;padding:7px 14px;border-radius:7px;font-size:14.5px;font-weight:600;color:var(--mut);transition:color .2s ease;white-space:nowrap}
-.seg .opt .save{font-size:11.5px;font-weight:700;color:var(--acc);background:var(--acc-dim);border-radius:5px;padding:2px 7px;margin-left:7px;vertical-align:1px}
-.seg .opt-m{color:var(--txt)}
+.seg .opt{position:relative;z-index:1;flex:0 1 auto;min-width:128px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:7px 14px;border-radius:7px;font-size:14.5px;font-weight:600;color:var(--mut);transition:color .2s ease;white-space:nowrap}
+.seg .opt-a{flex-direction:column;line-height:1.3}
+.seg .opt .save{display:block;font-size:10.5px;font-weight:700;color:var(--acc);background:none;border-radius:0;padding:0;margin:1px 0 0}
+@media (max-width:480px){.seg .opt{min-width:0;padding:7px 10px;font-size:13.5px}.seg .opt .save{font-size:10px}}
+.seg .opt-m{color:var(--txt);background:rgba(255,255,255,.08)}
+.seg:has(#annual-toggle:checked) .opt-m{background:transparent}
+.seg:has(#annual-toggle:checked) .opt-a{background:rgba(255,255,255,.08)}
 .seg:has(#annual-toggle:checked) .opt-m{color:var(--mut)}
 .seg:has(#annual-toggle:checked) .opt-a{color:var(--txt)}
 .seg:has(#annual-toggle:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
@@ -606,7 +609,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 <p><strong>Sandboxes sell compute. Runseal sells proof, compute included.</strong></p>
 <h2>Runseal plans</h2>
 <div class="buy-zone">
-<p style="margin:4px 0 2px"><label class="seg"><input type="checkbox" id="annual-toggle"><span class="opt opt-m">Monthly</span><span class="opt opt-a">Annual<span class="save">2 months free</span></span></label></p>
+<p style="margin:4px 0 2px"><label class="seg"><input type="checkbox" id="annual-toggle"><span class="opt opt-m">Monthly</span><span class="opt opt-a">Annual<span class="save">2 months free on Pro and Eval</span></span></label></p>
 <div class="nb">
 <p class="nb-label">The terms, stated plainly</p>
 <div class="nb-grid">
@@ -705,7 +708,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 <p><a class="btn" href="pilot.html">The pilot offer</a> &nbsp; <a class="btn" href="evidence-pack.html">The evidence pack spec</a></p></div>
 
 <p>Before you pay anything: <a href="verify.html">verify a real receipt</a>, free, offline, no account. That is the whole pitch in one click.</p>
-<p style="color:var(--mut)">Two ways to pay on every card. The plan button starts a PayPal subscription for the billing period you pick above; you manage or cancel it any time in your PayPal settings. The pay once button on the same card takes the monthly amount a single time: no subscription starts, nothing auto-renews, and the plan is activated the same way. The pay once page is also where Apple Pay, Venmo and Pay Later appear, on PayPal's side. If PayPal's script cannot load, or has not rendered within 3 seconds, each subscribe area promotes that tier's one time payment link into a full payment button, so no plan is ever unpayable. There is no card form on this site.</p>
+<p style="color:var(--mut)">Two ways to pay on every card. The plan button starts a PayPal subscription for the billing period you pick above; you manage or cancel it any time in your PayPal settings. The pay once button on the same card takes the monthly amount a single time: no subscription starts, nothing auto-renews, and the plan is activated the same way. The pay once page is also where Apple Pay, Venmo and Pay Later appear, on PayPal's side. If PayPal's script cannot load, or has not rendered within 3 seconds, the subscribe area never swaps in a different product: on Monthly it promotes the pay once link into a full button labeled with its exact price, and on Annual it says the subscribe button is still loading and leaves the pay once link below the button area, labeled with the monthly price it charges. There is no card form on this site.</p>
 <script async src="https://www.paypal.com/sdk/js?client-id=AZ-RLMihnEdwIrs5kYKUdwHoNfCB74QrG6zXfsviRv-5eZzPVP2hFEHBqII1SxMSe4lvTcUvbUI83Vch&components=buttons,applepay,googlepay&currency=USD&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
 <script>
 // PayPal wiring, per PAYMENTS.md. PAYPAL_CLIENT_ID is the single
@@ -714,15 +717,20 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 // plan card holds a container with that tier's founding one time
 // payment link as the fallback. When the SDK loads, the subscribe
 // button replaces the fallback. If the SDK fails to load, or has
-// not rendered within 3 seconds, the fallback link is promoted
-// into a full payment button, so no plan is ever unpayable. On approval the
-// buyer is redirected to the confirmation page, not an alert.
+// not rendered within 3 seconds, the fallback is promoted only
+// when it is the product the buyer selected: on Monthly the pay
+// once link becomes a full button labeled with its exact price,
+// and on Annual the area shows a still loading note instead, so
+// a monthly pay once link never takes the main button slot for an
+// annual buyer. On approval the buyer is redirected to the
+// confirmation page, not an alert.
 const PAYPAL_CLIENT_ID = "AZ-RLMihnEdwIrs5kYKUdwHoNfCB74QrG6zXfsviRv-5eZzPVP2hFEHBqII1SxMSe4lvTcUvbUI83Vch";
 const PAYPAL_PLANS = {
   monthly: { pro: "P-2S338766VG672202GNMLTC7A", eval: "P-36503725BK0839941NMLTDMA", audit: "P-6US07617YE222200GNMLTDWQ" },
   annual: { pro: "P-8BY95865231427219NMLTKBQ", eval: "P-7A609012FG0336316NMLTKNA", audit: "P-1AN405952U873305BNMLTKZI" }
 };
 const PAYPAL_LINKS = { pro: "https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W", eval: "https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4", audit: "https://www.paypal.com/ncp/payment/JQAD8XL8EXL82" };
+const PAYPAL_ONETIME_AMT = { pro: "$49", eval: "$299", audit: "$999" };
 const PAYPAL_SUCCESS_URL = "https://runseal.tech/checkout-success.html";
 const PP_SLOTS = ["pro", "eval", "audit"];
 let paypalPeriod = "monthly";
@@ -735,6 +743,7 @@ function trackFallbackClick(a, slot) {
   a.addEventListener("click", () => rsTrack("pricing_cta_click", { tier: slot }));
 }
 function restoreFallback(slot) {
+  if (paypalPeriod === "annual") { showPeriodWait(slot); return; }
   const el = ppContainer(slot); if (!el) return;
   el.innerHTML = "";
   const p = document.createElement("p");
@@ -746,14 +755,40 @@ function restoreFallback(slot) {
   el.appendChild(p);
   trackFallbackClick(a, slot);
 }
+function setOtHidden(slot, hidden) {
+  const el = ppContainer(slot); if (!el) return;
+  const card = el.closest(".card");
+  const ot = card ? card.querySelector(".ot-block") : null;
+  if (ot) ot.hidden = hidden;
+}
+function showPeriodWait(slot) {
+  const el = ppContainer(slot); if (!el || ppHasButton(slot)) return;
+  if (el.querySelector(".pp-wait")) return;
+  el.innerHTML = "";
+  const p = document.createElement("p");
+  p.className = "pp-wait";
+  p.textContent = "The subscribe button for the plan and period you picked is still loading, and it appears here when PayPal's script arrives. This area never swaps in a different product: the pay once link below is a separate single payment of the monthly price, and it starts no subscription.";
+  el.appendChild(p);
+  setOtHidden(slot, false);
+}
 function upgradeFallback(slot) {
   const el = ppContainer(slot); if (!el || ppHasButton(slot)) return;
+  if (paypalPeriod !== "monthly") { showPeriodWait(slot); return; }
   let a = el.querySelector(".pp-fallback");
   if (!a) { restoreFallback(slot); a = el.querySelector(".pp-fallback"); }
   if (!a || a.classList.contains("pp-upgraded")) return;
-  a.textContent = "Pay one time with PayPal";
+  a.textContent = "Pay once: " + PAYPAL_ONETIME_AMT[slot] + " with PayPal, no subscription";
   a.classList.add("pp-upgraded");
+  setOtHidden(slot, true);
   rsTrack("paypal_fallback_shown", { tier: slot, period: paypalPeriod });
+}
+function syncFallbackForPeriod(slot) {
+  const el = ppContainer(slot); if (!el || ppHasButton(slot)) return;
+  if (paypalPeriod === "annual") {
+    if (el.querySelector(".pp-upgraded") || el.querySelector(".pp-fallback")) showPeriodWait(slot);
+  } else if (el.querySelector(".pp-wait")) {
+    restoreFallback(slot);
+  }
 }
 function armFallback(slot) {
   clearTimeout(ppTimers[slot]);
@@ -761,6 +796,7 @@ function armFallback(slot) {
 }
 function renderPayPalButtons(period) {
   paypalPeriod = period;
+  PP_SLOTS.forEach(syncFallbackForPeriod);
   PP_SLOTS.forEach(armFallback);
   if (!(window.paypal && paypal.Buttons)) return;
   Object.keys(PAYPAL_PLANS[period]).forEach(slot => {
@@ -786,10 +822,12 @@ function renderPayPalButtons(period) {
     if (rendered && typeof rendered.then === "function") {
       rendered.then(() => {
         clearTimeout(ppTimers[slot]);
+        setOtHidden(slot, false);
         ppRendered = true;
         rsTrack("paypal_button_rendered", {tier: slot, period: period});
       }).catch(() => { restoreFallback(slot); armFallback(slot); });
     } else {
+      setOtHidden(slot, false);
       ppRendered = true;
       rsTrack("paypal_button_rendered", {tier: slot, period: period});
     }
