@@ -98,6 +98,12 @@ header.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(
    card exists. See WALLET-FIX.md. */
 .wallet-area{margin-top:10px}
 .wallet-area[hidden]{display:none}
+.ot-block{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.ot-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid var(--mint);border-radius:999px;color:var(--mint);font-weight:600;text-decoration:none}
+.ot-note{font-size:.85rem;color:var(--mut);margin:8px 0 0;line-height:1.45}
+.card-proof{font-family:var(--mono);font-size:.78rem;color:var(--mut);display:flex;align-items:center;gap:6px;margin:10px 0 0}
+.card-proof a{color:var(--mint)}
+@media(max-width:640px){.card .ot-block{order:50}}
 footer{max-width:1200px;margin:0 auto;padding:28px 24px 40px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--mut);font-size:14px;border-top:1px solid var(--line2)}
 /* GitHub chrome (finisher pass): nav mark, footer block, closing star line. Tokens only. */
 .nav-gh{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:var(--r-sm);color:var(--body);text-decoration:none;flex:none}
@@ -564,12 +570,13 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
    buy element must clear the 700px fold at 390 wide. The terms band
    moves below the plans (buy-zone order), the hero compresses, Pro
    leads the stack, and each card puts its buy area right under its
-   price. Desktop is untouched: the wrapper generates no box there. */
-.buy-zone{display:contents}
+   price. FRICTIONLESS PASS: the buy-zone order (plans first, terms
+   band below) now applies at every width, so the desktop first
+   screen reaches a price and a buy button too. */
+.buy-zone{display:flex;flex-direction:column}
+.buy-zone .plans{order:1}
+.buy-zone .nb{order:2}
 @media(max-width:640px){
-  .buy-zone{display:flex;flex-direction:column}
-  .buy-zone .plans{order:1}
-  .buy-zone .nb{order:2}
   h1{font-size:1.75rem;line-height:1.1;margin:8px 0 6px}
   .lead{font-size:.95rem;line-height:1.42}
   main h2{margin-top:14px;margin-bottom:6px}
@@ -595,7 +602,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 <div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="sandbox-pricing-compared.html">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="switch.html">Switch</a><a href="eval-integrity.html">Eval integrity</a><a href="sandbox-pricing-compared.html">Pricing</a><a href="leaderboard.html">Leaderboard</a><a href="templates.html">Templates</a><a href="verify.html">Verify a receipt</a></nav><a class="btn-head" href="playground.html">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
 </header>
 <main id="main"><span class="tag">Pricing, dated December 2026</span><h1>Sandbox pricing compared</h1>
-<p class="lead">Every comparison page in this category uses the same trick: pick the shape that flatters the author. We use the standard shape, 2 vCPU and 4 GiB for one fully busy hour, show the plan floor next to it, and add the column nobody else can fill in: a verifiable receipt on every run, included at every tier.</p>
+<p class="lead">Four plans on one standard shape, and a verifiable receipt on every run at every tier. Pick a plan below and pay by subscription or with a single payment.</p>
 <p><strong>Sandboxes sell compute. Runseal sells proof, compute included.</strong></p>
 <h2>Runseal plans</h2>
 <div class="buy-zone">
@@ -626,6 +633,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 <div class="plan-price"><span class="price" data-m="$49" data-a="$490">$49</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
 <p class="plan-plus">plus usage</p>
 <p class="plan-bill bill-line" data-m="Billed monthly" data-a="Billed annually, two months free">Billed monthly</p>
+<p class="card-proof"><span class="stamp pass sm">PASS</span><a href="verify.html">Verify a real receipt, free</a></p>
 <ul class="plan-feats">
 <li><span class="feat-tag">Live</span>Receipts on every run, kept forever</li>
 <li><span class="feat-tag">Live</span>Replay, the migrate tool and the re-score tool</li>
@@ -633,11 +641,13 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 <li><span class="feat-tag">Production</span>Replay bundles, egress allowlists, brokered secrets</li>
 </ul>
 <p class="small">For agent builders in production.</p>
-<div class="pay-area" id="paypal-button-container-pro"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-pro" data-wallet-slot="pro" hidden></div></div>
+<div class="pay-area" id="paypal-button-container-pro"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-pro" data-wallet-slot="pro" hidden></div>
+<div class="ot-block"><a class="ot-link" data-tier="pro" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" target="_blank" rel="noopener">Pay once: $49, no subscription</a><p class="ot-note">One payment of the monthly price. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div></div>
 <div class="card featured"><span class="plan-badge">Where eval teams start</span><div class="plan-tier">Eval</div>
 <div class="plan-price"><span class="price" data-m="$299" data-a="$2,990">$299</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
 <p class="plan-plus">plus usage</p>
 <p class="plan-bill bill-line" data-m="Billed monthly" data-a="Billed annually, two months free">Billed monthly</p>
+<p class="card-proof"><span class="stamp pass sm">PASS</span><a href="verify.html">Verify a real receipt, free</a></p>
 <ul class="plan-feats">
 <li>Everything in Pro</li>
 <li>1 year receipt retention</li>
@@ -647,11 +657,13 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 <li><span class="feat-tag">Production</span>SSO, private templates, priority concurrency</li>
 </ul>
 <p class="small">For eval, RL and data teams whose scores have customers attached.</p>
-<div class="pay-area" id="paypal-button-container-eval"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-eval" data-wallet-slot="eval" hidden></div></div>
+<div class="pay-area" id="paypal-button-container-eval"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-eval" data-wallet-slot="eval" hidden></div>
+<div class="ot-block"><a class="ot-link" data-tier="eval" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" target="_blank" rel="noopener">Pay once: $299, no subscription</a><p class="ot-note">One payment of the monthly price. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div></div>
 <div class="card"><div class="plan-tier">Audit / Enterprise</div>
 <div class="plan-price"><span class="price" data-m="$999" data-a="$11,988">$999</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
 <p class="plan-plus">and up, plus usage</p>
 <p class="plan-bill bill-line" data-m="Billed monthly, by agreement" data-a="Billed annually, by agreement">Billed monthly, by agreement</p>
+<p class="card-proof"><span class="stamp pass sm">PASS</span><a href="verify.html">Verify a real receipt, free</a></p>
 <ul class="plan-feats">
 <li>Retention up to 7 years</li>
 <li>Article 12 style evidence export</li>
@@ -660,6 +672,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 </ul>
 <p class="small">The agreement covers the production terms. Subscribe below to start the plan, or start with the pilot: a priced pilot is a button a champion can forward, a contact sales form is not.</p>
 <div class="pay-area" id="paypal-button-container-audit"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-audit" data-wallet-slot="audit" hidden></div>
+<div class="ot-block"><a class="ot-link" data-tier="audit" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82" target="_blank" rel="noopener">Pay once: $999, no subscription</a><p class="ot-note">One payment of the monthly price. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div>
 <p><a href="pilot.html">Or start with the pilot</a></p></div>
 </div>
 </div>
@@ -692,7 +705,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 <p><a class="btn" href="pilot.html">The pilot offer</a> &nbsp; <a class="btn" href="evidence-pack.html">The evidence pack spec</a></p></div>
 
 <p>Before you pay anything: <a href="verify.html">verify a real receipt</a>, free, offline, no account. That is the whole pitch in one click.</p>
-<p style="color:var(--mut)">The plan buttons are PayPal Smart Subscribe embeds for the billing period you pick above. If PayPal's script cannot load, or has not rendered within 3 seconds, each button area promotes that tier's one time payment link into a full payment button, so no plan is ever unpayable. There is no card form on this site.</p>
+<p style="color:var(--mut)">Two ways to pay on every card. The plan button starts a PayPal subscription for the billing period you pick above; you manage or cancel it any time in your PayPal settings. The pay once button on the same card takes the monthly amount a single time: no subscription starts, nothing auto-renews, and the plan is activated the same way. The pay once page is also where Apple Pay, Venmo and Pay Later appear, on PayPal's side. If PayPal's script cannot load, or has not rendered within 3 seconds, each subscribe area promotes that tier's one time payment link into a full payment button, so no plan is ever unpayable. There is no card form on this site.</p>
 <script async src="https://www.paypal.com/sdk/js?client-id=AZ-RLMihnEdwIrs5kYKUdwHoNfCB74QrG6zXfsviRv-5eZzPVP2hFEHBqII1SxMSe4lvTcUvbUI83Vch&components=buttons,applepay,googlepay&currency=USD&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
 <script>
 // PayPal wiring, per PAYMENTS.md. PAYPAL_CLIENT_ID is the single
@@ -844,6 +857,9 @@ const ppPoll = setInterval(() => {
 }, 500);
 document.querySelectorAll('a[href="pilot.html"]').forEach(a => {
   a.addEventListener("click", () => rsTrack("pilot_cta_click", {page: "pricing"}));
+});
+document.querySelectorAll(".ot-link").forEach(a => {
+  a.addEventListener("click", () => rsTrack("onetime_cta_click", {tier: a.getAttribute("data-tier")}));
 });
 const tgl = document.getElementById("annual-toggle");
 tgl.addEventListener("change", () => {
