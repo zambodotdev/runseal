@@ -23,8 +23,13 @@ worth sending on its own.
 - Verification is offline. Forgery of a receipt or an evidence pack
   that passes `runseal verify` or `runseal verify-pack` is in
   scope.
-- The hosted service is not live yet. Reports about hosted behavior
-  are about the published spec in ARCHITECTURE.md.
+- Hosted surfaces, stated exactly: the receipt registry at
+  runseal-registry.netlify.app IS live (it stores and checks
+  receipts; it never executes code and holds no accounts), and the
+  order endpoints beside it create PayPal orders server-side. The
+  hosted RUNNING service (the Firecracker fleet in ARCHITECTURE.md)
+  is not live; reports about hosted execution are about that
+  published spec.
 
 ## Supported versions
 

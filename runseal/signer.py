@@ -40,6 +40,15 @@ import time
 
 TOKEN_BYTES = 32
 
+# Largest single protocol message, either direction (0.5.1,
+# security swarm finding): the daemon's read loop buffered an
+# unterminated request without bound, so any same-user process
+# could grow the daemon's memory at will by holding a connection
+# open and streaming. A seal request carries a run record whose
+# sealed contents are themselves capped (megabytes at most), so
+# 64 MiB is generous headroom; past it the connection is dropped.
+MAX_MESSAGE_BYTES = 64 * 1024 * 1024
+
 # Wire protocol version between the host side client and the signer
 # daemon. Version 1 is the AER-1 protocol: a seal response carries
 # the receipt under the "receipt" key. Version 2 adds the
@@ -95,6 +104,10 @@ def _request(home, token, payload, timeout=30):
             if not chunk:
                 break
             buf += chunk
+            if len(buf) > MAX_MESSAGE_BYTES:
+                raise RuntimeError(
+                    "signer response exceeded %d bytes" % MAX_MESSAGE_BYTES
+                )
         return json.loads(buf.decode())
     finally:
         sock.close()
@@ -365,6 +378,8 @@ def _serve():
                 if not chunk:
                     return
                 buf += chunk
+                if len(buf) > MAX_MESSAGE_BYTES:
+                    return
             req = json.loads(buf.decode())
             if not secrets.compare_digest(str(req.get("token", "")), token):
                 resp = {"ok": False, "error": "bad token"}

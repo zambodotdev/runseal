@@ -34,6 +34,14 @@ Isolation in this MVP, applied for real and recorded in every receipt:
 - CPU, address space and open file limits via rlimit, a hard wall
   clock timeout, a fresh temporary working directory wiped after the
   run, and a minimal environment with no inherited secrets.
+- Disk limits (0.5.1): RLIMIT_FSIZE caps any single file the guest
+  writes (workdir, tmpfs, and its redirected stdout/stderr capture
+  files) at 512 MiB, and the guest's tmpfs filesystems (/tmp,
+  /dev/shm, /dev, the root skeleton) are mounted with explicit size
+  caps instead of the kernel's half-of-RAM default. Many small files
+  in the workdir remain bounded only by the host's free disk and the
+  run timeout; a hard workdir quota needs cgroups or the production
+  microVM and is not claimed here.
 - The process count cap (RLIMIT_NPROC) is applied to the guest
   payload only, inside the namespaces after unshare has forked,
   never on the unshare wrapper itself: RLIMIT_NPROC counts tasks
@@ -94,6 +102,20 @@ OUTPUT_TOTAL_CAP = 1048576  # across all output files: bytes of content
 NOBODY_UID = 65534
 NPROC_CAP = 256
 
+# Disk caps (0.5.1, security swarm finding): before these, a guest
+# could write without any Runseal-imposed limit: its private tmpfs
+# mounts were sized only by the kernel default (half of host RAM),
+# RLIMIT_FSIZE was unlimited, and a single output file or a stdout
+# flood could grow to the host's free disk. FSIZE_CAP bounds any
+# single file the guest writes anywhere (workdir, tmpfs, and the
+# host-side capture files its stdout/stderr are redirected to);
+# the tmpfs size options bound the guest's /tmp, /dev/shm, /dev
+# and its root skeleton as filesystems.
+FSIZE_CAP = 536870912        # 512 MiB: largest single file a guest may write
+TMPFS_CAP = 536870912        # 512 MiB: guest /tmp and /dev/shm filesystems
+ROOTFS_CAP = 67108864        # 64 MiB: the guest root skeleton tmpfs
+DEVFS_CAP = 16777216         # 16 MiB: the guest /dev tmpfs
+
 # Name of the guest-started marker inside the workdir (guest path
 # /work/<name>). The namespace bootstrap touches it after the new
 # root is in place and immediately before exec'ing the payload; the
@@ -141,6 +163,10 @@ def _limits(cpu_seconds, memory_gib, nproc=True):
             pass
         try:
             resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+        except Exception:
+            pass
+        try:
+            resource.setrlimit(resource.RLIMIT_FSIZE, (FSIZE_CAP, FSIZE_CAP))
         except Exception:
             pass
         if nproc:
@@ -277,7 +303,7 @@ def _guest_command(cmd, hide_dir, marker_path=None, bind_dirs=()):
     seg.append('mount --make-rprivate / 2>/dev/null; ')
     seg.append('NR="$RUNSEAL_ROOT_DIR"; ')
     seg.append('mkdir -p "$NR" || exit 97; ')
-    seg.append('mount -t tmpfs -o mode=755 tmpfs "$NR" || exit 97; ')
+    seg.append('mount -t tmpfs -o mode=755,size=%d tmpfs "$NR" || exit 97; ' % ROOTFS_CAP)
     # System directories: recreate host symlinks as symlinks (on
     # usrmerge hosts /bin, /lib, /lib64, /sbin point into /usr),
     # bind real directories read-only.
@@ -309,14 +335,14 @@ def _guest_command(cmd, hide_dir, marker_path=None, bind_dirs=()):
     seg.append('mkdir "$NR/proc" || exit 97; ')
     seg.append('mount -t proc proc "$NR/proc" || exit 97; ')
     seg.append('mkdir "$NR/dev" || exit 97; ')
-    seg.append('mount -t tmpfs -o mode=755 tmpfs "$NR/dev" || exit 97; ')
+    seg.append('mount -t tmpfs -o mode=755,size=%d tmpfs "$NR/dev" || exit 97; ' % DEVFS_CAP)
     seg.append(
         'for f in null zero full random urandom; do '
         'touch "$NR/dev/$f" 2>/dev/null; '
         'mount --bind "/dev/$f" "$NR/dev/$f" 2>/dev/null; done; '
     )
     seg.append('mkdir "$NR/dev/shm" 2>/dev/null; ')
-    seg.append('mount -t tmpfs -o mode=1777 tmpfs "$NR/dev/shm" 2>/dev/null; ')
+    seg.append('mount -t tmpfs -o mode=1777,size=%d tmpfs "$NR/dev/shm" 2>/dev/null; ' % TMPFS_CAP)
     seg.append('mkdir "$NR/dev/pts" 2>/dev/null; ')
     seg.append(
         'ln -s /proc/self/fd "$NR/dev/fd" 2>/dev/null; '
@@ -329,7 +355,7 @@ def _guest_command(cmd, hide_dir, marker_path=None, bind_dirs=()):
     seg.append('mkdir "$NR/work" || exit 97; ')
     seg.append('mount --bind "$RUNSEAL_WORK_DIR" "$NR/work" || exit 97; ')
     seg.append('mkdir "$NR/tmp" || exit 97; ')
-    seg.append('mount -t tmpfs -o mode=1777 tmpfs "$NR/tmp" || exit 97; ')
+    seg.append('mount -t tmpfs -o mode=1777,size=%d tmpfs "$NR/tmp" || exit 97; ' % TMPFS_CAP)
     # Interpreter exception binds (read-only), see above.
     seg.append(
         'if [ -n "$RUNSEAL_INTERP_BIND" ]; then '
@@ -380,6 +406,12 @@ def _guest_command(cmd, hide_dir, marker_path=None, bind_dirs=()):
     # inherits across the exec.
     seg.append("ulimit -u %d 2>/dev/null; " % NPROC_CAP)
     seg.append("prlimit --nproc=%d:%d -p $$ 2>/dev/null; " % (NPROC_CAP, NPROC_CAP))
+    # Nothing external may be added after the nproc prlimit above:
+    # once it lands, the shell cannot fork again on a host whose
+    # real-uid process count already exceeds the cap (observed on a
+    # busy host: dash "Cannot fork", every run dead). RLIMIT_FSIZE
+    # therefore rides only the preexec limits, which the whole exec
+    # chain inherits; it needs no bootstrap line.
     seg.append('cd /work || exit 97; ')
     # env -i with exactly the allowlist: this is the guest
     # environment, by construction. Nothing from the host, nothing
@@ -806,6 +838,10 @@ def execute(
     """
     if profile not in PROFILES:
         raise ValueError("profile must be one of %r" % (PROFILES,))
+    if inputs is not None and not isinstance(inputs, dict):
+        raise ValueError(
+            "inputs must be a JSON object, got %s" % type(inputs).__name__
+        )
     inputs = inputs or {}
     run_id = new_run_id()
     workdir = tempfile.mkdtemp(prefix="runseal-work-")

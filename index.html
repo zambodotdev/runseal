@@ -838,6 +838,7 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
   else window.addEventListener("load", run);
 })();
 </script>
+<script src="assets/demo-runner.js"></script>
 <script>
 (function () {
   var runBtn = document.getElementById("demo-run");
@@ -860,10 +861,11 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
     var cb = clone.querySelector(".copy-btn");
     if (cb) cb.remove();
     var code = clone.textContent;
-    var lines = [];
-    var fakeConsole = { log: function () { lines.push([].join.call(arguments, " ")); } };
-    var exit = 0, err = "";
-    try { new Function("console", code)(fakeConsole); } catch (e) { exit = 1; err = String(e); }
+    // Demo code runs in a sandboxed iframe (assets/demo-runner.js):
+    // opaque origin, no page DOM, no storage, no network.
+    var ran = await window.runsealDemoRun(code);
+    var lines = ran.lines;
+    var exit = ran.exit, err = ran.err;
     var stdout = lines.join("\n") + (lines.length ? "\n" : "");
     var receipt = {
       issuer: "Runseal", verify_url: "https://runseal.tech/verify", demo: true,
