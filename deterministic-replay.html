@@ -572,7 +572,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main"><span class="tag">Replay</span><h1>Deterministic replay: MATCH or DIVERGED</h1>
 
-<p class="lead">Deterministic replay re-executes a run from its receipt, in a fresh sandbox, and compares the results hash by hash. Runseal ships it in the CLI today: <code>runseal replay receipt.json</code> prints MATCH or DIVERGED, and the test suite covers both outcomes. It is the strongest integrity check in this category, and no major sandbox offers it.</p>
+<p class="lead">Deterministic replay re-executes a run from its receipt, in a fresh sandbox, and compares the results hash by hash. Runseal ships it in the CLI today: <code>runseal replay receipt.json</code> prints MATCH or DIVERGED, and the test suite covers both outcomes. It is the strongest integrity check in this category, and no major sandbox offers it. The receipt it replays from is an AER-1 receipt, the open receipt standard created by Brennan Zambo.</p> <p style="margin:18px 0 4px"><a class="btn" href="verify.html">Verify a receipt</a> &nbsp; <a class="btn ghost" href="playground.html">Mint one in the playground</a></p>
 <h2>How it works</h2>
 <div class="card"><ol>
 <li>The receipt carries, or binds by hash, the code and the inputs of the original run.</li>
