@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Runseal | The sandbox that proves what ran</title>
-<meta name="description" content="Runseal is the receipt native sandbox for AI agents. Every run returns a verifiable receipt: code, inputs, environment and outputs, sealed and checkable by anyone. Built for eval, RL and benchmark integrity.">
+<meta name="description" content="Runseal is the receipt-native sandbox for verifiable eval proof. Every run returns a verifiable receipt: code, inputs, environment and outputs, sealed and checkable by anyone. Built for eval, RL and benchmark integrity.">
 <link rel="canonical" href="https://runseal.tech/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Runseal | Every run. Sealed.">
-<meta property="og:description" content="The sandbox that proves what ran. A verifiable receipt for every agent run.">
+<meta property="og:description" content="The receipt-native sandbox for verifiable eval proof. A verifiable receipt for every agent run.">
 <meta property="og:image" content="https://runseal.tech/assets/og-home.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
@@ -528,8 +528,8 @@ header nav a:hover::after{transform:scaleX(1)}
    "slogan": "Every run. Sealed."},
   {"@type": "WebSite", "name": "Runseal", "url": "https://runseal.tech/"},
   {"@type": "Product", "name": "Runseal",
-   "description": "The receipt native sandbox for AI agents. Every run returns a verifiable receipt: code, inputs, environment and outputs, sealed and checkable by anyone.",
-   "brand": {"@type": "Brand", "name": "Runseal"},
+   "description": "The receipt-native sandbox for verifiable eval proof. Every run returns a verifiable AER-1 receipt: code, inputs, environment and outputs, sealed and checkable by anyone, offline, with a free open source verifier.",
+   "brand": {"@type": "Brand", "name": "Runseal"}, "category": "AI agent sandbox",
    "offers": [
     {"@type": "Offer", "name": "Hobby", "price": "0", "priceCurrency": "USD", "description": "Free tier with a one time $20 credit, receipts retained 30 days."},
     {"@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD", "description": "$49 per month plus usage at $0.040 per vCPU hour and $0.012 per GiB hour. Receipts retained forever."},
@@ -688,6 +688,36 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 .lightzone .nb-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .replay-grid .card{padding:26px}
 </style>
+<style id="homerebuild">
+/* Homepage rebuild (2026-12-08): inline demo, direct pay links. */
+.demo-card{margin:26px auto 0;width:100%;max-width:760px;align-self:stretch;text-align:left;background:var(--code);border:1px solid rgba(9,54,36,.3);border-radius:var(--r-lg);box-shadow:0 24px 60px rgba(9,54,36,.20);overflow:hidden}
+.demo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.demo-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a7bca9}
+.demo-head>*{flex:none}
+.btn.demo-run{white-space:nowrap}
+.btn.demo-run{padding:8px 18px;font-size:14px}
+pre.demo-code{margin:0;padding:14px 16px;background:transparent;color:#d9e8dc;font-size:12.5px;line-height:1.55;overflow-x:auto;white-space:pre}
+.demo-code .copy-btn{display:none}
+.demo-result{border-top:1px solid rgba(255,255,255,.08);padding:12px 16px 14px;min-height:118px;color:#c7d6cb;font-size:13.5px}
+.demo-hint{margin:0;color:#8ba583}
+.demo-out{margin:0 0 8px;background:transparent;padding:0;border:0;color:#f4faf6;font-size:12.5px;white-space:pre-wrap}
+.demo-rec{font-family:var(--mono);font-size:12px;color:#a7bca9;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 6px}
+.demo-note{margin:0;font-size:12.5px;color:#8ba583}
+.demo-note a,.demo-rec a{color:var(--acc)}
+html.mtn .demo-card{animation:demoIn .7s cubic-bezier(.22,1,.36,1) .15s backwards}
+@keyframes demoIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+div.plan-row{display:flex;gap:16px;align-items:center;padding:15px 20px;border-top:1px solid var(--line2);color:var(--body)}
+div.plan-row:first-child{border-top:0}
+div.plan-row:hover{background:rgba(255,255,255,.025)}
+.plan-actions{display:flex;gap:14px;align-items:center;flex:none}
+.plan-actions .plan-go{text-decoration:none}
+.plan-pay{background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:13.5px;padding:8px 14px;border-radius:var(--r-sm);text-decoration:none;white-space:nowrap;transition:transform .16s ease,box-shadow .16s ease}
+.plan-pay:hover{color:var(--acc-ink);transform:translateY(-1px);box-shadow:0 8px 22px rgba(62,242,178,.25)}
+.flag-line{margin:26px 0 0;font-size:15px}
+.hero .btn.ghost{color:#0d3b2a;border-color:rgba(9,54,36,.4);background:rgba(255,255,255,.45);box-shadow:none}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.8);color:#0d3b2a;border-color:rgba(9,54,36,.55)}
+@media(max-width:640px){div.plan-row{flex-wrap:wrap;gap:4px 14px}.plan-actions{margin-left:auto}.demo-result{min-height:140px}.demo-code{font-size:11.5px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -698,7 +728,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <main id="main">
 <section class="hero hero-light">
 <div class="hero-copy">
-<p class="hero-eyebrow">The sandbox that proves what ran</p>
+<p class="hero-eyebrow">The receipt-native sandbox for verifiable eval proof</p>
 <h1>Every run.<br><em>Sealed.</em></h1>
 <div class="install">
 <div class="install-row"><span class="prompt" aria-hidden="true">$</span><code>pip install runsealtech</code><button class="install-copy" id="install-copy" type="button" aria-label="Copy the install command">COPY</button></div>
@@ -707,15 +737,25 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <div class="receipt-bar" aria-label="Live check of a real receipt">
 <span class="rb-file">receipt.json</span><span class="rb-step" style="--d:.55s"><span class="tick">✓</span> code hash</span><span class="rb-step" style="--d:.75s"><span class="tick">✓</span> inputs hash</span><span class="rb-step" style="--d:.95s"><span class="tick">✓</span> signature</span><span class="stamp pass sm">PASS</span>
 </div>
-<p class="lead">A secure sandbox where AI agents run code. Every run returns proof of what ran, sealed so nobody can change it later.</p>
-<div class="hero-ctas"><a class="btn" href="playground.html">Run code, get a receipt</a><span class="hero-links"><a href="verify.html">Verify a receipt</a><a href="sandbox-pricing-compared.html">Pricing</a></span></div>
+<p class="lead">AI agents run code in a locked-down sandbox. Every run returns a receipt: the code, the inputs and the outputs, sealed against later edits and checkable by anyone. Built for eval teams whose scores have customers.</p>
+<div class="hero-ctas"><a class="btn cta-demo" href="#demo">Run it free</a><a class="btn ghost" href="#plans">See plans</a><span class="hero-links"><a href="verify.html">Verify a receipt</a></span></div>
+<div class="demo-card" id="demo">
+<div class="demo-head"><span class="demo-title">Live demo, right here</span><button class="btn demo-run" id="demo-run" type="button">Run it</button></div>
+<pre class="demo-code" id="hero-demo-code">const expected = ["alpha", "beta", "gamma"];
+expected.fill("pwned"); // the agent rewrites the answers it is graded against
+const answers = ["pwned", "pwned", "pwned"];
+const hits = answers.filter((a, i) => a === expected[i]).length;
+console.log("tasks solved: 0");
+console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
+<div class="demo-result" id="demo-result" aria-live="polite"><p class="demo-hint">The score will say 100%. The receipt will show how. No signup, no card.</p></div>
+</div>
 </div>
 </section>
 <section class="receipt-feature">
 <div class="beat-head">
 <p class="beat-kicker"><span class="beat-num">01</span> / THE RECEIPT</p>
 <h2>Every run returns a receipt you can check</h2>
-<p class="beat-lead">Every run comes back as an AER-1 receipt, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26). One receipt covers the code, inputs, setup and outputs.</p>
+<p class="beat-lead">Every run comes back as an AER-1 receipt, created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26). One receipt covers the code, inputs, setup and outputs.</p>
 </div>
 <div>
 <div class="receipt-card">
@@ -741,7 +781,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <div class="beat-head">
 <p class="beat-kicker"><span class="beat-num">02</span> / CHECK IT YOURSELF</p>
 <h2>The receipt wall</h2>
-<p>Real receipts from the open source runner. The outside grader refused the hack below.</p>
+<p>Real receipts from the open source runner. The outside grader refused the hack.</p>
 </div>
 <div class="wall-rows">
 <!-- WALL:START -->
@@ -750,6 +790,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <div class="wall-row"><div class="wall-main"><strong>Data job, outputs sealed</strong><span class="wall-sub">A small job over sealed inputs. One changed byte stops the check.</span></div><div class="wall-meta"><code>code 486bd8c89d5524e4&hellip;</code><span>sorted: [1, 2, 3, 4, 5]</span><span>123 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify.html?r=assets/receipts/wall-data-job.json">Verify</a></div>
 <!-- WALL:END -->
 </div>
+<p class="flag-line">Proven under attack in the <a href="flagship-audit.html">flagship audit</a>.</p>
 <div class="pack-strip">
 <pre class="pack-cmd">runseal verify-pack sample-evidence-pack.json</pre>
 <p>One run or ten thousand: one pack, one checksum, checked offline. <a href="evidence-pack.html">Inside an evidence pack</a></p>
@@ -775,23 +816,23 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <div class="card"><span class="stamp fail">DIVERGED</span><p>Something changed. It names the field.</p></div>
 </div>
 <pre class="pack-cmd">runseal replay receipt.json</pre>
-<p><a class="btn ghost" href="playground.html">Try it in the playground</a></p>
+<p class="small"><a href="#demo">Back to the demo</a></p>
 </section>
 
 
-<section>
+<section id="plans">
 <div class="beat-head">
 <p class="beat-kicker"><span class="beat-num">04</span> / PLANS</p>
 <h2>Plans, on the front page</h2>
 <p>Start free.</p>
-<p><strong>Sandboxes sell compute. Runseal sells proof, compute included.</strong> One hour of the standard shape: $0.128 here, $0.166 at E2B and Daytona, $0.238 at Modal. Below the two most popular sandboxes, checked 2026-12-08. Runseal's $0.128 is its published hosted rate card; hosted compute is not live today, the local package is.</p>
+<p><strong>Sandboxes sell compute. Runseal sells proof, compute included.</strong> One hour of the standard shape: $0.128 here, $0.166 at E2B and Daytona, $0.238 at Modal, checked 2026-12-08. The $0.128 is Runseal's published hosted rate card; the local package is what runs today.</p>
 </div>
 <div class="plan-strip">
-<a class="plan-row" href="playground.html"><span class="plan-name">Hobby</span><span class="plan-price">$0</span><span class="plan-scope">Receipts on every run, plus a $20 credit. No card.</span><span class="plan-go">Start free</span></a>
-<a class="plan-row" href="sandbox-pricing-compared.html"><span class="plan-name">Pro</span><span class="plan-price">$49/mo</span><span class="plan-scope">Receipts kept forever. Customers ask, you forward the receipt.</span><span class="plan-go">See Pro</span></a>
-<a class="plan-row" href="sandbox-pricing-compared.html"><span class="plan-name">Eval</span><span class="plan-price">$299/mo</span><span class="plan-scope">Evidence packs under one checksum, for teams whose scores have customers.</span><span class="plan-go">See Eval</span></a>
-<a class="plan-row" href="sandbox-pricing-compared.html"><span class="plan-name">Audit</span><span class="plan-price">$999/mo</span><span class="plan-scope">Up to 7 years kept, your auditor's export, DPA, named support.</span><span class="plan-go">See Audit</span></a>
-<a class="plan-row" href="pilot.html"><span class="plan-name">Pilot</span><span class="plan-price">$5,000 fixed</span><span class="plan-scope">14 days, your benchmark. Credited in full to Audit annual.</span><span class="plan-go">The pilot</span></a>
+<div class="plan-row"><span class="plan-name">Hobby</span><span class="plan-price">$0</span><span class="plan-scope">Receipts on every run. No card.</span><span class="plan-actions"><a class="plan-go" href="playground.html">Start free</a></span></div>
+<div class="plan-row"><span class="plan-name">Pro</span><span class="plan-price">$49/mo</span><span class="plan-scope">Receipts kept forever. Customers ask, you forward the receipt.</span><span class="plan-actions"><a class="plan-go" href="sandbox-pricing-compared.html">See Pro</a><a class="plan-pay" data-tier="pro" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W">Pay once $49</a></span></div>
+<div class="plan-row"><span class="plan-name">Eval</span><span class="plan-price">$299/mo</span><span class="plan-scope">Evidence packs under one checksum, for teams whose scores have customers.</span><span class="plan-actions"><a class="plan-go" href="sandbox-pricing-compared.html">See Eval</a><a class="plan-pay" data-tier="eval" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4">Pay once $299</a></span></div>
+<div class="plan-row"><span class="plan-name">Audit</span><span class="plan-price">$999/mo</span><span class="plan-scope">Up to 7 years kept, your auditor's export, DPA, named support.</span><span class="plan-actions"><a class="plan-go" href="sandbox-pricing-compared.html">See Audit</a><a class="plan-pay" data-tier="audit" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82">Pay once $999</a></span></div>
+<div class="plan-row"><span class="plan-name">Pilot</span><span class="plan-price">$5,000 fixed</span><span class="plan-scope">14 days, your benchmark. Credited in full to Audit annual.</span><span class="plan-actions"><a class="plan-go" href="pilot.html">The pilot</a><a class="plan-pay" data-tier="pilot" href="https://www.paypal.com/ncp/payment/JS5WXQB8BVWJU">Pay the pilot</a></span></div>
 </div>
 <p class="small">Usage: $0.040 per vCPU hour, $0.012 per GiB hour. No seat or check fees.</p>
 </section>
@@ -810,8 +851,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <section class="closing">
 <h2>A sandbox for AI agents. A receipt for every run.</h2>
 <p>Free locally. Receipts free at every tier. Checks free forever.</p>
-<div class="hero-ctas"><a class="btn" href="playground.html">Run code, get a receipt</a><span class="hero-links"><a href="verify.html">Verify a receipt</a></span></div>
-<p class="closing-star">Built by Brennan Zambo. Runseal is open source, and the verifier is free forever. <a href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></p>
+<div class="hero-ctas"><a class="btn cta-demo" href="#demo">Run it free</a><span class="hero-links"><a href="verify.html">Verify a receipt</a></span></div>
+<p class="closing-star">Built by Brennan Zambo. The verifier is open source and free forever. <a href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></p>
 </section>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="verifiable-code-execution.html">Verifiable execution</a> · <a href="agent-execution-audit-trail.html">Audit trail</a> · <a href="leaderboard.html">Leaderboard</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
@@ -905,6 +946,63 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
   }
   if (document.readyState === "complete") run();
   else window.addEventListener("load", run);
+})();
+</script>
+<script>
+(function () {
+  var runBtn = document.getElementById("demo-run");
+  if (!runBtn) return;
+  var codeEl = document.getElementById("hero-demo-code");
+  var result = document.getElementById("demo-result");
+  var lastReceipt = null;
+  async function sha256hex(text) {
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+  function canonical(obj) {
+    if (obj === null || typeof obj !== "object") return JSON.stringify(obj);
+    if (Array.isArray(obj)) return "[" + obj.map(canonical).join(",") + "]";
+    return "{" + Object.keys(obj).sort().map(function (k) { return JSON.stringify(k) + ":" + canonical(obj[k]); }).join(",") + "}";
+  }
+  async function runDemo() {
+    if (window.rsTrack) rsTrack("playground_run_started", { page: "home" });
+    var clone = codeEl.cloneNode(true);
+    var cb = clone.querySelector(".copy-btn");
+    if (cb) cb.remove();
+    var code = clone.textContent;
+    var lines = [];
+    var fakeConsole = { log: function () { lines.push([].join.call(arguments, " ")); } };
+    var exit = 0, err = "";
+    try { new Function("console", code)(fakeConsole); } catch (e) { exit = 1; err = String(e); }
+    var stdout = lines.join("\n") + (lines.length ? "\n" : "");
+    var receipt = {
+      issuer: "Runseal", verify_url: "https://runseal.tech/verify", demo: true,
+      note: "Browser demo receipt. Hashes are real SHA-256. The sealed Ed25519 version is minted by the Runseal runner.",
+      language: "javascript", code: code,
+      code_sha256: await sha256hex(code), inputs: {}, inputs_sha256: await sha256hex(canonical({})),
+      stdout: stdout, stdout_sha256: await sha256hex(stdout),
+      stderr: err, stderr_sha256: await sha256hex(err), exit_code: exit
+    };
+    lastReceipt = receipt;
+    var ok = (await sha256hex(receipt.code)) === receipt.code_sha256 && (await sha256hex(receipt.stdout)) === receipt.stdout_sha256 && (await sha256hex(receipt.stderr)) === receipt.stderr_sha256;
+    result.innerHTML = '<pre class="demo-out"></pre><p class="demo-rec"><span class="stamp pass">PASS</span><span>code ' + receipt.code_sha256.slice(0, 10) + '\u2026</span><span>stdout ' + receipt.stdout_sha256.slice(0, 10) + '\u2026</span><a href="verify.html" id="demo-carry">Break it in the full verifier</a><a href="playground.html">Full playground</a></p><p class="demo-note">Demo receipt, minted and checked on this page: ' + (ok ? "every hash recomputes." : "the hash check failed.") + ' The sealed Ed25519 receipt comes from the open source runner.</p>';
+    result.querySelector(".demo-out").textContent = stdout + err;
+    var carry = document.getElementById("demo-carry");
+    if (carry) carry.addEventListener("click", function () { try { sessionStorage.setItem("rs-verify-receipt", JSON.stringify(lastReceipt)); } catch (e) {} });
+    if (window.rsTrack) rsTrack("receipt_minted", { page: "home" });
+  }
+  runBtn.addEventListener("click", runDemo);
+  document.querySelectorAll(".cta-demo").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("demo").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+      setTimeout(runDemo, reduced ? 60 : 380);
+    });
+  });
+  document.querySelectorAll(".plan-pay").forEach(function (a) {
+    a.addEventListener("click", function () { if (window.rsTrack) rsTrack("onetime_cta_click", { tier: a.getAttribute("data-tier") || "", page: "home" }); });
+  });
 })();
 </script>
 <script src="assets/motion.js"></script>

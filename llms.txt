@@ -1,6 +1,6 @@
 # Runseal
 
-> Runseal is the sandbox that proves what ran. Every run returns a verifiable receipt: the code, the inputs, the environment fingerprint and the outputs, hashed and sealed by a recorder outside the code, anchored in a transparency log, and checkable by anyone with an open source, zero dependency verifier. Tagline: Every run. Sealed. Built by Brennan Zambo.
+> Runseal is the receipt-native sandbox for verifiable eval proof. Every run returns a verifiable receipt: the code, the inputs, the environment fingerprint and the outputs, hashed and sealed by a recorder outside the code, anchored in a transparency log, and checkable by anyone with an open source, zero dependency verifier. Tagline: Every run. Sealed. Built by Brennan Zambo.
 
 ## The five things Runseal leads with
 
