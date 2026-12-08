@@ -547,7 +547,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   };
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org","@type": "FAQPage","mainEntity": [{"@type": "Question","name": "Does every agent in a swarm need its own receipt?","acceptedAnswer": {"@type": "Answer","text": "Yes, and that granularity is the point. Each run seals separately, with its own code, inputs, environment and outputs hashed and signed host side. A reviewer can replay or dispute one agent's run without having to trust or recheck the rest of the fleet."}},{"@type": "Question","name": "Can one evidence pack cover a whole fleet?","acceptedAnswer": {"@type": "Answer","text": "Yes, live today. Bundle every run's receipt into one evidence pack under a single Merkle root, and verify-pack checks the whole bundle offline: pack hash, Merkle root, the transparency chain segment and every coverage field recomputed from the receipts inside it."}},{"@type": "Question","name": "Does a passing pack prove no runs were left out?","acceptedAnswer": {"@type": "Answer","text": "Not yet, and the page says so in the open. Today a pack proves its contents are authentic and unedited; it does not prove the bundle is complete. Completeness ships in runsealtech 0.5.0: a pre-registered run manifest plus a log head commitment in every pack, so verification fails when a logged run is missing, reported per agent. Until then, publish your transparency log count alongside the pack."}},{"@type": "Question","name": "Do agents need to change how they run code?","acceptedAnswer": {"@type": "Answer","text": "No. A fleet is just many runs. Each agent calls the runner the same way a single agent does, and every run seals the same way whether it comes from one agent or five hundred."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org","@type": "FAQPage","mainEntity": [{"@type": "Question","name": "Does every agent in a swarm need its own receipt?","acceptedAnswer": {"@type": "Answer","text": "Yes, and that granularity is the point. Each run seals separately, with its own code, inputs, environment and outputs hashed and signed host side. A reviewer can replay or dispute one agent's run without having to trust or recheck the rest of the fleet."}},{"@type": "Question","name": "Can one evidence pack cover a whole fleet?","acceptedAnswer": {"@type": "Answer","text": "Yes, live today. Bundle every run's receipt into one evidence pack under a single Merkle root, and verify-pack checks the whole bundle offline: pack hash, Merkle root, the transparency chain segment and every coverage field recomputed from the receipts inside it."}},{"@type": "Question","name": "Does a passing pack prove no runs were left out?","acceptedAnswer": {"@type": "Answer","text": "Yes, when the runs are pre-registered in a run manifest, live in runsealtech 0.5.0. The manifest is sealed and anchored in the transparency log before anything runs, each pack commits to the log head with a signer-signed checkpoint, and verification fails when a logged run is missing from the pack, reported per agent. What a pack cannot prove is that nobody ran the whole set again under a different manifest; publish the manifest before the run to close that."}},{"@type": "Question","name": "Do agents need to change how they run code?","acceptedAnswer": {"@type": "Answer","text": "No. A fleet is just many runs. Each agent calls the runner the same way a single agent does, and every run seals the same way whether it comes from one agent or five hundred."}}]}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
@@ -578,17 +578,24 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h1>One swarm. Every run sealed.</h1>
 <p class="lead">When a swarm of agents does the work, Runseal seals every single run. Each agent's code, inputs, environment and outputs are hashed and sealed host side into a verifiable receipt the moment the run ends, and the whole fleet's receipts bundle into one evidence pack that anyone can check offline. A reviewer never has to trust your dashboard or your log files. They check the pack.</p>
 <h2>How a fleet run works</h2>
-<p>There is no separate swarm mode, because a fleet is just many runs. Every agent calls the runner the same way a single agent does. Each run executes in the local namespace-isolated runner, the grader and the recording stay host side where the agent cannot reach them, and the run returns a verifiable receipt chained into the hash linked transparency log. When the fleet is done, one command bundles every receipt into a single evidence pack under one Merkle root. Hand over the pack and the checker needs nothing from you: verification is offline, and any single run in the pack can be replayed on its own.</p>
-<pre><code>$ pip install runsealtech   # 0.4.0, zero dependencies
+<p>There is no separate swarm mode, because a fleet is just many runs. Every agent calls the runner the same way a single agent does. Each run executes in the local namespace-isolated runner, the grader and the recording stay host side where the agent cannot reach them, and the run returns a verifiable receipt chained into the hash linked transparency log. When the fleet's task set matters as a set, it is pre-registered first in a run manifest, sealed and anchored in the log before anything runs, and every run stamps its manifest id, task id and agent label into its receipt. When the fleet is done, one command bundles every receipt into a single evidence pack under one Merkle root, committed to the head of the log. Hand over the pack and the checker needs nothing from you: verification is offline, completeness is checked against the manifest, and any single run in the pack can be replayed on its own.</p>
+<pre><code>$ pip install runsealtech   # 0.5.0, zero dependencies
 
-# A three agent fleet. Each agent runs its own job; each run seals its own receipt.
-$ python3 -m runseal run planner.py --inputs '{"legs": [3, 5, 2]}' --out planner-receipt.json
+# A three agent fleet, pre-registered before anything runs.
+# tasks.json gives each task to one agent: planner, coder, checker.
+$ python3 -m runseal manifest create --tasks tasks.json --label "three agent fleet" --out manifest.json
+run manifest written to manifest.json (3 tasks, manifest_sha256
+7743e5997f44860d..., anchored at log index 0)
+
+# Each agent runs its own task; every run seals its own receipt,
+# stamped with the manifest id, the task id and the agent label.
+$ python3 -m runseal run planner.py --manifest manifest.json --task 0 --agent planner --inputs '{"legs": [3, 5, 2]}' --out planner-receipt.json
 receipt written to planner-receipt.json (exit code 0)
 planner: route of 3 legs, total 10 units
-$ python3 -m runseal run coder.py --inputs '{"values": [5, 1, 4, 2, 3]}' --out coder-receipt.json
+$ python3 -m runseal run coder.py --manifest manifest.json --task 1 --agent coder --inputs '{"values": [5, 1, 4, 2, 3]}' --out coder-receipt.json
 receipt written to coder-receipt.json (exit code 0)
 coder: sorted 5 values -&gt; [1, 2, 3, 4, 5]
-$ python3 -m runseal run checker.py --inputs '{"answers": ["a","b","c"], "expected": ["a","x","c"]}' --out checker-receipt.json
+$ python3 -m runseal run checker.py --manifest manifest.json --task 2 --agent checker --inputs '{"answers": ["a","b","c"], "expected": ["a","x","c"]}' --out checker-receipt.json
 receipt written to checker-receipt.json (exit code 0)
 checker: 2/3 answers match
 
@@ -598,26 +605,44 @@ provenance binding, Ed25519 signature, all Runseal field hashes
 recomputed and matching, transparency anchor consistent)
 VERDICT: PASS
 
-# One pack for the whole fleet: three receipts, one Merkle root.
-$ python3 -m runseal evidence-pack planner-receipt.json coder-receipt.json checker-receipt.json --out fleet-pack.json
-evidence pack written to fleet-pack.json (3 receipts, merkle root 3af40e42ad295946...)
+# One pack for the whole fleet: it must cover the manifest exactly
+# and the whole transparency log, or packing refuses.
+$ python3 -m runseal evidence-pack planner-receipt.json coder-receipt.json checker-receipt.json --manifest manifest.json --all --out fleet-pack.json
+evidence pack written to fleet-pack.json (3 receipts, merkle root
+e4c68e0b0271a95e...)
 
 $ python3 -m runseal verify-pack fleet-pack.json
 PASS: pack hash, merkle root, 3 receipt(s), chain segment and every
 coverage field recomputed and matching
-VERDICT: PASS</code></pre>
-<p>That output is real: produced on December 8, 2026 with runsealtech 0.4.0, installed fresh from PyPI in an isolated home. Three small jobs stand in for three agents; the mechanics are identical at three thousand runs. Download the pack itself and check it on your own machine: <a href="assets/sample-fleet-pack.json" download>sample-fleet-pack.json</a>, then <code>python3 -m runseal verify-pack sample-fleet-pack.json</code>.</p>
+PASS: completeness: the receipts cover exactly the 3 pre-registered
+tasks in the run manifest, no gaps, no extras
+PASS: per-agent coverage: checker 1/1, coder 1/1, planner 1/1
+PASS: log commitment: the pack is anchored to a transparency log
+head of 4 entries
+PASS: log checkpoint: the signer's signed statement of the log head
+(4 entries) verifies
+PASS: whole-log coverage: every log entry is covered by a receipt
+in this pack or by the manifest anchor it carries
+VERDICT: PASS
+
+# Now leave the checker out. Coverage verification refuses the pack
+# and names the agent whose pre-registered run is missing.
+$ python3 -m runseal evidence-pack planner-receipt.json coder-receipt.json --manifest manifest.json --out partial-pack.json
+FAIL: refusing to pack an incomplete set against its manifest: task
+index 2 is not covered by any receipt: the pack is missing agent
+checker's pre-registered run</code></pre>
+<p>That output is real: produced on December 8, 2026 with runsealtech 0.5.0, installed fresh from PyPI in an isolated home. Three small jobs stand in for three agents; the mechanics are identical at three thousand runs. Download the pack itself and check it on your own machine: <a href="assets/sample-fleet-pack.json" download>sample-fleet-pack.json</a>, then <code>python3 -m runseal verify-pack sample-fleet-pack.json</code>.</p>
 <h2>What the pack proves, and what it does not</h2>
-<p>A passing pack proves its contents: every receipt in it is authentic, unedited since it was sealed, and anchored in the transparency log at the time it ran. Replay proves more for deterministic work: the recorded code on the recorded inputs produces the recorded outputs again. Two things a pack does not prove today. It does not prove the bundle is complete: a hand-picked pack of only the passing runs still verifies, because the pack attests to what is inside it, not to what was left out. And it does not prove the grader was fair or the task was honest; a receipt authenticates what the recorder observed, not the quality of what was graded.</p>
-<p>The completeness gap has a named fix, shipping in runsealtech 0.5.0 and labelled Coming until it lands: a pre-registered run manifest, written and sealed before the fleet runs, plus a commitment to the transparency log head inside every pack. Verification then fails when a logged run is missing from the pack, and reports coverage per agent, so one pack can prove a whole swarm's run set with nobody's runs quietly dropped. Until 0.5.0 lands, the standing workaround is to publish your log count next to the pack, one runner home per fleet run.</p>
-<h2>Live today, coming next</h2>
+<p>A passing pack proves its contents: every receipt in it is authentic, unedited since it was sealed, and anchored in the transparency log at the time it ran. Replay proves more for deterministic work: the recorded code on the recorded inputs produces the recorded outputs again. Completeness is the part that changed in 0.5.0. A pack on its own still attests to what is inside it. A pack built against a pre-registered run manifest and the whole transparency log proves the bundle is complete against that manifest: a hand-picked subset refuses to pack, and a missing run is named, agent and all. Two things no pack proves. It cannot prove nobody ran the whole eval again under a different manifest; publish the manifest before the run to close that. And it does not prove the grader was fair or the task was honest; a receipt authenticates what the recorder observed, not the quality of what was graded.</p>
+<p>The completeness machinery is live in runsealtech 0.5.0: a pre-registered run manifest, written and sealed before the fleet runs, a commitment to the transparency log head inside every pack, and the signer's signed checkpoint of that head. Verification fails when a logged run is missing from the pack and reports coverage per agent, so one pack can prove a whole swarm's run set with nobody's runs quietly dropped. One runner home per fleet run keeps the log, and the proof, scoped to that fleet.</p>
+<h2>Live today</h2>
 <div class="card"><ol>
 <li><strong>Per-run verifiable receipts.</strong> <span class="feat-tag">Live</span> Every agent run seals code, inputs, environment and outputs into an AER-1 receipt, checkable offline by anyone, free.</li>
 <li><strong>Transparency log chaining.</strong> <span class="feat-tag">Live</span> Each receipt anchors into a local hash chained log when it runs, so a record cannot be backdated or quietly swapped later.</li>
 <li><strong>One evidence pack per fleet.</strong> <span class="feat-tag">Live</span> Every run's receipt under one Merkle root, verified as a single object with verify-pack. The full spec is on the <a href="evidence-pack">evidence pack page</a>.</li>
 <li><strong>Replay per run.</strong> <span class="feat-tag">Live</span> Any single agent's run re-executes from its receipt and reports MATCH or DIVERGED.</li>
-<li><strong>Run manifest and completeness proofs.</strong> <span class="feat-tag">Coming in 0.5.0</span> A sealed manifest registered before the run, log head commitment in every pack, and per-agent coverage: verification names any agent whose runs are missing.</li>
-<li><strong>Agent labels in receipts.</strong> <span class="feat-tag">Coming in 0.5.0</span> Each run stamps which agent made it, so coverage and disputes resolve per agent, not just per fleet.</li>
+<li><strong>Run manifest and completeness proofs.</strong> <span class="feat-tag">Live</span> A sealed manifest registered before the run, log head commitment in every pack, and per-agent coverage: verification names any agent whose runs are missing.</li>
+<li><strong>Agent labels in receipts.</strong> <span class="feat-tag">Live</span> Each run stamps which agent made it, so coverage and disputes resolve per agent, not just per fleet.</li>
 </ol></div>
 <h2>Why fleets need this more, not less</h2>
 <p>A single agent's result rests on one run. A swarm's result rests on every run, and it is only as trustworthy as the weakest one. If forty nine agents seal their work and one writes its results into a shared log file by hand, the fleet's answer is a claim with forty nine receipts attached. Sealing every run the same way removes the exception: the pack either covers the fleet's work or the gap is visible. That is what lets you hand swarm output to a customer, an auditor or a benchmark maintainer and have the conversation be about the work, not about whether the work happened.</p>
@@ -625,7 +650,7 @@ VERDICT: PASS</code></pre>
 <div class="card">
 <p><strong>Does every agent in a swarm need its own receipt?</strong><br>Yes, and that granularity is the point. Each run seals separately, so a reviewer can replay or dispute one agent's run without trusting or rechecking the rest of the fleet.</p>
 <p><strong>Can one evidence pack cover a whole fleet?</strong><br>Yes, live today. Bundle every run's receipt under one Merkle root and verify-pack checks the whole bundle offline.</p>
-<p><strong>Does a passing pack prove no runs were left out?</strong><br>Not yet, and this page says so in the open. Completeness ships in runsealtech 0.5.0 with the run manifest and per-agent coverage. Until then, publish your transparency log count alongside the pack.</p>
+<p><strong>Does a passing pack prove no runs were left out?</strong><br>Yes, when the runs are pre-registered in a run manifest, live in runsealtech 0.5.0. The manifest is sealed and anchored in the transparency log before anything runs, each pack commits to the log head with a signer-signed checkpoint, and verification fails when a logged run is missing from the pack, reported per agent. What a pack cannot prove is that nobody ran the whole set again under a different manifest; publish the manifest before the run to close that.</p>
 <p><strong>Do agents need to change how they run code?</strong><br>No. A fleet is just many runs, and every run seals the same way whether it comes from one agent or five hundred.</p>
 </div>
 <h2>Try it now</h2>
