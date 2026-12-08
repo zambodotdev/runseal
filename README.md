@@ -68,12 +68,16 @@ runseal verify-pack pack.json      # VERDICT: PASS
 
 A hand-picked pack proves only its contents. For completeness,
 pre-register the run before anything executes, then pack against
-the signed head of the log:
+the signed head of the log. The tasks file is a JSON list of tasks; each task is an object with `code` (source text) or `code_file` (a path), plus optional `id`, `language` and `agent` fields:
+
+```json
+[{"code_file": "task.py"}]
+```
 
 ```bash
 runseal manifest create --tasks tasks.json --grader grader.py --out manifest.json
 runseal run task.py --manifest manifest.json --task 0 --grader grader.py --out r0.json
-runseal evidence-pack --all --manifest manifest.json --out pack.json
+runseal evidence-pack r0.json --all --manifest manifest.json --out pack.json
 runseal verify-pack pack.json      # fails if a manifest task is missing, extra, or regraded
 runseal checkpoint                 # the signer's signed statement of the log head: count plus head hash
 ```
