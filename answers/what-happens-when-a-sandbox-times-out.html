@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happens when a sandbox times out?</title>
+<meta name="description" content="What happens when a sandbox times out: the process is killed, partial work is usually lost, and a good runner still records the run. Runseal default limit and receipts.">
+<link rel="canonical" href="https://runseal.tech/answers/what-happens-when-a-sandbox-times-out.html">
+<meta property="og:type" content="website"><meta property="og:title" content="What happens when a sandbox times out?">
+<meta property="og:description" content="What happens when a sandbox times out: the process is killed, partial work is usually lost, and a good runner still records the run. Runseal default limit and receipts.">
+<meta property="og:image" content="https://runseal.tech/assets/og-answers-what-happens-when-a-sandbox-times-out.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<style>
+/* Runseal design system, 2026-12-07 revolutionary redesign.
+   Reference class: Linear / Vercel / E2B / Modal.
+   One stylesheet for every page on runseal.tech, injected by
+   tools/apply_redesign.py and held as the CSS constant in both
+   page generators, so one edit here propagates everywhere.
+   Discipline: ink canvas, hairline borders, surface steps for
+   depth, mint only as an instrument accent (mark, links, key
+   numbers, primary CTA, PASS). Type: Space Grotesk display,
+   Inter body, JetBrains Mono for code, receipts and labels. */
+:root{
+  --bg:#1a2938; --bg2:#111b27;
+  --panel:#21303f; --panel-hi:#293a4b; --code:#131f2c;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.05);
+  --txt:#f4faf6; --body:#c7d6cb; --mut:#a7bca9; --faint:#7e9078;
+  --acc:#3ef2b2; --acc-ink:#032117; --acc-dim:rgba(62,242,178,.07); --acc-line:rgba(62,242,178,.38);
+  --bad:#ff7a72;
+  --r-lg:12px; --r-md:10px; --r-sm:8px;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --disp:'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);background-attachment:fixed;color:var(--txt);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+::selection{background:var(--acc);color:var(--acc-ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+a{color:var(--acc);text-decoration-color:rgba(62,242,178,.4);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--acc)}
+img{max-width:100%}
+strong{color:var(--txt)}
+
+/* Header: sticky, blurred, hairline. Content aligned to the 1200 container.
+   One row at every width: brand left, cluster right, nothing wraps and
+   nothing scrolls sideways. On mobile the cluster is a quiet Pricing
+   link, the compact Start free CTA and a hamburger that opens the full
+   menu as a clean panel under the header. */
+header{position:sticky;top:0;z-index:50;display:flex;gap:16px;align-items:center;justify-content:space-between;
+  min-height:62px;padding:8px max(24px,calc(50% - 576px));
+  background:rgba(26,41,56,.82);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--line2)}
+header .brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt);flex:none}
+header .brand img{display:block}
+header .brand strong{font-family:var(--disp);font-weight:700;letter-spacing:.14em;font-size:15px;color:var(--txt)}
+.nav-cluster{display:flex;align-items:center;gap:6px;flex:none}
+header nav.mainnav{display:flex;gap:2px;align-items:center}
+header nav a,footer a{text-decoration:none}
+header nav a{color:var(--body);font-weight:500;font-size:14.5px;padding:8px 10px;border-radius:8px;transition:color .15s ease,background-color .15s ease;white-space:nowrap}
+header nav a:hover{background:rgba(255,255,255,.05);color:var(--txt)}
+.nav-pricing{display:none;color:var(--body);font-weight:500;font-size:14.5px;text-decoration:none;padding:8px 6px;white-space:nowrap}
+.nav-pricing:hover{color:var(--txt)}
+
+/* Header CTA: the one filled button in the nav, primary tier at nav height */
+header a.btn-head{display:inline-flex;align-items:center;height:36px;padding:0 16px;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:14.5px;border-radius:var(--r-sm);border:1px solid transparent;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;flex:none;text-decoration:none;margin-left:8px}
+header a.btn-head:hover{background:var(--acc);color:var(--acc-ink);transform:translateY(-1px);box-shadow:0 8px 26px rgba(62,242,178,.26),inset 0 1px 0 rgba(255,255,255,.25)}
+.nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;padding:10px;background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer;margin-left:6px;flex:none}
+.nav-burger span{display:block;height:2px;background:var(--txt);border-radius:2px;transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+header.nav-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.nav-open .nav-burger span:nth-child(2){opacity:0}
+header.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){
+  .nav-pricing{display:inline-block}
+  .nav-burger{display:flex}
+  header a.btn-head{height:34px;padding:0 13px;font-size:14px;margin-left:2px}
+  header nav.mainnav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;
+    padding:10px max(24px,calc(50% - 576px)) 16px;background:#1A2938;
+    border-bottom:1px solid var(--line)}
+  header.nav-open nav.mainnav{display:flex}
+  header nav.mainnav a{padding:12px 10px;font-size:15.5px}
+}
+.pay-area .pp-fallback{font-size:13px;color:var(--mut);text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px}
+.pay-area .pp-fallback:hover{color:var(--acc);text-decoration-color:var(--acc)}
+/* Slow SDK safety: if PayPal's script has not rendered a button within
+   3 seconds, the one time payment link is promoted to a real button in
+   its place, so paying is never blocked on a script. */
+.pay-area a.pp-fallback.pp-upgraded{display:inline-block;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15px;line-height:1.3;padding:12px 22px;border-radius:var(--r-sm);text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.pay-area a.pp-fallback.pp-upgraded:hover{background:var(--acc);color:var(--acc-ink)}
+footer{max-width:1200px;margin:0 auto;padding:28px 24px 40px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--mut);font-size:14px;border-top:1px solid var(--line2)}
+/* GitHub chrome (finisher pass): nav mark, footer block, closing star line. Tokens only. */
+.nav-gh{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:var(--r-sm);color:var(--body);text-decoration:none;flex:none}
+.nav-gh:hover{color:var(--txt);background:var(--acc-dim)}
+.nav-gh svg{width:20px;height:20px;fill:currentColor;display:block}
+footer{flex-direction:column;align-items:stretch;gap:14px}
+.foot-top{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.foot-oss{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.foot-oss a{color:var(--mut);text-decoration:none;padding:6px 8px;border-radius:var(--r-sm)}
+.foot-oss a:hover{color:var(--txt)}
+.foot-gh{display:inline-flex;align-items:center;gap:7px}
+.foot-gh svg{width:17px;height:17px;fill:currentColor;display:block}
+.foot-star{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--acc-line);color:var(--acc);font-weight:600;padding:6px 12px}
+.foot-star svg{width:14px;height:14px;fill:currentColor;display:block}
+.foot-star:hover{background:var(--acc-dim);color:var(--acc)}
+.foot-sub{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--faint)}
+.foot-by{color:var(--mut);white-space:nowrap}
+.foot-sub a{color:var(--faint)}
+.closing-star{margin-top:24px;color:var(--mut);font-size:15px}
+.closing-star a{color:var(--acc);text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.closing-star a svg{width:15px;height:15px;fill:currentColor;display:block}
+
+footer a{color:var(--mut)}
+footer a:hover{color:var(--acc)}
+main{max-width:1200px;margin:0 auto;padding:8px 24px 88px}
+
+/* Type system */
+h1,h2{font-family:var(--disp)}
+h1{font-size:clamp(2.5rem,5vw,3.7rem);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:16px 0 14px}
+h2{font-size:1.72rem;line-height:1.14;letter-spacing:-.03em;font-weight:600;margin:96px 0 12px}
+h3{font-size:1.06rem;line-height:1.35;letter-spacing:-.012em;font-weight:600;margin:8px 0 6px}
+p,li{color:var(--body)}
+p{margin:0 0 16px}
+.lead{font-size:1.16rem;line-height:1.58;color:#c4d4c6;max-width:760px;letter-spacing:-.008em}
+.small{color:var(--mut);font-size:14px}
+code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;color:#e3f0e7}
+pre code{background:none;border:0;padding:0}
+pre,textarea{font-family:var(--mono)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;overflow:auto;color:#e3f0e7;font-size:13.5px;line-height:1.7;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+textarea{width:100%;background:var(--code);color:#e3f0e7;border:1px solid var(--line);border-radius:var(--r-md);padding:16px;min-height:130px;font-size:13.5px;line-height:1.65;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+textarea:focus{border-color:var(--acc-line);outline:none}
+textarea.receipt{min-height:230px}
+input[type=number],input[type=text],input[type=email]{background:var(--code);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font:inherit;font-size:15px}
+input:focus{border-color:var(--acc-line);outline:none}
+
+/* Buttons: one primary tier in mint, ghost neutral, radius held at 8px */
+.btn{display:inline-block;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15.5px;padding:11px 22px;border-radius:var(--r-sm);text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--font);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease,color .16s ease;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 26px rgba(62,242,178,.26),inset 0 1px 0 rgba(255,255,255,.25);text-decoration:none}
+.btn:active{transform:translateY(0);box-shadow:none}
+.btn.ghost{background:rgba(255,255,255,.02);color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2);color:var(--txt)}
+.btn.preset{background:rgba(255,255,255,.02);color:var(--body);border:1px solid var(--line);font-size:13.5px;font-weight:500;padding:7px 14px;box-shadow:none}
+.btn.preset:hover{border-color:var(--acc-line);color:var(--acc);transform:none}
+
+/* Tags and chips: instrument labels, mono, squared */
+.tag{display:inline-block;border:1px solid var(--line);color:var(--mut);background:transparent;border-radius:6px;padding:4px 10px;font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.12em}
+.chip{display:inline-block;border:1px solid var(--acc-line);color:var(--acc);background:transparent;border-radius:6px;padding:2px 9px;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;white-space:nowrap}
+
+/* Cards and grids: layered surface, top highlight, hairline depth */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.042),rgba(255,255,255,0) 42%),var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);margin:16px 0;transition:border-color .16s ease}
+.card:hover{border-color:rgba(255,255,255,.14)}
+.card p:last-child{margin-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.grid .card{margin:0}
+.hero-card{background:linear-gradient(160deg,rgba(62,242,178,.075),rgba(255,255,255,0) 55%),var(--panel);border-color:var(--acc-line)}
+.warn{border-color:rgba(255,122,114,.45)}
+.scenario{background:linear-gradient(160deg,rgba(255,122,114,.04),rgba(255,255,255,0) 55%),var(--panel);border-color:rgba(255,122,114,.28)}
+
+/* Tables: refined header, row hairlines, tabular numbers */
+table{width:100%;border-collapse:separate;border-spacing:0;margin:20px 0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.012)}
+th,td{border:0;border-bottom:1px solid var(--line2);padding:13px 16px;text-align:left;vertical-align:top}
+th{background:rgba(255,255,255,.025);font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+td{color:var(--body);font-size:15px}
+tr:last-child>td{border-bottom:0}
+table tr:hover>td{background:rgba(255,255,255,.018)}
+table tr.us>td{background:var(--acc-dim)}
+table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px 0 0 var(--acc)}
+
+/* Query lists on generated pages */
+.qs{columns:2;font-size:14px;color:var(--mut);line-height:1.9}
+.skip{position:absolute;left:-9999px;top:0;background:var(--acc);color:var(--acc-ink);font-weight:600;padding:10px 16px;border-radius:0 0 8px 0;z-index:60;text-decoration:none}
+.skip:focus{left:0}
+
+/* Hero (homepage): install line, copy left, the receipt itself right */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:center;padding:72px 0 64px;overflow:clip}
+.hero-copy{max-width:940px}
+.hero::before{content:"";position:absolute;inset:-40px -120px auto -120px;height:560px;pointer-events:none;transform:translateY(var(--py,0px));
+  background:
+    radial-gradient(620px 340px at 24% 8%,rgba(62,242,178,.085),transparent 70%),
+    radial-gradient(560px 300px at 82% 0%,rgba(96,214,255,.055),transparent 70%),
+    radial-gradient(480px 260px at 58% 16%,rgba(255,178,102,.05),transparent 70%),
+    linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:auto,56px 56px,56px 56px;
+  -webkit-mask-image:radial-gradient(720px 460px at 50% 0%,#000 30%,transparent 78%);mask-image:radial-gradient(720px 460px at 50% 0%,#000 30%,transparent 78%)}
+.hero>*{position:relative}
+.hero h1{font-size:clamp(3rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.04em;margin:24px 0 18px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lead{font-size:1.18rem;max-width:560px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 18px}
+.hero-ctas .btn{padding:13px 26px;font-size:16px}
+
+/* Install line: the hero's first line, a terminal bar with copy */
+.install{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:600px;background:var(--code);border:1px solid var(--line);border-radius:var(--r-md);padding:0;margin:0 0 38px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);overflow:hidden}
+.install-row{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;min-width:0}
+.install-row + .install-row{border-top:1px solid var(--line2)}
+.install-row.dim .prompt{color:var(--faint)}
+.install-row.dim code{color:var(--mut);font-size:13.5px}
+.install-note{font-size:12.5px;color:var(--faint);white-space:nowrap}
+.hero h1{animation:rcin .7s cubic-bezier(.22,1,.36,1) both}
+.hero .lead{animation:rcin .7s cubic-bezier(.22,1,.36,1) .12s both}
+/* The verdict bar: one component that never wraps. receipt.json, the
+   three checks and the PASS chip travel as a single instrument; on
+   narrow screens the file name yields and the type steps down, the
+   bar itself never breaks and the chip never floats alone. */
+.receipt-bar{display:inline-flex;align-items:center;flex-wrap:nowrap;max-width:100%;overflow:hidden;
+  border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 55%),var(--panel);
+  border-radius:10px;padding:9px 14px;margin:26px 0 24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  font-family:var(--mono);font-size:13.5px;color:var(--mut);white-space:nowrap}
+.rb-file{color:var(--body);flex:none}
+.rb-step{animation:rcin .5s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0s);flex:none}
+.rb-step::before{content:"·";margin:0 9px;color:var(--faint)}
+.rb-step .tick{color:var(--acc);font-weight:600}
+.stamp.sm{font-size:11px;padding:4px 9px;letter-spacing:.12em;border-radius:5px}
+.receipt-bar .stamp{margin:0 0 0 12px;flex:none;animation-delay:1.2s}
+.receipt-bar .stamp::after{animation-delay:1.25s}
+@media(max-width:520px){
+  .receipt-bar{font-size:11px;padding:8px 10px;margin:20px 0 18px}
+  .rb-file{display:none}
+  .receipt-bar .rb-step:nth-child(2)::before{content:"";margin:0}
+  .rb-step::before{margin:0 6px}
+  .receipt-bar .stamp{margin-left:9px}
+  .stamp.sm{font-size:10px;padding:3px 7px}
+}
+.hero-links{display:inline-flex;gap:26px;margin-left:10px}
+.hero-links a{color:var(--body);text-decoration:none;font-weight:500;font-size:15.5px;position:relative;padding:8px 0}
+.hero-links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.hero-links a:hover{color:var(--txt)}
+.hero-links a:hover::after{transform:scaleX(1)}
+.receipt-feature{max-width:780px;margin:0 auto;padding:4px 0 28px}
+
+/* The receipt wall: real receipts minted by the runner at build time,
+   each row carrying its own working verify link. Regenerated by
+   tools/mint_wall_receipts.py; never hand edited numbers. */
+.wall-rows{border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 50%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden;margin:20px 0 6px}
+.wall-row{display:flex;gap:18px;align-items:center;padding:16px 20px;border-top:1px solid var(--line2)}
+.wall-row:first-child{border-top:0}
+.wall-main{flex:1 1 auto;min-width:0}
+.wall-main strong{display:block;color:var(--txt);font-size:15px;font-weight:600}
+.wall-sub{color:var(--mut);font-size:13.5px}
+.wall-meta{font-family:var(--mono);font-size:12px;color:var(--faint);display:flex;flex-direction:column;gap:2px;text-align:right;flex:none}
+.wall-meta code{background:none;border:0;padding:0;color:var(--mut);font-size:12px}
+.wall-verify{flex:none;padding:8px 16px;font-size:14px}
+@media(max-width:640px){.wall-row{flex-direction:column;align-items:flex-start;gap:8px}.wall-meta{text-align:left;flex-direction:row;gap:4px 14px;flex-wrap:wrap;max-width:100%}.wall-meta code{overflow-wrap:anywhere}}
+
+/* Inline code in prose wraps instead of pushing the page sideways
+   (long unbreakable calls in migration guides did exactly that). */
+:not(pre)>code{overflow-wrap:anywhere}
+
+/* Homepage plan strip: the whole ladder on the landing page, every
+   row one click from its payment buttons. Mirrors the pricing
+   page's own words; prices come from PRICING.md. */
+.plan-strip{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);overflow:hidden;margin:22px 0 6px}
+a.plan-row{display:flex;gap:16px;align-items:center;padding:15px 20px;border-top:1px solid var(--line2);text-decoration:none;color:var(--body)}
+a.plan-row:first-child{border-top:0}
+a.plan-row:hover{background:rgba(255,255,255,.025)}
+.plan-name{font-family:var(--disp);font-weight:600;color:var(--txt);min-width:104px;flex:none}
+.plan-price{font-family:var(--mono);color:var(--txt);min-width:118px;flex:none;font-size:14.5px}
+.plan-scope{font-size:14px;flex:1 1 auto;min-width:0}
+.plan-go{color:var(--acc);font-size:14px;flex:none}
+@media(max-width:640px){a.plan-row{flex-wrap:wrap;gap:4px 14px}.plan-scope{flex-basis:100%}}
+.install .prompt{font-family:var(--mono);font-size:14px;color:var(--acc);font-weight:600;flex:none}
+.install code{flex:1;background:none;border:0;padding:0;font-size:14.5px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.install-copy{flex:none;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--body);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background-color .15s ease}
+.install-copy:hover{color:var(--acc);border-color:var(--acc-line)}
+.install-copy.copied{color:var(--acc);border-color:var(--acc-line);background:var(--acc-dim)}
+
+/* Nav splash (homepage): the seal sweeps the nav and lands on the logo.
+   Overlay only, pointer-events none, zero layout shift. The script
+   that drives it lives in index.html and runs once per session. */
+.splash{position:fixed;z-index:80;pointer-events:none;will-change:transform,opacity}
+.splash svg{display:block;overflow:visible}
+.splash .draw{fill:rgba(62,242,178,0);stroke:var(--acc);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.splash .cut{opacity:0}
+.splash::before{content:"";position:absolute;top:50%;left:55%;width:190px;height:22px;transform:translateY(-50%);
+  background:linear-gradient(90deg,rgba(62,242,178,.32),transparent);filter:blur(7px);border-radius:50%}
+.brand-landed{animation:brandglow 0.9s ease-out}
+@keyframes brandglow{0%{filter:drop-shadow(0 0 0 rgba(62,242,178,0))}30%{filter:drop-shadow(0 0 9px rgba(62,242,178,.55))}100%{filter:drop-shadow(0 0 0 rgba(62,242,178,0))}}
+
+/* The receipt window: the product as the hero visual, a machined artifact */
+.receipt-card{position:relative;border-radius:var(--r-lg);background:linear-gradient(180deg,#1e3043,#131f2c);border:1px solid rgba(255,255,255,.09);box-shadow:0 24px 48px rgba(0,0,0,.42),0 3px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06);padding:0;overflow:hidden}
+.rc-bar{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line2);background:rgba(255,255,255,.015)}
+.rc-dot{width:9px;height:9px;border-radius:50%;background:#3a4f63;border:1px solid rgba(255,255,255,.06)}
+.rc-title{margin-left:8px;font-family:var(--mono);font-size:12.5px;color:var(--mut);letter-spacing:.02em}
+.rc-bar .chip{margin-left:auto}
+.rc-body{padding:16px 20px 8px}
+.rc-head{display:flex;justify-content:space-between;align-items:center;font-weight:600;letter-spacing:.01em;margin-bottom:6px}
+.rc-row{display:flex;gap:16px;font-family:var(--mono);font-size:12.8px;line-height:1.5;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.045)}
+.rc-row span{color:var(--faint);min-width:118px;flex:none}
+.rc-row code{background:none;border:0;padding:0;color:#ddefe1;font-size:12.8px;overflow-wrap:anywhere}
+.rc-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 20px 18px;font-size:13.5px}
+.rc-foot .mono{font-family:var(--mono);font-size:12.5px;color:var(--mut)}
+
+/* Proof strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:24px 0 6px;border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 50%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
+.strip>div{padding:18px 20px;border-left:1px solid var(--line2)}
+.strip>div:first-child{border-left:0}
+.strip strong{display:block;font-family:var(--disp);font-size:1.3rem;letter-spacing:-.022em;color:var(--txt);line-height:1.2;font-variant-numeric:tabular-nums}
+.strip span{color:var(--mut);font-size:13.5px}
+
+/* Playground and verifier */
+.pane-label{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:20px 0 8px}
+#demo-code{min-height:240px;font-size:13.5px;line-height:1.7;tab-size:2}
+#demo-receipt{white-space:pre-wrap;word-break:break-all}
+.verdict{font-family:var(--disp);font-weight:600;font-size:20px;letter-spacing:-.015em}
+.pass{color:var(--acc)}
+.fail{color:var(--bad)}
+.stamp{display:inline-flex;align-items:center;position:relative;font-family:var(--mono);font-weight:600;letter-spacing:.14em;font-size:12.5px;padding:6px 12px;border:1px solid;border-radius:6px;margin:12px 0 4px;animation:press .45s cubic-bezier(.22,1,.36,1) both}
+.stamp.pass{color:var(--acc);border-color:var(--acc-line);background:var(--acc-dim)}
+.stamp.fail{color:var(--bad);border-color:rgba(255,122,114,.45);background:rgba(255,122,114,.06)}
+.stamp::after{content:"";position:absolute;inset:-1px;border-radius:6px;border:1px solid currentColor;opacity:0;pointer-events:none;animation:ringpulse .65s ease-out .05s both}
+@keyframes press{from{transform:scale(1.045)}to{transform:scale(1)}}
+@keyframes ringpulse{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(1.16)}}
+
+/* Pricing: machined segmented billing toggle (a real control, no raw checkbox) */
+.seg{display:inline-flex;align-items:center;gap:2px;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:3px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:rgba(255,255,255,.08);border-radius:7px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.seg:has(#annual-toggle:checked)::before{transform:translateX(100%)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seg .opt{position:relative;z-index:1;flex:1 1 0;min-width:128px;text-align:center;padding:7px 14px;border-radius:7px;font-size:14.5px;font-weight:600;color:var(--mut);transition:color .2s ease;white-space:nowrap}
+.seg .opt .save{font-size:11.5px;font-weight:700;color:var(--acc);background:var(--acc-dim);border-radius:5px;padding:2px 7px;margin-left:7px;vertical-align:1px}
+.seg .opt-m{color:var(--txt)}
+.seg:has(#annual-toggle:checked) .opt-m{color:var(--mut)}
+.seg:has(#annual-toggle:checked) .opt-a{color:var(--txt)}
+.seg:has(#annual-toggle:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.plans{transition:opacity .18s ease,transform .18s ease}
+.plans.xfade{opacity:.3;transform:translateY(2px)}
+
+/* Pricing: plan cards */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0 8px;align-items:stretch}
+.plans .card{margin:0;display:flex;flex-direction:column;padding:26px 24px}
+.plan-tier{font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.11em;color:var(--mut)}
+.plan-price{display:flex;align-items:baseline;gap:3px;margin:12px 0 2px;font-variant-numeric:tabular-nums}
+.plan-price .price,.plan-price .amount{font-family:var(--disp);font-size:2.45rem;font-weight:600;letter-spacing:-.032em;line-height:1;color:var(--txt)}
+.plan-price .per{font-size:1rem;font-weight:500;color:var(--mut)}
+.plan-bill{font-size:13px;color:var(--faint);margin:0 0 16px}
+.plan-plus{font-size:13.5px;color:var(--mut);margin:3px 0 1px}
+.plan-feats{list-style:none;margin:4px 0 20px;padding:0}
+.plan-feats li{position:relative;padding:5px 0 5px 26px;font-size:14.5px;line-height:1.5;color:var(--body)}
+.plan-feats li::before{content:"¹3";position:absolute;left:2px;top:5px;color:var(--acc);font-weight:700;font-size:14px}
+.plan-feats .feat-tag{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.plan-desc{font-size:14.5px;line-height:1.6}
+.plans .featured{border-color:var(--acc-line);background:linear-gradient(180deg,rgba(62,242,178,.075),rgba(62,242,178,0) 46%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transform:translateY(-8px)}
+.plan-badge{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--acc-ink);background:var(--acc);border-radius:6px;padding:4px 10px;margin-bottom:14px}
+.pay-area{margin-top:auto}
+.pay-area .small{font-size:12.5px;line-height:1.55}
+.founding{background:linear-gradient(160deg,rgba(62,242,178,.065),rgba(255,255,255,0) 55%),var(--panel);border-color:var(--acc-line)}
+#calc-out{font-size:19px;font-weight:650;color:var(--txt);line-height:1.5;letter-spacing:-.01em}
+#calc-tasks,#calc-mins{margin:0 6px}
+
+/* Motion layer: transforms and opacity only, one easing everywhere.
+   Reveals are JS driven (assets/motion.js adds .rv, observes, adds
+   .in once). No JS or reduced motion means nothing is ever hidden:
+   the .mtn class on <html> is only set when motion is allowed. */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+html.mtn .rv{opacity:0;transform:translateY(12px)}
+html.mtn .rv.in{opacity:1;transform:translateY(0);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.rc-row{animation:rcin .6s var(--ease) both}
+.rc-row:nth-child(1){animation-delay:.18s}
+.rc-row:nth-child(2){animation-delay:.25s}
+.rc-row:nth-child(3){animation-delay:.32s}
+.rc-row:nth-child(4){animation-delay:.39s}
+.rc-row:nth-child(5){animation-delay:.46s}
+.rc-row:nth-child(6){animation-delay:.53s}
+.rc-row:nth-child(7){animation-delay:.60s}
+.rc-row:nth-child(8){animation-delay:.67s}
+.rc-row:nth-child(9){animation-delay:.74s}
+@keyframes rcin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.receipt-card .chip{animation:chipin .5s var(--ease) .98s both}
+@keyframes chipin{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:scale(1)}}
+.install .caret{display:inline-block;width:8px;height:15px;background:var(--acc);vertical-align:-2px;margin-left:3px;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-18deg);transition:left .5s var(--ease);pointer-events:none}
+.btn:hover::after{left:118%}
+.btn.ghost::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent)}
+.card{transition:border-color .16s ease,transform .3s var(--ease),box-shadow .3s var(--ease)}
+.card:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px rgba(0,0,0,.28)}
+.plans .featured:hover{transform:translateY(-10px)}
+header nav a{position:relative}
+header nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+header nav a:hover::after{transform:scaleX(1)}
+
+/* The no brainer band: risk reversal, stated as terms, not a pitch */
+.nb{border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 50%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);padding:26px;margin:24px 0}
+.nb-label{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 18px}
+.nb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px 28px}
+.nb-item{font-size:14px;line-height:1.55;color:var(--body)}
+.nb-item .nb-num{display:block;font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.1em;margin-bottom:6px}
+.nb-item strong{display:block;color:var(--txt);font-size:15px;font-weight:600;margin-bottom:3px}
+.nb-close{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line2);font-size:14px;color:var(--mut)}
+.nb-close a{font-weight:600}
+
+/* Scrollbars */
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#3f5871;border-radius:8px;border:2px solid var(--bg)}
+
+@media(max-width:1080px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plans .featured{transform:none}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:36px;padding:56px 0 40px}}
+@media(max-width:640px){
+  h1{font-size:2.35rem}.hero h1{font-size:2.9rem}
+  h2{margin-top:64px}
+  .qs{columns:1}
+  .plans{grid-template-columns:1fr}
+  .strip>div{border-left:0;border-top:1px solid var(--line2)}
+  .strip>div:first-child{border-top:0}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .rc-row span{min-width:96px}
+  main{padding-bottom:64px}
+  header nav a{padding:10px}
+  .install{max-width:none}
+}
+@media(max-width:760px){
+  table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent 100%)}
+  .tblwrap{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent 100%)}
+  .tblwrap table{display:table}
+}
+@media(max-width:640px){
+  .install-note{display:none}
+  .install{max-width:calc(100vw - 84px);box-sizing:border-box}
+  .hero-copy{min-width:0}
+  .hero{padding:28px 0 40px}
+  .hero h1{font-size:2.75rem;margin:14px 0 12px}
+  .install{margin-bottom:20px}
+  .hero .lead{font-size:1.13rem;line-height:1.55}
+  .hero-ctas{margin:16px 0 8px}
+  .hero-links{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.splash{display:none!important}}
+
+/* Light zone (homepage): a pearl light region breaking the dark.
+   Ink text on a warm pearl ground; deep mint carries the accents so
+   every ratio holds on light. One light moment per page, earned. */
+.lightzone{background:linear-gradient(180deg,#f4faf5,#e6f1e9);border:1px solid rgba(9,54,36,.14);border-radius:18px;padding:36px 36px 12px;margin:36px 0 10px;color:#0d1f16}
+.lightzone h2{color:#0d1f16;margin-top:0}
+.lightzone p,.lightzone li{color:#33503f}
+.lightzone .small{color:#5c7263}
+.lightzone a{color:#067a56;text-decoration-color:rgba(6,122,86,.4)}
+.lightzone a:hover{text-decoration-color:#067a56}
+.lightzone .wall-rows{background:#fff;border-color:rgba(9,54,36,.14);box-shadow:0 12px 30px rgba(9,54,36,.09)}
+.lightzone .wall-row{border-top-color:rgba(9,54,36,.1)}
+.lightzone .wall-main strong{color:#0d1f16}
+.lightzone .wall-sub{color:#4c6656}
+.lightzone .wall-meta{color:#6d8577}
+.lightzone .wall-meta code{color:#4c6656}
+.lightzone .btn.ghost{background:transparent;color:#0d1f16;border-color:rgba(9,54,36,.32);box-shadow:none}
+.lightzone .btn.ghost:hover{border-color:#067a56;color:#067a56;background:rgba(62,242,178,.16)}
+.lightzone .nb{background:transparent;border:0;box-shadow:none;padding:28px 0 26px;margin:0}
+.lightzone .nb-label{color:#5c7263}
+.lightzone .nb-item{color:#33503f}
+.lightzone .nb-item strong{color:#0d1f16}
+.lightzone .nb-num{color:#067a56}
+.lightzone .nb-close{border-top-color:rgba(9,54,36,.14);color:#4c6656}
+@media(max-width:640px){.lightzone{padding:26px 18px 6px;border-radius:14px;margin:28px 0 8px}}
+.closing h2{margin-top:56px}
+
+/* Mobile header fit: at 390px the brand, GitHub icon, Pricing link,
+   Start free and burger must share one row with room to spare in any
+   font, so the cluster is tightened under 900px. */
+@media(max-width:900px){
+  header{gap:8px}
+  .nav-cluster{gap:3px}
+  .nav-gh{width:30px;height:34px}
+  .nav-pricing{padding:8px 4px}
+  header a.btn-head{padding:0 10px;margin-left:0}
+  .nav-burger{width:38px;height:38px;margin-left:2px;padding:9px}
+  header .brand{gap:8px}
+  header .brand strong{letter-spacing:.08em;font-size:14.5px}
+}
+
+/* Light hero (homepage): the first screen is a pearl light panel.
+   The dark terminal card and the mint CTA sit on it; the receipt
+   artifact below stays on dark ground, so the page opens bright
+   and the product still reads as an instrument. */
+.hero-light{background:linear-gradient(180deg,#f8fcF8,#e9f3ec);border:1px solid rgba(9,54,36,.13);border-radius:20px;padding:54px 46px 46px;margin:16px 0 10px;overflow:hidden}
+.hero-light::before{inset:0;height:auto;background:
+  radial-gradient(620px 340px at 24% 8%,rgba(62,242,178,.16),transparent 70%),
+  radial-gradient(560px 300px at 82% 0%,rgba(96,214,255,.1),transparent 70%),
+  radial-gradient(480px 260px at 58% 16%,rgba(255,178,102,.09),transparent 70%),
+  linear-gradient(rgba(9,54,36,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(9,54,36,.045) 1px,transparent 1px);
+  background-size:auto,auto,auto,56px 56px,56px 56px;
+  -webkit-mask-image:radial-gradient(760px 520px at 50% 0%,#000 30%,transparent 80%);mask-image:radial-gradient(760px 520px at 50% 0%,#000 30%,transparent 80%)}
+.hero-light h1{color:#0d1f16}
+.hero-light h1 em{color:#067a56}
+.hero-light .lead{color:#33503f}
+.hero-light .receipt-bar{background:#fff;border-color:rgba(9,54,36,.15);color:#5c7263;box-shadow:0 8px 22px rgba(9,54,36,.08)}
+.hero-light .rb-file{color:#0d1f16}
+.hero-light .rb-step .tick{color:#067a56}
+.hero-light .stamp.pass{color:#067a56;border-color:rgba(6,122,86,.45);background:rgba(62,242,178,.16)}
+.hero-light .hero-links a{color:#33503f}
+.hero-light .hero-links a::after{background:#067a56}
+.hero-light .hero-links a:hover{color:#0d1f16}
+@media(max-width:640px){.hero-light{padding:30px 18px 30px;border-radius:16px;margin:10px 0 8px}}
+
+/* Receipt bar, small screens: every step and the PASS chip stay in
+   frame, including inside the pale hero panel. */
+@media(max-width:520px){
+  .receipt-bar{font-size:11px;gap:6px;padding:8px 10px;max-width:calc(100vw - 84px);box-sizing:border-box}
+  .rb-step{gap:4px}
+  .rb-sep{margin:0 1px}
+  .receipt-bar .stamp{padding:2px 7px;font-size:10.5px}
+}
+
+/* Receipt bar, small screens: wrap the steps so the whole bar,
+   PASS chip included, stays inside its panel at 390px. */
+@media(max-width:520px){
+  .receipt-bar{flex-wrap:wrap;row-gap:6px}
+}
+@media print{body{background:#fff!important;color:#000!important}header,footer,.btn,button,.skip{display:none!important}.card,pre,textarea,table,th,td{border-color:#bbb!important;background:#fff!important;color:#000!important;box-shadow:none!important}a{color:#000!important}}
+
+.lb-name{white-space:nowrap}
+</style><!-- ANALYTICS-CONFIG: the single analytics config block for this page.
+     GA4_MEASUREMENT_ID and CLARITY_PROJECT_ID are set as the two values
+     below when the accounts are created (same values in
+     tools/generate_pages.py and tools/generate_scale_pages.py, so one
+     edit propagates). Empty means not configured yet: no loader fires,
+     and rsTrack calls are safe no-ops. No cookies beyond what GA4 and
+     Clarity set themselves, no fingerprinting. -->
+<script>
+window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
+(function () {
+  var cfg = window.RUNSEAL_ANALYTICS;
+  if (cfg.ga4) {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + cfg.ga4;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", cfg.ga4);
+  }
+  if (cfg.clarity) {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var c = document.createElement("script");
+    c.async = true;
+    c.src = "https://www.clarity.ms/tag/" + cfg.clarity;
+    document.head.appendChild(c);
+  }
+  window.rsTrack = function (name, params) {
+    params = params || {};
+    try { if (window.gtag && cfg.ga4) { gtag("event", name, params); } } catch (e) {}
+    try { if (window.clarity && cfg.clarity) { clarity("set", name, params.tier || params.page || "1"); } } catch (e) {}
+  };
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens when a sandbox times out?", "acceptedAnswer": {"@type": "Answer", "text": "When a sandbox times out, the runner stops the run at the limit, kills the process, and discards or freezes the environment according to its policy. You get a timeout result instead of normal output, partial work is usually lost, and a good runner still records the code, inputs, elapsed time, and timeout event."}}]}</script>
+<script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
+<style id="sweep-fixes">
+/* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
+:root{--faint:#8ba583}
+header{background:rgba(26,41,56,.95)}
+pre{position:relative}
+.copy-btn{position:absolute;top:8px;right:8px;font-family:var(--mono,monospace);font-size:10.5px;letter-spacing:.08em;padding:5px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.16);background:rgba(26,41,56,.88);color:#a7bca9;cursor:pointer;opacity:0;transition:opacity .15s ease}
+pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
+.copy-btn.ok{color:#3ef2b2;border-color:rgba(62,242,178,.55)}
+@media (hover:none){.copy-btn{opacity:.85}}
+@media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
+</style>
+<style id="sweep-fixes-3">
+/* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
+@media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="/index.html"><img src="/assets/logo.svg" width="30" height="32" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="/sandbox-pricing-compared.html">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="/switch.html">Switch</a><a href="/eval-integrity.html">Eval integrity</a><a href="/sandbox-pricing-compared.html">Pricing</a><a href="/pilot.html">Pilot</a><a href="/leaderboard.html">Leaderboard</a><a href="/templates.html">Templates</a><a href="/verify.html">Verify a receipt</a></nav><a class="btn-head" href="/playground.html">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
+</header>
+<main id="main">
+<span class="tag">Answers</span>
+<h1>What happens when a sandbox times out?</h1>
+<p>When a sandbox times out, the runner stops the run at the limit, kills the process, and discards or freezes the environment according to its policy. You get a timeout result instead of normal output, partial work is usually lost, and a good runner still records the code, inputs, elapsed time, and timeout event.</p>
+<h2>What the limit is actually doing</h2>
+<p>A timeout is not a performance feature. It is the boundary that keeps one bad run from becoming everyone's bad day. Agent code loops, waits on network calls that never return, and retries failing operations forever if you let it. The limit converts all of that into a single predictable outcome: at the deadline, the run ends, the resources come back, and the caller gets an answer it can handle.</p>
+<p>Most platforms run two clocks. A per run or per session limit caps how long one execution may take, and an idle limit ends environments that have stopped doing anything. The numbers vary widely by vendor and by plan, and the same product may treat a short code run and a long lived session very differently, so check the limit that applies to your pattern, not the one in the headline.</p>
+<h2>What you get back</h2>
+<p>On a timeout, the process is killed, not paused mid instruction. Output produced before the kill may be returned, truncated, or dropped, depending on the platform, and files written but not flushed can vanish with the process. Anything the run had not yet returned should be treated as lost. Design for that: have the agent write progress to files or return partial results in steps, so a long task is a chain of short runs, each of which can succeed or fail on its own.</p>
+<p>Retries deserve care. Retrying a timed out run with the same code and a bigger limit is reasonable once. Retrying in a loop burns money and hides the real problem, which is usually code that waits on something that will never arrive. A timeout is diagnostic information: the run needed more time than the task should take, and the code, not the limit, is the first suspect.</p>
+<pre><code>timeout result, the useful shape:
+  status: timeout
+  elapsed: the full limit, not a guess
+  partial output: whatever was captured, marked partial
+  record: code and inputs kept, so the run can be replayed</code></pre>
+<h2>Where Runseal fits</h2>
+<p>In Runseal's local runner the default run limit is 10 seconds, and it is settable per run, so short agent steps stay short by default and longer work opts in on purpose. When a run hits the limit, the run ends and the event is part of the run's story: the AER-1 verifiable receipt covers code, inputs, environment, outputs, egress, and metering, so a timed out run is still a recorded run, and replay can show whether the same code times out again or was a one off stall. Try a run on the <a href="https://runseal.tech/playground.html">playground</a> and read the receipt fields in the <a href="https://runseal.tech/docs/receipts.html">receipt documentation</a>.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://runseal.tech/docs/receipts.html">Runseal receipt documentation</a></li>
+<li><a href="https://runseal.tech/playground.html">Runseal playground</a></li>
+<li><a href="https://daytona.io/pricing">Daytona pricing and limits overview</a></li>
+</ul>
+<p class="small">Checked December 8, 2026.</p>
+<p class="small">Updated December 8, 2026.</p>
+</main>
+<footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="/llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="/index.html">Home</a> · <a href="/templates.html">Templates</a> · <a href="/framework-integrations.html">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
+
+<script src="/assets/motion.js"></script>
+<script src="/assets/copy.js"></script>
+</body></html>
