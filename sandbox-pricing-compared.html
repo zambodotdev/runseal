@@ -652,11 +652,11 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <div class="plan-price"><span class="amount">$0</span></div>
 <p class="plan-bill">Free, no card</p>
 <ul class="plan-feats">
-<li>10 concurrent runs, 1 hour sessions</li>
-<li>Receipts on every run</li>
-<li>The playground and the verifier</li>
-<li>A one time $20 credit toward hosted usage</li>
-<li>Receipts kept 30 days</li>
+<li><span class="feat-tag">Live</span>10 concurrent runs, 1 hour sessions</li>
+<li><span class="feat-tag">Live</span>Receipts on every run</li>
+<li><span class="feat-tag">Live</span>The playground and the verifier</li>
+<li><span class="feat-tag">Coming</span>A one time $20 credit toward hosted usage</li>
+<li><span class="feat-tag">Coming</span>Receipts kept 30 days on the hosted service</li>
 </ul>
 <p><a href="playground.html">Start free in the playground</a></p>
 <p class="small">Start free and check every run yourself: receipts cost nothing, verification is free forever, and no card is needed to start. You pay only when the receipts start mattering enough to keep.</p>
@@ -669,8 +669,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <ul class="plan-feats">
 <li><span class="feat-tag">Live</span>Receipts on every run, kept forever</li>
 <li><span class="feat-tag">Live</span>Replay, the migrate tool and the re-score tool</li>
-<li><span class="feat-tag">Production</span>100 concurrent runs, no session cap</li>
-<li><span class="feat-tag">Production</span>Replay bundles, egress allowlists, brokered secrets</li>
+<li><span class="feat-tag">Coming</span>100 concurrent runs, no session cap</li>
+<li><span class="feat-tag">Coming</span>Replay bundles, egress allowlists, brokered secrets</li>
 </ul>
 <p class="small">Your customers will ask what your agent actually did. Pro keeps the receipts forever, so the answer you forward them is a verifiable receipt they can check themselves, not a log you wrote.</p>
 <div class="pay-area" id="paypal-button-container-pro"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-pro" data-wallet-slot="pro" hidden></div>
@@ -682,11 +682,11 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="card-proof"><span class="stamp pass sm">PASS</span><a href="verify.html">Verify a real receipt</a></p>
 <ul class="plan-feats">
 <li>Everything in Pro</li>
-<li>1 year receipt retention</li>
-<li><span class="feat-tag">Production</span>Evidence packs, a whole benchmark under one Merkle root</li>
-<li><span class="feat-tag">Production</span>Grader isolation attestations</li>
-<li><span class="feat-tag">Production</span>The null agent check built into harness runs</li>
-<li><span class="feat-tag">Production</span>SSO, private templates, priority concurrency</li>
+<li><span class="feat-tag">Coming</span>1 year receipt retention</li>
+<li><span class="feat-tag">Live</span>Evidence packs: a whole benchmark under one checksum</li>
+<li><span class="feat-tag">Live</span>The grader runs outside the sandbox, sealed into the receipt</li>
+<li><span class="feat-tag">Coming</span>The null agent check built into harness runs</li>
+<li><span class="feat-tag">Coming</span>SSO, private templates, priority concurrency</li>
 </ul>
 <p class="small">Your product is a score claim, and one public cheating scandal ends it. Eval binds a whole benchmark into one evidence pack, with the grader outside the guest, so the score you publish carries evidence your customers can check.</p>
 <p class="small">For RL builders: rewards you cannot prove are rewards nobody buys. Sealed runs with the grader outside the guest make the reward claim checkable by the buyers who pay for it.</p>
@@ -698,10 +698,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="plan-bill bill-line" data-m="Billed monthly, by agreement" data-a="Billed annually, by agreement">Billed monthly, by agreement</p>
 <p class="card-proof"><span class="stamp pass sm">PASS</span><a href="verify.html">Verify a real receipt</a></p>
 <ul class="plan-feats">
-<li>Retention up to 7 years</li>
-<li>Article 12 style evidence export</li>
-<li>BYOC and VPC shapes, region pinning</li>
-<li>DPA and named support</li>
+<li><span class="feat-tag">Coming</span>Retention up to 7 years</li>
+<li><span class="feat-tag">Coming</span>Article 12 style evidence export</li>
+<li><span class="feat-tag">Coming</span>BYOC and VPC shapes, region pinning</li>
+<li><span class="feat-tag">Coming</span>DPA and named support</li>
 </ul>
 <p class="small">Your auditor will ask for the record behind a run before any annual contract exists. Audit keeps that record up to 7 years, with the Article 12 style export, a DPA and BYOC, so the pack they ask for is ready when they ask.</p>
 <p class="small">For agent products: when a customer asks what your agent actually did, the receipt is the answer you can forward.</p>
@@ -711,6 +711,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p><a href="pilot.html">Or start with the pilot</a></p></div>
 </div>
 </div>
+<p class="small">How to read the tags: <strong>Live</strong> means it runs today, in the open source package or on this site, and you can use it the moment you start. <strong>Coming</strong> means it arrives with the hosted service. A Coming feature is part of the plan when it ships, not before, and nothing at checkout presents a Coming feature as if it were live today.</p>
 <p>Usage is $0.040 per vCPU hour and $0.012 per GiB hour at every tier, and every receipt shows its own exact billable amount, metered per run. Subscriptions run through PayPal. Usage runs on the metered per run ledger and is settled with a monthly PayPal invoice link, stated plainly because PayPal links cannot meter usage, and we would rather say so than hide it.</p>
 
 <h2>What will my workload cost?</h2>

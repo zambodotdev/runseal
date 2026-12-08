@@ -584,7 +584,7 @@ result = sb.run_code("print(6 * 7)")
 print(result.stdout)      # 42</pre>
 <p style="margin:14px 0 4px"><a class="btn" href="playground.html">Try the live demo</a> &nbsp; <a class="btn ghost" href="templates.html">All templates</a></p>
 <h2>The gap in the Vercel AI SDK stack today</h2><p>The Vercel AI SDK made tool calling the default shape of TypeScript agents, and its natural sandbox pairing is Vercel's own, with that platform's caps and its log only evidence.</p>
-<h2>How the integration works</h2><div class="card"><p>Runseal's JavaScript SDK mirrors the create and run shape, so a tool implementation swaps the sandbox import and starts returning a receipt next to the tool result, platform independent.</p></div>
+<h2>How the integration works</h2><div class="card"><p>There is no Runseal JavaScript SDK today, and this page will not pretend otherwise: the TypeScript SDK is Coming. What works today from a Vercel AI SDK project is the MCP route and the CLI route. Register the Runseal MCP server (it ships in the Python package as <code>runseal-mcp</code>, a stdio server with run_code and verify_receipt tools) with your MCP client, and your tool calls run in the sandbox and come back with a receipt next to the result. Or call the <code>runseal</code> CLI from a child process. Either way the receipt, not an SDK, is the integration surface, and it is platform independent by design.</p></div>
 <h2>The shape of the call</h2><pre>from runseal import Sandbox
 
 sb = Sandbox.create()
