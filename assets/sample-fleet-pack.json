@@ -1,0 +1,299 @@
+{
+  "chain_segment": [
+    {
+      "anchored_at": 1796728342,
+      "entry_hash": "68adec85cea08bfafa6bbc9d09f1793182fc3229ea12fe44ee15eaa498fe9332",
+      "index": 0,
+      "prev_hash": "2004f8d8807d77ad331f93fb41d3e8a64a3c24987915c3c9e810f65df9898582",
+      "receipt_id": "c079c8c5-64d8-4d4b-a861-982c5d9e1222",
+      "statement_sha256": "e69fc14e52704cffd106a45969fd0e816dfc848cd261491949b4f1d5672f2355"
+    },
+    {
+      "anchored_at": 1796728343,
+      "entry_hash": "4ae6b64ef6df057b032b56a0ac8a73dc3c578f19cb56a2977c0bc15d75668446",
+      "index": 1,
+      "prev_hash": "68adec85cea08bfafa6bbc9d09f1793182fc3229ea12fe44ee15eaa498fe9332",
+      "receipt_id": "1715ad1b-658b-40b4-a3bc-bbb023c85205",
+      "statement_sha256": "816f3d8c9a06fb46965b8cdd30d3522e417a72f386ebbb497b2e9a9bb6a94df5"
+    },
+    {
+      "anchored_at": 1796728343,
+      "entry_hash": "c84ddc7a5aabb2aaa798ec5a97a1f5b99cb8e9343782f3692aaab219406f3e63",
+      "index": 2,
+      "prev_hash": "4ae6b64ef6df057b032b56a0ac8a73dc3c578f19cb56a2977c0bc15d75668446",
+      "receipt_id": "f4714470-1053-457b-8450-284035078605",
+      "statement_sha256": "b916862370afbd7453f52b2113b133dd20838f0bc53fc913b07bb0a3ebcc60e8"
+    }
+  ],
+  "coverage": [
+    {
+      "agent_identity": {
+        "issuer": "Runseal",
+        "signer_keyid": "8d3ec26c696c6efd18a525ccb69694937e4e49779da43bb4f21d97151edb12ea",
+        "verify_url": "https://runseal.tech/verify"
+      },
+      "approvals": "not recorded in this receipt",
+      "duration_ms": 498,
+      "egress": {
+        "attempts_observed": [],
+        "enforcement": "network namespace: the guest has no external network interfaces and loopback is down, so connections have nowhere to go; the guest environment is built from an allowlist and carries no proxy variables",
+        "observation": "attempts are not observable from the host in the MVP; enforcement is structural, so an attempt cannot succeed while the namespace holds",
+        "policy": "deny-all"
+      },
+      "exit_code": 0,
+      "metering": {
+        "billable_usd_micro": 18,
+        "gib_hr_usd_micro": 12000,
+        "gib_seconds_milli": 1992,
+        "vcpu_hr_usd_micro": 40000,
+        "vcpu_seconds_milli": 996
+      },
+      "outcome": {
+        "exit_code": 0,
+        "kind": "completed",
+        "timed_out": false
+      },
+      "policy": {
+        "egress": "deny-all",
+        "egress_enforcement": "network-namespace",
+        "fallback_allowed": true,
+        "grader_location": "none",
+        "profile": "standard",
+        "signer": "separate-process"
+      },
+      "policy_sha256": "a1e42780f551afb6d52fce5c36c9a589b464c1addbcdd976105ff208b0def991",
+      "receipt_id": "c079c8c5-64d8-4d4b-a861-982c5d9e1222",
+      "started_at_unix_ms": 1796728342050,
+      "tool_call": {
+        "code_sha256": "7136662e1d27d8d9996e58091c012cac26adfcf60d25b1175a15b515f1b2d863",
+        "inputs": {
+          "legs": [
+            3,
+            5,
+            2
+          ]
+        },
+        "inputs_sha256": "8ea842503f4d7f1ae03b7db9c5a86b889cb5fc78020871135302443380ff0090",
+        "language": "python"
+      },
+      "transparency_index": 0
+    },
+    {
+      "agent_identity": {
+        "issuer": "Runseal",
+        "signer_keyid": "8d3ec26c696c6efd18a525ccb69694937e4e49779da43bb4f21d97151edb12ea",
+        "verify_url": "https://runseal.tech/verify"
+      },
+      "approvals": "not recorded in this receipt",
+      "duration_ms": 176,
+      "egress": {
+        "attempts_observed": [],
+        "enforcement": "network namespace: the guest has no external network interfaces and loopback is down, so connections have nowhere to go; the guest environment is built from an allowlist and carries no proxy variables",
+        "observation": "attempts are not observable from the host in the MVP; enforcement is structural, so an attempt cannot succeed while the namespace holds",
+        "policy": "deny-all"
+      },
+      "exit_code": 0,
+      "metering": {
+        "billable_usd_micro": 6,
+        "gib_hr_usd_micro": 12000,
+        "gib_seconds_milli": 704,
+        "vcpu_hr_usd_micro": 40000,
+        "vcpu_seconds_milli": 352
+      },
+      "outcome": {
+        "exit_code": 0,
+        "kind": "completed",
+        "timed_out": false
+      },
+      "policy": {
+        "egress": "deny-all",
+        "egress_enforcement": "network-namespace",
+        "fallback_allowed": true,
+        "grader_location": "none",
+        "profile": "standard",
+        "signer": "separate-process"
+      },
+      "policy_sha256": "a1e42780f551afb6d52fce5c36c9a589b464c1addbcdd976105ff208b0def991",
+      "receipt_id": "1715ad1b-658b-40b4-a3bc-bbb023c85205",
+      "started_at_unix_ms": 1796728343037,
+      "tool_call": {
+        "code_sha256": "8811794b37b148b3f483c9b95d50023be49cfffb8b92af301de59a8cd2bcd0da",
+        "inputs": {
+          "values": [
+            5,
+            1,
+            4,
+            2,
+            3
+          ]
+        },
+        "inputs_sha256": "7ce99c021abbf7aa900df0767f27c93b67acc80e4ba8eb8cf43e4175f0aca51e",
+        "language": "python"
+      },
+      "transparency_index": 1
+    },
+    {
+      "agent_identity": {
+        "issuer": "Runseal",
+        "signer_keyid": "8d3ec26c696c6efd18a525ccb69694937e4e49779da43bb4f21d97151edb12ea",
+        "verify_url": "https://runseal.tech/verify"
+      },
+      "approvals": "not recorded in this receipt",
+      "duration_ms": 226,
+      "egress": {
+        "attempts_observed": [],
+        "enforcement": "network namespace: the guest has no external network interfaces and loopback is down, so connections have nowhere to go; the guest environment is built from an allowlist and carries no proxy variables",
+        "observation": "attempts are not observable from the host in the MVP; enforcement is structural, so an attempt cannot succeed while the namespace holds",
+        "policy": "deny-all"
+      },
+      "exit_code": 0,
+      "metering": {
+        "billable_usd_micro": 8,
+        "gib_hr_usd_micro": 12000,
+        "gib_seconds_milli": 904,
+        "vcpu_hr_usd_micro": 40000,
+        "vcpu_seconds_milli": 452
+      },
+      "outcome": {
+        "exit_code": 0,
+        "kind": "completed",
+        "timed_out": false
+      },
+      "policy": {
+        "egress": "deny-all",
+        "egress_enforcement": "network-namespace",
+        "fallback_allowed": true,
+        "grader_location": "none",
+        "profile": "standard",
+        "signer": "separate-process"
+      },
+      "policy_sha256": "a1e42780f551afb6d52fce5c36c9a589b464c1addbcdd976105ff208b0def991",
+      "receipt_id": "f4714470-1053-457b-8450-284035078605",
+      "started_at_unix_ms": 1796728343505,
+      "tool_call": {
+        "code_sha256": "2f01ce527eaf1a66d9feb1c5f624c4cfd2b1b165e5afea32fdd0011100d0f3ab",
+        "inputs": {
+          "answers": [
+            "a",
+            "b",
+            "c"
+          ],
+          "expected": [
+            "a",
+            "x",
+            "c"
+          ]
+        },
+        "inputs_sha256": "b72644a539c4621e5a328a760431339ee47cd7bd254647ab7b36e26bd8aa71ce",
+        "language": "python"
+      },
+      "transparency_index": 2
+    }
+  ],
+  "created_at_unix_ms": 1796728346034,
+  "merkle_root": "3af40e42ad29594601c63d1a63b4b2dabfb293fc89cf93e4cf8d1b9a9eeb3096",
+  "pack_sha256": "14537a6edc7a446dda848f7bccfeabfffab4b273e50f910dac1ec0c86fc335bc",
+  "pack_type": "https://runseal.tech/evidence-pack/v1",
+  "receipt_count": 3,
+  "receipts": [
+    {
+      "canonical_byte_length": 3226,
+      "canonical_bytes": "eyJpbnB1dHMiOnsiY29kZSI6ImltcG9ydCBqc29uXG5pbnAgPSBqc29uLmxvYWQob3BlbihcImlucHV0cy5qc29uXCIpKVxubGVncyA9IGlucFtcImxlZ3NcIl1cbnRvdGFsID0gc3VtKGxlZ3MpXG5wcmludChmXCJwbGFubmVyOiByb3V0ZSBvZiB7bGVuKGxlZ3MpfSBsZWdzLCB0b3RhbCB7dG90YWx9IHVuaXRzXCIpXG4iLCJjb2RlX3NoYTI1NiI6IjcxMzY2NjJlMWQyN2Q4ZDk5OTZlNTgwOTFjMDEyY2FjMjZhZGZjZjYwZDI1YjExNzVhMTViNTE1ZjFiMmQ4NjMiLCJpbnB1dHMiOnsibGVncyI6WzMsNSwyXX0sImlucHV0c19zaGEyNTYiOiI4ZWE4NDI1MDNmNGQ3ZjFhZTAzYjdkYjljNWE4NmI4ODljYjVmYzc4MDIwODcxMTM1MzAyNDQzMzgwZmYwMDkwIiwibGFuZ3VhZ2UiOiJweXRob24ifSwiaXNzdWVyX2NsYWltcyI6eyJwcm92ZW5hbmNlX2NsYXNzIjoiRVhFQ1VURUQgQlkgUlVOU0VBTCJ9LCJvdXRwdXRzIjp7ImR1cmF0aW9uX21zIjo0OTgsImV4aXRfY29kZSI6MCwiZmlsZXMiOltdLCJvdXRwdXRzX21lcmtsZV9yb290IjoiMTZiOWM4ZjZkMmNmMzAwMzcwZDBhYWY4Yjg3YWRhNWU2MGQ5YzgwZmM4MDVjNzNjODU3MDkyNWI0YjMxYjRkYyIsInN0ZGVyciI6IiIsInN0ZGVycl9ieXRlcyI6MCwic3RkZXJyX3Jhd19zaGEyNTYiOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1Iiwic3RkZXJyX3NoYTI1NiI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJzdGRlcnJfdHJ1bmNhdGVkIjpmYWxzZSwic3Rkb3V0IjoicGxhbm5lcjogcm91dGUgb2YgMyBsZWdzLCB0b3RhbCAxMCB1bml0c1xuIiwic3Rkb3V0X2J5dGVzIjo0MSwic3Rkb3V0X3Jhd19zaGEyNTYiOiI5ZDZhMzYwZGY3ZDcxYTNkOGEzYTFkMTVmOGY2NThlZWM4Yjg0YjhlNDNlZjJiOGU2MWIxOTNlNjlhNGYzZGUxIiwic3Rkb3V0X3NoYTI1NiI6IjlkNmEzNjBkZjdkNzFhM2Q4YTNhMWQxNWY4ZjY1OGVlYzhiODRiOGU0M2VmMmI4ZTYxYjE5M2U2OWE0ZjNkZTEiLCJzdGRvdXRfdHJ1bmNhdGVkIjpmYWxzZSwidGltZWRfb3V0IjpmYWxzZX0sInJlY2VpcHRfc2NoZW1hX3ZlcnNpb24iOiIwLjQiLCJydW5zZWFsIjp7ImJyb3dzZXJfZXZlbnRzIjpbXSwiYnJvd3Nlcl9ldmVudHNfc2hhMjU2IjoiNGY1M2NkYTE4YzJiYWEwYzAzNTRiYjVmOWEzZWNiZTVlZDEyYWI0ZDhlMTFiYTg3M2MyZjExMTYxMjAyYjk0NSIsImVncmVzcyI6eyJhdHRlbXB0c19vYnNlcnZlZCI6W10sImVuZm9yY2VtZW50IjoibmV0d29yayBuYW1lc3BhY2U6IHRoZSBndWVzdCBoYXMgbm8gZXh0ZXJuYWwgbmV0d29yayBpbnRlcmZhY2VzIGFuZCBsb29wYmFjayBpcyBkb3duLCBzbyBjb25uZWN0aW9ucyBoYXZlIG5vd2hlcmUgdG8gZ287IHRoZSBndWVzdCBlbnZpcm9ubWVudCBpcyBidWlsdCBmcm9tIGFuIGFsbG93bGlzdCBhbmQgY2FycmllcyBubyBwcm94eSB2YXJpYWJsZXMiLCJvYnNlcnZhdGlvbiI6ImF0dGVtcHRzIGFyZSBub3Qgb2JzZXJ2YWJsZSBmcm9tIHRoZSBob3N0IGluIHRoZSBNVlA7IGVuZm9yY2VtZW50IGlzIHN0cnVjdHVyYWwsIHNvIGFuIGF0dGVtcHQgY2Fubm90IHN1Y2NlZWQgd2hpbGUgdGhlIG5hbWVzcGFjZSBob2xkcyIsInBvbGljeSI6ImRlbnktYWxsIn0sImVncmVzc19zaGEyNTYiOiJkYWMyMDBlNDA1ZmIyMWEyNGVmZjZlMjhkNThhNmNlYmRmMDk3OTA1M2UxZTY4YmUxNWE4ZDQ4NDFlZWVlNTI5IiwiZW52aXJvbm1lbnQiOnsiaXNvbGF0aW9uIjoibG9jYWwgcHJvY2VzcyB3aXRoIG5hbWVzcGFjZXMgKG5vdCBhIG1pY3JvVk0pOiBzdWJwcm9jZXNzIGluIHBpZCttb3VudCtuZXR3b3JrIG5hbWVzcGFjZXMgd2l0aCBhIHJlYWQtb25seSBzeXN0ZW0gcm9vdCBhbmQgYSB3cml0YWJsZSAvd29yaywgc2lnbmVyIGluIGEgc2VwYXJhdGUgcHJvY2VzcyIsIm1hY2hpbmUiOiJ4ODZfNjQiLCJwbGF0Zm9ybSI6IkxpbnV4LTcuMC4wLTQ0LWdlbmVyaWMteDg2XzY0LXdpdGgtZ2xpYmMyLjM5IiwicHl0aG9uX3ZlcnNpb24iOiIzLjEyLjMiLCJydW5uZXIiOiJydW5zZWFsLW12cC1zdWJwcm9jZXNzLzAuNC4wIn0sImVudmlyb25tZW50X3NoYTI1NiI6Ijk3MDFlMWI5ZWE0Yzg0OTM3MmNlOWFlYzk4YTc1OGU3NmJhNmFiZGY3MDc3MjM0NDkxMDUyMzhjMzQwNWVkMjMiLCJncmFkZXIiOm51bGwsImlzb2xhdGlvbiI6eyJndWVzdF9yb290IjoicmVhZC1vbmx5LXN5c3RlbSIsImtleV9kaXJfaGlkZGVuIjp0cnVlLCJtb2RlIjoibmFtZXNwYWNlcyIsIm1vdW50X25hbWVzcGFjZSI6dHJ1ZSwibmV0d29ya19uYW1lc3BhY2UiOnRydWUsInBpZF9uYW1lc3BhY2UiOnRydWUsInNpZ25lcl9wcm9jZXNzIjp0cnVlLCJ0bXBfcHJpdmF0ZSI6dHJ1ZSwidWlkX2Ryb3BwZWQiOnRydWV9LCJpc3N1ZXIiOiJSdW5zZWFsIiwibWV0ZXJpbmciOnsiYmlsbGFibGVfdXNkX21pY3JvIjoxOCwiZ2liX2hyX3VzZF9taWNybyI6MTIwMDAsImdpYl9zZWNvbmRzX21pbGxpIjoxOTkyLCJ2Y3B1X2hyX3VzZF9taWNybyI6NDAwMDAsInZjcHVfc2Vjb25kc19taWxsaSI6OTk2fSwib3V0Y29tZSI6eyJleGl0X2NvZGUiOjAsImtpbmQiOiJjb21wbGV0ZWQiLCJ0aW1lZF9vdXQiOmZhbHNlfSwicG9saWN5Ijp7ImVncmVzcyI6ImRlbnktYWxsIiwiZWdyZXNzX2VuZm9yY2VtZW50IjoibmV0d29yay1uYW1lc3BhY2UiLCJmYWxsYmFja19hbGxvd2VkIjp0cnVlLCJncmFkZXJfbG9jYXRpb24iOiJub25lIiwicHJvZmlsZSI6InN0YW5kYXJkIiwic2lnbmVyIjoic2VwYXJhdGUtcHJvY2VzcyJ9LCJwb2xpY3lfc2hhMjU2IjoiYTFlNDI3ODBmNTUxYWZiNmQ1MmZjZTVjMzZjOWE1ODliNDY0YzFhZGRiY2RkOTc2MTA1ZmYyMDhiMGRlZjk5MSIsInJ1bl9pZCI6InJ1bl84NDg0MTE5YTY3ZWI0YmNiOWI0YSIsInNpZ25lciI6eyJkaWQiOiJkaWQ6a2V5Ono2TWtveGQzMkNGTUdvQkY2QWZ5b1diWW1MUGhNeFNWeUhYRGJ1TjM3N01ydXR0MSIsIm1vZGUiOiJzZXBhcmF0ZS1wcm9jZXNzLWRhZW1vbiIsInB1YmxpY19rZXlfaGV4IjoiOGQzZWMyNmM2OTZjNmVmZDE4YTUyNWNjYjY5Njk0OTM3ZTRlNDk3NzlkYTQzYmI0ZjIxZDk3MTUxZWRiMTJlYSJ9LCJzdGFydGVkX2F0X3VuaXhfbXMiOjE3OTY3MjgzNDIwNTAsInZlcmlmeV91cmwiOiJodHRwczovL3J1bnNlYWwudGVjaC92ZXJpZnkifSwidG9vbCI6InJ1bnNlYWwifQ==",
+      "created_at": "2026-12-08T11:12:22.756Z",
+      "execution_context": {
+        "environment": "runseal-mvp-subprocess/0.4.0 (local process with namespaces (not a microVM): subprocess in pid+mount+network namespaces with a read-only system root and a writable /work, signer in a separate process)"
+      },
+      "id": "c079c8c5-64d8-4d4b-a861-982c5d9e1222",
+      "input_hash": "sha256:f452583213256966415e1215663d45311da17e80ca8125d4979ff074ec9cb73e",
+      "metadata_hash": "sha256:cb950aaba7d97d8a34f83698ab1dee05e931b79284ab40646b889a4f061efd77",
+      "output_hash": "sha256:e69fc14e52704cffd106a45969fd0e816dfc848cd261491949b4f1d5672f2355",
+      "provenance_class": "EXECUTED BY RUNSEAL",
+      "receipt_schema_version": "0.4",
+      "signatures": [
+        {
+          "algorithm": "Ed25519",
+          "public_key": "jT7CbGlsbv0YpSXMtpaUk35OSXedpDu08h2XFR7bEuo=",
+          "signature": "tG/deF1GTe59+E6jNL/CPCRKu9Osr+Udi/rIRpkGO6hbV+77Xy8lVlBYxTjNJLz2gl1O7gi4UeS7aufgBbPsAA=="
+        }
+      ],
+      "tool": {
+        "name": "runseal",
+        "scope": "local",
+        "version": "0.4.0"
+      },
+      "transparency": {
+        "entry_hash": "68adec85cea08bfafa6bbc9d09f1793182fc3229ea12fe44ee15eaa498fe9332",
+        "index": 0,
+        "output_hash": "sha256:e69fc14e52704cffd106a45969fd0e816dfc848cd261491949b4f1d5672f2355",
+        "prev_hash": "2004f8d8807d77ad331f93fb41d3e8a64a3c24987915c3c9e810f65df9898582"
+      },
+      "verification_status": "verified"
+    },
+    {
+      "canonical_byte_length": 3209,
+      "canonical_bytes": "eyJpbnB1dHMiOnsiY29kZSI6ImltcG9ydCBqc29uXG5pbnAgPSBqc29uLmxvYWQob3BlbihcImlucHV0cy5qc29uXCIpKVxudmFscyA9IHNvcnRlZChpbnBbXCJ2YWx1ZXNcIl0pXG5wcmludChmXCJjb2Rlcjogc29ydGVkIHtsZW4odmFscyl9IHZhbHVlcyAtPiB7dmFsc31cIilcbiIsImNvZGVfc2hhMjU2IjoiODgxMTc5NGIzN2IxNDhiM2Y0ODNjOWI5NWQ1MDAyM2JlNDljZmZmYjhiOTJhZjMwMWRlNTlhOGNkMmJjZDBkYSIsImlucHV0cyI6eyJ2YWx1ZXMiOls1LDEsNCwyLDNdfSwiaW5wdXRzX3NoYTI1NiI6IjdjZTk5YzAyMWFiYmY3YWE5MDBkZjA3NjdmMjdjOTNiNjdhY2M4MGU0YmE4ZWI4Y2Y0M2U0MTc1ZjBhY2E1MWUiLCJsYW5ndWFnZSI6InB5dGhvbiJ9LCJpc3N1ZXJfY2xhaW1zIjp7InByb3ZlbmFuY2VfY2xhc3MiOiJFWEVDVVRFRCBCWSBSVU5TRUFMIn0sIm91dHB1dHMiOnsiZHVyYXRpb25fbXMiOjE3NiwiZXhpdF9jb2RlIjowLCJmaWxlcyI6W10sIm91dHB1dHNfbWVya2xlX3Jvb3QiOiIzNDQ0MmVmOTA2ZDVhOWM3MzNiNGU3MmVmOWU3NTdlNTQzZDBjYmUyYWRiYWU0NzI1MDgwNmQ4NWFkNzE1MTA1Iiwic3RkZXJyIjoiIiwic3RkZXJyX2J5dGVzIjowLCJzdGRlcnJfcmF3X3NoYTI1NiI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJzdGRlcnJfc2hhMjU2IjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsInN0ZGVycl90cnVuY2F0ZWQiOmZhbHNlLCJzdGRvdXQiOiJjb2Rlcjogc29ydGVkIDUgdmFsdWVzIC0+IFsxLCAyLCAzLCA0LCA1XVxuIiwic3Rkb3V0X2J5dGVzIjo0Miwic3Rkb3V0X3Jhd19zaGEyNTYiOiIwODU0MjNmODM4MWM3MmQ1MDAyODQyMTcwYTQ1ZGY3MzE0N2FlMDU4N2Y3OThlZWEzZDM3NGZjZWVkNDk3MmUyIiwic3Rkb3V0X3NoYTI1NiI6IjA4NTQyM2Y4MzgxYzcyZDUwMDI4NDIxNzBhNDVkZjczMTQ3YWUwNTg3Zjc5OGVlYTNkMzc0ZmNlZWQ0OTcyZTIiLCJzdGRvdXRfdHJ1bmNhdGVkIjpmYWxzZSwidGltZWRfb3V0IjpmYWxzZX0sInJlY2VpcHRfc2NoZW1hX3ZlcnNpb24iOiIwLjQiLCJydW5zZWFsIjp7ImJyb3dzZXJfZXZlbnRzIjpbXSwiYnJvd3Nlcl9ldmVudHNfc2hhMjU2IjoiNGY1M2NkYTE4YzJiYWEwYzAzNTRiYjVmOWEzZWNiZTVlZDEyYWI0ZDhlMTFiYTg3M2MyZjExMTYxMjAyYjk0NSIsImVncmVzcyI6eyJhdHRlbXB0c19vYnNlcnZlZCI6W10sImVuZm9yY2VtZW50IjoibmV0d29yayBuYW1lc3BhY2U6IHRoZSBndWVzdCBoYXMgbm8gZXh0ZXJuYWwgbmV0d29yayBpbnRlcmZhY2VzIGFuZCBsb29wYmFjayBpcyBkb3duLCBzbyBjb25uZWN0aW9ucyBoYXZlIG5vd2hlcmUgdG8gZ287IHRoZSBndWVzdCBlbnZpcm9ubWVudCBpcyBidWlsdCBmcm9tIGFuIGFsbG93bGlzdCBhbmQgY2FycmllcyBubyBwcm94eSB2YXJpYWJsZXMiLCJvYnNlcnZhdGlvbiI6ImF0dGVtcHRzIGFyZSBub3Qgb2JzZXJ2YWJsZSBmcm9tIHRoZSBob3N0IGluIHRoZSBNVlA7IGVuZm9yY2VtZW50IGlzIHN0cnVjdHVyYWwsIHNvIGFuIGF0dGVtcHQgY2Fubm90IHN1Y2NlZWQgd2hpbGUgdGhlIG5hbWVzcGFjZSBob2xkcyIsInBvbGljeSI6ImRlbnktYWxsIn0sImVncmVzc19zaGEyNTYiOiJkYWMyMDBlNDA1ZmIyMWEyNGVmZjZlMjhkNThhNmNlYmRmMDk3OTA1M2UxZTY4YmUxNWE4ZDQ4NDFlZWVlNTI5IiwiZW52aXJvbm1lbnQiOnsiaXNvbGF0aW9uIjoibG9jYWwgcHJvY2VzcyB3aXRoIG5hbWVzcGFjZXMgKG5vdCBhIG1pY3JvVk0pOiBzdWJwcm9jZXNzIGluIHBpZCttb3VudCtuZXR3b3JrIG5hbWVzcGFjZXMgd2l0aCBhIHJlYWQtb25seSBzeXN0ZW0gcm9vdCBhbmQgYSB3cml0YWJsZSAvd29yaywgc2lnbmVyIGluIGEgc2VwYXJhdGUgcHJvY2VzcyIsIm1hY2hpbmUiOiJ4ODZfNjQiLCJwbGF0Zm9ybSI6IkxpbnV4LTcuMC4wLTQ0LWdlbmVyaWMteDg2XzY0LXdpdGgtZ2xpYmMyLjM5IiwicHl0aG9uX3ZlcnNpb24iOiIzLjEyLjMiLCJydW5uZXIiOiJydW5zZWFsLW12cC1zdWJwcm9jZXNzLzAuNC4wIn0sImVudmlyb25tZW50X3NoYTI1NiI6Ijk3MDFlMWI5ZWE0Yzg0OTM3MmNlOWFlYzk4YTc1OGU3NmJhNmFiZGY3MDc3MjM0NDkxMDUyMzhjMzQwNWVkMjMiLCJncmFkZXIiOm51bGwsImlzb2xhdGlvbiI6eyJndWVzdF9yb290IjoicmVhZC1vbmx5LXN5c3RlbSIsImtleV9kaXJfaGlkZGVuIjp0cnVlLCJtb2RlIjoibmFtZXNwYWNlcyIsIm1vdW50X25hbWVzcGFjZSI6dHJ1ZSwibmV0d29ya19uYW1lc3BhY2UiOnRydWUsInBpZF9uYW1lc3BhY2UiOnRydWUsInNpZ25lcl9wcm9jZXNzIjp0cnVlLCJ0bXBfcHJpdmF0ZSI6dHJ1ZSwidWlkX2Ryb3BwZWQiOnRydWV9LCJpc3N1ZXIiOiJSdW5zZWFsIiwibWV0ZXJpbmciOnsiYmlsbGFibGVfdXNkX21pY3JvIjo2LCJnaWJfaHJfdXNkX21pY3JvIjoxMjAwMCwiZ2liX3NlY29uZHNfbWlsbGkiOjcwNCwidmNwdV9ocl91c2RfbWljcm8iOjQwMDAwLCJ2Y3B1X3NlY29uZHNfbWlsbGkiOjM1Mn0sIm91dGNvbWUiOnsiZXhpdF9jb2RlIjowLCJraW5kIjoiY29tcGxldGVkIiwidGltZWRfb3V0IjpmYWxzZX0sInBvbGljeSI6eyJlZ3Jlc3MiOiJkZW55LWFsbCIsImVncmVzc19lbmZvcmNlbWVudCI6Im5ldHdvcmstbmFtZXNwYWNlIiwiZmFsbGJhY2tfYWxsb3dlZCI6dHJ1ZSwiZ3JhZGVyX2xvY2F0aW9uIjoibm9uZSIsInByb2ZpbGUiOiJzdGFuZGFyZCIsInNpZ25lciI6InNlcGFyYXRlLXByb2Nlc3MifSwicG9saWN5X3NoYTI1NiI6ImExZTQyNzgwZjU1MWFmYjZkNTJmY2U1YzM2YzlhNTg5YjQ2NGMxYWRkYmNkZDk3NjEwNWZmMjA4YjBkZWY5OTEiLCJydW5faWQiOiJydW5fYmU0N2EyYzM1YjNjNGVlODhhN2IiLCJzaWduZXIiOnsiZGlkIjoiZGlkOmtleTp6Nk1rb3hkMzJDRk1Hb0JGNkFmeW9XYlltTFBoTXhTVnlIWERidU4zNzdNcnV0dDEiLCJtb2RlIjoic2VwYXJhdGUtcHJvY2Vzcy1kYWVtb24iLCJwdWJsaWNfa2V5X2hleCI6IjhkM2VjMjZjNjk2YzZlZmQxOGE1MjVjY2I2OTY5NDkzN2U0ZTQ5Nzc5ZGE0M2JiNGYyMWQ5NzE1MWVkYjEyZWEifSwic3RhcnRlZF9hdF91bml4X21zIjoxNzk2NzI4MzQzMDM3LCJ2ZXJpZnlfdXJsIjoiaHR0cHM6Ly9ydW5zZWFsLnRlY2gvdmVyaWZ5In0sInRvb2wiOiJydW5zZWFsIn0=",
+      "created_at": "2026-12-08T11:12:23.217Z",
+      "execution_context": {
+        "environment": "runseal-mvp-subprocess/0.4.0 (local process with namespaces (not a microVM): subprocess in pid+mount+network namespaces with a read-only system root and a writable /work, signer in a separate process)"
+      },
+      "id": "1715ad1b-658b-40b4-a3bc-bbb023c85205",
+      "input_hash": "sha256:e598e53a1caa62f4c052d3e1c3b914d6d013b712ba5ae449081fa2503aa7f081",
+      "metadata_hash": "sha256:f42d67033231eb9d9815beb89d4b4514e22ae2f9416638b44dd738f30167923e",
+      "output_hash": "sha256:816f3d8c9a06fb46965b8cdd30d3522e417a72f386ebbb497b2e9a9bb6a94df5",
+      "provenance_class": "EXECUTED BY RUNSEAL",
+      "receipt_schema_version": "0.4",
+      "signatures": [
+        {
+          "algorithm": "Ed25519",
+          "public_key": "jT7CbGlsbv0YpSXMtpaUk35OSXedpDu08h2XFR7bEuo=",
+          "signature": "9wEJ5N3TtvpCn+dsL8Zlb6vwJ3c62e92zvcATb1HDLDXMKmJwrwrX0FTSzjkR/ZPvPexBaleNQgI9Xl4j0vgBw=="
+        }
+      ],
+      "tool": {
+        "name": "runseal",
+        "scope": "local",
+        "version": "0.4.0"
+      },
+      "transparency": {
+        "entry_hash": "4ae6b64ef6df057b032b56a0ac8a73dc3c578f19cb56a2977c0bc15d75668446",
+        "index": 1,
+        "output_hash": "sha256:816f3d8c9a06fb46965b8cdd30d3522e417a72f386ebbb497b2e9a9bb6a94df5",
+        "prev_hash": "68adec85cea08bfafa6bbc9d09f1793182fc3229ea12fe44ee15eaa498fe9332"
+      },
+      "verification_status": "verified"
+    },
+    {
+      "canonical_byte_length": 3278,
+      "canonical_bytes": "eyJpbnB1dHMiOnsiY29kZSI6ImltcG9ydCBqc29uXG5pbnAgPSBqc29uLmxvYWQob3BlbihcImlucHV0cy5qc29uXCIpKVxuaGl0cyA9IHN1bSgxIGZvciBhLCBlIGluIHppcChpbnBbXCJhbnN3ZXJzXCJdLCBpbnBbXCJleHBlY3RlZFwiXSkgaWYgYSA9PSBlKVxucHJpbnQoZlwiY2hlY2tlcjoge2hpdHN9L3tsZW4oaW5wWydleHBlY3RlZCddKX0gYW5zd2VycyBtYXRjaFwiKVxuIiwiY29kZV9zaGEyNTYiOiIyZjAxY2U1MjdlYWYxYTY2ZDlmZWIxYzVmNjI0YzRjZmQyYjFiMTY1ZTVhZmVhMzJmZGQwMDExMTAwZDBmM2FiIiwiaW5wdXRzIjp7ImFuc3dlcnMiOlsiYSIsImIiLCJjIl0sImV4cGVjdGVkIjpbImEiLCJ4IiwiYyJdfSwiaW5wdXRzX3NoYTI1NiI6ImI3MjY0NGE1MzljNDYyMWU1YTMyOGE3NjA0MzEzMzllZTQ3Y2Q3YmQyNTQ2NDdhYjdiMzZlMjZiZDhhYTcxY2UiLCJsYW5ndWFnZSI6InB5dGhvbiJ9LCJpc3N1ZXJfY2xhaW1zIjp7InByb3ZlbmFuY2VfY2xhc3MiOiJFWEVDVVRFRCBCWSBSVU5TRUFMIn0sIm91dHB1dHMiOnsiZHVyYXRpb25fbXMiOjIyNiwiZXhpdF9jb2RlIjowLCJmaWxlcyI6W10sIm91dHB1dHNfbWVya2xlX3Jvb3QiOiIyNjA3OGIxMmUwMzljZmUxOGM5ODdlMTNiZTMzZDIyYTc5NGU2N2Y5ZDgxZTdkZWNiZGE3YzkxN2Q3M2U1MDk0Iiwic3RkZXJyIjoiIiwic3RkZXJyX2J5dGVzIjowLCJzdGRlcnJfcmF3X3NoYTI1NiI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJzdGRlcnJfc2hhMjU2IjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsInN0ZGVycl90cnVuY2F0ZWQiOmZhbHNlLCJzdGRvdXQiOiJjaGVja2VyOiAyLzMgYW5zd2VycyBtYXRjaFxuIiwic3Rkb3V0X2J5dGVzIjoyNywic3Rkb3V0X3Jhd19zaGEyNTYiOiI3ZGI1Y2ExMzEwMDI1YTZjODFhZDdhMGUzNjg5YjVlOWI5NDNiYmJjN2ZkOGE0ZDI1YjgyNDg0ZGQ2MGEzNTIwIiwic3Rkb3V0X3NoYTI1NiI6IjdkYjVjYTEzMTAwMjVhNmM4MWFkN2EwZTM2ODliNWU5Yjk0M2JiYmM3ZmQ4YTRkMjViODI0ODRkZDYwYTM1MjAiLCJzdGRvdXRfdHJ1bmNhdGVkIjpmYWxzZSwidGltZWRfb3V0IjpmYWxzZX0sInJlY2VpcHRfc2NoZW1hX3ZlcnNpb24iOiIwLjQiLCJydW5zZWFsIjp7ImJyb3dzZXJfZXZlbnRzIjpbXSwiYnJvd3Nlcl9ldmVudHNfc2hhMjU2IjoiNGY1M2NkYTE4YzJiYWEwYzAzNTRiYjVmOWEzZWNiZTVlZDEyYWI0ZDhlMTFiYTg3M2MyZjExMTYxMjAyYjk0NSIsImVncmVzcyI6eyJhdHRlbXB0c19vYnNlcnZlZCI6W10sImVuZm9yY2VtZW50IjoibmV0d29yayBuYW1lc3BhY2U6IHRoZSBndWVzdCBoYXMgbm8gZXh0ZXJuYWwgbmV0d29yayBpbnRlcmZhY2VzIGFuZCBsb29wYmFjayBpcyBkb3duLCBzbyBjb25uZWN0aW9ucyBoYXZlIG5vd2hlcmUgdG8gZ287IHRoZSBndWVzdCBlbnZpcm9ubWVudCBpcyBidWlsdCBmcm9tIGFuIGFsbG93bGlzdCBhbmQgY2FycmllcyBubyBwcm94eSB2YXJpYWJsZXMiLCJvYnNlcnZhdGlvbiI6ImF0dGVtcHRzIGFyZSBub3Qgb2JzZXJ2YWJsZSBmcm9tIHRoZSBob3N0IGluIHRoZSBNVlA7IGVuZm9yY2VtZW50IGlzIHN0cnVjdHVyYWwsIHNvIGFuIGF0dGVtcHQgY2Fubm90IHN1Y2NlZWQgd2hpbGUgdGhlIG5hbWVzcGFjZSBob2xkcyIsInBvbGljeSI6ImRlbnktYWxsIn0sImVncmVzc19zaGEyNTYiOiJkYWMyMDBlNDA1ZmIyMWEyNGVmZjZlMjhkNThhNmNlYmRmMDk3OTA1M2UxZTY4YmUxNWE4ZDQ4NDFlZWVlNTI5IiwiZW52aXJvbm1lbnQiOnsiaXNvbGF0aW9uIjoibG9jYWwgcHJvY2VzcyB3aXRoIG5hbWVzcGFjZXMgKG5vdCBhIG1pY3JvVk0pOiBzdWJwcm9jZXNzIGluIHBpZCttb3VudCtuZXR3b3JrIG5hbWVzcGFjZXMgd2l0aCBhIHJlYWQtb25seSBzeXN0ZW0gcm9vdCBhbmQgYSB3cml0YWJsZSAvd29yaywgc2lnbmVyIGluIGEgc2VwYXJhdGUgcHJvY2VzcyIsIm1hY2hpbmUiOiJ4ODZfNjQiLCJwbGF0Zm9ybSI6IkxpbnV4LTcuMC4wLTQ0LWdlbmVyaWMteDg2XzY0LXdpdGgtZ2xpYmMyLjM5IiwicHl0aG9uX3ZlcnNpb24iOiIzLjEyLjMiLCJydW5uZXIiOiJydW5zZWFsLW12cC1zdWJwcm9jZXNzLzAuNC4wIn0sImVudmlyb25tZW50X3NoYTI1NiI6Ijk3MDFlMWI5ZWE0Yzg0OTM3MmNlOWFlYzk4YTc1OGU3NmJhNmFiZGY3MDc3MjM0NDkxMDUyMzhjMzQwNWVkMjMiLCJncmFkZXIiOm51bGwsImlzb2xhdGlvbiI6eyJndWVzdF9yb290IjoicmVhZC1vbmx5LXN5c3RlbSIsImtleV9kaXJfaGlkZGVuIjp0cnVlLCJtb2RlIjoibmFtZXNwYWNlcyIsIm1vdW50X25hbWVzcGFjZSI6dHJ1ZSwibmV0d29ya19uYW1lc3BhY2UiOnRydWUsInBpZF9uYW1lc3BhY2UiOnRydWUsInNpZ25lcl9wcm9jZXNzIjp0cnVlLCJ0bXBfcHJpdmF0ZSI6dHJ1ZSwidWlkX2Ryb3BwZWQiOnRydWV9LCJpc3N1ZXIiOiJSdW5zZWFsIiwibWV0ZXJpbmciOnsiYmlsbGFibGVfdXNkX21pY3JvIjo4LCJnaWJfaHJfdXNkX21pY3JvIjoxMjAwMCwiZ2liX3NlY29uZHNfbWlsbGkiOjkwNCwidmNwdV9ocl91c2RfbWljcm8iOjQwMDAwLCJ2Y3B1X3NlY29uZHNfbWlsbGkiOjQ1Mn0sIm91dGNvbWUiOnsiZXhpdF9jb2RlIjowLCJraW5kIjoiY29tcGxldGVkIiwidGltZWRfb3V0IjpmYWxzZX0sInBvbGljeSI6eyJlZ3Jlc3MiOiJkZW55LWFsbCIsImVncmVzc19lbmZvcmNlbWVudCI6Im5ldHdvcmstbmFtZXNwYWNlIiwiZmFsbGJhY2tfYWxsb3dlZCI6dHJ1ZSwiZ3JhZGVyX2xvY2F0aW9uIjoibm9uZSIsInByb2ZpbGUiOiJzdGFuZGFyZCIsInNpZ25lciI6InNlcGFyYXRlLXByb2Nlc3MifSwicG9saWN5X3NoYTI1NiI6ImExZTQyNzgwZjU1MWFmYjZkNTJmY2U1YzM2YzlhNTg5YjQ2NGMxYWRkYmNkZDk3NjEwNWZmMjA4YjBkZWY5OTEiLCJydW5faWQiOiJydW5fNTk2NzRkZjJkZDdjNDNlMjk1OTMiLCJzaWduZXIiOnsiZGlkIjoiZGlkOmtleTp6Nk1rb3hkMzJDRk1Hb0JGNkFmeW9XYlltTFBoTXhTVnlIWERidU4zNzdNcnV0dDEiLCJtb2RlIjoic2VwYXJhdGUtcHJvY2Vzcy1kYWVtb24iLCJwdWJsaWNfa2V5X2hleCI6IjhkM2VjMjZjNjk2YzZlZmQxOGE1MjVjY2I2OTY5NDkzN2U0ZTQ5Nzc5ZGE0M2JiNGYyMWQ5NzE1MWVkYjEyZWEifSwic3RhcnRlZF9hdF91bml4X21zIjoxNzk2NzI4MzQzNTA1LCJ2ZXJpZnlfdXJsIjoiaHR0cHM6Ly9ydW5zZWFsLnRlY2gvdmVyaWZ5In0sInRvb2wiOiJydW5zZWFsIn0=",
+      "created_at": "2026-12-08T11:12:23.744Z",
+      "execution_context": {
+        "environment": "runseal-mvp-subprocess/0.4.0 (local process with namespaces (not a microVM): subprocess in pid+mount+network namespaces with a read-only system root and a writable /work, signer in a separate process)"
+      },
+      "id": "f4714470-1053-457b-8450-284035078605",
+      "input_hash": "sha256:5f2238c75bc90432b971b5b2de47a80dbbffe667c90392bc18f979c9c17f47b4",
+      "metadata_hash": "sha256:2a37a680f46dfe444a30f7bcae68ba061624582c7188bc644d9f6c6b2242c469",
+      "output_hash": "sha256:b916862370afbd7453f52b2113b133dd20838f0bc53fc913b07bb0a3ebcc60e8",
+      "provenance_class": "EXECUTED BY RUNSEAL",
+      "receipt_schema_version": "0.4",
+      "signatures": [
+        {
+          "algorithm": "Ed25519",
+          "public_key": "jT7CbGlsbv0YpSXMtpaUk35OSXedpDu08h2XFR7bEuo=",
+          "signature": "MhFH3RB91+eX9kqhF6JZ23YFfoNeCVmzRHOuWxyGmhwNtRE+yEMU5aV1IDIO7Y9aLgUVp8HYP9QM5vzL00iyAw=="
+        }
+      ],
+      "tool": {
+        "name": "runseal",
+        "scope": "local",
+        "version": "0.4.0"
+      },
+      "transparency": {
+        "entry_hash": "c84ddc7a5aabb2aaa798ec5a97a1f5b99cb8e9343782f3692aaab219406f3e63",
+        "index": 2,
+        "output_hash": "sha256:b916862370afbd7453f52b2113b133dd20838f0bc53fc913b07bb0a3ebcc60e8",
+        "prev_hash": "4ae6b64ef6df057b032b56a0ac8a73dc3c578f19cb56a2977c0bc15d75668446"
+      },
+      "verification_status": "verified"
+    }
+  ]
+}
