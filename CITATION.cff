@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use Runseal in research, please cite it as below."
+title: "Runseal"
+abstract: "A local runner for AI agent code that seals every run into a verifiable AER-1 receipt, with host-side grading, evidence packs with completeness proofs, and offline verification."
+authors:
+  - family-names: "Zambo"
+    given-names: "Brennan"
+version: 0.4.0
+date-released: 2026-12-08
+license: Apache-2.0
+url: "https://github.com/zambodotdev/runseal"
+repository-code: "https://github.com/zambodotdev/runseal"

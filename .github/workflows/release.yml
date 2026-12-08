@@ -1,0 +1,44 @@
+name: Release
+
+# Tag a release (git tag v0.5.0 && git push origin v0.5.0) and this
+# workflow builds the distributions, publishes them to PyPI through
+# trusted publishing (OIDC, no API token stored anywhere) with
+# attestations, and attaches them to the GitHub release.
+#
+# One-time PyPI setup (project owner, on pypi.org): project
+# runsealtech, Manage, Publishing, add a GitHub publisher with
+# owner zambodotdev, repository runseal, workflow release.yml,
+# environment pypi. Until that publisher exists, the publish step
+# fails with an OIDC error and nothing is uploaded.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: pypi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the tag matches the package version
+        run: |
+          v=$(python3 -c "import re; print(re.search(r'__version__ = \"(.+)\"', open('runseal/_version.py').read()).group(1))")
+          test "v$v" = "${{ github.ref_name }}" || { echo "tag ${{ github.ref_name }} does not match package version $v"; exit 1; }
+      - name: Build the sdist and wheel
+        run: |
+          pip install build
+          python -m build
+      - name: Publish to PyPI (trusted publishing, with attestations)
+        uses: pypa/gh-action-pypi-publish@release/v1
+      - name: Attach the distributions to the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*

@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit:
+    name: unit tests (python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Allow unprivileged user namespaces (Ubuntu 24.04 AppArmor default blocks them)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Install the package
+        run: pip install -e .
+      - name: Run the full test suite
+        run: python -m unittest discover -s tests
+
+  adapters:
+    name: framework adapters (Inspect, promptfoo, DeepEval, lm-eval)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - run: pip install -e .
+      - run: python -m unittest tests.test_050.TestInspectAdapter tests.test_050.TestPromptfooAdapter tests.test_050.TestDeepEvalAdapter tests.test_050.TestLmEvalAdapter
+
+  parallel:
+    name: parallel runs and evidence packs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - run: pip install -e .
+      - run: python -m unittest tests.test_concurrent_stage tests.test_fix040
+
+  exit-mcp:
+    name: exit-code passthrough and MCP honesty
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - run: pip install -e .
+      - run: python -m unittest tests.test_050.TestExitPassthrough tests.test_050.TestMcpHonesty
+
+  examples:
+    name: examples run green
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - run: pip install -e .
+      - run: python examples/eval_with_receipt.py
+      - run: python examples/pack_tamper.py
+      - run: python examples/redteam_demo.py
