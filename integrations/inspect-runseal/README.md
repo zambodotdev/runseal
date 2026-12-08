@@ -82,8 +82,9 @@ command runs inside the Runseal guest (PID, mount and network namespaces,
 egress deny-all) through a small wrapper program; afterwards every file in
 the guest workdir is collected and synced back, so files the command
 created or changed persist, and files it deleted are removed. Each
-execution seals an AER-1 receipt (Ed25519) over the command, the inputs
-and the outputs.
+execution seals an AER-1 receipt (Ed25519) over the run's code, inputs,
+environment and outputs, with the command and the workspace state bound
+into the inputs.
 
 Verify any receipt offline, with no account:
 
@@ -113,7 +114,7 @@ verification fails if a task is missing, extra, or regraded. See the
 
 The package, the receipts and verification are free, forever. Hosted
 proof pages, the registry and the verified badge are Starter at $12/mo;
-Pro is $49/mo. E2B's first paid platform tier is Pro at $150/mo and
+Pro is $49/mo and Eval is $299/mo. E2B's first paid platform tier is Pro at $150/mo and
 Modal's is Team at $250/mo, so at $12/mo Starter is the cheapest paid
 plan that includes hosted proof. Plans: https://runseal.tech/sandbox-pricing-compared
 
