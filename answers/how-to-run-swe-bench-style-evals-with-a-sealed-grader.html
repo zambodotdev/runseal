@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Run SWE-bench style evals, sealed grader | Runseal</title>
-<meta name="description" content="Run SWE-bench style evals with a sealed grader so candidate code never sees the tests and each result carries a verifiable record.">
+<title>How to run SWE-bench style evaluation locally | Runseal</title>
+<meta name="description" content="How to run SWE-bench style evaluation locally: candidate in a sandbox, tests held outside it, grade sealed into a receipt you can replay and audit. Free.">
 <link rel="canonical" href="https://runseal.tech/answers/how-to-run-swe-bench-style-evals-with-a-sealed-grader">
-<meta property="og:type" content="website"><meta property="og:title" content="Run SWE-bench style evals, sealed grader | Runseal">
-<meta property="og:description" content="Run SWE-bench style evals with a sealed grader so candidate code never sees the tests and each result carries a verifiable record.">
+<meta property="og:type" content="website"><meta property="og:title" content="How to run SWE-bench style evaluation locally">
+<meta property="og:description" content="How to run SWE-bench style evaluation locally: candidate in a sandbox, tests held outside it, grade sealed into a receipt you can replay and audit. Free.">
 <meta property="og:image" content="https://runseal.tech/assets/og-answers-how-to-run-swe-bench-style-evals-with-a-sealed-grader.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/answers/how-to-run-swe-bench-style-evals-with-a-sealed-grader">
 <meta name="twitter:card" content="summary_large_image">
@@ -548,7 +548,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   };
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you run SWE-bench style evals with a sealed grader?", "acceptedAnswer": {"@type": "Answer", "text": "You run SWE-bench style evals with a sealed grader by running candidate code in an isolated sandbox, then running the grader on the host after the guest finishes. The guest never sees the grader, the policy is recorded, and each result carries a verifiable record for review."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you run SWE-bench style evals with a sealed grader?", "acceptedAnswer": {"@type": "Answer", "text": "You run SWE-bench style evals with a sealed grader by running candidate code in an isolated sandbox, then running the grader on the host after the guest finishes. The guest never sees the grader, the policy is recorded, and each result carries a verifiable record for review. See Sandbox Python locally without Docker: https://runseal.tech/answers/local-vs-hosted-sandbox"}}, {"@type": "Question", "name": "How to run SWE-bench style evaluation locally?", "acceptedAnswer": {"@type": "Answer", "text": "You need three pieces on one machine: an isolated runner for candidate code, the test suite held outside the candidate's reach, and a record per task. Runseal's local runner plus host side grader gives you that shape, and the template shows a complete working layout. See the SWE-bench style template: https://runseal.tech/template-swe-bench"}}, {"@type": "Question", "name": "Best way to run SWE-bench style evaluation", "acceptedAnswer": {"@type": "Answer", "text": "The best way is the way that survives an audit: pin the task set in a manifest before running, grade outside the guest, and keep a receipt per task. Then a surprising score is something you can investigate from records instead of something you have to take on faith. See how sealed evals work: https://runseal.tech/docs/sealed-evals"}}]}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
@@ -566,7 +566,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="/assets/motion.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://runseal.tech/guides"}, {"@type": "ListItem", "position": 3, "name": "Run SWE-bench style evals, sealed grader", "item": "https://runseal.tech/answers/how-to-run-swe-bench-style-evals-with-a-sealed-grader"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Answers"}, {"@type": "ListItem", "position": 3, "name": "SWE-bench style evals, sealed grader", "item": "https://runseal.tech/answers/how-to-run-swe-bench-style-evals-with-a-sealed-grader"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -576,7 +576,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main">
 <span class="tag">Answers</span>
-<h1>How do you run SWE-bench style evals with a sealed grader?</h1>
+<h1>How do you run SWE-bench style evaluation locally?</h1>
+<p class="lead"><strong>In short:</strong> Run the candidate's patch in an isolated guest, keep the test suite outside that guest, and grade on the host after the run ends. Each task then produces a receipt tying the patch, the test outcome and the environment together, so a local SWE-bench style score can be rechecked.</p>
 <p>You run SWE-bench style evals with a sealed grader by running candidate code in an isolated sandbox, then running the grader on the host after the guest finishes. The guest never sees the grader, the policy is recorded, and each result carries a verifiable record for review.</p>
 <h2>Why the grader must stay sealed</h2>
 <p>In a SWE-bench style eval, a model or agent produces a patch or a program, and a grader checks it against tests the candidate should not see in advance. If the grader, its tests, or its expected outputs sit inside the same environment as the candidate code, the eval stops measuring what you think it measures. Candidate code can read the tests, search for expected values, or adjust its behavior to the checker instead of solving the task. Even without intent, shared files and shared environment variables leak hints that inflate scores.</p>
@@ -604,6 +605,16 @@ VERDICT: PASS</code></pre><p>What verification proves, and how to tamper test it
 </ul>
 <p>Checked December 8, 2026.</p>
 <p class="small">Updated December 8, 2026.</p>
+
+<h2>Questions, answered first</h2>
+<p><strong>How do you run SWE-bench style evals with a sealed grader?</strong><br>You run SWE-bench style evals with a sealed grader by running candidate code in an isolated sandbox, then running the grader on the host after the guest finishes. The guest never sees the grader, the policy is recorded, and each <a href="https://runseal.tech/answers/local-vs-hosted-sandbox">result carries a verifiable record for review. See Sandbox Python locally without Docker</a>.</p>
+<p><strong>How to run SWE-bench style evaluation locally?</strong><br>You need three pieces on one machine: an isolated runner for candidate code, the test suite held outside the candidate's reach, and a record per task. Runseal's local runner plus host side grader gives you that shape, and the template shows a complete working layout. <a href="https://runseal.tech/template-swe-bench">See the SWE-bench style template</a>.</p>
+<p><strong>Best way to run SWE-bench style evaluation</strong><br>The best way is the way that survives an audit: pin the task set in a manifest before running, grade outside the guest, and keep a receipt per task. Then a surprising score is something you can investigate from records instead of something you have to take on faith. <a href="https://runseal.tech/docs/sealed-evals">See how sealed evals work</a>.</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://runseal.tech/answers/local-vs-hosted-sandbox">Sandbox Python locally without Docker</a></li>
+<li><a href="https://runseal.tech/template-coding-agent">How to evaluate coding agents</a></li>
+</ul>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="/llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="/">Home</a> · <a href="/templates">Templates</a> · <a href="/framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 

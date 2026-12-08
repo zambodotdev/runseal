@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What is an execution receipt? | Runseal</title>
-<meta name="description" content="An execution receipt is a verifiable record of one run: code, inputs, outputs, policy, and egress committed under a hash and checkable offline.">
+<title>What is an execution receipt for AI agents? | Runseal</title>
+<meta name="description" content="What is an execution receipt for AI agents: a sealed record of one run, its code, inputs, environment and outputs, that anyone can verify offline. Today.">
 <link rel="canonical" href="https://runseal.tech/answers/what-is-an-execution-receipt">
-<meta property="og:type" content="website"><meta property="og:title" content="What is an execution receipt? | Runseal">
-<meta property="og:description" content="An execution receipt is a verifiable record of one run: code, inputs, outputs, policy, and egress committed under a hash and checkable offline.">
+<meta property="og:type" content="website"><meta property="og:title" content="What is an execution receipt for AI agents?">
+<meta property="og:description" content="What is an execution receipt for AI agents: a sealed record of one run, its code, inputs, environment and outputs, that anyone can verify offline. Today.">
 <meta property="og:image" content="https://runseal.tech/assets/og-answers-what-is-an-execution-receipt.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/answers/what-is-an-execution-receipt">
 <meta name="twitter:card" content="summary_large_image">
@@ -548,7 +548,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   };
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an execution receipt?", "acceptedAnswer": {"@type": "Answer", "text": "An execution receipt is a verifiable record of one code run, covering the code, inputs, environment, outputs, policy, and network activity, committed under a hash so any change is detectable. Anyone with the receipt can check it offline, without trusting the system that ran the code."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an execution receipt?", "acceptedAnswer": {"@type": "Answer", "text": "An execution receipt is a verifiable record of one code run, covering the code, inputs, environment, outputs, policy, and network activity, committed under a hash so any change is detectable. Anyone with the receipt can check it offline, without trusting the system that ran the code."}}, {"@type": "Question", "name": "What is an execution receipt for AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "It is the run's evidence: a structured record of what code ran, with what inputs, in what environment, producing what outputs, sealed so later edits are detectable. For agents it answers the question logs cannot: what exactly did the agent do, in a form a third party can check. Read the receipts docs: https://runseal.tech/docs/receipts"}}, {"@type": "Question", "name": "Cryptographic proof of code execution in Python", "acceptedAnswer": {"@type": "Answer", "text": "The receipt binds hashes of the code, inputs and outputs with an Ed25519 seal applied host side, and anchors into a hash chained transparency log. Verification recomputes the hashes and checks the seal, which is why a Python verifier with zero dependencies can check a receipt anywhere. Read about host side signing: https://runseal.tech/glossary-host-side-signing"}}, {"@type": "Question", "name": "Execution receipt", "acceptedAnswer": {"@type": "Answer", "text": "An execution receipt covers one run end to end: code and inputs in, environment fingerprint, outputs and exit state out, plus the seal and log anchor that make changes detectable. It is a record format, not a log file, and it is designed to be handed to someone who does not trust the runner. Read the execution receipts explainer: https://runseal.tech/execution-receipts"}}, {"@type": "Question", "name": "Execution receipt in Python", "acceptedAnswer": {"@type": "Answer", "text": "In Python a receipt is a JSON document produced by the runsealtech package at run time and checked by its verifier module. You can create one with the run command, verify it offline, and replay it to confirm the outputs still reproduce. See the Python quickstart: https://runseal.tech/docs/quickstart-python"}}]}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
@@ -566,7 +566,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="/assets/motion.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://runseal.tech/guides"}, {"@type": "ListItem", "position": 3, "name": "What is an execution receipt?", "item": "https://runseal.tech/answers/what-is-an-execution-receipt"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Answers"}, {"@type": "ListItem", "position": 3, "name": "What is an execution receipt", "item": "https://runseal.tech/answers/what-is-an-execution-receipt"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -576,7 +576,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main">
 <span class="tag">Answers</span>
-<h1>What is an execution receipt?</h1>
+<h1>What is an execution receipt for AI agents?</h1>
+<p class="lead"><strong>In short:</strong> An execution receipt is a portable record of a single code run: the code, inputs, environment fingerprint and outputs, hashed and sealed by a recorder outside the code that ran. Anyone holding the receipt can verify it offline and replay the run it describes.</p>
 <p>An execution receipt is a verifiable record of one code run, covering the code, inputs, environment, outputs, policy, and network activity, committed under a hash so any change is detectable. Anyone with the receipt can check it offline, without trusting the system that ran the code.</p>
 <h2>What a receipt contains</h2>
 <p>A log says what a system claims happened. An execution receipt commits to what happened in a form that can be checked later by someone else. A useful receipt covers the code that ran, the inputs it received, the environment it ran in, the outputs it produced, the policy that governed the run, and the network activity, often called the egress record. Those fields are committed under a hash, so changing any of them after the fact changes the hash and the check shows the mismatch. The receipt is made by a signer outside the guest that ran the code, so the code cannot edit its own record.</p>
@@ -601,6 +602,16 @@ print(result.receipt)</code></pre>
 </ul>
 <p>Checked December 8, 2026.</p>
 <p class="small">Updated December 8, 2026.</p>
+
+<h2>Questions, answered first</h2>
+<p><strong>Cryptographic proof of code execution in Python</strong><br>The receipt binds hashes of the code, inputs and outputs with an Ed25519 seal applied host side, and anchors into a hash chained transparency log. Verification recomputes the hashes and checks the seal, which is why a Python verifier with zero dependencies can check a receipt anywhere. <a href="https://runseal.tech/glossary-host-side-signing">Read about host side signing</a>.</p>
+<p><strong>Execution receipt in Python</strong><br>In Python a receipt is a JSON document produced by the runsealtech package at run time and checked by its verifier module. You can create one with the run command, verify it offline, and replay it to confirm the outputs still reproduce. <a href="https://runseal.tech/docs/quickstart-python">See the Python quickstart</a>.</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://runseal.tech/answers/how-to-reproduce-a-benchmark-score">How to make LLM eval results reproducible</a></li>
+<li><a href="https://runseal.tech/agent-execution-audit-trail">Tamper-evident audit trail for AI agents</a></li>
+<li><a href="https://runseal.tech/answers/how-to-run-llm-generated-code-safely">How to run LLM generated code safely</a></li>
+</ul>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="/llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="/">Home</a> · <a href="/templates">Templates</a> · <a href="/framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 

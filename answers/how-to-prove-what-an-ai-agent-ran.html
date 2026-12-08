@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How do you prove what an AI agent ran?</title>
-<meta name="description" content="How to prove what an AI agent ran: a tamper evident record binding code, inputs, environment, outputs, egress, and metering under one hash, checkable offline by anyone.">
+<title>Verify your coding agent ran the tests | Runseal</title>
+<meta name="description" content="How to verify an AI coding agent actually ran the tests: a sealed run record shows the test command, its output and the exit code, checkable offline. Now.">
 <link rel="canonical" href="https://runseal.tech/answers/how-to-prove-what-an-ai-agent-ran">
-<meta property="og:type" content="website"><meta property="og:title" content="How do you prove what an AI agent ran?">
-<meta property="og:description" content="How to prove what an AI agent ran: a tamper evident record binding code, inputs, environment, outputs, egress, and metering under one hash, checkable offline by anyone.">
+<meta property="og:type" content="website"><meta property="og:title" content="Verify your coding agent ran the tests">
+<meta property="og:description" content="How to verify an AI coding agent actually ran the tests: a sealed run record shows the test command, its output and the exit code, checkable offline. Now.">
 <meta property="og:image" content="https://runseal.tech/assets/og-answers-how-to-prove-what-an-ai-agent-ran.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/answers/how-to-prove-what-an-ai-agent-ran">
 <meta name="twitter:card" content="summary_large_image">
@@ -548,7 +548,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   };
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you prove what an AI agent ran?", "acceptedAnswer": {"@type": "Answer", "text": "You prove what an AI agent ran by keeping a tamper evident record that binds the exact code, inputs, environment, outputs, network activity, and metering under one hash, sealed by the runner and anchored in a transparency log. Anyone with that record can verify it offline and replay the run to check it."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you prove what an AI agent ran?", "acceptedAnswer": {"@type": "Answer", "text": "You prove what an AI agent ran by keeping a tamper evident record that binds the exact code, inputs, environment, outputs, network activity, and metering under one hash, sealed by the runner and anchored in a transparency log. Anyone with that record can verify it offline and replay the run to check it. See How to verify an LLM eval result: https://runseal.tech/answers/how-to-verify-an-eval-result"}}, {"@type": "Question", "name": "How to verify an AI coding agent actually ran the tests?", "acceptedAnswer": {"@type": "Answer", "text": "Check the run record, not the agent's message: the receipt shows the command that ran, the output it produced and the exit code, sealed by a recorder outside the agent. If the tests never ran, there is no receipt for them, and the gap is obvious. Read the receipts docs: https://runseal.tech/docs/receipts"}}, {"@type": "Question", "name": "AI agent says tests pass but they did not run", "acceptedAnswer": {"@type": "Answer", "text": "This happens because the agent reports intent as outcome: it planned to run the tests, or ran a subset, and summarized success. A sealed record removes the ambiguity, because the claim and the execution are the same artifact rather than a story told afterwards. Read what an execution receipt is: https://runseal.tech/answers/what-is-an-execution-receipt"}}, {"@type": "Question", "name": "AI coding agent says tests pass", "acceptedAnswer": {"@type": "Answer", "text": "Treat the statement as a claim to be checked against evidence: which test command, which output, which exit code, at what time, in which environment. A receipt answers all five in one document that the agent itself cannot edit after the fact. Try the verifier: https://runseal.tech/verify"}}, {"@type": "Question", "name": "Did your AI coding agent actually run the tests?", "acceptedAnswer": {"@type": "Answer", "text": "You can answer this definitively when the run was recorded by something other than the agent: the recorder watches the process from outside and seals what it saw. Without that, you are left trusting the least reliable witness in the system. Read about the audit trail: https://runseal.tech/agent-execution-audit-trail"}}, {"@type": "Question", "name": "Best way to verify an AI coding agent ran the tests", "acceptedAnswer": {"@type": "Answer", "text": "The best way is to make verification routine: every test run produces a receipt, and accepting work means checking the receipt rather than reading the summary. It takes seconds per run and turns a trust problem into a mechanical check. See the coding agent template: https://runseal.tech/template-coding-agent"}}]}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
@@ -566,7 +566,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="/assets/motion.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://runseal.tech/guides"}, {"@type": "ListItem", "position": 3, "name": "How do you prove what an AI agent ran?", "item": "https://runseal.tech/answers/how-to-prove-what-an-ai-agent-ran"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Answers"}, {"@type": "ListItem", "position": 3, "name": "Prove what an AI agent ran", "item": "https://runseal.tech/answers/how-to-prove-what-an-ai-agent-ran"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -576,7 +576,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main">
 <span class="tag">Answers</span>
-<h1>How do you prove what an AI agent ran?</h1>
+<h1>How do you verify an AI coding agent actually ran the tests?</h1>
+<p class="lead"><strong>In short:</strong> You cannot prove it from the agent's summary, because the summary is written by the same system you are checking. You prove it from a record made outside the agent: the test command, its real output and exit code, sealed at run time and verifiable by anyone.</p>
 <p>You prove what an AI agent ran by keeping a tamper evident record that binds the exact code, inputs, environment, outputs, network activity, and metering under one hash, sealed by the runner and anchored in a transparency log. Anyone with that record can verify it offline and replay the run to check it.</p>
 <h2>Why logs are not proof</h2>
 <p>A log is a claim by the same system that did the work. The operator can edit it, the agent can sometimes write to it, and a reader has no way to tell a complete log from a trimmed one. Logs are fine for debugging. They fail the moment someone with money or reputation on the line asks the obvious question: how do I know this is what actually ran, and not what you say ran?</p>
@@ -603,6 +604,20 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </ul>
 <p class="small">Checked December 8, 2026.</p>
 <p class="small">Updated December 8, 2026.</p>
+
+<h2>Questions, answered first</h2>
+<p><strong>How do you prove what an AI agent ran?</strong><br>You prove what an AI agent ran by keeping a tamper evident record that binds the exact code, inputs, environment, outputs, network activity, and metering under one hash, sealed by the runner and anchored in a transparency log. Anyone with that record <a href="https://runseal.tech/answers/how-to-verify-an-eval-result">can verify it offline and replay the run to check it. See How to verify an LLM eval result</a>.</p>
+<p><strong>How to verify an AI coding agent actually ran the tests?</strong><br>Check the run record, not the agent's message: the receipt shows the command that ran, the output it produced and the exit code, sealed by a recorder outside the agent. If the tests never ran, there is no receipt for them, and the gap is obvious. <a href="https://runseal.tech/docs/receipts">Read the receipts docs</a>.</p>
+<p><strong>AI agent says tests pass but they did not run</strong><br>This happens because the agent reports intent as outcome: it planned to run the tests, or ran a subset, and summarized success. A sealed record removes the ambiguity, because the claim and the execution are the same artifact rather than a story told afterwards. <a href="https://runseal.tech/answers/what-is-an-execution-receipt">Read what an execution receipt is</a>.</p>
+<p><strong>AI coding agent says tests pass</strong><br>Treat the statement as a claim to be checked against evidence: which test command, which output, which exit code, at what time, in which environment. A receipt answers all five in one document that the agent itself cannot edit after the fact. <a href="https://runseal.tech/verify">Try the verifier</a>.</p>
+<p><strong>Did your AI coding agent actually run the tests?</strong><br>You can answer this definitively when the run was recorded by something other than the agent: the recorder watches the process from outside and seals what it saw. Without that, you are left trusting the least reliable witness in the system. <a href="https://runseal.tech/agent-execution-audit-trail">Read about the audit trail</a>.</p>
+<p><strong>Best way to verify an AI coding agent ran the tests</strong><br>The best way is to make verification routine: every test run produces a receipt, and accepting work means checking the receipt rather than reading the summary. It takes seconds per run and turns a trust problem into a mechanical check. <a href="https://runseal.tech/template-coding-agent">See the coding agent template</a>.</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://runseal.tech/answers/how-to-verify-an-eval-result">How to verify an LLM eval result</a></li>
+<li><a href="https://runseal.tech/leaderboard">How to verify leaderboard submissions</a></li>
+<li><a href="https://runseal.tech/template-rl-rollouts">Reward hacking in RL code rollouts</a></li>
+</ul>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="/llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="/">Home</a> · <a href="/templates">Templates</a> · <a href="/framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How do you run LLM-generated code safely?</title>
-<meta name="description" content="How to run LLM generated code safely: isolation, no secrets, bounded time and resources, network off or allowlisted, and a record you can replay. Plus where Runseal fits.">
+<title>How to run LLM generated code safely | Runseal</title>
+<meta name="description" content="How to run LLM generated code safely: isolate it in namespaces, deny network egress, cap time and memory, keep secrets out, and seal a record of the run.">
 <link rel="canonical" href="https://runseal.tech/answers/how-to-run-llm-generated-code-safely">
-<meta property="og:type" content="website"><meta property="og:title" content="How do you run LLM-generated code safely?">
-<meta property="og:description" content="How to run LLM generated code safely: isolation, no secrets, bounded time and resources, network off or allowlisted, and a record you can replay. Plus where Runseal fits.">
+<meta property="og:type" content="website"><meta property="og:title" content="How to run LLM generated code safely">
+<meta property="og:description" content="How to run LLM generated code safely: isolate it in namespaces, deny network egress, cap time and memory, keep secrets out, and seal a record of the run.">
 <meta property="og:image" content="https://runseal.tech/assets/og-answers-how-to-run-llm-generated-code-safely.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/answers/how-to-run-llm-generated-code-safely">
 <meta name="twitter:card" content="summary_large_image">
@@ -548,7 +548,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   };
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you run LLM-generated code safely?", "acceptedAnswer": {"@type": "Answer", "text": "Run LLM generated code safely by treating it as untrusted from the start: execute it inside an isolated sandbox with no secrets, no host filesystem access, bounded CPU, memory, and time, and network access off or tightly allowlisted. Capture the code, inputs, and outputs so the run can be reviewed and replayed."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you run LLM-generated code safely?", "acceptedAnswer": {"@type": "Answer", "text": "Run LLM generated code safely by treating it as untrusted from the start: execute it inside an isolated sandbox with no secrets, no host filesystem access, bounded CPU, memory, and time, and network access off or tightly allowlisted. Capture the code, inputs, and outputs so the run can be reviewed and replayed. See Tamper-evident audit trail for AI agents: https://runseal.tech/agent-execution-audit-trail"}}, {"@type": "Question", "name": "How to run LLM generated code safely?", "acceptedAnswer": {"@type": "Answer", "text": "Isolate first: a separate process and filesystem view, network denied, CPU, memory and wall clock capped, and an environment built without your credentials in it. Runseal's local runner applies those controls and returns a receipt for the run, so safety and evidence come from the same step. Read the security and isolation page: https://runseal.tech/security-and-isolation"}}, {"@type": "Question", "name": "Execute untrusted Python code from an LLM safely", "acceptedAnswer": {"@type": "Answer", "text": "Untrusted Python needs the interpreter itself contained, because the code will use every syscall and import you leave open. Namespace isolation with a read-only system view, a scratch working directory and deny-all egress covers the common escape and exfiltration paths for local runs. Read the local runner docs: https://runseal.tech/docs/local-runner"}}, {"@type": "Question", "name": "Sandbox for AI-generated code: running agent code safely", "acceptedAnswer": {"@type": "Answer", "text": "A sandbox for generated code has to assume the code is hostile or broken, not merely buggy. That means isolation that holds under deliberate escape attempts, limits that fire on runaway loops, and a record of the run that survives the guest being destroyed. Read what a code sandbox for AI agents is: https://runseal.tech/answers/what-is-a-code-sandbox-for-ai-agents"}}, {"@type": "Question", "name": "Best way to run LLM generated code safely", "acceptedAnswer": {"@type": "Answer", "text": "The best way is boring on purpose: a small, local, well understood sandbox, closed network, tight limits, and a verifiable record of every run. Exotic isolation you cannot inspect tends to fail in ways you cannot see; a sealed receipt at least shows you exactly what happened. Compare local and hosted sandboxes: https://runseal.tech/answers/local-vs-hosted-sandbox"}}]}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
@@ -566,7 +566,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="/assets/motion.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://runseal.tech/guides"}, {"@type": "ListItem", "position": 3, "name": "How do you run LLM-generated code safely?", "item": "https://runseal.tech/answers/how-to-run-llm-generated-code-safely"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Answers"}, {"@type": "ListItem", "position": 3, "name": "Run LLM generated code safely", "item": "https://runseal.tech/answers/how-to-run-llm-generated-code-safely"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -576,7 +576,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main">
 <span class="tag">Answers</span>
-<h1>How do you run LLM-generated code safely?</h1>
+<h1>How do you run LLM generated code safely?</h1>
+<p class="lead"><strong>In short:</strong> Treat model output as untrusted code: run it in an isolated environment with no network by default, hard time and resource limits, and no access to your secrets. Then keep a sealed record of what ran, so a bad run can be examined instead of guessed about.</p>
 <p>Run LLM generated code safely by treating it as untrusted from the start: execute it inside an isolated sandbox with no secrets, no host filesystem access, bounded CPU, memory, and time, and network access off or tightly allowlisted. Capture the code, inputs, and outputs so the run can be reviewed and replayed.</p>
 <h2>Start from the right assumption</h2>
 <p>Model written code is not malicious by default, but it is unreviewed by default, and those are close enough that your setup should treat them the same. The code may contain a prompt injection planted in a web page the agent read, a package name the model invented that an attacker now owns, or a simple bug that deletes the wrong directory. Your safety comes from the environment, not from hoping the model behaves.</p>
@@ -601,6 +602,19 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </ul>
 <p class="small">Checked December 8, 2026.</p>
 <p class="small">Updated December 8, 2026.</p>
+
+<h2>Questions, answered first</h2>
+<p><strong>How do you run LLM-generated code safely?</strong><br>Run LLM generated code safely by treating it as untrusted from the start: execute it inside an isolated sandbox with no secrets, no host filesystem access, bounded CPU, memory, and time, and network access off or tightly allowlisted. Capture the code, inputs, and outputs <a href="https://runseal.tech/agent-execution-audit-trail">so the run can be reviewed and replayed. See Tamper-evident audit trail for AI agents</a>.</p>
+<p><strong>How to run LLM generated code safely?</strong><br>Isolate first: a separate process and filesystem view, network denied, CPU, memory and wall clock capped, and an environment built without your credentials in it. Runseal's local runner applies those controls and returns a receipt for the run, so safety and evidence come from the same step. <a href="https://runseal.tech/security-and-isolation">Read the security and isolation page</a>.</p>
+<p><strong>Execute untrusted Python code from an LLM safely</strong><br>Untrusted Python needs the interpreter itself contained, because the code will use every syscall and import you leave open. Namespace isolation with a read-only system view, a scratch working directory and deny-all egress covers the common escape and exfiltration paths for local runs. <a href="https://runseal.tech/docs/local-runner">Read the local runner docs</a>.</p>
+<p><strong>Sandbox for AI-generated code: running agent code safely</strong><br>A sandbox for generated code has to assume the code is hostile or broken, not merely buggy. That means isolation that holds under deliberate escape attempts, limits that fire on runaway loops, and a record of the run that survives the guest being destroyed. <a href="https://runseal.tech/answers/what-is-a-code-sandbox-for-ai-agents">Read what a code sandbox for AI agents is</a>.</p>
+<p><strong>Best way to run LLM generated code safely</strong><br>The best way is boring on purpose: a small, local, well understood sandbox, closed network, tight limits, and a verifiable record of every run. Exotic isolation you cannot inspect tends to fail in ways you cannot see; a sealed receipt at least shows you exactly what happened. <a href="https://runseal.tech/answers/local-vs-hosted-sandbox">Compare local and hosted sandboxes</a>.</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://runseal.tech/agent-execution-audit-trail">Tamper-evident audit trail for AI agents</a></li>
+<li><a href="https://runseal.tech/template-eval-harness">Execution-based evaluation for LLM code</a></li>
+<li><a href="https://runseal.tech/answers/local-vs-hosted-sandbox">Sandbox Python locally without Docker</a></li>
+</ul>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="/llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="/">Home</a> · <a href="/templates">Templates</a> · <a href="/framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local vs hosted sandbox: which do you need?</title>
-<meta name="description" content="Local vs hosted sandbox: control and no per run bill against scale and managed capacity, how to choose, and where Runseal local runner and Coming hosted service fit.">
+<title>Sandbox Python locally without Docker | Runseal</title>
+<meta name="description" content="Sandbox Python code locally without Docker for AI agents using Linux namespaces: process, mount and network isolation with no daemon and no images. Now.">
 <link rel="canonical" href="https://runseal.tech/answers/local-vs-hosted-sandbox">
-<meta property="og:type" content="website"><meta property="og:title" content="Local vs hosted sandbox: which do you need?">
-<meta property="og:description" content="Local vs hosted sandbox: control and no per run bill against scale and managed capacity, how to choose, and where Runseal local runner and Coming hosted service fit.">
+<meta property="og:type" content="website"><meta property="og:title" content="Sandbox Python locally without Docker">
+<meta property="og:description" content="Sandbox Python code locally without Docker for AI agents using Linux namespaces: process, mount and network isolation with no daemon and no images. Now.">
 <meta property="og:image" content="https://runseal.tech/assets/og-answers-local-vs-hosted-sandbox.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/answers/local-vs-hosted-sandbox">
 <meta name="twitter:card" content="summary_large_image">
@@ -548,7 +548,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   };
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Local vs hosted sandbox: which do you need?", "acceptedAnswer": {"@type": "Answer", "text": "You need a local sandbox when you want control, offline work, and no per run bill on your own machine, and a hosted sandbox when you need scale, parallel runs, managed capacity, or a service your users can call. Many teams start local for development and move heavy or shared workloads to hosted."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Local vs hosted sandbox: which do you need?", "acceptedAnswer": {"@type": "Answer", "text": "You need a local sandbox when you want control, offline work, and no per run bill on your own machine, and a hosted sandbox when you need scale, parallel runs, managed capacity, or a service your users can call. Many teams start local for development and move heavy or shared workloads to hosted. See Execution-based evaluation for LLM code: https://runseal.tech/template-eval-harness"}}, {"@type": "Question", "name": "Sandbox Python code locally without Docker for AI agents", "acceptedAnswer": {"@type": "Answer", "text": "Use the kernel's namespace isolation directly: a new process namespace, a controlled mount view and a network namespace with no egress. That gives an agent run real isolation on a laptop or CI box without a container daemon, image builds or a cloud account. Read the local runner docs: https://runseal.tech/docs/local-runner"}}, {"@type": "Question", "name": "Open source local code sandbox for AI agents", "acceptedAnswer": {"@type": "Answer", "text": "A local sandbox should be inspectable: open source code, no phone-home, and behavior you can read before you trust it with agent output. Runseal is an open source Python package whose runner and verifier you can read end to end, and every run returns a receipt. Read the packages and network docs: https://runseal.tech/docs/packages-and-network"}}, {"@type": "Question", "name": "Unix local sandbox", "acceptedAnswer": {"@type": "Answer", "text": "A Unix local sandbox builds isolation from operating system primitives: namespaces, resource limits and a minimal filesystem view. It is lighter than a virtual machine and stronger than a bare subprocess, and for eval and agent workloads it is usually the right trade. Read the security and isolation page: https://runseal.tech/security-and-isolation"}}, {"@type": "Question", "name": "Local Python sandbox for AI agents", "acceptedAnswer": {"@type": "Answer", "text": "For agent work the local sandbox has to do two jobs: contain the code and account for it. Runseal contains runs in namespaces with deny-all egress, then seals a receipt for each run so the agent's actions can be verified or replayed later. Read what a code sandbox for AI agents is: https://runseal.tech/answers/what-is-a-code-sandbox-for-ai-agents"}}]}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
@@ -566,7 +566,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="/assets/motion.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://runseal.tech/guides"}, {"@type": "ListItem", "position": 3, "name": "Local vs hosted sandbox: which do you need?", "item": "https://runseal.tech/answers/local-vs-hosted-sandbox"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Answers"}, {"@type": "ListItem", "position": 3, "name": "Local vs hosted sandbox", "item": "https://runseal.tech/answers/local-vs-hosted-sandbox"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -576,7 +576,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main">
 <span class="tag">Answers</span>
-<h1>Local vs hosted sandbox: which do you need?</h1>
+<h1>How do you sandbox Python code locally without Docker for AI agents?</h1>
+<p class="lead"><strong>In short:</strong> On Linux you can sandbox Python with namespaces instead of containers: the guest gets its own process, mount and network views, a scratch directory and no route out. Runseal's local runner works this way, so an agent run is isolated with nothing to install beyond the package.</p>
 <p>You need a local sandbox when you want control, offline work, and no per run bill on your own machine, and a hosted sandbox when you need scale, parallel runs, managed capacity, or a service your users can call. Many teams start local for development and move heavy or shared workloads to hosted.</p>
 <h2>What local really gives you</h2>
 <p>A local sandbox runs on hardware you own. The code never leaves your machine, the work continues with no connection, and the marginal cost of one more run is the electricity it uses. You control the versions, the limits, and the data, and you can inspect everything, because everything is yours. For development, for sensitive code, and for workloads with steady modest volume, local is hard to beat.</p>
@@ -600,6 +601,18 @@ choose both when:   develop local, run heavy or shared work hosted</code></pre>
 </ul>
 <p class="small">Checked December 8, 2026.</p>
 <p class="small">Updated December 8, 2026.</p>
+
+<h2>Questions, answered first</h2>
+<p><strong>Local vs hosted sandbox: which do you need?</strong><br>You need a local sandbox when you want control, offline work, and no per run bill on your own machine, and a hosted sandbox when you need scale, parallel runs, managed capacity, or a service your users can call. Many teams start local for development <a href="https://runseal.tech/template-eval-harness">and move heavy or shared workloads to hosted. See Execution-based evaluation for LLM code</a>.</p>
+<p><strong>Open source local code sandbox for AI agents</strong><br>A local sandbox should be inspectable: open source code, no phone-home, and behavior you can read before you trust it with agent output. Runseal is an open source Python package whose runner and verifier you can read end to end, and every run returns a receipt. <a href="https://runseal.tech/docs/packages-and-network">Read the packages and network docs</a>.</p>
+<p><strong>Unix local sandbox</strong><br>A Unix local sandbox builds isolation from operating system primitives: namespaces, resource limits and a minimal filesystem view. It is lighter than a virtual machine and stronger than a bare subprocess, and for eval and agent workloads it is usually the right trade. <a href="https://runseal.tech/security-and-isolation">Read the security and isolation page</a>.</p>
+<p><strong>Local Python sandbox for AI agents</strong><br>For agent work the local sandbox has to do two jobs: contain the code and account for it. Runseal contains runs in namespaces with deny-all egress, then seals a receipt for each run so the agent's actions can be verified or replayed later. <a href="https://runseal.tech/answers/what-is-a-code-sandbox-for-ai-agents">Read what a code sandbox for AI agents is</a>.</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://runseal.tech/template-eval-harness">Execution-based evaluation for LLM code</a></li>
+<li><a href="https://runseal.tech/answers/how-to-run-swe-bench-style-evals-with-a-sealed-grader">How to run SWE-bench style evaluation locally</a></li>
+<li><a href="https://runseal.tech/template-coding-agent">How to evaluate coding agents</a></li>
+</ul>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="/llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="/">Home</a> · <a href="/templates">Templates</a> · <a href="/framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 
