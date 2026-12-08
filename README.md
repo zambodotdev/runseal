@@ -84,7 +84,7 @@ What is live today is the open source local runner in the `runsealtech` package:
 
 ## Pricing
 
-Hobby $0 plus a one time $20 credit. Pro $49/mo. Eval $299/mo. Audit / Enterprise $999/mo, or $11,988/yr. Usage at every tier: $0.040 per vCPU hour and $0.012 per GiB hour, so a standard 2 vCPU, 4 GiB sandbox hour costs $0.128, against $0.166 at E2B and Daytona and $0.380 at Modal. Receipts and verification are free at every tier, forever. Pilot: $5,000 fixed, 14 days, 100 percent credited to Audit annual.
+Hobby $0 plus a one time $20 credit. Pro $49/mo. Eval $299/mo. Audit / Enterprise $999/mo, or $11,988/yr. Usage at every tier: $0.040 per vCPU hour and $0.012 per GiB hour, so a standard 2 vCPU, 4 GiB sandbox hour costs $0.128, against $0.166 at E2B and Daytona and $0.380 at Modal. Receipts and verification are free at every tier, forever. Pilot: $5,000 fixed, 14 days, 100 percent credited to Audit annual: https://runseal.tech/pilot.html
 
 Full comparison, methodology and the machine readable dataset: https://runseal.tech/sandbox-pricing-compared.html · https://runseal.tech/data/sandbox-pricing-comparison.json · https://runseal.tech/data/sandbox-pricing-comparison.csv
 
