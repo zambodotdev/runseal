@@ -9,6 +9,7 @@
 <meta property="og:description" content="The receipt-native sandbox for verifiable eval proof. A verifiable receipt for every agent run.">
 <meta property="og:image" content="https://runseal.tech/assets/og-home.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:url" content="https://runseal.tech/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -47,19 +48,19 @@ header{position:sticky;top:0;z-index:50;display:flex;gap:16px;align-items:center
   min-height:62px;padding:8px max(24px,calc(50% - 576px));
   background:rgba(26,41,56,.82);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
   border-bottom:1px solid var(--line2)}
-header .brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt);flex:none}
+header .brand{display:flex;gap:10px;align-items:center;padding:4px 0;text-decoration:none;color:var(--txt);flex:none}
 header .brand img{display:block}
 header .brand strong{font-family:var(--disp);font-weight:700;letter-spacing:.14em;font-size:15px;color:var(--txt)}
 .nav-cluster{display:flex;align-items:center;gap:6px;flex:none}
 header nav.mainnav{display:flex;gap:2px;align-items:center}
 header nav a,footer a{text-decoration:none}
-header nav a{color:var(--body);font-weight:500;font-size:14.5px;padding:8px 10px;border-radius:8px;transition:color .15s ease,background-color .15s ease;white-space:nowrap}
+header nav a{color:var(--body);font-weight:500;font-size:14.5px;padding:10px 10px;border-radius:8px;transition:color .15s ease,background-color .15s ease;white-space:nowrap}
 header nav a:hover{background:rgba(255,255,255,.05);color:var(--txt)}
 .nav-pricing{display:none;color:var(--body);font-weight:500;font-size:14.5px;text-decoration:none;padding:8px 6px;white-space:nowrap}
 .nav-pricing:hover{color:var(--txt)}
 
 
-header a.btn-head{display:inline-flex;align-items:center;height:36px;padding:0 16px;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:14.5px;border-radius:var(--r-sm);border:1px solid transparent;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;flex:none;text-decoration:none;margin-left:8px}
+header a.btn-head{display:inline-flex;align-items:center;height:40px;padding:0 16px;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:14.5px;border-radius:var(--r-sm);border:1px solid transparent;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;flex:none;text-decoration:none;margin-left:8px}
 header a.btn-head:hover{background:var(--acc);color:var(--acc-ink);transform:translateY(-1px);box-shadow:0 8px 26px rgba(62,242,178,.26),inset 0 1px 0 rgba(255,255,255,.25)}
 .nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;padding:10px;background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer;margin-left:6px;flex:none}
 .nav-burger span{display:block;height:2px;background:var(--txt);border-radius:2px;transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .2s ease}
@@ -246,7 +247,7 @@ a.plan-row:hover{background:rgba(255,255,255,.025)}
 @media(max-width:640px){a.plan-row{flex-wrap:wrap;gap:4px 14px}.plan-scope{flex-basis:100%}}
 .install .prompt{font-family:var(--mono);font-size:14px;color:var(--acc);font-weight:600;flex:none}
 .install code{flex:1;background:none;border:0;padding:0;font-size:14.5px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.install-copy{flex:none;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--body);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background-color .15s ease}
+.install-copy{flex:none;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--body);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;transition:color .15s ease,border-color .15s ease,background-color .15s ease}
 .install-copy:hover{color:var(--acc);border-color:var(--acc-line)}
 .install-copy.copied{color:var(--acc);border-color:var(--acc-line);background:var(--acc-dim)}
 
@@ -624,7 +625,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 .demo-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a7bca9}
 .demo-head>*{flex:none}
 .btn.demo-run{white-space:nowrap}
-.btn.demo-run{padding:8px 18px;font-size:14px}
+.btn.demo-run{padding:11px 18px;font-size:14px}
 pre.demo-code{margin:0;padding:14px 16px;background:transparent;color:#d9e8dc;font-size:12.5px;line-height:1.55;overflow-x:auto;white-space:pre}
 .demo-code .copy-btn{display:none}
 .demo-result{border-top:1px solid rgba(255,255,255,.08);padding:12px 16px 14px;min-height:118px;color:#c7d6cb;font-size:13.5px}
@@ -639,8 +640,8 @@ div.plan-row{display:flex;gap:16px;align-items:center;padding:15px 20px;border-t
 div.plan-row:first-child{border-top:0}
 div.plan-row:hover{background:rgba(255,255,255,.025)}
 .plan-actions{display:flex;gap:14px;align-items:center;flex:none;min-width:0}
-.plan-actions .plan-go{text-decoration:none}
-.plan-pay{background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:13.5px;padding:8px 14px;border-radius:var(--r-sm);text-decoration:none;white-space:nowrap;transition:transform .16s ease,box-shadow .16s ease}
+.plan-actions .plan-go{text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+.plan-pay{background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:13.5px;padding:11px 14px;border-radius:var(--r-sm);text-decoration:none;white-space:nowrap;transition:transform .16s ease,box-shadow .16s ease}
 .plan-pay:hover{color:var(--acc-ink);transform:translateY(-1px);box-shadow:0 8px 22px rgba(62,242,178,.25)}
 .flag-line{margin:26px 0 0;font-size:15px}
 .hero .btn.ghost{color:#0d3b2a;border-color:rgba(9,54,36,.4);background:rgba(255,255,255,.45);box-shadow:none}

@@ -8,6 +8,7 @@
 <meta property="og:description" content="Runseal session and persistence semantics with no marketing fog: the MVP has no sessions and wipes every run, and the production spec defines pause, resume, snapshot and fork in exact terms.">
 <meta property="og:image" content="https://runseal.tech/assets/og-sessions-and-persistence.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:url" content="https://runseal.tech/sessions-and-persistence">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -57,19 +58,19 @@ header{position:sticky;top:0;z-index:50;display:flex;gap:16px;align-items:center
   min-height:62px;padding:8px max(24px,calc(50% - 576px));
   background:rgba(26,41,56,.82);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
   border-bottom:1px solid var(--line2)}
-header .brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt);flex:none}
+header .brand{display:flex;gap:10px;align-items:center;padding:4px 0;text-decoration:none;color:var(--txt);flex:none}
 header .brand img{display:block}
 header .brand strong{font-family:var(--disp);font-weight:700;letter-spacing:.14em;font-size:15px;color:var(--txt)}
 .nav-cluster{display:flex;align-items:center;gap:6px;flex:none}
 header nav.mainnav{display:flex;gap:2px;align-items:center}
 header nav a,footer a{text-decoration:none}
-header nav a{color:var(--body);font-weight:500;font-size:14.5px;padding:8px 10px;border-radius:8px;transition:color .15s ease,background-color .15s ease;white-space:nowrap}
+header nav a{color:var(--body);font-weight:500;font-size:14.5px;padding:10px 10px;border-radius:8px;transition:color .15s ease,background-color .15s ease;white-space:nowrap}
 header nav a:hover{background:rgba(255,255,255,.05);color:var(--txt)}
 .nav-pricing{display:none;color:var(--body);font-weight:500;font-size:14.5px;text-decoration:none;padding:8px 6px;white-space:nowrap}
 .nav-pricing:hover{color:var(--txt)}
 
 /* Header CTA: the one filled button in the nav, primary tier at nav height */
-header a.btn-head{display:inline-flex;align-items:center;height:36px;padding:0 16px;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:14.5px;border-radius:var(--r-sm);border:1px solid transparent;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;flex:none;text-decoration:none;margin-left:8px}
+header a.btn-head{display:inline-flex;align-items:center;height:40px;padding:0 16px;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:14.5px;border-radius:var(--r-sm);border:1px solid transparent;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;flex:none;text-decoration:none;margin-left:8px}
 header a.btn-head:hover{background:var(--acc);color:var(--acc-ink);transform:translateY(-1px);box-shadow:0 8px 26px rgba(62,242,178,.26),inset 0 1px 0 rgba(255,255,255,.25)}
 .nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;padding:10px;background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer;margin-left:6px;flex:none}
 .nav-burger span{display:block;height:2px;background:var(--txt);border-radius:2px;transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .2s ease}
