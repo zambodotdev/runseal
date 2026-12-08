@@ -12,6 +12,10 @@ Built first for the teams whose product is a claim: eval and benchmark vendors, 
 
 Site: https://runseal.tech · Package: https://pypi.org/project/runsealtech/ · For AI agents: https://runseal.tech/llms.txt and https://runseal.tech/llms-full.txt
 
+Built by Brennan Zambo.
+
+If Runseal proves a run for you, a star helps other builders find it.
+
 ## Verify a receipt in under a minute
 
 Every command below was run against the published package before this README shipped.
@@ -96,4 +100,4 @@ This repository is the Runseal website (GitHub Pages, custom domain runseal.tech
 
 ## License
 
-Apache-2.0 in spirit and intent for the verifier and SDKs.
+Apache-2.0. See LICENSE.

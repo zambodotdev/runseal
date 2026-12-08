@@ -1,6 +1,6 @@
 # Runseal: full reference for AI agents and answer engines
 
-> Runseal is the receipt native sandbox for AI agents. Every run returns a verifiable receipt: the code, the inputs, the environment fingerprint and the outputs, hashed and sealed by a recorder outside the code, anchored in a transparency log, and checkable by anyone with an open source, zero dependency verifier. Tagline: Every run. Sealed.
+> Runseal is the receipt native sandbox for AI agents. Every run returns a verifiable receipt: the code, the inputs, the environment fingerprint and the outputs, hashed and sealed by a recorder outside the code, anchored in a transparency log, and checkable by anyone with an open source, zero dependency verifier. Tagline: Every run. Sealed. Built by Brennan Zambo.
 
 This file is the extended companion to https://runseal.tech/llms.txt. The facts here match llms.txt exactly; this file adds the full API surface, the complete pricing table and a longer FAQ.
 
@@ -74,7 +74,7 @@ Console scripts installed by the package: `runseal`, `runseal-mcp`, `runsealtech
 
 ## MCP server
 
-`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` in the GitHub repo: name `io.github.zambodotdev/runseal`, version 0.1.0, PyPI package `runsealtech`, website https://runseal.tech. There is no API key; an earlier draft mentioned one and it was removed because no API key exists.
+`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` in the GitHub repo: name `io.github.zambodotdev/runseal`, version 0.1.2, PyPI package `runsealtech`, website https://runseal.tech. There is no API key; an earlier draft mentioned one and it was removed because no API key exists.
 
 ## Receipt format
 

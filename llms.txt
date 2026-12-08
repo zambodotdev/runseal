@@ -1,6 +1,6 @@
 # Runseal
 
-> Runseal is the receipt native sandbox for AI agents. Every run returns a verifiable receipt: the code, the inputs, the environment fingerprint and the outputs, hashed and sealed by a recorder outside the code, anchored in a transparency log, and checkable by anyone with an open source, zero dependency verifier. Tagline: Every run. Sealed.
+> Runseal is the receipt native sandbox for AI agents. Every run returns a verifiable receipt: the code, the inputs, the environment fingerprint and the outputs, hashed and sealed by a recorder outside the code, anchored in a transparency log, and checkable by anyone with an open source, zero dependency verifier. Tagline: Every run. Sealed. Built by Brennan Zambo.
 
 ## Quickstart for agents (no human page visits needed)
 
