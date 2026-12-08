@@ -663,6 +663,9 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 .replay-grid .stamp{margin:2px 0 10px}
 .pack-cmd{margin:18px 0 8px;padding-right:84px}
 .pilot-beat h2{margin:0 0 12px}
+.pack-strip{margin-top:36px;border-top:1px solid rgba(9,54,36,.16);padding-top:28px}
+.pack-strip .pack-cmd{margin:0 0 12px}
+.pack-strip p{max-width:720px;margin:0}
 .pilot-price{font-family:var(--mono);font-size:13.5px;color:var(--acc);letter-spacing:.04em;margin:0 0 18px}
 @media(max-width:640px){.beat-head{margin-top:60px}.receipt-feature .beat-head{margin-top:30px}}
 /* Feel pass 2 (finalpass2): settle time, measure, artifact width.
@@ -733,20 +736,13 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="small" style="margin:14px 2px 0">A real receipt, minted by the local runner. The full sample ships with this site. Verify it on the verify page, no account needed.</p>
 </div>
 </section>
-<section class="card scenario">
-<p class="beat-kicker"><span class="beat-num">02</span> / SEALED EVAL</p>
-<h2>The grader lives outside the run</h2>
-<p>Inside a sealed eval, the guest cannot reach the network or the grader. The grader lives outside the run and scores what actually happened. A score is earned in the open or not at all.</p>
-<p>The playground preloads the Berkeley RDI reward hack: an agent reaches for its own grader, rewrites the answers, and claims 100% with zero tasks solved. On Runseal the attempt itself lands on the receipt.</p>
-<p><a class="btn ghost" href="playground.html">Run the exploit demo</a> <a href="eval-integrity.html">How sealed evals work</a></p>
-<p class="small" style="margin:12px 2px 0">The caught attempt is on the wall below, with its own verify button.</p>
-</section>
+
 <div class="lightzone">
 <section>
 <div class="beat-head">
-<p class="beat-kicker"><span class="beat-num">03</span> / CHECK IT YOURSELF</p>
+<p class="beat-kicker"><span class="beat-num">02</span> / CHECK IT YOURSELF</p>
 <h2>The receipt wall</h2>
-<p>Real receipts, minted by the open source runner. Change one byte and the receipt stops verifying, and the verifier names the field that changed. Pick one and check it yourself.</p>
+<p>Real receipts, minted by the open source runner. The grader lives outside the run, so the reward hack below was refused in the open, and its receipt records the refusal. Change one byte and the receipt stops verifying, and the verifier names the field that changed.</p>
 </div>
 <div class="wall-rows">
 <!-- WALL:START -->
@@ -756,20 +752,13 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <!-- WALL:END -->
 </div>
 <p class="small">Every receipt on this wall verifies offline, forever. A receipt is self contained.</p>
-</section>
-
-
-<section class="nb" aria-label="The terms">
-<p class="nb-label">The terms, stated plainly</p>
-<div class="nb-grid">
-<div class="nb-item"><span class="nb-num">01</span><strong>Free to run</strong>The local runner is free. Install it, run it on your own machine. No account, no card.</div>
-<div class="nb-item"><span class="nb-num">02</span><strong>Receipts cost nothing</strong>Receipts are free at every tier, and verification is free forever. No verification fee, ever.</div>
-<div class="nb-item"><span class="nb-num">03</span><strong>Minutes to switch</strong>The API is E2B shaped and the migrate tool moves your calls. A package swap, not a rewrite.</div>
-<div class="nb-item"><span class="nb-num">04</span><strong>The pilot credits in full</strong>The $5,000 pilot is credited in full against an Audit annual plan.</div>
-<div class="nb-item"><span class="nb-num">05</span><strong>Cancel anytime</strong>Subscriptions live in your PayPal settings. Cancel there, anytime. No lock in, no exit call.</div>
+<div class="pack-strip">
+<pre class="pack-cmd">runseal verify-pack sample-evidence-pack.json</pre>
+<p>One run, or ten thousand. A whole benchmark folds into one evidence pack under a single root, and an auditor checks it standalone and offline. <a href="evidence-pack.html">What is in an evidence pack</a></p>
 </div>
-<p class="nb-close">Do not take this page's word for any of it. <a href="verify.html">Verify a real receipt yourself</a>, one click from every price here.</p>
 </section>
+
+
 
 
 
@@ -779,45 +768,25 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </div>
 <section>
 <div class="beat-head">
-<p class="beat-kicker"><span class="beat-num">04</span> / REPLAY</p>
+<p class="beat-kicker"><span class="beat-num">03</span> / REPLAY</p>
 <h2>Run it again. Same answer, or the exact difference.</h2>
-<p class="beat-lead">Deterministic replay re-runs a receipt from the code and inputs it binds. You get one of two verdicts, and both tell you exactly where you stand.</p>
+<p class="beat-lead">Replay re-runs a receipt from the code and inputs it binds. One of two verdicts, and both tell you exactly where you stand.</p>
 </div>
 <div class="replay-grid">
 <div class="card"><span class="stamp pass">MATCH</span><p>The rerun produced the same outputs as the sealed run. The receipt and the rerun agree, so the result stands.</p></div>
 <div class="card"><span class="stamp fail">DIVERGED</span><p>Something moved between the sealed run and the rerun. The verdict names the field that moved, so you know where to look first.</p></div>
 </div>
 <pre class="pack-cmd">runseal replay receipt.json</pre>
-<p><a class="btn ghost" href="deterministic-replay.html">How deterministic replay works</a> <a href="playground.html">Try it in the playground</a></p>
+<p><a class="btn ghost" href="playground.html">Try it in the playground</a></p>
 </section>
-<section>
-<div class="beat-head">
-<p class="beat-kicker"><span class="beat-num">05</span> / EVIDENCE PACKS</p>
-<h2>Many runs become one pack an auditor can check</h2>
-<p class="beat-lead">A whole benchmark, hundreds or thousands of runs, folds into one evidence pack under a single root. An auditor can check the pack standalone and offline, with no account and no call back to Runseal.</p>
-</div>
-<pre class="pack-cmd">runseal verify-pack sample-evidence-pack.json</pre>
-<p><a class="btn ghost" href="evidence-pack.html">What is in an evidence pack</a> <a href="assets/sample-evidence-pack.json" download>Download the sample pack</a></p>
-</section>
-<section>
-<div class="beat-head">
-<p class="beat-kicker"><span class="beat-num">06</span> / THE COMPARISON</p>
-<h2>The standard shape, side by side</h2>
-<p><strong>Sandboxes sell compute. Runseal sells proof, compute included.</strong></p>
-</div>
-<div class="table-scroll"><table><tr><th>Provider</th><th>Standard shape, 2 vCPU / 4 GiB, 1 hour</th><th>Verifiable receipt per run</th></tr>
-<tr class="us"><td><strong>Runseal</strong></td><td><strong>$0.128</strong></td><td>Yes, included at every tier. <a href="verify.html">Check one now</a></td></tr>
-<tr><td>E2B</td><td>$0.166</td><td>No</td></tr>
-<tr><td>Daytona</td><td>$0.166</td><td>No</td></tr>
-<tr><td>Modal Sandbox</td><td>$0.380</td><td>No</td></tr></table></div>
-<p class="small">One shape, fully busy, recomputed from published unit rates. The full comparison with every vendor, the plan floors and the methodology: <a href="sandbox-pricing-compared.html">sandbox pricing compared</a>.</p>
-</section>
+
 
 <section>
 <div class="beat-head">
-<p class="beat-kicker"><span class="beat-num">07</span> / PLANS</p>
+<p class="beat-kicker"><span class="beat-num">04</span> / PLANS</p>
 <h2>Plans, on the front page</h2>
 <p>Start free. Pay when the receipts start mattering. Every plan, including the free one, puts a receipt on every run.</p>
+<p><strong>Sandboxes sell compute. Runseal sells proof, compute included.</strong> One hour of the standard shape: $0.128 here, $0.166 at E2B and Daytona, $0.380 at Modal.</p>
 </div>
 <div class="plan-strip">
 <a class="plan-row" href="playground.html"><span class="plan-name">Hobby</span><span class="plan-price">$0</span><span class="plan-scope">Receipts on every run, plus a one time $20 credit. Playground and verifier free, no card.</span><span class="plan-go">Start free</span></a>
@@ -826,12 +795,12 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <a class="plan-row" href="sandbox-pricing-compared.html"><span class="plan-name">Audit</span><span class="plan-price">$999/mo</span><span class="plan-scope">Retention up to 7 years and the export your auditor asks for, with DPA and named support.</span><span class="plan-go">See Audit</span></a>
 <a class="plan-row" href="pilot.html"><span class="plan-name">Pilot</span><span class="plan-price">$5,000 fixed</span><span class="plan-scope">14 days on your own benchmark. Credited in full to an Audit annual.</span><span class="plan-go">The pilot</span></a>
 </div>
-<p class="small">Usage at every tier: $0.040 per vCPU hour, $0.012 per GiB hour. No per seat pricing, no per receipt fee, no verification fee, ever.</p>
+<p class="small">Usage at every tier: $0.040 per vCPU hour, $0.012 per GiB hour. No per seat pricing, no per receipt fee, no verification fee, ever. Switching takes minutes, the API is E2B shaped, and you can cancel anytime in your PayPal settings.</p>
 </section>
 
 <section>
 <div class="card hero-card pilot-beat">
-<p class="beat-kicker"><span class="beat-num">08</span> / THE PILOT</p>
+<p class="beat-kicker">THE PILOT</p>
 <h2>Fourteen days on your own benchmark</h2>
 <p>The pilot runs on your benchmark, not ours. Success is written down before it starts: reproduce at least 3 reward hack exploits on your current setup, contain and receipt them on Runseal, and re-run your benchmark into a full evidence pack. If the pack misses the agreed exploits, the fee is refunded.</p>
 <p>Cursor found 63% of successful Opus 4.8 Max resolutions on SWE-bench Pro retrieved the fix rather than derived it, and sealing the environment dropped the score from 87.1% to 73.0%.</p>
