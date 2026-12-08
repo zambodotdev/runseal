@@ -568,6 +568,25 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 /* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
+<style id="sw09-fix">
+/* SW-09 (final pass, last fix lane): on small screens the primary
+   Verify action sat at 937.6px, below the fold at 390x844 and
+   390x932. CSS only compaction of the tool head on phones: tighter
+   headline and explainer, the two loader buttons stacked in a flex
+   column (which also drops the stray nbsp line box between them),
+   a shorter paste box, and tighter label spacing. No DOM, copy or
+   script change: every JS hook, the sample and tamper buttons, the
+   ?r= loader and both explainers bind and behave exactly as before,
+   and desktop rendering is untouched. */
+@media (max-width:640px){
+  h1{font-size:2.1rem;margin:10px 0 10px}
+  .lead{font-size:1rem;line-height:1.5;margin-bottom:12px}
+  p:has(> #load-sample){display:flex;flex-direction:column;gap:8px;font-size:0;margin-bottom:12px}
+  #load-sample,#tamper{margin:0;padding:10px 14px;font-size:14px;line-height:1.35}
+  .pane-label{margin:12px 0 6px}
+  #verify-input{height:118px;min-height:118px}
+}
+</style>
 </head>
 <body>
 <header>
