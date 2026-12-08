@@ -45,7 +45,7 @@ Eval and benchmark vendors, RL environment builders, data labelers, and any team
 
 ## Pricing
 
-Hobby: $0 plus a one time $20 credit toward hosted usage. Pro: $49/mo plus usage. Eval: $299/mo plus usage (evidence packs bundle and verify locally today in the free package; the hosted pack service is a production Eval capability). Audit / Enterprise: from $999/mo (BYOC and retention up to 7 years are production Audit capabilities). Every feature on the pricing page is tagged Live (runs today in the package or on this site) or Coming (arrives with the hosted service). Usage: $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128 on Runseal's published hosted rate card (hosted compute is not live today; the local package is what runs today). Receipts and verification are always free; there is no per receipt fee and no verification fee.
+Hobby: $0 plus a one time $20 credit toward hosted usage. Pro: $49/mo. Eval: $299/mo (evidence packs bundle and verify locally today in the free package; the hosted pack service is a production Eval capability). Audit / Enterprise: from $999/mo (BYOC and retention up to 7 years are production Audit capabilities). Every feature on the pricing page is tagged Live (runs today in the package or on this site) or Coming (arrives with the hosted service). Usage: $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128 on Runseal's published hosted rate card (hosted compute is not live today; the local package is what runs today). Receipts and verification are always free; there is no per receipt fee and no verification fee.
 Full pricing: https://runseal.tech/sandbox-pricing-compared
 
 ## Honest status

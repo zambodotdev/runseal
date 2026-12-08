@@ -52,8 +52,8 @@ receipts on every run, replay, the migrate tool, the verifier.
 | Plan | Price | Includes | Retention |
 |---|---|---|---|
 | Hobby | $0, plus a one time $20 credit | 10 concurrent, 1 hour sessions, receipts on every run, playground and verifier. Production: a monthly resetting allowance with a hard cap and a user set billing limit (allowance size published at hosted launch) | 30 days |
-| Pro | $49/mo plus usage | Live in the local runner: receipts kept forever, replay, migrate and re-score tools. Production: 100 concurrent, no session cap, replay bundles, egress allowlists, brokered secrets | Forever |
-| Eval | $299/mo plus usage | Everything in Pro. Production: evidence packs (whole benchmark under one Merkle root), grader isolation attestations, the null agent check, SSO, private templates, priority concurrency | 1 year |
+| Pro | $49/mo (hosted usage on the published rate card when hosted compute launches; no usage billed today) | Live in the local runner: receipts kept forever, replay, migrate and re-score tools. Production: 100 concurrent, no session cap, replay bundles, egress allowlists, brokered secrets | Forever |
+| Eval | $299/mo (hosted usage on the published rate card when hosted compute launches; no usage billed today) | Everything in Pro. Production: evidence packs (whole benchmark under one Merkle root), grader isolation attestations, the null agent check, SSO, private templates, priority concurrency | 1 year |
 | Audit / Enterprise | $999/mo, or $11,988/yr on the same toggle; the standard plan subscribes publicly on the pricing page, and the agreement covers production terms (BYOC, region pinning, DPA, custom retention) | Production, sold by agreement: BYOC, EU and US region pinning, EU AI Act Article 12 style export, DPA, custom retention | Up to 7 years |
 
 Usage at every tier: **$0.040 per vCPU hour, $0.012 per GiB hour.**
