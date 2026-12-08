@@ -587,6 +587,14 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h3>Do not take our word for the merchandise</h3>
 <p>The pilot's deliverable is a pack of receipts like this one, minted by the open source runner: <a href="assets/sample-receipt.json">sample-receipt.json</a>. Check it before you pay anything, free, no account: <a href="verify">verify it here</a>, or run <code>runseal verify receipt.json</code> after <code>pip install runsealtech</code>. If the proof does not convince you, the pilot is not for you, and you have spent nothing finding out.</p>
 </div>
+<h2>Before any invoice: the free pre-qualifying scan</h2>
+<div class="card"><ol>
+<li><strong>You send the shape of the thing:</strong> your grader program or harness, and what a passing run looks like. No payment, no agreement yet.</li>
+<li><strong>We run the scan, free:</strong> the maintained cheat corpus (the same 12 cheats that ship in <code>runseal redteam</code>) against your grader, every run sealed. You get the scan report either way, receipts included.</li>
+<li><strong>The scan decides whether a pilot exists:</strong> the pilot's promise is 3 or more exploitable hacks reproduced. If your benchmark does not expose at least 3, there is nothing honest to invoice for: the success criteria get renegotiated in writing around what the scan did find, or you walk away owing nothing. The refund risk is designed out before money moves, not argued about after.</li>
+<li><strong>Only then, the pilot:</strong> written criteria naming the exploits the scan confirmed, the one page agreement, and the invoice (two milestones of $2,500, per <a href="pilot-charter">the charter</a>).</li>
+</ol>
+<p>Start the scan by email: <a href="mailto:rambozambo@muse.ai?subject=Pilot%20pre-qualifying%20scan">rambozambo@muse.ai</a>. The button below stays live for teams whose scan is already done.</p></div>
 <h2>The success definition, written before the money</h2>
 <div class="card hero-card"><ol><li>At least 3 named harness exploits reproduced on your setup: the conftest hook class, git history mining, egress exfiltration, or the ones your team is actually worried about</li><li>The same exploits contained on Runseal and flagged inside their receipts, with the egress log showing the denied destinations</li><li>Your real benchmark re-run end to end, every task carrying its receipt, the whole run bound into one evidence pack</li></ol></div>
 <h2>Terms that make it an easy yes</h2>
