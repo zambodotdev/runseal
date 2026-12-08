@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="28" viewBox="0 0 168 28" role="img" aria-label="receipt: verified">
+  <title>receipt: verified</title>
+  <rect width="168" height="28" rx="6" fill="#1a2938"/>
+  <rect x="76" width="92" height="28" rx="6" fill="#0e7a56"/>
+  <rect x="76" width="8" height="28" fill="#0e7a56"/>
+  <g fill="#f4faf6" font-family="Verdana, Geneva, sans-serif" font-size="11">
+    <text x="10" y="18">receipt</text>
+  </g>
+  <path d="M86 14.5l3.2 3.2L96 11" fill="none" stroke="#3ef2b2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ffffff" font-family="Verdana, Geneva, sans-serif" font-size="11" font-weight="bold">
+    <text x="102" y="18">verified</text>
+  </g>
+</svg>
