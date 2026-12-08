@@ -642,6 +642,30 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 /* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
+<style id="finalpass-home">
+/* Final pass, homepage beats: one kicker system for the whole scroll.
+   Existing tokens only. Mint number, muted label, Space Grotesk
+   headlines at the h2 scale, the estate h2 rhythm carried by the
+   beat head instead of the headline itself. */
+.beat-kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+.beat-kicker .beat-num{color:var(--acc);font-weight:600}
+.beat-head{margin:88px 0 6px}
+.beat-head h2{margin:0 0 12px}
+.beat-head .beat-lead{max-width:720px}
+.receipt-feature .beat-head{margin:38px 0 18px}
+.scenario .beat-kicker{margin-bottom:8px}
+.scenario h2{margin:0 0 12px}
+.lightzone .beat-head{margin:0 0 6px}
+.lightzone .beat-kicker{color:#5c7263}
+.lightzone .beat-kicker .beat-num{color:#067a56}
+.replay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:18px 0 8px}
+.replay-grid .card{margin:0}
+.replay-grid .stamp{margin:2px 0 10px}
+.pack-cmd{margin:18px 0 8px;padding-right:84px}
+.pilot-beat h2{margin:0 0 12px}
+.pilot-price{font-family:var(--mono);font-size:13.5px;color:var(--acc);letter-spacing:.04em;margin:0 0 18px}
+@media(max-width:640px){.beat-head{margin-top:60px}.receipt-feature .beat-head{margin-top:30px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -666,6 +690,11 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </div>
 </section>
 <section class="receipt-feature">
+<div class="beat-head">
+<p class="beat-kicker"><span class="beat-num">01</span> / THE RECEIPT</p>
+<h2>Every run returns a receipt you can check</h2>
+<p class="beat-lead">Every run comes back as an AER-1 receipt, the open receipt standard created by Brennan Zambo, binding code, inputs, environment and outputs.</p>
+</div>
 <div>
 <div class="receipt-card">
 <div class="rc-bar"><span class="rc-dot"></span><span class="rc-dot"></span><span class="rc-dot"></span><span class="rc-title">receipt.json, an AER-1 receipt</span><span class="chip">PASS</span></div>
@@ -685,15 +714,20 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="small" style="margin:14px 2px 0">A real receipt, minted by the local runner. The full sample ships with this site. Verify it on the verify page, no account needed.</p>
 </div>
 </section>
-<div class="card scenario">
-<h3>The demo no rival can answer</h3>
-<p>Our playground preloads a real reward hack, the Berkeley RDI scenario: an agent that reaches its own grader, rewrites the answers, and scores 100% with zero tasks solved. Every sandbox on the market can run that agent. None of them can prove what it did. Runseal seals the run, so the receipt shows the cheat in the open, in hashes anyone can check.</p>
-<p><a class="btn ghost" href="playground.html">Run the exploit demo</a> <a href="verify.html">Verify a receipt</a></p>
-</div>
+<section class="card scenario">
+<p class="beat-kicker"><span class="beat-num">02</span> / SEALED EVAL</p>
+<h2>The grader lives outside the run</h2>
+<p>Inside a sealed eval, the guest cannot reach the network or the grader. The grader lives outside the run and scores what actually happened, so a score is earned in the open or not at all.</p>
+<p>That is why the reward hack demo cannot be gamed quietly. Our playground preloads the Berkeley RDI scenario: an agent that reaches for its own grader, rewrites the answers, and claims 100% with zero tasks solved. On Runseal the attempt itself lands on the receipt, in hashes anyone can check.</p>
+<p><a class="btn ghost" href="playground.html">Run the exploit demo</a> <a href="eval-integrity.html">How sealed evals work</a></p>
+</section>
 <div class="lightzone">
 <section>
+<div class="beat-head">
+<p class="beat-kicker"><span class="beat-num">03</span> / CHECK IT YOURSELF</p>
 <h2>The receipt wall</h2>
-<p>Real receipts, minted by the open source runner. Not mockups, not customer stories, not numbers we made up. Pick any one and check it yourself: the verifier is free and needs no account.</p>
+<p>Real receipts, minted by the open source runner. Not mockups, not customer stories, not numbers we made up. Change one byte in any of these and it stops verifying, and the verifier names the field that changed. Pick any one and check it yourself: the verifier is free and needs no account.</p>
+</div>
 <div class="wall-rows">
 <!-- WALL:START -->
 <div class="wall-row"><div class="wall-main"><strong>Eval run, scored</strong><span class="wall-sub">A candidate writes its answer inside a sealed eval. The host-side grader scores it 1.0, and the AER-1 receipt binds the candidate, the grader and the score.</span></div><div class="wall-meta"><code>code 0af42f6eaa356f4c&hellip;</code><span>score: 1.0 (grader)</span><span>101 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify.html?r=assets/receipts/wall-eval-score.json">Verify</a></div>
@@ -724,8 +758,32 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 
 </div>
 <section>
+<div class="beat-head">
+<p class="beat-kicker"><span class="beat-num">04</span> / REPLAY</p>
+<h2>Run it again. Same answer, or the exact difference.</h2>
+<p class="beat-lead">Deterministic replay re-runs a receipt from the code and inputs it binds. You get one of two verdicts, and both tell you exactly where you stand.</p>
+</div>
+<div class="replay-grid">
+<div class="card"><span class="stamp pass">MATCH</span><p>The rerun produced the same outputs as the sealed run. The receipt and the rerun agree, so the result stands.</p></div>
+<div class="card"><span class="stamp fail">DIVERGED</span><p>Something moved between the sealed run and the rerun. The verdict names the field that moved, so you know where to look first.</p></div>
+</div>
+<p><a class="btn ghost" href="deterministic-replay.html">How deterministic replay works</a> <a href="playground.html">Try it in the playground</a></p>
+</section>
+<section>
+<div class="beat-head">
+<p class="beat-kicker"><span class="beat-num">05</span> / EVIDENCE PACKS</p>
+<h2>Many runs become one pack an auditor can check</h2>
+<p class="beat-lead">A whole benchmark, hundreds or thousands of runs, folds into one evidence pack under a single root. An auditor can check the pack standalone and offline, with no account and no call back to Runseal.</p>
+</div>
+<pre class="pack-cmd">runseal verify-pack evidence-pack.json</pre>
+<p><a class="btn ghost" href="evidence-pack.html">What is in an evidence pack</a></p>
+</section>
+<section>
+<div class="beat-head">
+<p class="beat-kicker"><span class="beat-num">06</span> / THE COMPARISON</p>
 <h2>The standard shape, side by side</h2>
 <p><strong>Sandboxes sell compute. Runseal sells proof, compute included.</strong></p>
+</div>
 <div class="table-scroll"><table><tr><th>Provider</th><th>Standard shape, 2 vCPU / 4 GiB, 1 hour</th><th>Verifiable receipt per run</th></tr>
 <tr><td><strong>Runseal</strong></td><td><strong>$0.128</strong></td><td>Yes, included at every tier. <a href="verify.html">Check one now</a></td></tr>
 <tr><td>E2B</td><td>$0.166</td><td>No</td></tr>
@@ -735,14 +793,27 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </section>
 
 <section>
+<div class="beat-head">
+<p class="beat-kicker"><span class="beat-num">07</span> / PLANS</p>
 <h2>Plans, on the front page</h2>
 <p>Start free. Pay when the receipts start mattering. Every plan, including the free one, puts a receipt on every run.</p>
+</div>
 <div class="plan-strip">
 <a class="plan-row" href="playground.html"><span class="plan-name">Hobby</span><span class="plan-price">$0</span><span class="plan-scope">Receipts on every run. The playground and the verifier, free, no card.</span><span class="plan-go">Start free</span></a>
 <a class="plan-row" href="sandbox-pricing-compared.html"><span class="plan-name">Pro</span><span class="plan-price">$49/mo</span><span class="plan-scope">For agent builders in production. Receipts kept forever, replay included.</span><span class="plan-go">See Pro</span></a>
 <a class="plan-row" href="sandbox-pricing-compared.html"><span class="plan-name">Eval</span><span class="plan-price">$299/mo</span><span class="plan-scope">For eval, RL and data teams whose scores have customers attached.</span><span class="plan-go">See Eval</span></a>
 <a class="plan-row" href="sandbox-pricing-compared.html"><span class="plan-name">Audit</span><span class="plan-price">$999/mo</span><span class="plan-scope">Retention up to 7 years, evidence export, DPA and named support.</span><span class="plan-go">See Audit</span></a>
 <a class="plan-row" href="pilot.html"><span class="plan-name">Pilot</span><span class="plan-price">$5,000 fixed</span><span class="plan-scope">14 days on your own benchmark. Credited in full to an Audit annual.</span><span class="plan-go">The pilot</span></a>
+</div>
+</section>
+
+<section>
+<div class="card hero-card pilot-beat">
+<p class="beat-kicker"><span class="beat-num">08</span> / THE PILOT</p>
+<h2>Fourteen days on your own benchmark</h2>
+<p>The pilot runs Runseal on your benchmark, not ours, and ends with a full evidence pack of what actually ran. If it works, the fee is credited in full against an Audit annual at $11,988, so the pilot costs nothing on the plan you keep.</p>
+<p class="pilot-price">$5,000 fixed &middot; 14 days &middot; credited in full</p>
+<p style="margin:0"><a class="btn" href="pilot.html">See the pilot</a></p>
 </div>
 </section>
 
