@@ -1,0 +1,110 @@
+# langchain-runseal
+
+A Runseal sandbox backend for LangChain Deep Agents, and a sandbox
+provider for Deep Agents Code. Every command the agent runs executes as a
+sealed Runseal run and produces a verifiable AER-1 receipt: the command,
+the workspace state going in, and every file coming out, bound together
+and checkable offline by anyone, free.
+
+## Why
+
+An agent's tool calls are the part of the run nobody can check afterwards.
+In Runseal's published
+[differential study](https://runseal.tech/differential-study), the same 8
+candidates passed 4 of 8 in a leaky pipeline and 2 of 8 in a sealed one;
+the entire gap was an answer-echo cheat that the leaky pipeline passed and
+the sealed pipeline failed. Sealing does not make an agent honest, but it
+makes every command it ran provable after the fact, to a customer, an
+auditor, or a benchmark maintainer.
+
+## Install
+
+```
+pip install langchain-runseal
+```
+
+## Deep Agents backend
+
+`RunsealSandbox` is a `deepagents` `BaseSandbox`: pass it anywhere Deep
+Agents takes a sandbox backend.
+
+```python
+from deepagents import create_deep_agent
+from langchain_runseal import RunsealSandbox
+
+sandbox = RunsealSandbox()
+agent = create_deep_agent(
+    model="anthropic:claude-sonnet-4-5",
+    backend=sandbox,
+)
+
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "Run the test suite and fix what fails"}]}
+)
+
+# Every command the agent ran sealed a receipt.
+for receipt in sandbox.receipts:
+    print(receipt["id"])
+```
+
+The other backend operations (`ls`, `read`, `write`, `edit`, `grep`,
+`glob`) ride on `execute()` and on file upload/download, the way the
+framework's own backends work, so the full tool surface functions against
+the sealed workspace.
+
+## Deep Agents Code provider
+
+Installing the package also registers a `runseal` provider under the
+`deepagents_code.sandbox_providers` entry point group, the same mechanism
+`langchain-e2b` uses for its `e2b` provider:
+
+```
+dcode --sandbox runseal
+```
+
+Runseal sandboxes are local staged workspaces: no account, no API key, no
+sandbox lifetime. `--sandbox-id` reattaches to an existing workspace with
+its files intact. Snapshots are not supported.
+
+## How it works
+
+Each sandbox is a staged workspace on the host, rooted at the sandbox
+working directory (`/work` by default). Before every command, the
+workspace files are snapshotted and bound into the run as inputs; the
+command runs inside the Runseal guest (PID, mount and network namespaces,
+egress deny-all) through a small wrapper program; afterwards every file
+in the guest workdir is collected and synced back, so files the command
+created or changed persist, and files it deleted are removed. Each
+execution seals an AER-1 receipt (Ed25519) over the command, the inputs
+and the outputs, and writes it as JSON under the sandbox's receipts
+directory.
+
+Verify any receipt offline, with no account:
+
+```
+pip install runsealtech
+runseal verify <receipts-dir>/<receipt-id>.json
+```
+
+## Limitations, stated plainly
+
+- Files are addressed under the sandbox working directory; paths outside
+  it are refused. File uploads and downloads update the staged workspace
+  and are bound into the next command's receipt rather than producing
+  receipts of their own.
+- The local runner is a namespace process sandbox, not a microVM. The
+  receipt says exactly which isolation was applied, and a run whose
+  namespaces are unavailable says that too.
+
+## Pricing
+
+The package, the receipts and verification are free, forever. Hosted
+proof pages, the registry and the verified badge are Starter at $12/mo;
+Pro is $49/mo. E2B's first paid platform tier is Pro at $150/mo and
+Modal's is Team at $250/mo, so at $12/mo Starter is the cheapest paid
+plan that includes hosted proof. Plans: https://runseal.tech/sandbox-pricing-compared
+
+## License
+
+Apache-2.0. Runseal is built by Brennan Zambo.
+Source: https://github.com/zambodotdev/runseal

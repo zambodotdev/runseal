@@ -1,0 +1,123 @@
+# inspect-runseal
+
+A Runseal sandbox provider for [Inspect AI](https://inspect.aisi.org.uk).
+Every command your eval's tools run executes as a sealed Runseal run and
+produces a verifiable AER-1 receipt: the command, the workspace state going
+in, and every file coming out, bound together and checkable offline by
+anyone, free.
+
+## Why
+
+A benchmark score is only as good as the run that produced it. In Runseal's
+published [differential study](https://runseal.tech/differential-study), the
+same 8 candidates passed 4 of 8 in a leaky pipeline and 2 of 8 in a sealed
+one. The entire gap was an answer-echo cheat: the leaky pipeline passed it,
+the sealed pipeline failed it, because in a sealed run the candidate cannot
+reach the grader or the answer key. Inspect gives you the eval framework.
+This provider gives every tool call in the sample a receipt that proves
+what actually ran.
+
+## Install
+
+```
+pip install inspect-runseal
+```
+
+Installing the package registers the sandbox type `runseal` with Inspect
+through the `inspect_ai` entry point. There is nothing to import in your
+task file.
+
+## Quick start
+
+```python
+from inspect_ai import Task, task
+from inspect_ai.dataset import Sample
+from inspect_ai.scorer import includes
+from inspect_ai.solver import generate, use_tools
+from inspect_ai.tool import bash
+
+@task
+def kernel_task():
+    return Task(
+        dataset=[Sample(input="Write the answer to answer.txt")],
+        solver=[use_tools(bash()), generate()],
+        scorer=includes(),
+        sandbox="runseal",
+    )
+```
+
+Run it the usual way:
+
+```
+inspect eval kernel_task.py --model openai/gpt-5
+```
+
+## Configuration
+
+Pass a `RunsealSandboxConfig`, or a JSON file with the same fields:
+
+```python
+from inspect_ai.util import SandboxEnvironmentSpec
+from inspect_runseal import RunsealSandboxConfig
+
+sandbox = SandboxEnvironmentSpec(
+    "runseal",
+    RunsealSandboxConfig(timeout=600, receipts_dir="receipts"),
+)
+```
+
+| Field | Default | Means |
+| --- | --- | --- |
+| `timeout` | 300 | Per-command timeout in seconds. |
+| `receipts_dir` | unset | Directory that receives one JSON file per receipt, named by receipt id, kept after the eval. When unset, receipts are written next to the sample workspace and removed with it. |
+| `cleanup` | true | Remove the sample workspace at sample cleanup. Receipts in an explicit `receipts_dir` are never removed. |
+
+Or name a JSON file in the task: `sandbox=("runseal", "runseal.json")`.
+
+## How it works
+
+Each sample gets a staged workspace on the host. Before every command, the
+workspace files are snapshotted and bound into the run as inputs; the
+command runs inside the Runseal guest (PID, mount and network namespaces,
+egress deny-all) through a small wrapper program; afterwards every file in
+the guest workdir is collected and synced back, so files the command
+created or changed persist, and files it deleted are removed. Each
+execution seals an AER-1 receipt (Ed25519) over the command, the inputs
+and the outputs.
+
+Verify any receipt offline, with no account:
+
+```
+pip install runsealtech
+runseal verify receipts/<receipt-id>.json
+```
+
+For whole-benchmark evidence, Runseal also pre-registers the run set in a
+signed manifest and packs the receipts into an evidence pack whose
+verification fails if a task is missing, extra, or regraded. See the
+`runsealtech` package and https://runseal.tech.
+
+## Limitations, stated plainly
+
+- The sandbox filesystem is the staged workspace. Absolute paths resolve
+  against its root; file reads and writes update the staged workspace and
+  are bound into the next command's receipt rather than producing
+  receipts of their own.
+- There is one execution user. An explicit `user` argument raises
+  `SandboxUserUnsupportedError` instead of being silently ignored.
+- The local runner is a namespace process sandbox, not a microVM. The
+  receipt says exactly which isolation was applied, and a run whose
+  namespaces are unavailable says that too.
+
+## Pricing
+
+The package, the receipts and verification are free, forever. Hosted
+proof pages, the registry and the verified badge are Starter at $12/mo;
+Pro is $49/mo. E2B's first paid platform tier is Pro at $150/mo and
+Modal's is Team at $250/mo, so at $12/mo Starter is the cheapest paid
+plan that includes hosted proof. Plans: https://runseal.tech/sandbox-pricing-compared
+
+## License
+
+Apache-2.0. Runseal is built by Brennan Zambo.
+Source: https://github.com/zambodotdev/runseal

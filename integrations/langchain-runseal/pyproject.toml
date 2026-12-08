@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langchain-runseal"
+version = "0.1.0"
+description = "Runseal sandbox backend and Deep Agents Code provider for LangChain Deep Agents: every command runs as a sealed Runseal run and returns a verifiable AER-1 receipt."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "deepagents>=0.6,<0.8",
+    "runsealtech>=0.5.1",
+]
+
+[project.urls]
+Homepage = "https://runseal.tech"
+Source = "https://github.com/zambodotdev/runseal"
+
+[project.entry-points."deepagents_code.sandbox_providers"]
+runseal = "langchain_runseal.provider:RunsealProvider"
+
+[tool.setuptools]
+packages = ["langchain_runseal"]

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inspect-runseal"
+version = "0.1.0"
+description = "Runseal sandbox provider for Inspect AI: every tool command runs as a sealed Runseal run and returns a verifiable AER-1 receipt."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "inspect_ai>=0.3.250",
+    "runsealtech>=0.5.1",
+]
+
+[project.urls]
+Homepage = "https://runseal.tech"
+Source = "https://github.com/zambodotdev/runseal"
+
+[project.entry-points.inspect_ai]
+inspect_runseal = "inspect_runseal._registry"
+
+[tool.setuptools]
+packages = ["inspect_runseal"]

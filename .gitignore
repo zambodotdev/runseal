@@ -5,3 +5,7 @@ dist/
 dist-*/
 .pytest_cache/
 example-receipt.json
+
+# integration build artifacts
+integrations/*/*.egg-info/
+integrations/*/.pytest_cache/
