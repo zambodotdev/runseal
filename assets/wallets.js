@@ -12,6 +12,25 @@
 //   and this file renders nothing, so the Payment Link buttons stay
 //   the working route with no broken UI and no visitor facing
 //   errors).
+// - For Apple Pay the render decision is PayPal's own:
+//   paypal.Applepay().config() resolving with isEligible true.
+//   ApplePaySession only has to exist (that is Apple's platform
+//   surface, absent entirely in browsers Apple does not support).
+//   There is deliberately NO ApplePaySession.canMakePayments()
+//   pre-gate: it answers a different question (whether this
+//   browser context reports it can pay right now) and returns
+//   false in in-app webviews and for users who would add a card
+//   inside the Apple Pay sheet, even when PayPal's config says
+//   the merchant is eligible. Gating on it hid the button from
+//   exactly the iPhone users it was built for (2026-12-08).
+// - On pages that also carry subscription buttons, the SDK is
+//   loaded twice: the subscription instance (vault=true,
+//   intent=subscription) and a namespaced wallet instance
+//   (data-namespace="paypalWallets", intent=capture), which is
+//   PayPal's documented way to run two SDK configurations on one
+//   page. Apple Pay uses the wallet instance when it is present,
+//   so the subscription load is never a variable in its gating.
+//   Google Pay keeps using the main instance, exactly as before.
 // - Amounts are never sent. The client names an item; the server
 //   prices it. The amounts below only label the wallet sheets.
 // - Subscriptions are never touched: PayPal offers no wallet
@@ -109,6 +128,16 @@
 
   // ---- Apple Pay (PayPal's documented Applepay component flow) ----
   var apCfg = null;
+  var apNS = null;
+  var apWaitSince = 0;
+  // The SDK instance that owns the Applepay component here: the
+  // namespaced wallet instance when the page loads one, else the
+  // main instance.
+  function appleNS() {
+    if (window.paypalWallets && window.paypalWallets.Applepay) return window.paypalWallets;
+    if (window.paypal && window.paypal.Applepay) return window.paypal;
+    return null;
+  }
   function renderApple(containers) {
     containers.forEach(function (c) {
       if (c.querySelector(".rs-applepay")) return;
@@ -124,7 +153,7 @@
   }
   function applePayClicked(container) {
     var item = slotItem(container.getAttribute("data-wallet-slot"));
-    if (!item || !apCfg) return;
+    if (!item || !apCfg || !apNS) return;
     track("wallet_click", { wallet: "applepay", item: item });
     createOrder(item).then(function (orderId) {
       if (!orderId) { container.hidden = true; return; }
@@ -140,7 +169,7 @@
           requiredBillingContactFields: ["postalAddress"]
         });
       } catch (e) { return; }
-      var applepay = window.paypal.Applepay();
+      var applepay = apNS.Applepay();
       session.onvalidatemerchant = function (event) {
         applepay.validateMerchant({
           validationUrl: event.validationURL,
@@ -249,19 +278,31 @@
   var gpTried = false;
   async function rsWalletsInit() {
     var containers = Array.prototype.slice.call(document.querySelectorAll("[data-wallet-slot]"));
-    if (!containers.length || !window.paypal) return;
+    if (!containers.length || (!window.paypal && !window.paypalWallets)) return;
     var live = await endpointLive();
     if (!live) return;
-    if (!apTried && window.paypal.Applepay && window.ApplePaySession) {
-      apTried = true;
-      try {
-        if (ApplePaySession.canMakePayments()) {
-          apCfg = await window.paypal.Applepay().config();
+    if (!apTried && window.ApplePaySession) {
+      var ns = appleNS();
+      if (ns && ns !== window.paypalWallets &&
+          document.querySelector('script[data-namespace="paypalWallets"]')) {
+        // This page loads a namespaced wallet SDK. Give that
+        // instance a short window to arrive before settling for
+        // the subscription intent instance; if it never arrives,
+        // fall back to the main instance rather than rendering
+        // nothing.
+        if (!apWaitSince) apWaitSince = Date.now();
+        if (Date.now() - apWaitSince < 4000) ns = null;
+      }
+      if (ns) {
+        apTried = true;
+        apNS = ns;
+        try {
+          apCfg = await ns.Applepay().config();
           if (apCfg && apCfg.isEligible) renderApple(containers);
-        }
-      } catch (e) { apCfg = null; }
+        } catch (e) { apCfg = null; }
+      }
     }
-    if (!gpTried && window.paypal.Googlepay) {
+    if (!gpTried && window.paypal && window.paypal.Googlepay) {
       gpTried = true;
       try {
         gpCfg = await window.paypal.Googlepay().config();
