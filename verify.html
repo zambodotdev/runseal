@@ -560,6 +560,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (hover:none){.copy-btn{opacity:.85}}
 @media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
 </style>
+<style id="sweep-fixes-2">
+/* Estate sweep (2026-12-08): on phones the loader buttons go full width and the paste box shrinks so the tool reaches the first screen. */
+@media (max-width:640px){#load-sample,#tamper{display:block;width:100%;margin:0 0 10px;text-align:center}#verify-input{height:150px}}
+</style>
 </head>
 <body>
 <header>
@@ -569,12 +573,13 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <main><span class="tag">The verifier</span>
 <h1>Verify an AER-1 receipt</h1>
 <p class="lead">This page is the AER-1 offline verifier. Runseal receipts are AER-1 receipts, the open receipt standard created by Brennan Zambo, and this verifier checks any AER-1 receipt, from Runseal or anyone else, entirely in your browser: no network, no account, no upload, the receipt never leaves this page. Full conformance to AER-1 draft 26 ships in runsealtech 0.3.0, the version now in build.</p>
-<p>The same check runs offline in the open source CLI: <code>runseal verify receipt.json</code> for the full Runseal check, or <code>runseal verify --core receipt.json</code> for the AER-1 core alone, with zero dependencies. The CLI goes further: it also checks the transparency log chain when you pass one with <code>--log</code>, starting from a signed checkpoint when the log has grown long.</p>
+
 <p><button class="btn ghost" id="load-sample">Load a real receipt minted by the local runner</button> &nbsp; <button class="btn ghost" id="tamper">Tamper with the output</button></p>
 <label class="pane-label" for="verify-input">Receipt JSON</label>
 <textarea class="receipt" id="verify-input" placeholder="Paste receipt JSON here"></textarea>
 <p><button class="btn" id="verify-btn">Verify this receipt</button></p>
 <div id="verify-result"></div>
+<p>The same check runs offline in the open source CLI: <code>runseal verify receipt.json</code> for the full Runseal check, or <code>runseal verify --core receipt.json</code> for the AER-1 core alone, with zero dependencies. The CLI goes further: it also checks the transparency log chain when you pass one with <code>--log</code>, starting from a signed checkpoint when the log has grown long.</p>
 <div class="card" id="pass-explainer"><h3>What a PASS means, and what it does not</h3><p>A PASS means the receipt is internally intact under AER-1: the canonical bytes hash to the output commitment, the metadata and input hashes recompute, the committed payload matches the outer receipt, the code, inputs, environment, outputs and egress record inside a Runseal receipt hash to the values it claims, the contents of any returned output files hash to their sealed hashes, and the Ed25519 signature over the canonical bytes checks out against the key the receipt names. It proves the operator attests that this code and these inputs produced these outputs at this time. It does not prove the computation was correct; for deterministic work, <a href="deterministic-replay.html">replay</a> is the stronger check. The full honesty statement lives in the <a href="trust-center.html">trust center</a>.</p></div>
 <div class="card" id="fail-explainer" hidden><h3>What a FAIL means, and what to do</h3><p>A FAIL means this receipt no longer matches what was sealed when the run finished. Something in it was changed after the run: the code, the inputs, the output, or the fields that summarize them. A changed receipt is not a weaker proof, it is no proof at all, because the seal covers every byte and any change breaks it. If someone sent you this receipt as evidence, ask them for the original receipt file and run it through this page untouched. If you edited it yourself just now, that is the check doing its job: load the sample again and it passes exactly as minted.</p></div>
 <p class="small">Receipts are free to verify forever, including for people who never pay. That is on purpose: a receipt that travels is an advertisement that checks out.</p>
