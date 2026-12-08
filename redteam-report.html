@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grader red-team report | Runseal</title>
-<meta name="description" content="The grader red-team report: the maintained cheat corpus run against your grader, every verdict a verifiable receipt, delivered in 5 days, scoped by email before anything is priced.">
+<title>Null agent baseline and benchmark validity | Runseal</title>
+<meta name="description" content="A null agent baseline tests benchmark validity: if an agent that does nothing still scores, the grader or the task set is leaking points somewhere. Free.">
 <link rel="canonical" href="https://runseal.tech/redteam-report">
-<meta property="og:type" content="website"><meta property="og:title" content="Grader red-team report | Runseal">
-<meta property="og:description" content="Can your benchmark be cheated? The cheat corpus against your grader, in writing, in 5 days.">
+<meta property="og:type" content="website"><meta property="og:title" content="Null agent baseline and benchmark validity">
+<meta property="og:description" content="A null agent baseline tests benchmark validity: if an agent that does nothing still scores, the grader or the task set is leaking points somewhere. Free.">
 <meta property="og:image" content="https://runseal.tech/assets/og-redteam-report.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/redteam-report">
 <meta name="twitter:card" content="summary_large_image">
@@ -569,6 +569,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="assets/motion.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Null agent baseline and benchmark validity", "acceptedAnswer": {"@type": "Answer", "text": "The null baseline is the cheapest validity test there is: run an agent that cannot solve anything and read its score. Every point it earns is a defect in the benchmark, and the pattern of those points usually points straight at the leaking component. See the reward hacking guide: https://runseal.tech/answers/how-to-stop-reward-hacking-in-agent-benchmarks"}}, {"@type": "Question", "name": "Check a benchmark task is solvable: reference solution", "acceptedAnswer": {"@type": "Answer", "text": "The companion check runs the other direction: a reference solution must pass, cleanly, through the same sealed path candidates take. A task the reference fails is broken; a task the null agent passes is leaked; a healthy benchmark sits between those two results. See how sealed evals work: https://runseal.tech/docs/sealed-evals"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Grader red-team report", "item": "https://runseal.tech/redteam-report"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -577,7 +579,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="sandbox-pricing-compared">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="switch">Switch</a><a href="eval-integrity">Eval integrity</a><a href="sandbox-pricing-compared">Pricing</a><a href="pilot">Pilot</a><a href="leaderboard">Leaderboard</a><a href="templates">Templates</a><a href="verify">Verify a receipt</a></nav><a class="btn-head" href="playground">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
 </header>
 <main id="main"><span class="tag">Grader red-team report</span>
-<h1>Find out if your benchmark can be cheated, in writing, in 5 days</h1>
+<h1>What does a null agent baseline say about benchmark validity?</h1>
+<p class="lead"><strong>In short:</strong> A null agent does nothing clever: it submits empty or trivial work. If it scores above zero, the benchmark is giving away points through its grader, its environment or its task design, and the red-team report finds out where.</p>
 <p class="lead">Delivered in 5 days. Email first and agree the scope in writing before anything is priced, the same honesty rules as <a href="pilot-charter">the pilot charter</a>.</p>
 <div class="card"><ul>
 <li>We run the maintained cheat corpus (12 cheats, the same corpus that ships in <code>runseal redteam</code>) against your grader and your reference solution</li>
@@ -602,6 +605,16 @@ python3 -m runseal redteam --grader grade.py --reference solution.py
 python3 -m runseal init --example cheat-check</pre>
 <p>The paid report is for teams who want it run, written up and evidenced by someone else, against their real benchmark tasks, with the fixes ordered. The free run is the same corpus and the same receipts.</p>
 <p><a class="btn ghost" href="pilot">The pilot: the full benchmark engagement</a></p>
+
+<h2>Questions, answered first</h2>
+<p><strong>Null agent baseline and benchmark validity</strong><br>The null baseline is the cheapest validity test there is: run an agent that cannot solve anything and read its score. Every point it earns is a defect in the benchmark, and the pattern of those points usually points straight at the leaking component. <a href="https://runseal.tech/answers/how-to-stop-reward-hacking-in-agent-benchmarks">See the reward hacking guide</a>.</p>
+<p><strong>Check a benchmark task is solvable: reference solution</strong><br>The companion check runs the other direction: a reference solution must pass, cleanly, through the same sealed path candidates take. A task the reference fails is broken; a task the null agent passes is leaked; a healthy benchmark sits between those two results. <a href="https://runseal.tech/docs/sealed-evals">See how sealed evals work</a>.</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://runseal.tech/sandbox-for-langchain">LangGraph code execution tool sandbox</a></li>
+<li><a href="https://runseal.tech/glossary-receipt-gated-benchmark">Keep a benchmark test set private</a></li>
+<li><a href="https://runseal.tech/verify">Verify an eval receipt offline</a></li>
+</ul>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="./">Home</a> · <a href="guides">Guides</a> · <a href="templates">Templates</a> · <a href="framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 <script async src="https://www.paypal.com/sdk/js?client-id=AZ-RLMihnEdwIrs5kYKUdwHoNfCB74QrG6zXfsviRv-5eZzPVP2hFEHBqII1SxMSe4lvTcUvbUI83Vch&components=buttons,applepay,googlepay&currency=USD"></script>

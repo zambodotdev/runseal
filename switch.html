@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Switch to Runseal: one import, first receipt checked | Runseal</title>
-<meta name="description" content="Switching sandbox providers is easy as it should be: an E2B compatible shim, a migrate CLI that prints the exact changes, and an honest guide to templates, secrets and persistence differences.">
+<title>Alternative to a hosted code sandbox | Runseal</title>
+<meta name="description" content="Alternative to a hosted code sandbox for AI agents: a local runner with the same SDK shape, sealed receipts per run and nothing new to deploy. Per run.">
 <link rel="canonical" href="https://runseal.tech/switch">
-<meta property="og:type" content="website"><meta property="og:title" content="Switch to Runseal: one import, first receipt checked | Runseal">
-<meta property="og:description" content="Switching sandbox providers is easy as it should be: an E2B compatible shim, a migrate CLI that prints the exact changes, and an honest guide to templates, secrets and persistence differences.">
+<meta property="og:type" content="website"><meta property="og:title" content="Alternative to a hosted code sandbox">
+<meta property="og:description" content="Alternative to a hosted code sandbox for AI agents: a local runner with the same SDK shape, sealed receipts per run and nothing new to deploy. Per run.">
 <meta property="og:image" content="https://runseal.tech/assets/og-switch.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/switch">
@@ -570,6 +570,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="assets/motion.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Alternative to a hosted code sandbox for AI agents", "acceptedAnswer": {"@type": "Answer", "text": "A local runner removes the hosted sandbox's costs that have nothing to do with compute: network latency, per-second billing surprises and your code leaving your infrastructure. What you give up is elastic scale; what you gain is control, offline runs and a sealed record of every execution. Compare local and hosted sandboxes: https://runseal.tech/answers/local-vs-hosted-sandbox"}}, {"@type": "Question", "name": "Open source code interpreter sandbox alternative", "acceptedAnswer": {"@type": "Answer", "text": "An open source interpreter sandbox can be read before it is trusted, which matters when the code it runs is model generated. Runseal is open source end to end, runner and verifier alike, so the isolation claims and the receipt format are both inspectable. Read the migrate docs: https://runseal.tech/docs/migrate"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Switch", "item": "https://runseal.tech/switch"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -577,7 +579,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <a class="brand" href="./"><img src="assets/logo.svg" width="30" height="32" alt="Runseal logo"><strong>RUNSEAL</strong></a>
 <div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="sandbox-pricing-compared">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="switch">Switch</a><a href="eval-integrity">Eval integrity</a><a href="sandbox-pricing-compared">Pricing</a><a href="pilot">Pilot</a><a href="leaderboard">Leaderboard</a><a href="templates">Templates</a><a href="verify">Verify a receipt</a></nav><a class="btn-head" href="playground">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
 </header>
-<main id="main"><span class="tag">Migration</span><h1>Switching is one import</h1>
+<main id="main"><span class="tag">Migration</span><h1>What is a good alternative to a hosted code sandbox for AI agents?</h1>
+<p class="lead"><strong>In short:</strong> The alternative is to run the sandbox where your agents already run: a local package with a familiar SDK shape, namespace isolation and a receipt for every run. Switching is one import, and the migrate tool scans your repo and prints the replacement calls.</p>
 <p class="lead">Sandbox APIs converged years ago. If switching providers feels scary, that fear is the lock in strategy of the provider you are leaving. Runseal makes the move mechanical.</p>
 <p style="margin:18px 0 4px"><a class="btn" href="playground">Try the live demo</a> &nbsp; <a class="btn ghost" href="sandbox-pricing-compared">See pricing</a></p>
 <p class="small">The price, before you switch anything: Pro $49/mo. Hosted usage follows the published rate card ($0.040 per vCPU hour and $0.012 per GiB hour; a standard 2 vCPU, 4 GiB hour costs $0.128) when hosted compute launches, and no usage is billed today. Eval $299/mo. Receipts and verification are free at every tier, forever.</p>
@@ -617,6 +620,15 @@ print(execution.receipt)     # new: proof it ran</pre>
 <p><a class="btn" href="playground">Run code, get a receipt</a></p>
 <p>Want it done on your own benchmark instead? <a href="pilot">The pilot</a>.</p></div>
 <div class="card"><p><strong>The pilot:</strong> switching a whole fleet is easier with help: 14 days, scoped in writing after a free scan, and your first workloads move with receipts from day one. <a href="pilot">See the pilot</a></p></div>
+
+<h2>Questions, answered first</h2>
+<p><strong>Open source code interpreter sandbox alternative</strong><br>An open source interpreter sandbox can be read before it is trusted, which matters when the code it runs is model generated. Runseal is open source end to end, runner and verifier alike, so the isolation claims and the receipt format are both inspectable. <a href="https://runseal.tech/docs/migrate">Read the migrate docs</a>.</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://runseal.tech/sandbox-for-mcp">MCP server for Python code execution</a></li>
+<li><a href="https://runseal.tech/trust-center">EU AI Act model evaluation evidence</a></li>
+<li><a href="https://runseal.tech/proof">Verify an agent finished before payment</a></li>
+</ul>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="./">Home</a> · <a href="templates">Templates</a> · <a href="framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 <script>
