@@ -2,13 +2,15 @@
 
 > Runseal is the receipt-native sandbox for verifiable eval proof. Every run returns a verifiable receipt: the code, the inputs, the environment fingerprint and the outputs, hashed and sealed by a recorder outside the code, anchored in a transparency log, and checkable by anyone with an open source, zero dependency verifier. Tagline: Every run. Sealed. Built by Brennan Zambo.
 
+Last updated: 2026-12-08. Current package: runsealtech 0.5.0. This file is curated for agents: the high-signal pages only. The full reference is https://runseal.tech/llms-full.txt
+
 ## The five things Runseal leads with
 
 1. Proof on every run. Every run returns a receipt anyone can check offline with a free open source checker, with no account. No other sandbox does this. Live today in the package.
 2. Evals that cannot be gamed. The grader runs outside the sandbox, after the agent finishes, so the agent cannot reach or rewrite it. The receipt records the score and any refusal. Live today in the package as --grader.
-3. Replay with a straight answer. Rerun any receipt and get MATCH, or DIVERGED with the field that moved. Live today.
-4. Never lose work to a timeout. Hosted runs will warn before the limit and freeze instead of deleting work. This arrives with the hosted service; today the local runner kills at the limit you set and the receipt records the outcome.
-5. Switch in minutes. The Python SDK uses the same calls as the most popular sandbox SDK, and `runseal migrate` scans a repo and rewrites the calls. Live today for e2b, daytona, modal and runloop code.
+3. Completeness proofs. Pre-register the run (tasks, grader, count) in a signed manifest before anything runs; the evidence pack then proves no run was dropped, per agent for swarms as well as overall. Live today in the package (0.5.0).
+4. Replay with a straight answer. Rerun any receipt and get MATCH, or DIVERGED with the field that moved. Live today.
+5. Switch in minutes. The Python SDK uses the same calls as the most popular sandbox SDK, and `runseal migrate` scans a repo and prints the suggested replacement calls (it never edits your files). Live today for e2b, daytona, modal and runloop code.
 
 ## Quickstart for agents (no human page visits needed)
 
@@ -29,15 +31,29 @@ python3 -m runseal run candidate.py --grader grade.py --out eval-receipt.json
 # bundle receipts into one evidence pack and check the pack standalone
 python3 -m runseal evidence-pack eval-receipt.json receipt.json --out pack.json
 python3 -m runseal verify-pack pack.json   # prints VERDICT: PASS
+
+# completeness proofs (0.5.0): pre-register the run, then prove nothing was cherry-picked
+python3 -m runseal manifest create --tasks tasks.json --grader grade.py --out manifest.json
+python3 -m runseal run candidate.py --grader grade.py --manifest manifest.json --task 0 --out r0.json
+python3 -m runseal evidence-pack r0.json --manifest manifest.json --all --out pack.json
+python3 -m runseal checkpoint   # the signer-signed log checkpoint: {log_id, count, head_hash, at}
+
+# two minute demo: an honest run and a cheated run, sealed, opposite verdicts
+python3 -m runseal init --example cheat-check
+
+# grade your grader: the maintained cheat corpus against your grader and a reference solution
+python3 -m runseal redteam --grader grade.py --reference solution.py --out redteam-report.json
 ```
 
-Python API: `from runseal import Sandbox, verify_receipt`. MCP server: `runseal-mcp` (stdio, tools `run_code` and `verify_receipt`; a hosted remote MCP endpoint is coming, not live). Full API and CLI reference: https://runseal.tech/llms-full.txt and https://runseal.tech/docs/
+Python API: `from runseal import Sandbox, verify_receipt`. MCP server: `runseal-mcp` (stdio, tools `run_code` and `verify_receipt`; a hosted remote MCP endpoint is coming, not live).
 
 ## What a receipt proves, and what it does not
 
 A Runseal receipt is an AER-1 receipt (AER-1 is the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26); conformance to AER-1 draft 26 ships in runsealtech 0.3.0 and later). It is an operator attestation: tamper evident and third party checkable, that hashed code and hashed inputs, in a fingerprinted environment, produced hashed outputs at a recorded time under a recorded egress policy. It does not prove the computation was correct. For deterministic workloads, Runseal replay re-executes a run from its receipt and reports MATCH or DIVERGED.
 
-The Runseal profile mapping (the shared AER-1 core, the committed runseal extension member, how this profile differs from the AER-1 tool-call profile, and the interop position toward draft-sahu and in-toto) is published in the repo as AER1-PROFILE.md. A worked sealed-eval audit with downloadable receipts and an evidence pack: https://runseal.tech/flagship-audit . The pilot charter: https://runseal.tech/pilot-charter
+An evidence pack with a pre-registered manifest proves the receipts cover exactly the committed task set, no cherry-picking inside that manifest, and a pack built with --all commits to the transparency log head, so dropped receipts show up as missing indexes. It cannot prove nobody ran the whole eval again under a different manifest. Publish the manifest before the run to close that.
+
+A worked sealed-eval audit with downloadable receipts and an evidence pack: https://runseal.tech/flagship-audit
 
 ## Who it is for
 
@@ -45,66 +61,44 @@ Eval and benchmark vendors, RL environment builders, data labelers, and any team
 
 ## Pricing
 
-Hobby: $0 plus a one time $20 credit toward hosted usage. Pro: $49/mo. Eval: $299/mo (evidence packs bundle and verify locally today in the free package; the hosted pack service is a production Eval capability). Audit / Enterprise: from $999/mo (BYOC and retention up to 7 years are production Audit capabilities). Every feature on the pricing page is tagged Live (runs today in the package or on this site) or Coming (arrives with the hosted service). Usage: $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128 on Runseal's published hosted rate card (hosted compute is not live today; the local package is what runs today). Receipts and verification are always free; there is no per receipt fee and no verification fee.
+Free (the local package): $0, unlimited runs on your own machine, no card. Pro: $49/mo, the volume floor (receipts kept forever, replay, the migrate tool). Eval: $299/mo (evidence packs, completeness proofs and the host-side grader run locally today in the package; hosted retention is a production Eval capability). Audit / Enterprise: from $999/mo (BYOC and retention up to 7 years are production Audit capabilities). Grader red-team report: $1,500 one off, delivered in 5 days, credited toward the pilot; the pilot ($5,000 fixed) starts with a free pre-qualifying scan, and no invoice is sent unless the scan finds at least 3 exploitable hacks. Every feature on the pricing page is tagged Live (runs today in the package or on this site) or Coming (arrives with the hosted service). The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour (a standard 2 vCPU, 4 GiB sandbox hour is $0.128 on that card; hosted compute is not live today and no usage is billed today). Receipts and verification are always free; there is no per receipt fee and no verification fee.
 Full pricing: https://runseal.tech/sandbox-pricing-compared
 
 ## Honest status
 
-The open source package (runsealtech 0.3.1) runs Python and JavaScript in a subprocess inside fresh PID, mount and network namespaces on Linux (not a microVM, not Firecracker) to prove the receipt system end to end: hashing, sealing, verification, replay, metering. Sealing runs in a separate signer process that guest code cannot reach. Guest runs get no network access today. The hosted service (Firecracker microVMs, accounts, an API, a remote MCP endpoint) has not launched; pages label hosted capabilities Coming. Runseal does not claim SOC 2 yet. The domain is runseal.tech.
+The open source package (runsealtech 0.5.0) runs Python and JavaScript in a subprocess inside fresh PID, mount and network namespaces on Linux (not a microVM, not Firecracker) to prove the receipt system end to end: hashing, sealing, verification, replay, metering. Sealing runs in a separate signer process that guest code cannot reach. Guest runs get no network access today. The hosted service (Firecracker microVMs, accounts, an API, a remote MCP endpoint) has not launched; pages label hosted capabilities Coming. Runseal does not claim SOC 2 yet. The domain is runseal.tech.
 
 ## Docs
 
 - Docs home: https://runseal.tech/docs/
 - Python quickstart: https://runseal.tech/docs/quickstart-python
-- TypeScript quickstart (the TS SDK is coming; the MCP and CLI routes work today): https://runseal.tech/docs/quickstart-typescript
-- MCP: https://runseal.tech/docs/mcp
-- Receipts: https://runseal.tech/docs/receipts
+- MCP server: https://runseal.tech/docs/mcp
+- Receipts, and what they do not prove: https://runseal.tech/docs/receipts
 - Sealed evals and graders: https://runseal.tech/docs/sealed-evals
 - Replay: https://runseal.tech/docs/replay
-- Files: https://runseal.tech/docs/files
-- Packages and network: https://runseal.tech/docs/packages-and-network
-- Timeouts: https://runseal.tech/docs/timeouts
-- Limits: https://runseal.tech/docs/limits
-- Errors: https://runseal.tech/docs/errors
-- Migrate: https://runseal.tech/docs/migrate
-- Local runner: https://runseal.tech/docs/local-runner
-- Security: https://runseal.tech/docs/security
+- Framework adapters (promptfoo first, then Inspect, DeepEval, lm-eval-harness): https://runseal.tech/docs/framework-adapters
 - Changelog: https://runseal.tech/docs/changelog
 
 ## Key pages
 
-- Home and live verifier: https://runseal.tech/
+- Home: https://runseal.tech/
 - Playground, run code in the browser: https://runseal.tech/playground
 - Live receipt verifier: https://runseal.tech/verify
-- Questions, answered straight: https://runseal.tech/faq
+- Receipt proof pages and the verified badge: https://runseal.tech/proof
 - Eval integrity: https://runseal.tech/eval-integrity
-- Pricing compared: https://runseal.tech/sandbox-pricing-compared
-- Switch from E2B in one import: https://runseal.tech/switch
-- Trust center: https://runseal.tech/trust-center
-- Security and isolation, stated exactly: https://runseal.tech/security-and-isolation
-- Execution receipts, explained: https://runseal.tech/execution-receipts
 - Evidence packs: https://runseal.tech/evidence-pack
-- Terms: https://runseal.tech/terms
-- Privacy: https://runseal.tech/privacy
-- Refunds: https://runseal.tech/refunds
-- Acceptable use: https://runseal.tech/acceptable-use
+- Pricing compared: https://runseal.tech/sandbox-pricing-compared
+- Questions, answered straight: https://runseal.tech/faq
 
-## Alternatives, one page per provider
+## Paid engagements
 
-- E2B: https://runseal.tech/alternatives/e2b
-- Daytona: https://runseal.tech/alternatives/daytona
-- Modal: https://runseal.tech/alternatives/modal
-- Vercel Sandbox: https://runseal.tech/alternatives/vercel
-- Cloudflare Sandboxes: https://runseal.tech/alternatives/cloudflare
-- Runloop (shut down November 13, 2026; where to move devboxes): https://runseal.tech/alternatives/runloop
-- Northflank: https://runseal.tech/alternatives/northflank
-- CodeSandbox: https://runseal.tech/alternatives/codesandbox
-- Blaxel: https://runseal.tech/alternatives/blaxel
-- Fly Sprites: https://runseal.tech/alternatives/fly-sprites
-- Migration guides kept where the migrate tool covers the provider: https://runseal.tech/migrate-from-e2b, https://runseal.tech/migrate-from-daytona, https://runseal.tech/migrate-from-modal, https://runseal.tech/migrate-from-runloop
+- Grader red-team report ($1,500, 5 days, credited toward the pilot): https://runseal.tech/redteam-report
+- Pilot ($5,000 fixed, 14 days, 100% credited to Audit annual, free pre-qualifying scan first): https://runseal.tech/pilot
+- Pilot charter, the rules in writing: https://runseal.tech/pilot-charter
 
-## Pilot and evidence
+## Switching from another sandbox
 
-- Pilot: https://runseal.tech/pilot ($5,000 fixed, 14 days, 100% credited to Audit annual; reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark)
-- Evidence pack spec: https://runseal.tech/evidence-pack (hash chained receipts, grader isolation proof, hygiene attestation, egress log, trajectory and reward hack flags, one command reproducibility bundle)
-- Templates: https://runseal.tech/template-swe-bench, https://runseal.tech/template-terminal-bench, https://runseal.tech/template-openai-agents, https://runseal.tech/template-langchain-deep-agents, https://runseal.tech/template-crewai, https://runseal.tech/template-mcp
+- E2B: https://runseal.tech/alternatives/e2b and https://runseal.tech/migrate-from-e2b
+- Daytona: https://runseal.tech/alternatives/daytona and https://runseal.tech/migrate-from-daytona
+- Modal: https://runseal.tech/alternatives/modal and https://runseal.tech/migrate-from-modal
+- Runloop (shut down November 13, 2026): https://runseal.tech/alternatives/runloop and https://runseal.tech/migrate-from-runloop

@@ -578,45 +578,50 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h1>Changelog: runsealtech releases in plain words</h1>
 <p>Every release of the <code>runsealtech</code> package, newest first, described by what changed for the people who use it. No internal ticket numbers, no inflated claims: if a release fixed a defect, this page says what the defect was.</p>
 
+<h2>0.5.0</h2>
+<div class="card">
+<p>The completeness release. An evidence pack can now prove it is not cherry-picked: <code>runseal manifest create</code> pre-registers the exact task set and grader before anything runs and anchors the commitment in the transparency log; runs stamp their manifest and task; <code>evidence-pack --all</code> commits the pack to the whole log head and embeds the signer's signed checkpoint (<code>runseal checkpoint</code> prints it: log id, entry count, head hash, time); <code>verify-pack</code> fails naming the missing log indexes or the uncovered tasks, and <code>--range A:B</code> packs state and enforce their range. What completeness cannot prove, in the docs' own words: it cannot prove nobody ran the whole eval again under a different manifest; publish the manifest before the run to close that. Swarm support: runs take an agent label (<code>--agent</code>), a manifest may assign tasks per agent across a whole swarm, and verify-pack reports coverage per agent as well as overall, so one pack proves a swarm's full run set. Also new: the command line passes the guest's exit code through (a guest that exits 3 makes the CLI exit 3; the receipt always stored it), <code>runseal redteam</code> runs the maintained 12-cheat corpus against your grader and a reference solution and emits a verifiable report, <code>runseal init --example cheat-check</code> scaffolds an honest run and a cheated run and seals both, framework adapters ship in the package (promptfoo first, then Inspect, DeepEval and lm-eval-harness, each a lazy-import module, the core stays at zero dependencies), and the MCP server's result note is a short verify hint with no pricing or pilot pitch in it. Covered by tests/test_050.py: TestManifest, TestCompletenessPack, TestCheckpoint, TestManifestOrderingAndStamping, TestSwarmManifest (including the 3-agent manifest whose omitted agent fails verification by name), TestRangePack, TestExitPassthrough, TestCliAllAndManifest, TestInitCheatCheck, TestMcpHonesty, TestRedteam and the adapter tests, on top of the full suite run quiet and under load.</p>
+</div>
+
 <h2>0.4.0</h2>
 <div class="card">
-<p>The security release. The guest now runs on a fresh root filesystem built for each run: the system directories are mounted read only, only the run's own folder (at /work) and a private temporary folder are writable, and nothing from your home directory, your virtualenv or the signer's folder exists in the guest's filesystem at all. The guest environment is an allowlist (PATH, LANG, TZ, HOME, the run id and the sandbox flag), so host settings such as proxy variables no longer reach guest code. Receipts now say plainly what isolation actually ran, including when a host cannot create namespaces and a run went ahead as a plain local process with no namespace isolation. The command line takes --timeout (default 60 seconds, maximum 3600) and a run that hits its limit says so in plain words instead of ending mid sentence. The MCP server clamps run timeouts to the same maximum and says when it did, and it negotiates the current MCP protocol versions. Parallel runs can no longer collide in the transparency log: appends are locked, so evidence packs keep verifying after heavy parallel use. E2B shaped code swaps in more smoothly (Sandbox.create accepts and ignores the E2B arguments, and runseal migrate now points at the compatibility import and maps Runloop devboxes, exec, file upload and download, and shutdown). One pricing correction, recorded in full on the methodology page: the Modal standard shape hour is $0.238, not $0.380; an earlier conversion doubled the CPU term.</p>
+<p>The security release. The guest now runs on a fresh root filesystem built for each run: the system directories are mounted read only, only the run's own folder (at /work) and a private temporary folder are writable, and nothing from your home directory, your virtualenv or the signer's folder exists in the guest's filesystem at all. The guest environment is an allowlist (PATH, LANG, TZ, HOME, the run id and the sandbox flag), so host settings such as proxy variables no longer reach guest code. Receipts now say plainly what isolation actually ran, including when a host cannot create namespaces and a run went ahead as a plain local process with no namespace isolation. The command line takes --timeout (default 60 seconds, maximum 3600) and a run that hits its limit says so in plain words instead of ending mid sentence. The MCP server clamps run timeouts to the same maximum and says when it did, and it negotiates the current MCP protocol versions. Parallel runs can no longer collide in the transparency log: appends are locked, so evidence packs keep verifying after heavy parallel use. E2B shaped code swaps in more smoothly (Sandbox.create accepts and ignores the E2B arguments, and runseal migrate now points at the compatibility import and maps Runloop devboxes, exec, file upload and download, and shutdown). One pricing correction, recorded in full on the methodology page: the Modal standard shape hour is $0.238, not $0.380; an earlier conversion doubled the CPU term. Covered by tests/test_fix040.py, including the 50-parallel-run log race acceptance.</p>
 </div>
 
 <h2>0.3.1</h2>
 <div class="card">
-<p>A concurrency fix: parallel runs now each get their own staging, so running many runs at once no longer tangles them. A signer protocol handshake: an older signer daemon left running on your machine can no longer silently break new runs, because the client now checks the daemon speaks its protocol before sealing. And MCP results now carry a plain next step note, so an agent reading a result knows what to do next.</p>
-<p>Correction: the 0.3.1 concurrency change did not fully stop log index collisions under parallel runs; 0.4.0 fixed it with locked appends.</p>
+<p>A staging fix: parallel runs now each get their own staging, so running many runs at once no longer tangles their files. A signer protocol handshake: an older signer daemon left running on your machine can no longer silently break new runs, because the client now checks the daemon speaks its protocol before sealing. And MCP results now carry a plain next step note, so an agent reading a result knows what to do next.</p>
+<p>Correction, kept honest: the staging fix was real, but the transparency log append race survived this release; heavy parallel runs could still collide in the log until 0.4.0 locked the append. Covered by tests/test_signer_upgrade.py (the protocol handshake) and tests/test_concurrent_stage.py (the staging).</p>
 </div>
 
 <h2>0.3.0</h2>
 <div class="card">
-<p>The AER-1 release. Runseal receipts are AER-1 receipts, and conformance is checked against the AER-1 reference verifier and the 126 vector corpus. This release also brought evidence packs, sealed eval mode with a host side grader the guest cannot reach, and NO VERDICT on infrastructure failure, so a broken sandbox never again reports as a task result. The output collector was hardened so hostile files left in a run cannot hang the collection or leak out of it, and the process cap now actually applies: fork bombs stop.</p>
+<p>The AER-1 release. Runseal receipts are AER-1 receipts, and conformance is checked against the AER-1 reference verifier and the 126 vector corpus. This release also brought evidence packs, sealed eval mode with a host side grader the guest cannot reach, and NO VERDICT on infrastructure failure, so a broken sandbox never again reports as a task result. The output collector was hardened so hostile files left in a run cannot hang the collection or leak out of it, and the process cap now actually applies: fork bombs stop. Covered by tests/test_aer1.py (conformance against the reference verifier) and tests/test_gauntlet2.py (the hostile set).</p>
 </div>
 
 <h2>0.2.0</h2>
 <div class="card">
-<p>A site and package alignment release: the package and the site were brought into line with each other, so the version you install and the documentation you read describe the same product.</p>
+<p>A site and package alignment release: the package and the site were brought into line with each other, so the version you install and the documentation you read describe the same product. No dedicated test file; checked by the release smoke of the day (fresh install, quickstart run, verify).</p>
 </div>
 
 <h2>0.1.3</h2>
 <div class="card">
-<p>Verify and replay now fail cleanly on damaged receipts. A corrupted or truncated receipt file gets a plain FAIL message instead of a stack trace, so scripts and people both get a sentence they can act on.</p>
+<p>Verify and replay now fail cleanly on damaged receipts. A corrupted or truncated receipt file gets a plain FAIL message instead of a stack trace, so scripts and people both get a sentence they can act on. Covered by test_verify_garbage_text_fails_clean, test_verify_truncated_json_fails_clean and test_replay_garbage_fails_clean in tests/test_runseal.py.</p>
 </div>
 
 <h2>0.1.2</h2>
 <div class="card">
-<p>The process limit moved, so busy machines no longer break guest runs. On a loaded host, the old placement of the limit could fail runs that had done nothing wrong; 0.1.2 fixed that, with a regression test to keep it fixed.</p>
+<p>The process limit moved, so busy machines no longer break guest runs. On a loaded host, the old placement of the limit could fail runs that had done nothing wrong; 0.1.2 fixed that, with a regression test to keep it fixed: test_guest_run_survives_busy_host in tests/test_runseal.py.</p>
 </div>
 
 <h2>0.1.1</h2>
 <div class="card">
-<p>The package home page was corrected to runseal.tech, so the link on the package page lands on the real site.</p>
+<p>The package home page was corrected to runseal.tech, so the link on the package page lands on the real site. Metadata only; checked on the published package page.</p>
 </div>
 
 <h2>0.1.0</h2>
 <div class="card">
-<p>The first public release: run, verify and replay, the signer daemon that keeps the key apart from guest code, and the transparency log that receipts chain into. The whole loop from the start: run code, get a receipt, check it offline.</p>
+<p>The first public release: run, verify and replay, the signer daemon that keeps the key apart from guest code, and the transparency log that receipts chain into. The whole loop from the start: run code, get a receipt, check it offline. Covered by the original suite in tests/test_runseal.py.</p>
 </div>
 
 <h2>How releases are numbered</h2>
