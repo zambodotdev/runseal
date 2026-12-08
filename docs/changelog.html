@@ -577,6 +577,11 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h1>Changelog: runsealtech releases in plain words</h1>
 <p>Every release of the <code>runsealtech</code> package, newest first, described by what changed for the people who use it. No internal ticket numbers, no inflated claims: if a release fixed a defect, this page says what the defect was.</p>
 
+<h2>0.4.0</h2>
+<div class="card">
+<p>The security release. The guest now runs on a fresh root filesystem built for each run: the system directories are mounted read only, only the run's own folder (at /work) and a private temporary folder are writable, and nothing from your home directory, your virtualenv or the signer's folder exists in the guest's filesystem at all. The guest environment is an allowlist (PATH, LANG, TZ, HOME, the run id and the sandbox flag), so host settings such as proxy variables no longer reach guest code. Receipts now say plainly what isolation actually ran, including when a host cannot create namespaces and a run went ahead as a plain local process with no namespace isolation. The command line takes --timeout (default 60 seconds, maximum 3600) and a run that hits its limit says so in plain words instead of ending mid sentence. The MCP server clamps run timeouts to the same maximum and says when it did, and it negotiates the current MCP protocol versions. Parallel runs can no longer collide in the transparency log: appends are locked, so evidence packs keep verifying after heavy parallel use. E2B shaped code swaps in more smoothly (Sandbox.create accepts and ignores the E2B arguments, and runseal migrate now points at the compatibility import and maps Runloop devboxes, exec, file upload and download, and shutdown). One pricing correction, recorded in full on the methodology page: the Modal standard shape hour is $0.238, not $0.380; an earlier conversion doubled the CPU term.</p>
+</div>
+
 <h2>0.3.1</h2>
 <div class="card">
 <p>A concurrency fix: parallel runs now each get their own staging, so running many runs at once no longer tangles them. A signer protocol handshake: an older signer daemon left running on your machine can no longer silently break new runs, because the client now checks the daemon speaks its protocol before sealing. And MCP results now carry a plain next step note, so an agent reading a result knows what to do next.</p>
