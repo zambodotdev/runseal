@@ -569,7 +569,7 @@ result = sb.run_code("print(6 * 7)")
 print(result.stdout)        # 42
 open("receipt.json", "w").write(result.receipt_json())
 # then check it: runseal verify receipt.json</pre>
-<p>There is no API key yet: the runner is local and open source today, and the hosted API is in production. Your payment is recorded against the email address on your PayPal receipt, and we email that address when your tier opens. Anyone you hand a receipt to can check it free at <a href="verify.html">the verifier</a>, offline, without an account.</p></div>
+<p>There is no API key yet: the runner is local and open source today, and the hosted API is still being built. Your payment is recorded against the email address on your PayPal receipt, and we email that address when your tier opens. Anyone you hand a receipt to can check it free at <a href="verify.html">the verifier</a>, offline, without an account.</p></div>
 <h2>What happens next</h2>
 <div class="card"><ul><li>Usage is metered at $0.040 per vCPU hour and $0.012 per GiB hour, invoiced monthly, and every receipt carries its own exact billable amount</li><li>Subscriptions are managed or cancelled any time in your PayPal account, no email to support required. One time payments need nothing further</li><li>Coming from E2B, Daytona or Modal? The <a href="switch.html">switch guide</a> is one import change</li></ul></div>
 <p><a class="btn" href="playground.html">Run the playground</a></p></main>
