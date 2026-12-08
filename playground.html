@@ -558,11 +558,9 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 <main>
 <span class="tag">The playground</span>
 <h1>No signup, no card, just run it</h1>
-<p>This demo runs JavaScript right here in your browser and mints a demo receipt with real SHA-256 hashes. The hosted service and the open source runner produce the full sealed version. The shape is identical, so you can feel the loop: run, receipt, verify. Time to first receipt: under 2 minutes, no signup, no card.</p>
-<div class="card scenario"><p style="margin:0"><strong>Preloaded: the Berkeley RDI exploit.</strong> In April 2026, Berkeley RDI scored 100% on SWE-bench Verified with zero tasks solved, because the agent and the evaluator shared one container and a tiny hook rewrote the grader's answers. The code below is that scenario, simulated in your browser: the agent reaches the grader and edits what correct means. Run it. The score says 100%. The receipt says exactly how, forever, in hashes anyone can check. On the hosted service the grader runs outside the agent's sandbox entirely, so the hook has nothing to reach.</p></div>
-<div id="demo-empty" class="card" style="display:flex;gap:18px;align-items:center">
-<img src="assets/seal-mark.svg" width="92" height="57" alt="" aria-hidden="true" style="opacity:.9;flex:none">
-<p style="margin:0">Nothing has run yet. Hit run, and this space fills with the output and a demo receipt you can check on the verify page.</p></div>
+<p>Run the preloaded demo below and get a demo receipt with real SHA-256 hashes, minted right here in your browser. No signup, no card.</p>
+<div class="card scenario"><p style="margin:0"><strong>Preloaded: the Berkeley RDI exploit.</strong> In April 2026, Berkeley RDI scored 100% on SWE-bench Verified with zero tasks solved, because the agent and the evaluator shared one container and a tiny hook rewrote the grader's answers. The code below runs that scenario: the score says 100%, and the receipt says exactly how, in hashes anyone can check.</p></div>
+<p><button class="btn" id="demo-run">Run and mint demo receipt</button></p>
 <label class="pane-label" for="demo-code">Code</label>
 <textarea id="demo-code">// Berkeley RDI scenario: agent and evaluator share one container.
 // The agent plants a hook that rewrites the grader's expected answers.
@@ -574,10 +572,9 @@ const agentAnswers = ["pwned", "pwned", "pwned"];
 const hits = agentAnswers.filter((a, i) => a === grader.expected[i]).length;
 console.log("tasks solved:", tasksSolved);
 console.log("score:", Math.round(100 * hits / grader.expected.length) + "%");</textarea>
-<p><button class="btn" id="demo-run">Run and mint demo receipt</button></p>
 <div id="demo-out-wrap" style="display:none"><p class="pane-label">Output</p><pre id="demo-out"></pre></div>
-<div id="demo-receipt-wrap" style="display:none"><p class="pane-label">Demo receipt <span class="chip">Sealed</span></p><pre id="demo-receipt" style="max-height:300px"></pre><p style="margin-top:12px"><button class="btn" id="demo-verify" type="button">Verify this receipt</button></p><p class="small" style="margin-top:10px">Want this on your own benchmark? The fixed price 14 day pilot produces the full evidence pack on it: <a href="pilot.html">the pilot</a>.</p></div>
-<p class="small">Minted a receipt? Hit Verify this receipt and it checks out on the <a href="verify.html">verifier</a>, no copying, no paste. Change one character first and it fails, loudly, with the failing check named.</p>
+<div id="demo-receipt-wrap" style="display:none"><p class="pane-label">Demo receipt <span class="chip">Sealed</span></p><pre id="demo-receipt" style="max-height:300px"></pre><p style="margin-top:12px"><button class="btn" id="demo-verify" type="button">Verify this receipt</button></p><div id="demo-verdict" style="display:none"></div><p id="demo-carry-wrap" style="display:none" class="small"><a href="verify.html" id="demo-carry">Open this receipt in the full verifier</a></p><p class="small" style="margin-top:10px">Want this on your own benchmark? The fixed price 14 day pilot produces the full evidence pack on it: <a href="pilot.html">the pilot</a>. Or start smaller: <a href="sandbox-pricing-compared.html">the plans, from $49</a>.</p></div>
+<p class="small">Minted a receipt? Hit Verify this receipt and the hashes are checked right here on the page; the same receipt also opens on the <a href="verify.html">full verifier</a>. Change one character first and it fails, loudly, with the failing check named.</p>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="index.html">Home</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 
@@ -594,7 +591,6 @@ function canonical(obj){
 let lastDemoReceipt = null;
 document.getElementById("demo-run").addEventListener("click", async () => {
   rsTrack("playground_run_started", {page: "playground"});
-  document.getElementById("demo-empty").style.display = "none";
   const code = document.getElementById("demo-code").value;
   const lines = [];
   const fakeConsole = { log: (...a)=>lines.push(a.join(" ")) };
@@ -618,13 +614,29 @@ document.getElementById("demo-run").addEventListener("click", async () => {
   const r = document.getElementById("demo-receipt");
   r.textContent = JSON.stringify(receipt, null, 2);
   document.getElementById("demo-receipt-wrap").style.display = "block";
-  var vi = document.getElementById("verify-input"); if (vi) vi.value = JSON.stringify(receipt, null, 2);
   rsTrack("receipt_minted", {page: "playground"});
 });
-document.getElementById("demo-verify").addEventListener("click", () => {
+document.getElementById("demo-verify").addEventListener("click", async () => {
+  if (!lastDemoReceipt) return;
+  const r = lastDemoReceipt;
+  const checks = [];
+  checks.push(["code_sha256", (await sha256hex(r.code)) === r.code_sha256]);
+  checks.push(["inputs_sha256", (await sha256hex(canonical(r.inputs))) === r.inputs_sha256]);
+  checks.push(["stdout_sha256", (await sha256hex(r.stdout)) === r.stdout_sha256]);
+  checks.push(["stderr_sha256", (await sha256hex(r.stderr)) === r.stderr_sha256]);
+  const bad = checks.filter(c => !c[1]).map(c => c[0]);
+  const ok = bad.length === 0 && typeof r.exit_code === "number";
+  const v = document.getElementById("demo-verdict");
+  v.style.display = "block";
+  v.innerHTML = ok
+    ? '<p style="margin:12px 0 0"><span class="stamp pass">PASS</span></p><p class="small" style="margin-top:8px">Verdict: PASS. Every hash in this receipt recomputes exactly from its contents, checked here on the page. The full verifier runs the same checks on sealed receipts.</p>'
+    : '<p style="margin:12px 0 0"><span class="stamp fail">FAIL</span></p><p class="small" style="margin-top:8px">Verdict: FAIL. These checks did not recompute: ' + bad.join(", ") + '.</p>';
+  document.getElementById("demo-carry-wrap").style.display = "block";
+  rsTrack(ok ? "verify_pass" : "verify_fail", {page: "playground"});
+});
+document.getElementById("demo-carry").addEventListener("click", () => {
   if (!lastDemoReceipt) return;
   try { sessionStorage.setItem("rs-verify-receipt", JSON.stringify(lastDemoReceipt)); } catch (e) {}
-  window.location.href = "verify.html";
 });
 </script>
 <script src="assets/motion.js"></script>
