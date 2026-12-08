@@ -191,7 +191,7 @@ a plain explanation.
 
 The local package, receipts and verification are free, forever.
 Paid plans (Pro $49/mo, Eval $299/mo) and the pilot are sold on
-the site: https://runseal.tech/pricing. Payments are PayPal
+the site: https://runseal.tech/sandbox-pricing-compared. Payments are PayPal
 only.
 
 ## License
