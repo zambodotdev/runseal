@@ -299,7 +299,7 @@
         try {
           apCfg = await ns.Applepay().config();
           if (apCfg && apCfg.isEligible) renderApple(containers);
-        } catch (e) { apCfg = null; }
+        } catch (e) { apCfg = null; window.__rsApErr = String(e && e.message || e).slice(0, 200); }
       }
     }
     if (!gpTried && window.paypal && window.paypal.Googlepay) {
@@ -328,6 +328,33 @@
     polls += 1;
     rsWalletsInit();
     var anyRendered = !!document.querySelector("[data-wallet-slot] .rs-applepay, [data-wallet-slot] .rs-gpay");
-    if (polls > 40 || (anyRendered && apTried && gpTried)) clearInterval(timer);
+    if (polls > 40 || (anyRendered && apTried && gpTried)) {
+      clearInterval(timer);
+      if (window.runsealDiagSend) window.runsealDiagSend({
+        appleEligible: (typeof apCfg !== "undefined" && apCfg) ? !!apCfg.isEligible : null,
+        appleError: window.__rsApErr || ""
+      });
+    }
   }, 500);
 })();
+
+// One silent diagnostic report per load: what this browser exposed
+// for the wallets (ApplePaySession, PayPal eligibility, what
+// rendered), so visibility problems are diagnosed from real devices.
+window.runsealDiag = { sent: false };
+window.runsealDiagSend = async function (extra) {
+  if (window.runsealDiag.sent) return; window.runsealDiag.sent = true;
+  try {
+    var d = { ua: navigator.userAgent, applePaySession: !!window.ApplePaySession,
+      canMakePayments: null, appleEligible: null, appleError: "",
+      renderedApple: !!document.querySelector("[data-wallet-slot] .rs-applepay"),
+      renderedGoogle: !!document.querySelector("[data-wallet-slot] .rs-gpay") };
+    if (window.ApplePaySession && ApplePaySession.canMakePayments) {
+      try { d.canMakePayments = !!ApplePaySession.canMakePayments(); } catch (e) {}
+    }
+    if (extra) { for (var k in extra) d[k] = extra[k]; }
+    fetch("https://runseal-registry.netlify.app/diag", { method: "POST",
+      headers: { "content-type": "application/json" }, body: JSON.stringify(d),
+      keepalive: true }).catch(function () {});
+  } catch (e) {}
+}
