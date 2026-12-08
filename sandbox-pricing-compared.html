@@ -100,12 +100,13 @@ header.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(
 .wallet-area{margin-top:10px}
 .wallet-area[hidden]{display:none}
 .ot-block{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
-.ot-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid var(--mint);border-radius:999px;color:var(--mint);font-weight:600;text-decoration:none}
+.ot-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 22px;background:var(--acc);color:var(--acc-ink);border:1px solid transparent;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.ot-link:hover{background:var(--acc);color:var(--acc-ink)}
 .ot-note{font-size:.85rem;color:var(--mut);margin:8px 0 0;line-height:1.45}
+.ot-wallet{font-size:.92rem;color:var(--txt);margin:10px 0 0}
 .sub-terms{font-size:.92rem;font-weight:600;color:var(--txt);margin:12px 0 2px}
 .card-proof{font-family:var(--mono);font-size:.78rem;color:var(--mut);display:flex;align-items:center;gap:6px;margin:10px 0 0}
 .card-proof a{color:var(--mint)}
-@media(max-width:640px){.card .ot-block{order:50}}
 footer{max-width:1200px;margin:0 auto;padding:28px 24px 40px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--mut);font-size:14px;border-top:1px solid var(--line2)}
 /* GitHub chrome (finisher pass): nav mark, footer block, closing star line. Tokens only. */
 .nav-gh{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:var(--r-sm);color:var(--body);text-decoration:none;flex:none}
@@ -592,6 +593,9 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   .card .plan-feats{order:20}
   .card .small{order:30}
   .card>p:last-of-type{order:40}
+  .plans .card .ot-block{order:10}
+  .plans .card .sub-terms{order:11}
+  .plans .card .pay-area{order:12}
   .plan-feats li{font-size:13.5px;line-height:1.42;padding-top:3px;padding-bottom:3px}
   .nb{padding:20px 0 10px}
   .nb-grid{grid-template-columns:1fr 1fr;gap:12px 16px}
@@ -668,7 +672,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="small">The local open source runner is the free product: free and unlimited on your own machine, no card and no account. If a hosted Hobby tier launches later, its metering and limits publish with the launch, and the local package does not change.</p></div>
 <div class="card plan featured" id="plan-pro"><span class="plan-badge">The volume floor</span><div class="plan-tier">Pro</div>
 <div class="plan-price"><span class="price" data-m="$49" data-a="$490">$49</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
-<p class="plan-plus">plus usage</p>
+<p class="plan-plus">hosted usage at the published rate card when hosted compute launches; no usage is billed today</p>
 <p class="plan-bill bill-line" data-m="Billed monthly" data-a="Billed annually, two months free">Billed monthly</p>
 <p class="card-proof"><span class="stamp pass sm">PASS</span><a href="verify">Verify a real receipt</a></p>
 <ul class="plan-feats">
@@ -678,11 +682,13 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <li><span class="feat-tag">Coming</span>Replay bundles, egress allowlists, brokered secrets</li>
 </ul>
 <p class="small">Your customers will ask what your agent actually did. Pro keeps the receipts forever, so the answer you forward them is a verifiable receipt they can check themselves, not a log you wrote.</p>
-<p class="sub-terms" data-m="Subscribe: $49/mo, cancel anytime in PayPal" data-a="Subscribe: $490/yr, cancel anytime in PayPal">Subscribe: $49/mo, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-pro"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-pro" data-wallet-slot="pro" hidden></div>
-<div class="ot-block"><a class="ot-link" data-tier="pro" data-m="Pay once: $49 for one month, no auto-renew" data-a="Pay once: $49 for one month, no auto-renew" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" target="_blank" rel="noopener">Pay once: $49 for one month, no auto-renew</a><p class="ot-note" data-m="One payment of $49 buys one month of Pro. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card." data-a="Pay once is always the monthly price for one month: one payment of $49 buys one month of Pro, nothing auto-renews, and no subscription starts. There is no pay once option at the annual price. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.">One payment of $49 buys one month of Pro. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div></div>
+<!-- ANNUAL PAY ONCE PLACEHOLDER (pro): the pay once link below carries data-a-href="" until the PayPal annual one-time link for Pro ($490) lands. Set data-a-href to that real ncp URL and the Annual toggle goes true annual (label and href swap together in syncOtForPeriod). -->
+<div class="ot-block"><a class="ot-link" data-tier="pro" data-m="Pay once: $49 for one month, no auto-renew" data-a="Pay once: $490 for one year, no auto-renew" data-m-href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" data-a-href="" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" target="_blank" rel="noopener">Pay once: $49 for one month, no auto-renew</a><p class="ot-wallet">Apple Pay and card on the next screen.</p><p class="ot-note" data-m="One payment of $49 buys one month of Pro. Nothing auto-renews and no subscription starts." data-a="One payment of $490 buys one year of Pro. Nothing auto-renews and no subscription starts." data-a-nolink="Pay once is always the monthly price for one month: one payment of $49 buys one month of Pro, nothing auto-renews, and no subscription starts. There is no pay once option at the annual price.">One payment of $49 buys one month of Pro. Nothing auto-renews and no subscription starts.</p></div>
+<p class="sub-terms" data-m="Or subscribe: $49/mo, auto-renews, cancel anytime in PayPal" data-a="Or subscribe: $490/yr, auto-renews, cancel anytime in PayPal">Or subscribe: $49/mo, auto-renews, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-pro"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-pro" data-wallet-slot="pro" hidden></div>
+</div>
 <div class="card" id="plan-eval"><div class="plan-tier">Eval</div>
 <div class="plan-price"><span class="price" data-m="$299" data-a="$2,990">$299</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
-<p class="plan-plus">plus usage</p>
+<p class="plan-plus">hosted usage at the published rate card when hosted compute launches; no usage is billed today</p>
 <p class="plan-bill bill-line" data-m="Billed monthly" data-a="Billed annually, two months free">Billed monthly</p>
 <p class="card-proof"><span class="stamp pass sm">PASS</span><a href="verify">Verify a real receipt</a></p>
 <ul class="plan-feats">
@@ -695,13 +701,15 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </ul>
 <p class="small">Your product is a score claim, and one public cheating scandal ends it. Eval binds a whole benchmark into one evidence pack, with the grader outside the guest, so the score you publish carries evidence your customers can check.</p>
 <p class="small">For RL builders: rewards you cannot prove are rewards nobody buys. Sealed runs with the grader outside the guest make the reward claim checkable by the buyers who pay for it.</p>
-<p class="sub-terms" data-m="Subscribe: $299/mo, cancel anytime in PayPal" data-a="Subscribe: $2,990/yr, cancel anytime in PayPal">Subscribe: $299/mo, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-eval"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-eval" data-wallet-slot="eval" hidden></div>
-<div class="ot-block"><a class="ot-link" data-tier="eval" data-m="Pay once: $299 for one month, no auto-renew" data-a="Pay once: $299 for one month, no auto-renew" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" target="_blank" rel="noopener">Pay once: $299 for one month, no auto-renew</a><p class="ot-note" data-m="One payment of $299 buys one month of Eval. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card." data-a="Pay once is always the monthly price for one month: one payment of $299 buys one month of Eval, nothing auto-renews, and no subscription starts. There is no pay once option at the annual price. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.">One payment of $299 buys one month of Eval. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div></div>
+<!-- ANNUAL PAY ONCE PLACEHOLDER (eval): the pay once link below carries data-a-href="" until the PayPal annual one-time link for Eval ($2,990) lands. Set data-a-href to that real ncp URL and the Annual toggle goes true annual (label and href swap together in syncOtForPeriod). -->
+<div class="ot-block"><a class="ot-link" data-tier="eval" data-m="Pay once: $299 for one month, no auto-renew" data-a="Pay once: $2,990 for one year, no auto-renew" data-m-href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" data-a-href="" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" target="_blank" rel="noopener">Pay once: $299 for one month, no auto-renew</a><p class="ot-wallet">Apple Pay and card on the next screen.</p><p class="ot-note" data-m="One payment of $299 buys one month of Eval. Nothing auto-renews and no subscription starts." data-a="One payment of $2,990 buys one year of Eval. Nothing auto-renews and no subscription starts." data-a-nolink="Pay once is always the monthly price for one month: one payment of $299 buys one month of Eval, nothing auto-renews, and no subscription starts. There is no pay once option at the annual price.">One payment of $299 buys one month of Eval. Nothing auto-renews and no subscription starts.</p></div>
+<p class="sub-terms" data-m="Or subscribe: $299/mo, auto-renews, cancel anytime in PayPal" data-a="Or subscribe: $2,990/yr, auto-renews, cancel anytime in PayPal">Or subscribe: $299/mo, auto-renews, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-eval"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-eval" data-wallet-slot="eval" hidden></div>
+</div>
 
 </div>
 </div>
 <p class="small">How to read the tags: <strong>Live</strong> means it runs today, in the open source package or on this site, and you can use it the moment you start. <strong>Coming</strong> means it arrives with the hosted service. A Coming feature is part of the plan when it ships, not before, and nothing at checkout presents a Coming feature as if it were live today.</p>
-<p>Usage is $0.040 per vCPU hour and $0.012 per GiB hour at every tier, and every receipt shows its own exact billable amount, metered per run. Subscriptions run through PayPal. Usage runs on the metered per run ledger and is settled with a monthly PayPal invoice link, stated plainly because PayPal links cannot meter usage, and we would rather say so than hide it.</p>
+<p>The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour ($0.128 for the standard shape hour). Those rates price the hosted service when it launches; hosted compute is not live today and no usage is billed today. The local package meters every run and prints the amount on the receipt anyway, so the number a hosted bill would carry is never a surprise. Subscriptions run through PayPal.</p>
 
 <h2>What will my workload cost?</h2>
 <div class="card"><p>Presets: <button class="btn preset" data-t="20" data-m="2">Playground session</button> <button class="btn preset" data-t="500" data-m="6">Nightly eval, 500 tasks</button> <button class="btn preset" data-t="10000" data-m="4">RL rollout batch, 10k tasks</button></p>
@@ -729,7 +737,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <div class="card"><p><strong>$5,000 fixed, 14 days, 100% credited to an Audit annual.</strong> We reproduce at least 3 reward hack exploits on your current setup, contain and receipt them on Runseal, and re-run your benchmark with a full evidence pack. If the pack misses the agreed exploits, the fee is refunded.</p>
 <p><a class="btn" href="pilot">The pilot offer</a> &nbsp; <a class="btn" href="evidence-pack">The evidence pack spec</a></p></div> <h2>Audit, for teams that run it continuously</h2> <p class="muted">The pilot proves Runseal on one benchmark. Audit is the same sealing, always on, for production fleets and the auditors who answer for them.</p> <div class="plans teams-plans"><div class="card" id="plan-audit"><div class="plan-tier">Audit / Enterprise</div>
 <div class="plan-price"><span class="price" data-m="$999" data-a="$11,988">$999</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
-<p class="plan-plus">and up, plus usage</p>
+<p class="plan-plus">and up; hosted usage at the published rate card when hosted compute launches</p>
 <p class="plan-bill bill-line" data-m="Billed monthly, by agreement" data-a="Billed annually, by agreement">Billed monthly, by agreement</p>
 <p class="card-proof"><span class="stamp pass sm">PASS</span><a href="verify">Verify a real receipt</a></p>
 <ul class="plan-feats">
@@ -741,13 +749,15 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="small">Your auditor will ask for the record behind a run before any annual contract exists. Audit keeps that record up to 7 years, with the Article 12 style export, a DPA and BYOC, so the pack they ask for is ready when they ask.</p>
 <p class="small">For agent products: when a customer asks what your agent actually did, the receipt is the answer you can forward.</p>
 <p class="small">The agreement covers the production terms. Subscribe below to start the plan, or start with the pilot: a priced pilot is a button a champion can forward, a contact sales form is not.</p>
-<p class="sub-terms" data-m="Subscribe: $999/mo, cancel anytime in PayPal" data-a="Subscribe: $11,988/yr, cancel anytime in PayPal">Subscribe: $999/mo, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-audit"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-audit" data-wallet-slot="audit" hidden></div>
-<div class="ot-block"><a class="ot-link" data-tier="audit" data-m="Pay once: $999 for one month, no auto-renew" data-a="Pay once: $999 for one month, no auto-renew" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82" target="_blank" rel="noopener">Pay once: $999 for one month, no auto-renew</a><p class="ot-note" data-m="One payment of $999 buys one month of Audit. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card." data-a="Pay once is always the monthly price for one month: one payment of $999 buys one month of Audit, nothing auto-renews, and no subscription starts. There is no pay once option at the annual price. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.">One payment of $999 buys one month of Audit. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div>
+<!-- ANNUAL PAY ONCE PLACEHOLDER (audit): the pay once link below carries data-a-href="" until the PayPal annual one-time link for Audit ($11,988) lands. Set data-a-href to that real ncp URL and the Annual toggle goes true annual (label and href swap together in syncOtForPeriod). -->
+<div class="ot-block"><a class="ot-link" data-tier="audit" data-m="Pay once: $999 for one month, no auto-renew" data-a="Pay once: $11,988 for one year, no auto-renew" data-m-href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82" data-a-href="" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82" target="_blank" rel="noopener">Pay once: $999 for one month, no auto-renew</a><p class="ot-wallet">Apple Pay and card on the next screen.</p><p class="ot-note" data-m="One payment of $999 buys one month of Audit. Nothing auto-renews and no subscription starts." data-a="One payment of $11,988 buys one year of Audit. Nothing auto-renews and no subscription starts." data-a-nolink="Pay once is always the monthly price for one month: one payment of $999 buys one month of Audit, nothing auto-renews, and no subscription starts. There is no pay once option at the annual price.">One payment of $999 buys one month of Audit. Nothing auto-renews and no subscription starts.</p></div>
+<p class="sub-terms" data-m="Or subscribe: $999/mo, auto-renews, cancel anytime in PayPal" data-a="Or subscribe: $11,988/yr, auto-renews, cancel anytime in PayPal">Or subscribe: $999/mo, auto-renews, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-audit"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-audit" data-wallet-slot="audit" hidden></div>
+
 <p><a href="pilot">Or start with the pilot</a></p></div></div>
 
 <p>Before you pay anything: <a href="verify">verify a real receipt</a>, free, offline, no account. That is the whole pitch in one click.</p>
 <p style="color:var(--mut)">Questions before you pay: <a href="faq">the FAQ</a>, <a href="terms">the terms</a>, <a href="refunds">the refund policy</a>.</p>
-<p style="color:var(--mut)">Two ways to pay on every card. The plan button starts a PayPal subscription for the billing period you pick above; you manage or cancel it any time in your PayPal settings. The pay once button on the same card takes the monthly amount a single time: no subscription starts, nothing auto-renews, and the plan is activated the same way. The pay once page is also where Apple Pay, Venmo and Pay Later appear, on PayPal's side. If PayPal's script cannot load, or has not rendered within 3 seconds, the subscribe area never swaps in a different product: on Monthly it promotes the pay once link into a full button labeled with its exact price, and on Annual it says the subscribe button is still loading and leaves the pay once link below the button area, labeled with the monthly price it charges. There is no card form on this site.</p>
+<p style="color:var(--mut)">Two ways to pay on every card. The first button takes the monthly amount a single time: no subscription starts, nothing auto-renews, and the plan is activated the same way. The pay once page is also where Apple Pay, Venmo and Pay Later appear, on PayPal's side. Below it, the subscribe button starts a PayPal subscription for the billing period you pick above; you manage or cancel it any time in your PayPal settings. If PayPal's script cannot load, or has not rendered within 3 seconds, the subscribe area never swaps in a different product: on Monthly it promotes the pay once link into a full button labeled with its exact price, and on Annual it says the subscribe button is still loading. There is no card form on this site.</p>
 <script async src="https://www.paypal.com/sdk/js?client-id=AZ-RLMihnEdwIrs5kYKUdwHoNfCB74QrG6zXfsviRv-5eZzPVP2hFEHBqII1SxMSe4lvTcUvbUI83Vch&components=buttons,applepay,googlepay&currency=USD&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
 <script>
 // PayPal wiring, per PAYMENTS.md. PAYPAL_CLIENT_ID is the single
@@ -813,7 +823,7 @@ function showPeriodWait(slot) {
   el.innerHTML = "";
   const p = document.createElement("p");
   p.className = "pp-wait";
-  p.textContent = "The subscribe button for the plan and period you picked is still loading, and it appears here when PayPal's script arrives. This area never swaps in a different product: the pay once link below is a separate single payment of the monthly price, and it starts no subscription.";
+  p.textContent = "The subscribe button for the plan and period you picked is still loading, and it appears here when PayPal's script arrives. This area never swaps in a different product: the pay once button on this card is a separate single payment at the price on its label, and it starts no subscription.";
   el.appendChild(p);
   setOtHidden(slot, false);
   setSubTermsHidden(slot, false);
@@ -949,10 +959,32 @@ document.querySelectorAll('a[href="pilot"]').forEach(a => {
 document.querySelectorAll(".ot-link").forEach(a => {
   a.addEventListener("click", () => rsTrack("onetime_cta_click", {tier: a.getAttribute("data-tier")}));
 });
+function syncOtForPeriod(period) {
+  document.querySelectorAll(".ot-block").forEach(block => {
+    const link = block.querySelector(".ot-link");
+    const note = block.querySelector(".ot-note");
+    if (!link || !note) return;
+    const annualHref = link.getAttribute("data-a-href") || "";
+    if (period === "annual" && annualHref.indexOf("https://") === 0) {
+      link.textContent = link.dataset.a;
+      link.href = annualHref;
+      note.textContent = note.dataset.a;
+    } else if (period === "annual") {
+      link.textContent = link.dataset.m;
+      link.href = link.getAttribute("data-m-href");
+      note.textContent = note.getAttribute("data-a-nolink");
+    } else {
+      link.textContent = link.dataset.m;
+      link.href = link.getAttribute("data-m-href");
+      note.textContent = note.dataset.m;
+    }
+  });
+}
 const tgl = document.getElementById("annual-toggle");
 tgl.addEventListener("change", () => {
   const period = tgl.checked ? "annual" : "monthly";
-  document.querySelectorAll(".price, .per, .bill-line, .ot-link, .ot-note, .sub-terms").forEach(s => { if (s.dataset.m && s.dataset.a) s.textContent = tgl.checked ? s.dataset.a : s.dataset.m; });
+  document.querySelectorAll(".price, .per, .bill-line, .sub-terms").forEach(s => { if (s.dataset.m && s.dataset.a) s.textContent = tgl.checked ? s.dataset.a : s.dataset.m; });
+  syncOtForPeriod(period);
   renderPayPalButtons(period);
 });
 function calc() {
@@ -962,7 +994,7 @@ function calc() {
   document.getElementById("calc-out").textContent =
     tasks.toLocaleString() + " tasks x " + mins + " min = " + hours.toFixed(1) +
     " sandbox hours at the standard shape = $" + (hours * 0.128).toFixed(2) +
-    " in usage, plus your plan. Every run's receipt shows its own exact share.";
+    " in usage at the hosted rate card (hosted compute is not live today), plus your plan. Every run's receipt shows its own exact share.";
 }
 document.getElementById("calc-go").addEventListener("click", calc);
 document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => {
