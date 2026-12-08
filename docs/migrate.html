@@ -565,6 +565,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 /* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
+<link rel="stylesheet" href="/assets/motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -597,7 +598,7 @@ from runseal import Sandbox</code></pre>
 <ul>
 <li>Every run returns a receipt: code, inputs, outputs with hashes, metering, and the isolation that actually ran, all in one checkable record. See <a href="/docs/receipts.html">receipts</a>.</li>
 <li>Guest code gets no network access in the local runner, and packages are installed in your own environment before the run, not inside the guest. Read <a href="/docs/packages-and-network.html">packages and network</a> before moving code that installs or fetches at run time.</li>
-<li>The default time limit is 10 seconds per run, settable per sandbox or per run. Read <a href="/docs/timeouts.html">timeouts</a> if your current workloads run long.</li>
+<li>The default time limit is 60 seconds per run, settable per sandbox or per run. Read <a href="/docs/timeouts.html">timeouts</a> if your current workloads run long.</li>
 <li>Inputs arrive as a JSON object and outputs are the files the guest writes in its working directory. Read <a href="/docs/files.html">files in a run</a>.</li>
 </ul>
 

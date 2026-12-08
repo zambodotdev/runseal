@@ -567,6 +567,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 /* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
+<link rel="stylesheet" href="assets/motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -586,7 +587,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <tr><td>Fresh temporary directory</td><td>Every run starts empty and the directory is wiped afterwards</td><td>Isolate one run's files from the host beyond ordinary filesystem permissions</td></tr>
 <tr><td>Minimal environment</td><td>No inherited environment variables, so no host secrets are visible to code; the guest also cannot read its parent's environment, which the namespace setup removes from view entirely</td><td>Protect a host that is already compromised</td></tr>
 <tr><td>Deny-all egress</td><td>Enforced by the network namespace: no external interfaces, loopback down, so a raw socket has nowhere to go (tested). Proxy variables also point at a dead address as a second layer. The receipt seals the enforcement mechanism, not just the policy</td><td>Allow any network at all. Allowlists are production</td></tr>
-<tr><td>Hard wall clock timeout</td><td>Kills runaway code, 10 seconds by default, set per call</td><td>Make long work possible. Sessions are a production feature</td></tr></table>
+<tr><td>Hard wall clock timeout</td><td>Kills runaway code, 60 seconds by default, set per call</td><td>Make long work possible. Sessions are a production feature</td></tr></table>
 <h2>Production isolation, and how you will check it</h2>
 <p>The comparative research on this category found something uncomfortable: isolation claims are unverifiable by customers today. Vendors disagree with their own docs about whether a default class gets its own kernel, and a gVisor deny pattern bypass made the rounds in March 2026. Our answer is not a better adjective. Every production receipt binds the exact environment fingerprint: image digest, kernel version, Firecracker version and host class. If we ever run your code on something weaker than the spec, the receipt itself is the evidence of it.</p>
 <div class="card"><ul>

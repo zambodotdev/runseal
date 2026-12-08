@@ -564,6 +564,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 /* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
+<link rel="stylesheet" href="/assets/motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -588,7 +589,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <tr><th>Item</th><th>Runloop (last published, now closed)</th><th>Runseal</th></tr>
 <tr><td>Standard shape, per hour</td><td>$0.317, from $0.108 per CPU hour plus $0.0252 per GiB hour, which works out to $0.3168</td><td>$0.128, from $0.040 per vCPU hour plus $0.012 per GiB hour (Runseal's published hosted rate card; hosted compute is not live today, the local package is).</td></tr>
 <tr><td>Plan floor</td><td>Basic was $0 per month plus usage. Pro was $250 per month plus usage, and suspend and resume sat on Pro.</td><td>Pro is $49 per month plus usage. Eval is $299 per month. Receipts are free at every tier.</td></tr>
-<tr><td>Free tier</td><td>Closed to new users. Historically a $50 trial credit with no card, capped at 3 running devboxes, 5 blueprints and 10 snapshots.</td><td>The open source local package is free to install and run today. The hosted Hobby tier is listed at $0 with a one time $20 credit, and the hosted service is Coming.</td></tr>
+<tr><td>Free tier</td><td>Closed to new users. Historically a $50 trial credit with no card, capped at 3 running devboxes, 5 blueprints and 10 snapshots.</td><td>The open source local package is free to install and run today. The hosted Hobby tier is listed at $0, and the hosted service is Coming.</td></tr>
 <tr><td>Session limits</td><td>Default devbox lifetime was 1 hour, configurable. Suspend and resume on Pro let a box pause instead of ending.</td><td>Timeouts are explicit per run and are printed in the run's receipt. The published hosted terms carry no 24 hour cap on Pro.</td></tr>
 <tr><td>Persistence</td><td>Blueprints defined reusable environments. Snapshots saved box state. Suspend preserved disk state only, not memory, and it needed Pro.</td><td>The local package today is stateless per run, with a wiped working directory. In the hosted service, snapshot hashes land in the receipt, so a resumed run can show what it resumed from.</td></tr>
 <tr><td>GPU</td><td>No GPU shape was listed in the last published pricing or product descriptions.</td><td>CPU only today, Linux only. If a run needs a GPU inside the box today, Runseal is not that tool yet.</td></tr>
