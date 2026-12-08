@@ -563,6 +563,16 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (hover:none){.copy-btn{opacity:.85}}
 @media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
 </style>
+<style id="sweep-fixes-2">
+/* Estate sweep (2026-12-08): on phones the leaderboard restacks into a card so the receipt proof stays on screen. */
+@media (max-width:700px){
+table.lb{display:block;overflow:visible;white-space:normal;-webkit-mask-image:none;mask-image:none}
+table.lb tr{display:block;padding:10px 4px}
+table.lb tr:first-child{display:none}
+table.lb td{display:block;border:0;padding:3px 12px}
+table.lb td:first-child{padding-top:6px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -573,7 +583,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <main id="main"><span class="tag">Receipt gated</span><h1>The leaderboard that checks receipts</h1>
 <p class="lead">Every benchmark leaderboard on the internet runs on trust me. This one runs on verification. An entry is listed only if its verifiable receipt checks out: code, inputs, environment and outputs, sealed and rechecked. No receipt, no listing. A receipt that fails, no listing, and we say why.</p>
 <h2>First edition</h2>
-<table><tr><th>Entry</th><th>Task set</th><th>Score</th><th>Receipt</th><th>Replay</th></tr>
+<table class="lb"><tr><th>Entry</th><th>Task set</th><th>Score</th><th>Receipt</th><th>Replay</th></tr>
 <tr><td class="lb-name"><code>runseal-demo-eval</code></td><td>arithmetic eval, 50 items (in repo example)</td><td><strong>0.94</strong> accuracy</td><td><span class="chip">Valid</span>, sample receipt ships in this site under assets/sample-receipt.json</td><td><span class="chip">MATCH</span></td></tr></table>
 <p style="color:var(--mut)">This is the static first edition with one real, locally produced entry. Submissions open with the hosted service: send the receipt, we verify it in public, then it lists. Faked numbers cannot survive the gate because the gate is math, not moderation.</p>
 <h2>How to submit later</h2>

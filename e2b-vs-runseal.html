@@ -562,6 +562,18 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (hover:none){.copy-btn{opacity:.85}}
 @media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
 </style>
+<style id="sweep-fixes-2">
+/* Estate sweep (2026-12-08): on phones the comparison table restacks so the Runseal column is never off-screen. */
+@media (max-width:700px){
+table.cmp{display:block;overflow:visible;white-space:normal;-webkit-mask-image:none;mask-image:none}
+table.cmp tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line2)}
+table.cmp tr:last-child{border-bottom:0}
+table.cmp th,table.cmp td{border:0;padding:10px 12px}
+table.cmp td:first-child,table.cmp th:first-child{grid-column:1/-1;color:var(--txt);font-weight:600;padding-bottom:2px}
+table.cmp th{color:var(--mut);font-weight:600}
+table.cmp td:last-child,table.cmp th:last-child{background:var(--acc-dim)}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -574,7 +586,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p style="margin:18px 0 4px"><a class="btn" href="playground.html">Try the live demo</a> &nbsp; <a class="btn ghost" href="sandbox-pricing-compared.html">See pricing</a></p>
 <div class="card"><p><strong>The one sentence answer:</strong> for E2B users, Runseal is the head to head that adds a verifiable receipt to every run: an end to the 5 minute silent kill and a record E2B never issues.</p></div>
 <h2>Side by side</h2>
-<table><tr><th></th><th>E2B</th><th>Runseal</th></tr>
+<table class="cmp"><tr><th></th><th>E2B</th><th>Runseal</th></tr>
 <tr><td>Standard shape hour</td><td>$0.166</td><td>$0.128</td></tr>
 <tr><td>Plan floor</td><td>Pro $150/mo</td><td>Pro $49/mo, Hobby free</td></tr>
 <tr><td>Isolation</td><td>Firecracker microVM, Apache-2.0 open source core</td><td>Firecracker microVM in production, fingerprint sealed into every receipt</td></tr>
