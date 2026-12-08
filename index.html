@@ -185,7 +185,7 @@ table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px
 .hero-ctas .btn{padding:13px 26px;font-size:16px}
 
 
-.install{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:600px;background:var(--code);border:1px solid var(--line);border-radius:var(--r-md);padding:0;margin:0 0 38px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);overflow:hidden}
+.install{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:600px;background:var(--code);border:1px solid var(--line);border-radius:var(--r-md);padding:0;margin:0 0 38px;box-shadow:0 18px 44px rgba(9,54,36,.16),inset 0 1px 0 rgba(255,255,255,.04);overflow:hidden}
 .install-row{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;min-width:0}
 .install-row + .install-row{border-top:1px solid var(--line2)}
 .install-row.dim .prompt{color:var(--faint)}
@@ -206,7 +206,7 @@ table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px
 .receipt-bar .stamp{margin:0 0 0 12px;flex:none;animation-delay:1.2s}
 .receipt-bar .stamp::after{animation-delay:1.25s}
 @media(max-width:520px){
-  .receipt-bar{font-size:11px;padding:8px 10px;margin:20px 0 18px}
+  .receipt-bar{font-size:11px;padding:8px 12px;margin:20px 0 18px}
   .rb-file{display:none}
   .receipt-bar .rb-step:nth-child(2)::before{content:"";margin:0}
   .rb-step::before{margin:0 6px}
@@ -626,7 +626,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 .demo-head>*{flex:none}
 .btn.demo-run{white-space:nowrap}
 .btn.demo-run{padding:11px 18px;font-size:14px}
-pre.demo-code{margin:0;padding:14px 16px;background:transparent;color:#d9e8dc;font-size:12.5px;line-height:1.55;overflow-x:auto;white-space:pre}
+pre.demo-code{margin:0;padding:14px 16px;background:transparent;border:0;border-radius:0;box-shadow:none;color:#d9e8dc;font-size:12.5px;line-height:1.55;overflow-x:auto;white-space:pre}
 .demo-code .copy-btn{display:none}
 .demo-result{border-top:1px solid rgba(255,255,255,.08);padding:12px 16px 14px;min-height:118px;color:#c7d6cb;font-size:13.5px}
 .demo-hint{margin:0;color:#8ba583}
@@ -636,6 +636,17 @@ pre.demo-code{margin:0;padding:14px 16px;background:transparent;color:#d9e8dc;fo
 .demo-note a,.demo-rec a{color:var(--acc)}
 html.mtn .demo-card{animation:demoIn .7s cubic-bezier(.22,1,.36,1) .15s backwards}
 @keyframes demoIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* UX elevation: the demo verdict lands like a seal, not a label. */
+@keyframes sealpress{0%{opacity:0;transform:scale(1.55) rotate(-7deg)}55%{opacity:1;transform:scale(.96) rotate(-2.1deg)}100%{opacity:1;transform:scale(1) rotate(-2.5deg)}}
+.demo-result .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) both;font-size:13.5px;padding:7px 14px}
+.demo-out{animation:rcin .4s cubic-bezier(.22,1,.36,1) both}
+.demo-rec{animation:rcin .45s cubic-bezier(.22,1,.36,1) .09s both}
+.demo-note{animation:rcin .45s cubic-bezier(.22,1,.36,1) .16s both}
+@keyframes sealflash{0%{box-shadow:0 24px 60px rgba(9,54,36,.20),0 0 0 0 rgba(62,242,178,0)}22%{box-shadow:0 24px 60px rgba(9,54,36,.20),0 0 0 3px rgba(62,242,178,.55),0 0 44px rgba(62,242,178,.28)}100%{box-shadow:0 24px 60px rgba(9,54,36,.20),0 0 0 0 rgba(62,242,178,0)}}
+.demo-card.sealed{animation:sealflash .9s cubic-bezier(.22,1,.36,1) both}
+.wall-row{transition:background-color .18s ease}
+.wall-row:hover{background:rgba(255,255,255,.02)}
+.lightzone .wall-row:hover{background:rgba(9,54,36,.035)}
 div.plan-row{display:flex;gap:16px;align-items:center;padding:15px 20px;border-top:1px solid var(--line2);color:var(--body)}
 div.plan-row:first-child{border-top:0}
 div.plan-row:hover{background:rgba(255,255,255,.025)}
@@ -866,6 +877,8 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
     var ok = (await sha256hex(receipt.code)) === receipt.code_sha256 && (await sha256hex(receipt.stdout)) === receipt.stdout_sha256 && (await sha256hex(receipt.stderr)) === receipt.stderr_sha256;
     result.innerHTML = '<pre class="demo-out"></pre><p class="demo-rec"><span class="stamp pass">PASS</span><span>code ' + receipt.code_sha256.slice(0, 10) + '\u2026</span><span>stdout ' + receipt.stdout_sha256.slice(0, 10) + '\u2026</span><a href="verify" id="demo-carry">Break it in the full verifier</a><a href="playground">Full playground</a></p><p class="demo-note">Demo receipt, minted and checked on this page: ' + (ok ? "every hash recomputes." : "the hash check failed.") + ' The sealed Ed25519 receipt comes from the open source runner.</p>';
     result.querySelector(".demo-out").textContent = stdout + err;
+    var card = document.getElementById("demo");
+    if (card) { card.classList.remove("sealed"); void card.offsetWidth; card.classList.add("sealed"); }
     var carry = document.getElementById("demo-carry");
     if (carry) carry.addEventListener("click", function () { try { sessionStorage.setItem("rs-verify-receipt", JSON.stringify(lastReceipt)); } catch (e) {} });
     if (window.rsTrack) rsTrack("receipt_minted", { page: "home" });
