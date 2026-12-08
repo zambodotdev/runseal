@@ -565,7 +565,18 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 /* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
-<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/motion.css"><style id="ux-elevation">
+/* UX elevation: publish actions share one line and one height; the
+   verdict gets the same instrument panel as the verifier. */
+.pub-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pub-actions .btn{margin:0}
+#demo-verdict{margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 55%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+#demo-verdict:has(.stamp.pass){border-color:var(--acc-line)}
+#demo-verdict:has(.stamp.fail){border-color:rgba(255,122,114,.45)}
+#demo-verdict p:first-child{margin-top:0!important}
+@keyframes sealpress{0%{opacity:0;transform:scale(1.55) rotate(-7deg)}55%{opacity:1;transform:scale(.96) rotate(-2.1deg)}100%{opacity:1;transform:scale(1) rotate(-2.5deg)}}
+#demo-verdict .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) both;font-size:13.5px;padding:7px 14px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -595,7 +606,7 @@ console.log("score:", Math.round(100 * hits / grader.expected.length) + "%");</t
 <div id="demo-receipt-wrap" style="display:none"><p class="pane-label">Demo receipt <span class="chip">Demo</span></p><pre id="demo-receipt" style="max-height:300px"></pre><p style="margin-top:12px"><button class="btn" id="demo-verify" type="button">Verify this receipt</button></p><div id="demo-verdict" style="display:none"></div><p id="demo-carry-wrap" style="display:none" class="small"><a href="verify" id="demo-carry">Open this receipt in the full verifier</a></p>
 <div id="demo-publish" style="display:none" class="card">
 <p style="margin:0"><strong>Show it to someone.</strong> A receipt convinces the person you forward it to. Publishing a receipt to a hosted proof page, with a permanent link and the verified badge, is the Starter tier.</p>
-<p style="margin:10px 0 0"><button class="btn" id="demo-publish-btn" type="button">Publish this receipt</button> <a class="btn ghost" href="sandbox-pricing-compared#plan-starter">Subscribe $12/mo</a> <a class="btn ghost" href="sandbox-pricing-compared#plan-starter">Pay once $12</a></p>
+<p class="pub-actions" style="margin:14px 0 0"><button class="btn" id="demo-publish-btn" type="button">Publish this receipt</button> <a class="btn ghost" href="sandbox-pricing-compared#plan-starter">Subscribe $12/mo</a> <a class="btn ghost" href="sandbox-pricing-compared#plan-starter">Pay once $12</a></p>
 <p class="small" id="demo-publish-status" style="margin:10px 0 0" aria-live="polite"></p>
 </div><p class="small" style="margin-top:10px">Want this on your own benchmark? The fixed price 14 day pilot produces the full evidence pack on it: <a href="pilot">the pilot</a>. Or start smaller: <a href="sandbox-pricing-compared">the plans, from $12</a>.</p></div>
 <p class="small">Minted a receipt? Hit Verify this receipt and the hashes are checked right here on the page. To try breaking one, open it in the <a href="verify">full verifier</a>, change one character there, and it fails, loudly, with the failing check named.</p>

@@ -588,7 +588,18 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
   #verify-input{height:118px;min-height:118px}
 }
 </style>
-<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/motion.css"><style id="ux-elevation">
+/* UX elevation: the verdict is an instrument panel, not floating text.
+   The stamp lands rotated like a real seal; the checks read as the
+   panel's readout. Content and behaviour are untouched. */
+#verify-result:not(:empty){margin-top:24px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 55%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);animation:rcin .45s cubic-bezier(.22,1,.36,1) both}
+#verify-result:has(> .stamp.pass){border-color:var(--acc-line)}
+#verify-result:has(> .stamp.fail){border-color:rgba(255,122,114,.45)}
+@keyframes sealpress{0%{opacity:0;transform:scale(1.55) rotate(-7deg)}55%{opacity:1;transform:scale(.96) rotate(-2.1deg)}100%{opacity:1;transform:scale(1) rotate(-2.5deg)}}
+#verify-result .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) both;font-size:14px;padding:8px 15px;margin:0 0 8px}
+#verify-result .verdict{font-size:22px;margin:0 0 12px}
+#verify-result pre{background:transparent;border:0;border-radius:0;box-shadow:none;padding:2px 0 0;margin:0;font-size:13px;line-height:1.9;color:#d9e8dc}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

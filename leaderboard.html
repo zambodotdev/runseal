@@ -579,7 +579,14 @@ table.lb td:first-child{padding-top:6px}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="assets/motion.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "The receipt gated benchmark leaderboard", "item": "https://runseal.tech/leaderboard"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "The receipt gated benchmark leaderboard", "item": "https://runseal.tech/leaderboard"}]}</script><style id="ux-elevation">
+/* UX elevation: the leading entry reads as the leader, and the score
+   column gets the display face so the eye lands on the number first. */
+.lb td strong{font-family:var(--disp);font-size:1.09rem;font-weight:600;letter-spacing:-.01em;color:var(--txt)}
+.lb tr:nth-of-type(2)>td{background:rgba(62,242,178,.05)}
+.lb tr:nth-of-type(2)>td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+.lb .chip{vertical-align:1px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
