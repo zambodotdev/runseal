@@ -29,6 +29,7 @@ Eval and benchmark vendors, RL environment builders, data labelers, and any team
 ## Pricing
 
 Hobby: $0 plus a one time $20 credit. Pro: $49/mo plus usage. Eval: $299/mo plus usage (evidence packs ship with the production Eval tier). Audit / Enterprise: from $999/mo, annual (BYOC and retention up to 7 years are production Audit capabilities). Usage: $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128, against $0.166 at E2B and Daytona and $0.380 at Modal. Receipts and verification are always free; there is no per receipt fee and no verification fee.
+Full pricing, the plan comparison and both payment routes (subscription or one payment): https://runseal.tech/sandbox-pricing-compared.html
 
 ## Honest status
 
