@@ -346,7 +346,7 @@ a.plan-row:hover{background:rgba(255,255,255,.025)}
 .plans.xfade{opacity:.3;transform:translateY(2px)}
 
 /* Pricing: plan cards */
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0 8px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 8px;align-items:stretch}
 .plans .card{margin:0;display:flex;flex-direction:column;padding:26px 24px}
 .plan-tier{font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.11em;color:var(--mut)}
 .plan-price{display:flex;align-items:baseline;gap:3px;margin:12px 0 2px;font-variant-numeric:tabular-nums}
@@ -530,6 +530,7 @@ header nav a:hover::after{transform:scaleX(1)}
 @media print{body{background:#fff!important;color:#000!important}header,footer,.btn,button,.skip{display:none!important}.card,pre,textarea,table,th,td{border-color:#bbb!important;background:#fff!important;color:#000!important;box-shadow:none!important}a{color:#000!important}}
 
 .lb-name{white-space:nowrap}
+.teams-plans{grid-template-columns:1fr}
 </style><!-- ANALYTICS-CONFIG: the single analytics config block for this page.
      GA4_MEASUREMENT_ID and CLARITY_PROJECT_ID are set as the two values
      below when the accounts are created (same values in
@@ -565,7 +566,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   };
 })();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Runseal","url":"https://runseal.tech/sandbox-pricing-compared.html","description":"The receipt native sandbox for AI agents. Every run returns a verifiable receipt. Pricing compared on the standard shape against E2B, Daytona, Modal and others.","offers":[{"@type":"Offer","name":"Runseal Pro","price":"49","priceCurrency":"USD"},{"@type":"Offer","name":"Runseal Eval","price":"299","priceCurrency":"USD"},{"@type":"Offer","name":"Runseal Audit","price":"999","priceCurrency":"USD"},{"@type":"Offer","name":"Runseal Pilot","price":"5000","priceCurrency":"USD"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Runseal","url":"https://runseal.tech/sandbox-pricing-compared.html","description":"The receipt native sandbox for AI agents. Every run returns a verifiable receipt. Pricing compared on the standard shape against E2B, Daytona, Modal and others.","offers":[{"@type":"Offer","name":"Runseal Hobby","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Runseal Pro","price":"49","priceCurrency":"USD"},{"@type":"Offer","name":"Runseal Eval","price":"299","priceCurrency":"USD"},{"@type":"Offer","name":"Runseal Audit","price":"999","priceCurrency":"USD"},{"@type":"Offer","name":"Runseal Pilot","price":"5000","priceCurrency":"USD"}]}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 
 <style>
@@ -624,6 +625,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 .seg:has(#annual-toggle:checked) .opt-m{color:var(--txt);background:rgba(255,255,255,.08)}
 .seg:has(#annual-toggle:checked) .opt-a{color:var(--mut);background:transparent}
 </style></noscript>
+<link rel="stylesheet" href="assets/motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -632,8 +634,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="sandbox-pricing-compared.html">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="switch.html">Switch</a><a href="eval-integrity.html">Eval integrity</a><a href="sandbox-pricing-compared.html">Pricing</a><a href="pilot.html">Pilot</a><a href="leaderboard.html">Leaderboard</a><a href="templates.html">Templates</a><a href="verify.html">Verify a receipt</a></nav><a class="btn-head" href="playground.html">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
 </header>
 <main id="main"><span class="tag">Pricing, dated December 2026</span><h1>Sandbox pricing compared</h1>
-<p class="lead">Four plans on one standard shape, and a verifiable receipt on every run at every tier. Pick a plan below and pay by subscription or with a single payment.</p>
+<p class="lead">Start free. Three plans on one standard shape, and a verifiable receipt on every run at every tier. Pick a plan below and pay by subscription or with a single payment.</p>
 <p><strong>Sandboxes sell compute. Runseal sells proof, compute included.</strong></p>
+<div style="border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);padding:16px 20px;margin:18px 0 6px;display:flex;flex-wrap:wrap;gap:8px 30px"><span><strong>What you get:</strong> a verifiable receipt on every run, at every tier.</span><span><strong>Proof:</strong> <a href="flagship-audit.html">the flagship audit</a> caught a real benchmark cheat, receipts downloadable. <a href="verify.html">Verify one now</a>.</span><span><strong>Free forever:</strong> running locally and verifying any receipt. Paid buys retention and sharing: receipts kept forever, evidence packs anyone can check.</span><span><strong>No risk:</strong> <a href="refunds.html">14 days to make it right</a> if we fail to deliver, the pilot credits in full, and you cancel anytime in PayPal.</span></div>
+<!-- BADGE-SLOT: 0.5.0 lane proof badge mounts here -->
 <h2>Runseal plans</h2>
 <div class="buy-zone">
 <p style="margin:4px 0 2px"><label class="seg"><input type="checkbox" id="annual-toggle"><span class="opt opt-m">Monthly</span><span class="opt opt-a">Annual<span class="save">2 months free on Pro and Eval</span></span></label></p>
@@ -645,23 +649,23 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <div class="nb-item"><span class="nb-num">03</span><strong>The pilot credits in full</strong>The $5,000 pilot is credited in full against an Audit annual plan.</div>
 <div class="nb-item"><span class="nb-num">04</span><strong>Cancel anytime</strong>Subscriptions live in your PayPal settings. Cancel there, anytime.</div>
 </div>
-<p class="nb-close">Check the claim before the price: <a href="verify.html">verify a real receipt</a>, one click from every plan on this page.</p>
+<p class="nb-close">Proof, not promises: <a href="flagship-audit.html">the flagship audit</a> ran a sealed eval, caught the cheat and published every receipt. Check the claim before the price: <a href="verify.html">verify a real receipt</a>, one click from every plan on this page. Refunds in writing: <a href="refunds.html">the refund policy</a>.</p>
 </div>
 <div class="plans">
 <div class="card"><div class="plan-tier">Hobby</div>
 <div class="plan-price"><span class="amount">$0</span></div>
 <p class="plan-bill">Free, no card</p>
 <ul class="plan-feats">
-<li><span class="feat-tag">Live</span>10 concurrent runs, 1 hour sessions</li>
+<li><span class="feat-tag">Live</span>Unlimited runs on your own machine</li><li><span class="feat-tag">Live</span>Runs up to 1 hour each, 60 second default (--timeout)</li>
 <li><span class="feat-tag">Live</span>Receipts on every run</li>
 <li><span class="feat-tag">Live</span>The playground and the verifier</li>
-<li><span class="feat-tag">Coming</span>A one time $20 credit toward hosted usage</li>
+
 <li><span class="feat-tag">Coming</span>Receipts kept 30 days on the hosted service</li>
 </ul>
 <p><a href="playground.html">Start free in the playground</a></p>
 <p class="small">Start free and check every run yourself: receipts cost nothing, verification is free forever, and no card is needed to start. You pay only when the receipts start mattering enough to keep.</p>
-<p class="small">On the hosted service (production), Hobby also carries a small monthly resetting allowance of sandbox hours and sealed receipts with a hard cap and a user set billing limit: at the cap, runs pause, and nothing ever surprise bills. The allowance size is published when the hosted service launches; the local open source runner is free and unlimited today.</p></div>
-<div class="card"><div class="plan-tier">Pro</div>
+<p class="small">The local open source runner is the free product: free and unlimited on your own machine, no card and no account. If a hosted Hobby tier launches later, its metering and limits publish with the launch, and the local package does not change.</p></div>
+<div class="card plan featured"><span class="plan-badge">The volume floor</span><div class="plan-tier">Pro</div>
 <div class="plan-price"><span class="price" data-m="$49" data-a="$490">$49</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
 <p class="plan-plus">plus usage</p>
 <p class="plan-bill bill-line" data-m="Billed monthly" data-a="Billed annually, two months free">Billed monthly</p>
@@ -675,7 +679,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="small">Your customers will ask what your agent actually did. Pro keeps the receipts forever, so the answer you forward them is a verifiable receipt they can check themselves, not a log you wrote.</p>
 <div class="pay-area" id="paypal-button-container-pro"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-pro" data-wallet-slot="pro" hidden></div>
 <div class="ot-block"><a class="ot-link" data-tier="pro" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" target="_blank" rel="noopener">Pay once: $49, no subscription</a><p class="ot-note">One payment of the monthly price. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div></div>
-<div class="card featured"><span class="plan-badge">Where eval teams start</span><div class="plan-tier">Eval</div>
+<div class="card"><div class="plan-tier">Eval</div>
 <div class="plan-price"><span class="price" data-m="$299" data-a="$2,990">$299</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
 <p class="plan-plus">plus usage</p>
 <p class="plan-bill bill-line" data-m="Billed monthly" data-a="Billed annually, two months free">Billed monthly</p>
@@ -692,7 +696,37 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="small">For RL builders: rewards you cannot prove are rewards nobody buys. Sealed runs with the grader outside the guest make the reward claim checkable by the buyers who pay for it.</p>
 <div class="pay-area" id="paypal-button-container-eval"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-eval" data-wallet-slot="eval" hidden></div>
 <div class="ot-block"><a class="ot-link" data-tier="eval" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" target="_blank" rel="noopener">Pay once: $299, no subscription</a><p class="ot-note">One payment of the monthly price. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div></div>
-<div class="card"><div class="plan-tier">Audit / Enterprise</div>
+
+</div>
+</div>
+<p class="small">How to read the tags: <strong>Live</strong> means it runs today, in the open source package or on this site, and you can use it the moment you start. <strong>Coming</strong> means it arrives with the hosted service. A Coming feature is part of the plan when it ships, not before, and nothing at checkout presents a Coming feature as if it were live today.</p>
+<p>Usage is $0.040 per vCPU hour and $0.012 per GiB hour at every tier, and every receipt shows its own exact billable amount, metered per run. Subscriptions run through PayPal. Usage runs on the metered per run ledger and is settled with a monthly PayPal invoice link, stated plainly because PayPal links cannot meter usage, and we would rather say so than hide it.</p>
+
+<h2>What will my workload cost?</h2>
+<div class="card"><p>Presets: <button class="btn preset" data-t="20" data-m="2">Playground session</button> <button class="btn preset" data-t="500" data-m="6">Nightly eval, 500 tasks</button> <button class="btn preset" data-t="10000" data-m="4">RL rollout batch, 10k tasks</button></p>
+<p><label>Tasks <input id="calc-tasks" type="number" value="500" min="1" style="width:110px"></label> <label>Minutes per task <input id="calc-mins" type="number" value="6" min="1" style="width:80px"></label> <button class="btn" id="calc-go">Calculate</button></p>
+<p id="calc-out" style="margin-bottom:0">Standard shape math at $0.128 per sandbox hour (Runseal's hosted rate card; hosted compute is not live today), before plan.</p></div>
+
+<h2>The standard shape, every vendor</h2><table><tr><th>Provider</th><th>Standard shape, 2 vCPU / 4 GiB, 1 hour</th><th>Plan floor</th><th>Verifiable receipt per run</th></tr>
+<tr class="us"><td>Runseal</td><td>$0.128 (hosted rate card; hosted compute not live today)</td><td>Pro $49/mo</td><td>Yes, included at every tier. <a href="verify.html">Check one now</a></td></tr>
+<tr><td><a href="alternatives/e2b.html">E2B</a></td><td>$0.166</td><td>Pro $150/mo</td><td>No. Signed lifecycle webhooks on Enterprise only</td></tr>
+<tr><td><a href="alternatives/daytona.html">Daytona</a></td><td>$0.166</td><td>Pay as you go, $200 credit</td><td>No</td></tr>
+<tr><td><a href="alternatives/modal.html">Modal Sandbox</a></td><td>$0.238</td><td>Team $250/mo</td><td>No</td></tr>
+<tr><td><a href="alternatives/runloop.html">Runloop</a></td><td>$0.317</td><td>Pro $250/mo</td><td>No</td></tr>
+<tr><td><a href="alternatives/northflank.html">Northflank</a></td><td>$0.067</td><td>Card required for free tier</td><td>No</td></tr>
+<tr><td><a href="alternatives/vercel.html">Vercel Sandbox</a></td><td>$0.128, a tie with Runseal</td><td>Pro $20/mo</td><td>No</td></tr>
+<tr><td><a href="alternatives/codesandbox.html">CodeSandbox</a></td><td>$0.149</td><td>Scale about $170/mo</td><td>No</td></tr>
+<tr><td><a href="alternatives/blaxel.html">Blaxel</a></td><td>$0.166</td><td>$200 credit to start</td><td>No</td></tr>
+<tr><td><a href="alternatives/cloudflare.html">Cloudflare Sandbox</a></td><td>No flat shape rate (active CPU billing)</td><td>Workers Paid $5/mo</td><td>No</td></tr>
+<tr><td><a href="alternatives/fly-sprites.html">Fly.io Sprites</a></td><td>No flat shape rate (used CPU billing)</td><td>No plan fee, storage metered</td><td>No</td></tr></table>
+<p style="color:var(--mut);font-size:14px">Competitor figures from the Runseal market research, December 2026, standard shape, fully busy. Full dataset with sources: <a href="sandbox-pricing-methodology.html">methodology</a>, <a href="data/sandbox-pricing-comparison.json">the dataset as JSON</a> and <a href="data/sandbox-pricing-comparison.csv">as CSV</a>. Check the vendor pricing page before you buy anything, including ours.</p>
+
+<h2>Founding 20</h2>
+<div class="card founding"><p>The first 20 paid organizations lock launch pricing for 24 months. No strikethrough theater: launch prices are below this market and will rise, so the lock is real consideration, and the counter that matters is the one in our billing system, not a number on this page. The pilot below credits in full either way.</p></div>
+
+<h2>Start with the pilot</h2>
+<div class="card"><p><strong>$5,000 fixed, 14 days, 100% credited to an Audit annual.</strong> We reproduce at least 3 reward hack exploits on your current setup, contain and receipt them on Runseal, and re-run your benchmark with a full evidence pack. If the pack misses the agreed exploits, the fee is refunded.</p>
+<p><a class="btn" href="pilot.html">The pilot offer</a> &nbsp; <a class="btn" href="evidence-pack.html">The evidence pack spec</a></p></div> <h2>Audit, for teams that run it continuously</h2> <p class="muted">The pilot proves Runseal on one benchmark. Audit is the same sealing, always on, for production fleets and the auditors who answer for them.</p> <div class="plans teams-plans"><div class="card"><div class="plan-tier">Audit / Enterprise</div>
 <div class="plan-price"><span class="price" data-m="$999" data-a="$11,988">$999</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
 <p class="plan-plus">and up, plus usage</p>
 <p class="plan-bill bill-line" data-m="Billed monthly, by agreement" data-a="Billed annually, by agreement">Billed monthly, by agreement</p>
@@ -708,39 +742,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="small">The agreement covers the production terms. Subscribe below to start the plan, or start with the pilot: a priced pilot is a button a champion can forward, a contact sales form is not.</p>
 <div class="pay-area" id="paypal-button-container-audit"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-audit" data-wallet-slot="audit" hidden></div>
 <div class="ot-block"><a class="ot-link" data-tier="audit" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82" target="_blank" rel="noopener">Pay once: $999, no subscription</a><p class="ot-note">One payment of the monthly price. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div>
-<p><a href="pilot.html">Or start with the pilot</a></p></div>
-</div>
-</div>
-<p class="small">How to read the tags: <strong>Live</strong> means it runs today, in the open source package or on this site, and you can use it the moment you start. <strong>Coming</strong> means it arrives with the hosted service. A Coming feature is part of the plan when it ships, not before, and nothing at checkout presents a Coming feature as if it were live today.</p>
-<p>Usage is $0.040 per vCPU hour and $0.012 per GiB hour at every tier, and every receipt shows its own exact billable amount, metered per run. Subscriptions run through PayPal. Usage runs on the metered per run ledger and is settled with a monthly PayPal invoice link, stated plainly because PayPal links cannot meter usage, and we would rather say so than hide it.</p>
-
-<h2>What will my workload cost?</h2>
-<div class="card"><p>Presets: <button class="btn preset" data-t="20" data-m="2">Playground session</button> <button class="btn preset" data-t="500" data-m="6">Nightly eval, 500 tasks</button> <button class="btn preset" data-t="10000" data-m="4">RL rollout batch, 10k tasks</button></p>
-<p><label>Tasks <input id="calc-tasks" type="number" value="500" min="1" style="width:110px"></label> <label>Minutes per task <input id="calc-mins" type="number" value="6" min="1" style="width:80px"></label> <button class="btn" id="calc-go">Calculate</button></p>
-<p id="calc-out" style="margin-bottom:0">Standard shape math at $0.128 per sandbox hour (Runseal's hosted rate card; hosted compute is not live today), before plan.</p></div>
-
-<h2>The standard shape, every vendor</h2><table><tr><th>Provider</th><th>Standard shape, 2 vCPU / 4 GiB, 1 hour</th><th>Plan floor</th><th>Verifiable receipt per run</th></tr>
-<tr class="us"><td>Runseal</td><td>$0.128 (hosted rate card; hosted compute not live today)</td><td>Pro $49/mo</td><td>Yes, included at every tier. <a href="verify.html">Check one now</a></td></tr>
-<tr><td>E2B</td><td>$0.166</td><td>Pro $150/mo</td><td>No. Signed lifecycle webhooks on Enterprise only</td></tr>
-<tr><td>Daytona</td><td>$0.166</td><td>Pay as you go, $200 credit</td><td>No</td></tr>
-<tr><td>Modal Sandbox</td><td>$0.238</td><td>Team $250/mo</td><td>No</td></tr>
-<tr><td>Runloop</td><td>$0.317</td><td>Pro $250/mo</td><td>No</td></tr>
-<tr><td>Northflank</td><td>$0.067</td><td>Card required for free tier</td><td>No</td></tr>
-<tr><td>Vercel Sandbox</td><td>$0.128, a tie with Runseal</td><td>Pro $20/mo</td><td>No</td></tr>
-<tr><td>CodeSandbox</td><td>$0.149</td><td>Scale about $170/mo</td><td>No</td></tr>
-<tr><td>Blaxel</td><td>$0.166</td><td>$200 credit to start</td><td>No</td></tr>
-<tr><td>Cloudflare Sandbox</td><td>No flat shape rate (active CPU billing)</td><td>Workers Paid $5/mo</td><td>No</td></tr>
-<tr><td>Fly.io Sprites</td><td>No flat shape rate (used CPU billing)</td><td>No plan fee, storage metered</td><td>No</td></tr></table>
-<p style="color:var(--mut);font-size:14px">Competitor figures from the Runseal market research, December 2026, standard shape, fully busy. Full dataset with sources: <a href="sandbox-pricing-methodology.html">methodology</a>, <a href="data/sandbox-pricing-comparison.json">the dataset as JSON</a> and <a href="data/sandbox-pricing-comparison.csv">as CSV</a>. Check the vendor pricing page before you buy anything, including ours.</p>
-
-<h2>Founding 20</h2>
-<div class="card founding"><p>The first 20 paid organizations lock launch pricing for 24 months. No strikethrough theater: launch prices are below this market and will rise, so the lock is real consideration, and the counter that matters is the one in our billing system, not a number on this page. The pilot below credits in full either way.</p></div>
-
-<h2>Start with the pilot</h2>
-<div class="card"><p><strong>$5,000 fixed, 14 days, 100% credited to an Audit annual.</strong> We reproduce at least 3 reward hack exploits on your current setup, contain and receipt them on Runseal, and re-run your benchmark with a full evidence pack. If the pack misses the agreed exploits, the fee is refunded.</p>
-<p><a class="btn" href="pilot.html">The pilot offer</a> &nbsp; <a class="btn" href="evidence-pack.html">The evidence pack spec</a></p></div>
+<p><a href="pilot.html">Or start with the pilot</a></p></div></div>
 
 <p>Before you pay anything: <a href="verify.html">verify a real receipt</a>, free, offline, no account. That is the whole pitch in one click.</p>
+<p style="color:var(--mut)">Questions before you pay: <a href="faq.html">the FAQ</a>, <a href="terms.html">the terms</a>, <a href="refunds.html">the refund policy</a>.</p>
 <p style="color:var(--mut)">Two ways to pay on every card. The plan button starts a PayPal subscription for the billing period you pick above; you manage or cancel it any time in your PayPal settings. The pay once button on the same card takes the monthly amount a single time: no subscription starts, nothing auto-renews, and the plan is activated the same way. The pay once page is also where Apple Pay, Venmo and Pay Later appear, on PayPal's side. If PayPal's script cannot load, or has not rendered within 3 seconds, the subscribe area never swaps in a different product: on Monthly it promotes the pay once link into a full button labeled with its exact price, and on Annual it says the subscribe button is still loading and leaves the pay once link below the button area, labeled with the monthly price it charges. There is no card form on this site.</p>
 <script async src="https://www.paypal.com/sdk/js?client-id=AZ-RLMihnEdwIrs5kYKUdwHoNfCB74QrG6zXfsviRv-5eZzPVP2hFEHBqII1SxMSe4lvTcUvbUI83Vch&components=buttons,applepay,googlepay&currency=USD&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
 <script>
