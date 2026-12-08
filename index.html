@@ -585,6 +585,18 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 })();
 </script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
+
+<style>
+/* FINAL FIX (scenario audit cell a, minor): the install command must
+   never clip at 390px. Tighter row chrome and a smaller code size on
+   small screens keep "pip install runsealtech" fully visible. */
+@media(max-width:640px){
+  .install-row{padding:10px 8px 10px 12px;gap:8px}
+  .install code{font-size:13px}
+  .install-row.dim code{font-size:12px}
+  .install-copy{padding:6px 9px;font-size:11px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
