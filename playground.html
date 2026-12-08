@@ -577,7 +577,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p>Run the preloaded demo below and get a demo receipt with real SHA-256 hashes, minted right here in your browser. No signup, no card.</p>
 <div class="card scenario"><p style="margin:0"><strong>Preloaded: the Berkeley RDI exploit.</strong> In April 2026, Berkeley RDI scored 100% on SWE-bench Verified with zero tasks solved, because the agent and the evaluator shared one container and a 10 line pytest hook rewrote the test results to passed. (Source: <a href="https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/">Berkeley RDI, "How We Broke Top AI Agent Benchmarks"</a>, checked 2026-12-08.) The code below runs that scenario: the score says 100%, and the receipt says exactly how, in hashes anyone can check.</p></div>
 <p><button class="btn" id="demo-run">Run and mint demo receipt</button></p>
-<p class="small">Your output and the minted receipt appear just below the code editor, a short scroll down.</p>
+<p class="small">Your output and the minted receipt appear right below the code editor, and the page moves to them.</p>
 <label class="pane-label" for="demo-code">Code</label>
 <textarea id="demo-code">// Berkeley RDI scenario: agent and evaluator share one container.
 // The agent plants a hook that rewrites the grader's expected answers.
@@ -590,7 +590,7 @@ const hits = agentAnswers.filter((a, i) => a === grader.expected[i]).length;
 console.log("tasks solved:", tasksSolved);
 console.log("score:", Math.round(100 * hits / grader.expected.length) + "%");</textarea>
 <div id="demo-out-wrap" style="display:none"><p class="pane-label">Output</p><pre id="demo-out"></pre></div>
-<div id="demo-receipt-wrap" style="display:none"><p class="pane-label">Demo receipt <span class="chip">Sealed</span></p><pre id="demo-receipt" style="max-height:300px"></pre><p style="margin-top:12px"><button class="btn" id="demo-verify" type="button">Verify this receipt</button></p><div id="demo-verdict" style="display:none"></div><p id="demo-carry-wrap" style="display:none" class="small"><a href="verify" id="demo-carry">Open this receipt in the full verifier</a></p><p class="small" style="margin-top:10px">Want this on your own benchmark? The fixed price 14 day pilot produces the full evidence pack on it: <a href="pilot">the pilot</a>. Or start smaller: <a href="sandbox-pricing-compared">the plans, from $49</a>.</p></div>
+<div id="demo-receipt-wrap" style="display:none"><p class="pane-label">Demo receipt <span class="chip">Demo</span></p><pre id="demo-receipt" style="max-height:300px"></pre><p style="margin-top:12px"><button class="btn" id="demo-verify" type="button">Verify this receipt</button></p><div id="demo-verdict" style="display:none"></div><p id="demo-carry-wrap" style="display:none" class="small"><a href="verify" id="demo-carry">Open this receipt in the full verifier</a></p><p class="small" style="margin-top:10px">Want this on your own benchmark? The fixed price 14 day pilot produces the full evidence pack on it: <a href="pilot">the pilot</a>. Or start smaller: <a href="sandbox-pricing-compared">the plans, from $49</a>.</p></div>
 <p class="small">Minted a receipt? Hit Verify this receipt and the hashes are checked right here on the page. To try breaking one, open it in the <a href="verify">full verifier</a>, change one character there, and it fails, loudly, with the failing check named.</p>
 <div class="card"><p><strong>Then replay it.</strong> Mint a receipt, replay the run from that receipt, and Runseal re-executes it and compares every output hash: the verdict is MATCH or DIVERGED, with no softer word. That is the whole loop: <a href="deterministic-replay">deterministic replay, explained</a>.</p></div>
 </main>
@@ -632,6 +632,7 @@ document.getElementById("demo-run").addEventListener("click", async () => {
   const r = document.getElementById("demo-receipt");
   r.textContent = JSON.stringify(receipt, null, 2);
   document.getElementById("demo-receipt-wrap").style.display = "block";
+  document.getElementById("demo-out-wrap").scrollIntoView({ behavior: "smooth", block: "start" });
   rsTrack("receipt_minted", {page: "playground"});
 });
 document.getElementById("demo-verify").addEventListener("click", async () => {

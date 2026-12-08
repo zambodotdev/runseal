@@ -1,7 +1,7 @@
 {
   "name": "runseal",
   "description": "Runseal MCP server: run Python or JavaScript in the local Runseal sandbox and get a verifiable AER-1 receipt for every run, and verify receipts offline. Ships in the runsealtech Python package.",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "transport": "stdio",
   "command": "runseal-mcp",
   "args": [],

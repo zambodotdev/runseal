@@ -120,7 +120,7 @@ Machine readable pricing dataset, with methodology: https://runseal.tech/data/sa
 
 ## Honest status
 
-The open source local runner runs Python and JavaScript in a subprocess inside fresh PID, mount and network namespaces (not a microVM, not Firecracker) to prove the receipt system end to end: hashing, sealing, verification, replay, metering. Sealing runs in a separate signer process that guest code cannot reach. Production is Firecracker microVMs on bare metal. Runseal does not claim SOC 2 yet. The hosted service has not launched; the domain is runseal.tech.
+The open source local runner runs Python and JavaScript in a subprocess inside fresh PID, mount and network namespaces (not a microVM, not Firecracker) to prove the receipt system end to end: hashing, sealing, verification, replay, metering. Sealing runs in a separate signer process that guest code cannot reach. Production is planned as Firecracker microVMs on bare metal. Runseal does not claim SOC 2 yet. The hosted service has not launched; the domain is runseal.tech.
 
 Egress in the local runner is deny-all, enforced structurally by the network namespace (guest code gets no external interfaces and loopback is down); the receipt seals the egress policy and the attempts list. Where namespaces are unavailable, the receipt itself records that egress is not enforced.
 
