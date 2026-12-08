@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verify a Runseal receipt | Runseal</title>
-<meta name="description" content="Verify any Runseal receipt in your browser: hashes recomputed from the content itself, the Ed25519 signature checked where WebCrypto supports it. Free, no account, the same check the open source CLI runs offline.">
+<meta name="description" content="The AER-1 offline verifier, in your browser. Runseal receipts are AER-1 receipts: paste any AER-1 receipt and check it here with no network, hashes recomputed from the content itself, the Ed25519 signature checked where WebCrypto supports it. Free, no account.">
 <link rel="canonical" href="https://runseal.tech/verify.html">
 <meta property="og:type" content="website"><meta property="og:title" content="Verify a Runseal receipt | Runseal">
 <meta property="og:description" content="Paste a receipt, get a verdict. Hashes recomputed in your browser, signature checked, no account needed.">
@@ -547,7 +547,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   };
 })();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Runseal receipt verifier","url":"https://runseal.tech/verify.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any (browser)","description":"Free browser verifier for Runseal verifiable execution receipts. Hashes are recomputed from the content and the Ed25519 signature is checked where WebCrypto supports it.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Runseal receipt verifier","url":"https://runseal.tech/verify.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any (browser)","description":"The AER-1 offline verifier in the browser: verifies any AER-1 receipt, Runseal receipts included, fully offline. Hashes are recomputed from the content and the Ed25519 signature is checked where WebCrypto supports it.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 </head>
 <body>
@@ -556,35 +556,28 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 <div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="sandbox-pricing-compared.html">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="switch.html">Switch</a><a href="eval-integrity.html">Eval integrity</a><a href="sandbox-pricing-compared.html">Pricing</a><a href="leaderboard.html">Leaderboard</a><a href="templates.html">Templates</a><a href="verify.html">Verify a receipt</a></nav><a class="btn-head" href="playground.html">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
 </header>
 <main><span class="tag">The verifier</span>
-<h1>Verify a Runseal receipt</h1>
-<p class="lead">Every Runseal receipt carries this page's address inside its sealed payload. Paste a receipt below and check it yourself: the hashes are recomputed from the content itself, and where WebCrypto supports Ed25519 the signature is checked too. No account, no upload, the receipt never leaves your browser.</p>
-<p>The same check runs offline in the open source CLI, <code>runseal verify receipt.json</code>, with zero dependencies, and goes further: it also checks the output file contents against their hashes and the transparency log chain when you pass one.</p>
+<h1>Verify an AER-1 receipt</h1>
+<p class="lead">This page is the AER-1 offline verifier. Runseal receipts are AER-1 receipts, the open receipt standard created by Brennan Zambo, and this verifier checks any AER-1 receipt, from Runseal or anyone else, entirely in your browser: no network, no account, no upload, the receipt never leaves this page. Full conformance to AER-1 draft 26 ships in runsealtech 0.3.0, the version now in build.</p>
+<p>The same check runs offline in the open source CLI: <code>runseal verify receipt.json</code> for the full Runseal check, or <code>runseal verify --core receipt.json</code> for the AER-1 core alone, with zero dependencies. The CLI goes further: it also checks the transparency log chain when you pass one with <code>--log</code>, starting from a signed checkpoint when the log has grown long.</p>
 <p><button class="btn ghost" id="load-sample">Load a real receipt minted by the local runner</button> &nbsp; <button class="btn ghost" id="tamper">Tamper with the output</button></p>
 <label class="pane-label" for="verify-input">Receipt JSON</label>
 <textarea class="receipt" id="verify-input" placeholder="Paste receipt JSON here"></textarea>
 <p><button class="btn" id="verify-btn">Verify this receipt</button></p>
 <div id="verify-result"></div>
-<div class="card"><h3>What a PASS means, and what it does not</h3><p>A PASS means the receipt is internally intact: the code, inputs, environment, outputs and egress record inside it hash to the values the receipt claims, the contents of any returned output files hash to their sealed hashes, and the Ed25519 signature over the whole statement checks out against the signer key named in the envelope. It proves the operator attests that this code and these inputs produced these outputs at this time. It does not prove the computation was correct; for deterministic work, <a href="deterministic-replay.html">replay</a> is the stronger check. The full honesty statement lives in the <a href="trust-center.html">trust center</a>.</p></div>
+<div class="card" id="pass-explainer"><h3>What a PASS means, and what it does not</h3><p>A PASS means the receipt is internally intact under AER-1: the canonical bytes hash to the output commitment, the metadata and input hashes recompute, the committed payload matches the outer receipt, the code, inputs, environment, outputs and egress record inside a Runseal receipt hash to the values it claims, the contents of any returned output files hash to their sealed hashes, and the Ed25519 signature over the canonical bytes checks out against the key the receipt names. It proves the operator attests that this code and these inputs produced these outputs at this time. It does not prove the computation was correct; for deterministic work, <a href="deterministic-replay.html">replay</a> is the stronger check. The full honesty statement lives in the <a href="trust-center.html">trust center</a>.</p></div>
+<div class="card" id="fail-explainer" hidden><h3>What a FAIL means, and what to do</h3><p>A FAIL means this receipt no longer matches what was sealed when the run finished. Something in it was changed after the run: the code, the inputs, the output, or the fields that summarize them. A changed receipt is not a weaker proof, it is no proof at all, because the seal covers every byte and any change breaks it. If someone sent you this receipt as evidence, ask them for the original receipt file and run it through this page untouched. If you edited it yourself just now, that is the check doing its job: load the sample again and it passes exactly as minted.</p></div>
 <p class="small">Receipts are free to verify forever, including for people who never pay. That is on purpose: a receipt that travels is an advertisement that checks out.</p>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="index.html">Home</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
+<script src="assets/aer1-verify.js"></script>
 <script>
-async function sha256hex(text){
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-}
-function canonical(obj){
-  if (obj === null || typeof obj !== "object") return JSON.stringify(obj);
-  if (Array.isArray(obj)) return "[" + obj.map(canonical).join(",") + "]";
-  return "{" + Object.keys(obj).sort().map(k=>JSON.stringify(k)+":"+canonical(obj[k])).join(",") + "}";
-}
 async function loadSample(){
   try {
     const res = await fetch("assets/sample-receipt.json");
     const j = await res.json();
     document.getElementById("verify-input").value = JSON.stringify(j, null, 2);
   } catch(e) {
-    document.getElementById("verify-result").innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">Could not load the sample receipt in this context. Paste any receipt JSON instead.</p>';
+    document.getElementById("verify-result").innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">Could not load the sample receipt in this context. Paste any receipt JSON instead.</p>'; showExplainer(false);
   }
 }
 document.getElementById("load-sample").addEventListener("click", loadSample);
@@ -593,56 +586,58 @@ document.getElementById("tamper").addEventListener("click", () => {
   const el = document.getElementById("verify-input");
   try {
     const j = JSON.parse(el.value);
-    if (j.payload) {
-      const stmt = JSON.parse(atob(j.payload));
-      stmt.predicate.stdout = "tampered output, trust me";
-      j.payload = btoa(unescape(encodeURIComponent(JSON.stringify(stmt))));
+    if (j.canonical_bytes) {
+      const payload = JSON.parse(new TextDecoder().decode(RunsealVerify.b64decodeBytes(j.canonical_bytes)));
+      if (payload.outputs) payload.outputs.stdout = "tampered output, trust me";
+      j.canonical_bytes = RunsealVerify.b64encodeBytes(new TextEncoder().encode(RunsealVerify.canonRaw(payload)));
     } else { j.stdout = "tampered output, trust me"; }
     el.value = JSON.stringify(j, null, 2);
   } catch(e) { el.value = el.value.replace("accuracy", "tampered"); }
 });
-function b64decodeJson(b64){
-  const bin = atob(b64); const bytes = Uint8Array.from(bin, c=>c.charCodeAt(0));
-  return JSON.parse(new TextDecoder().decode(bytes));
+function showExplainer(ok) {
+  const passCard = document.getElementById("pass-explainer");
+  const failCard = document.getElementById("fail-explainer");
+  if (passCard) passCard.hidden = !ok;
+  if (failCard) failCard.hidden = ok;
+}
+function plainForFail(c) {
+  const n = (c.name + " " + (c.detail || "")).toLowerCase();
+  if (n.indexOf("aer-1 form") !== -1) return "";
+  if (n.indexOf("json object") !== -1) return "What you pasted is not a receipt. Paste the full receipt JSON, or load the sample above.";
+  if (n.indexOf("stdout") !== -1) return "The output text in this receipt was changed after the run finished. What the receipt shows is not what the run printed.";
+  if (n.indexOf("stderr") !== -1) return "The error output in this receipt was changed after the run finished.";
+  if (n.indexOf("signature") !== -1) return "The signature does not check out. The receipt was changed after it was signed, or the key named in the receipt is not the key that signed it.";
+  if (n.indexOf("code_sha256") !== -1 || n.indexOf("grader") !== -1) return "The code recorded in this receipt was changed after the run finished.";
+  if (n.indexOf("input") !== -1) return "The inputs recorded in this receipt were changed after the run finished.";
+  if (n.indexOf("metadata") !== -1) return "The receipt's summary fields, its id, time and tool record, were changed after it was sealed.";
+  if (n.indexOf("merkle") !== -1 || n.indexOf("content hashes") !== -1 || n.indexOf("content decodes") !== -1 || n.indexOf("content size") !== -1) return "One of the output files in this receipt was changed after the run finished.";
+  if (n.indexOf("transparency") !== -1 || n.indexOf("anchor") !== -1 || n.indexOf("checkpoint") !== -1 || n.indexOf("chain") !== -1) return "The receipt's place in the transparency chain does not check out. Its chain record was changed, or it belongs to a different receipt.";
+  if (n.indexOf("environment") !== -1) return "The environment record in this receipt was changed after the run finished.";
+  if (n.indexOf("egress") !== -1) return "The network record in this receipt was changed after the run finished.";
+  if (n.indexOf("policy") !== -1) return "The policy record in this receipt was changed after the run finished.";
+  if (n.indexOf("output_hash") !== -1 || n.indexOf("canonical") !== -1) return "The contents of this receipt were changed after it was sealed. The receipt no longer matches the record made when the run finished.";
+  if (n.indexOf("provenance") !== -1 || n.indexOf("schema_version") !== -1 || n.indexOf("uuid") !== -1 || n.indexOf("created_at") !== -1 || n.indexOf("verification_status") !== -1 || n.indexOf("tool names") !== -1 || n.indexOf("core members") !== -1) return "The receipt's identity fields do not agree with each other. The receipt was edited after it was sealed, or it was never minted the way it claims.";
+  return "This receipt does not match what was sealed when the run finished. Something in it was changed, or it was never a complete receipt.";
 }
 document.getElementById("verify-btn").addEventListener("click", async () => {
   const box = document.getElementById("verify-result");
   let j; try { j = JSON.parse(document.getElementById("verify-input").value); }
-  catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">FAIL: not valid JSON. Paste a receipt, or load the sample above.</p>'; rsTrack("verify_fail", {page: "verify", reason: "json"}); return; }
-  const checks = [];
-  let p = j;
-  let envelope = null;
-  if (j.payload) { envelope = j; try { p = b64decodeJson(j.payload).predicate; } catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">FAIL: envelope payload does not decode</p>'; rsTrack("verify_fail", {page: "verify", reason: "payload"}); return; } }
-  const pairs = [
-    ["code_sha256", p.code ?? "", p.code_sha256],
-    ["stdout_sha256", p.stdout ?? "", p.stdout_sha256],
-    ["stderr_sha256", p.stderr ?? "", p.stderr_sha256],
-    ["inputs_sha256", canonical(p.inputs ?? {}), p.inputs_sha256],
-  ];
-  let ok = true;
-  for (const [name, content, want] of pairs) {
-    if (!want) { checks.push("SKIP " + name + " (field absent)"); continue; }
-    const got = await sha256hex(typeof content === "string" ? content : canonical(content));
-    const good = got === want; ok = ok && good;
-    checks.push((good ? "PASS " : "FAIL ") + name);
-  }
-  if (envelope && envelope.signatures && envelope.signatures[0]) {
-    try {
-      const sig = envelope.signatures[0];
-      const pkBytes = Uint8Array.from(sig.keyid.match(/.{2}/g).map(h=>parseInt(h,16)));
-      const sigBytes = Uint8Array.from(atob(sig.sig), c=>c.charCodeAt(0));
-      const payloadBytes = Uint8Array.from(atob(envelope.payload), c=>c.charCodeAt(0));
-      const pt = envelope.payloadType;
-      const pae = new TextEncoder().encode("DSSEv1 " + pt.length + " " + pt + " " + payloadBytes.length + " ");
-      const msg = new Uint8Array(pae.length + payloadBytes.length);
-      msg.set(pae); msg.set(payloadBytes, pae.length);
-      const key = await crypto.subtle.importKey("raw", pkBytes, {name:"Ed25519"}, false, ["verify"]);
-      const good = await crypto.subtle.verify({name:"Ed25519"}, key, sigBytes, msg);
-      ok = ok && good;
-      checks.push((good ? "PASS " : "FAIL ") + "ed25519 signature (WebCrypto)");
-    } catch(e) { checks.push("SKIP ed25519 signature (WebCrypto Ed25519 unavailable in this browser, use the CLI verifier)"); }
-  }
-  box.innerHTML = '<span class="stamp ' + (ok ? "pass" : "fail") + '">' + (ok ? "PASS" : "FAIL") + '</span>' + '<p class="verdict ' + (ok ? "pass" : "fail") + '">' + (ok ? "VERDICT: PASS" : "VERDICT: FAIL") + "</p><pre>" + checks.join("\n") + "</pre>";
+  catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">FAIL: not valid JSON. Paste a receipt, or load the sample above.</p>'; showExplainer(false); rsTrack("verify_fail", {page: "verify", reason: "json"}); return; }
+  const res = await RunsealVerify.verifyAer1(j);
+  const ok = res.coreOk && res.runsealOk !== false;
+  const lines = res.checks.map(c => {
+    let out = (c.status === "PASS" ? "PASS " : c.status === "FAIL" ? "FAIL " : "SKIP ") + c.name + (c.detail && c.status !== "PASS" ? " (" + c.detail + ")" : "");
+    if (c.status === "FAIL") { const plain = plainForFail(c); if (plain) out += ": " + plain; }
+    return out;
+  }).join("\n");
+  let verdict;
+  if (!ok) { const firstFail = res.checks.find(c => c.status === "FAIL"); const plain = firstFail ? plainForFail(firstFail) : ""; verdict = "VERDICT: FAIL" + (plain ? ". " + plain : ""); }
+  else if (res.outcome && res.outcome.kind === "no_verdict") verdict = "OUTCOME: NO VERDICT. The receipt is authentic, but the run itself failed inside the sandbox (" + res.outcome.failure_kind + "), so there is no result to trust or distrust. The failure is recorded in the receipt, not hidden.";
+  else if (res.runsealOk === null) verdict = "VERDICT: PASS (AER-1 core). This is a valid AER-1 receipt; it carries no Runseal run record, so the Runseal layer did not apply.";
+  else verdict = "VERDICT: PASS";
+  box.innerHTML = '<span class="stamp ' + (ok ? "pass" : "fail") + '">' + (ok ? "PASS" : "FAIL") + '</span>' + '<p class="verdict ' + (ok ? "pass" : "fail") + '">' + verdict + "</p><pre></pre>";
+  box.querySelector("pre").textContent = lines;
+  showExplainer(ok);
   rsTrack(ok ? "verify_pass" : "verify_fail", {page: "verify"});
 });
 </script>
