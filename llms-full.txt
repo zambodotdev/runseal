@@ -6,7 +6,7 @@ This file is the extended companion to https://runseal.tech/llms.txt. The facts 
 
 ## What Runseal is
 
-Runseal runs code for AI agents and returns more than output. Alongside stdout, stderr and output files, every run returns a receipt: an in-toto / DSSE style statement that binds the exact code, the exact inputs, a fingerprint of the environment and the exact outputs, sealed with an Ed25519 signature by a host side recorder, and appended to a hash chained transparency log. Verification recomputes every hash and checks the signature and the chain, offline, with no account.
+Runseal runs code for AI agents and returns more than output. Alongside stdout, stderr and output files, every run returns a receipt: an AER-1 receipt (the open receipt standard created by Brennan Zambo) that binds the exact code, the exact inputs, a fingerprint of the environment and the exact outputs, sealed with an Ed25519 signature by a host side recorder, and anchored in a hash chained transparency log. Verification recomputes every hash and checks the signature and the chain, offline, with no account.
 
 ## What a receipt proves, and what it does not
 
@@ -65,23 +65,24 @@ from runseal import Sandbox, Execution, OutputFile, execute, verify_receipt, rep
 
 Console scripts installed by the package: `runseal`, `runseal-mcp`, `runsealtech` (the last two start the MCP server). The module form `python3 -m runseal` accepts the same subcommands:
 
-- `runseal run FILE [--language python|javascript] [--inputs JSON] [--out receipt.json]`: run a code file, write a receipt.
-- `runseal verify RECEIPT [--log LOG.jsonl] [--pubkey HEX]`: independently verify a receipt. Exit code 0 on PASS, 1 on FAIL.
+- `runseal run FILE [--language python|javascript] [--inputs JSON] [--out receipt.json] [--profile standard|sealed-eval] [--grader GRADER]`: run a code file, write a receipt. `--grader` implies sealed-eval: the grader runs host side after the guest finishes.
+- `runseal verify RECEIPT [--log LOG.jsonl] [--pubkey HEX] [--core]`: independently verify a receipt. Exit code 0 on PASS, 1 on FAIL. `--core` checks the AER-1 core alone, for any AER-1 receipt.
 - `runseal replay RECEIPT`: re-execute a receipt and compare output hashes.
+- `runseal evidence-pack RECEIPT... [--out pack.json]`: bundle receipts plus their transparency chain segment into one evidence pack.
+- `runseal verify-pack PACK`: verify an evidence pack standalone.
 - `runseal migrate [PATH]`: scan a project for e2b, daytona, modal or runloop calls and print the Runseal equivalents.
 - `runseal pubkey`: print the local signer public key.
 - `runseal mcp`: run the MCP server on stdio.
 
 ## MCP server
 
-`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` in the GitHub repo: name `io.github.zambodotdev/runseal`, version 0.1.3, PyPI package `runsealtech`, website https://runseal.tech. There is no API key; an earlier draft mentioned one and it was removed because no API key exists.
+`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` in the GitHub repo: name `io.github.zambodotdev/runseal`, version 0.3.0, PyPI package `runsealtech`, website https://runseal.tech. There is no API key; an earlier draft mentioned one and it was removed because no API key exists.
 
 ## Receipt format
 
-- Envelope: in-toto / DSSE style statement. Payload keys include code and code_sha256, inputs and inputs_sha256, environment and environment_sha256, outputs (name, sha256, size, contents or base64, truncation flag), stdout and stderr (raw byte hashes plus capped text views), exit code, egress policy and attempts, metering, signer mode, and a transparency entry.
-- Signature: Ed25519 over the canonical payload. Sealing happens in a separate signer process; guest code runs in fresh PID, mount and network namespaces and cannot reach the key.
+- Format: an AER-1 receipt (schema version "0.4"), not the retired 0.2.x envelope. The outer object carries the AER-1 core members: output commitment, Section 3.1 metadata hash, Section 3.3 input hash, canonical byte length, signatures, transparency anchor and execution context. The canonical payload records inputs (code, language, the call inputs, each hashed), outputs (stdout, stderr, exit code, output files and their Merkle root), issuer claims, and a `runseal` member carrying the environment, isolation, egress record and policy hash, metering, the grader record, the outcome and a verify_url (https://runseal.tech/verify, which serves the browser verifier at https://runseal.tech/verify.html).
+- Signature: Ed25519 under the AER-1 signature profile, over the canonical bytes. Sealing happens in a separate signer process; guest code runs in fresh PID, mount and network namespaces and cannot reach the key.
 - Transparency log: hash chained, append only. Verify checks the receipt's entry against the chain when a log is supplied.
-- verify_url on every receipt: https://runseal.tech/verify (a working in-browser verifier; the same check runs offline in the package).
 
 ## Pricing
 
@@ -89,7 +90,7 @@ Console scripts installed by the package: `runseal`, `runseal-mcp`, `runsealtech
 |---|---|---|
 | Hobby | $0 plus a one time $20 credit | Receipts on every run, playground and verifier. A monthly resetting allowance with a hard cap is a production feature; its size is published at hosted launch |
 | Pro | $49/mo, or $490/yr | Receipts kept forever, replay, migrate and re-score tools live in the local runner today. 100 concurrent, egress allowlists and brokered secrets are production |
-| Eval | $299/mo, or $2,990/yr | Everything in Pro. Evidence packs, grader isolation attestations, the null agent check, SSO and private templates are production |
+| Eval | $299/mo, or $2,990/yr | Everything in Pro. Evidence pack bundling and sealed eval (grader isolation, the null agent check) ship in the local runner today; the hosted pack service, SSO and private templates are production |
 | Audit / Enterprise | $999/mo, or $11,988/yr | Standard plan subscribes on the pricing page; the agreement covers production terms: BYOC, EU and US region pinning, EU AI Act Article 12 style export, DPA, custom retention up to 7 years |
 | Pilot | $5,000 fixed, 14 days | 100 percent credited to Audit annual. Reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark |
 
