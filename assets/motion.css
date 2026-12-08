@@ -1,0 +1,61 @@
+/* Runseal motion layer v2, shared by every page on runseal.tech.
+   Companion to assets/motion.js. Rules here animate transform and
+   opacity only: no layout shift, nothing is ever hidden waiting for
+   JS, and every animation is inert under prefers-reduced-motion.
+   Buy buttons, demos and forms get state feedback only; nothing in
+   this file delays, gates or reorders them. */
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Page-in: the whole main column settles in once per load. */
+  @keyframes mtn-pagein {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  main { animation: mtn-pagein .5s cubic-bezier(.22, .61, .21, 1) both; }
+
+  /* Cards: a quiet lift on hover, a press on the way down. */
+  .card, .nb {
+    transition: transform .25s cubic-bezier(.22, .61, .21, 1),
+                box-shadow .25s ease, border-color .25s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--acc-line, rgba(62, 242, 178, .38));
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .28);
+    }
+  }
+
+  /* Buttons and button-like links: hover lift, tactile press. */
+  .btn, .btn-head, a.btn, button.btn {
+    transition: transform .16s cubic-bezier(.22, .61, .21, 1),
+                box-shadow .2s ease, background-color .2s ease,
+                border-color .2s ease, filter .2s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover, .btn-head:hover, a.btn:hover { transform: translateY(-1px); }
+  }
+  .btn:active, .btn-head:active, a.btn:active, button.btn:active {
+    transform: translateY(0) scale(.98);
+  }
+
+  /* Nav and inline links: colour eases instead of snapping. */
+  header nav a, .mainnav a { transition: color .18s ease, background-color .18s ease; }
+  main a { transition: color .18s ease; }
+
+  /* Plan cards: the featured card keeps a slow, subtle glow pulse. */
+  @keyframes mtn-glow {
+    0%, 100% { box-shadow: 0 0 0 1px var(--acc-line, rgba(62, 242, 178, .38)), 0 10px 30px rgba(0, 0, 0, .22); }
+    50% { box-shadow: 0 0 0 1px var(--acc, #3ef2b2), 0 12px 36px rgba(0, 0, 0, .3); }
+  }
+  .plans .card.featured, .plans .card.popular { animation: mtn-glow 3.6s ease-in-out infinite; }
+}
+
+/* Keyboard focus is state feedback, not decoration: always on. */
+:focus-visible {
+  outline: 2px solid var(--acc, #3ef2b2);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

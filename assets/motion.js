@@ -1,6 +1,10 @@
 /* Runseal motion layer. Vanilla, transforms and opacity only.
    Reduced motion: everything in here is inert. Reveals run once,
-   parallax pauses when the hero is off screen. */
+   parallax pauses when the hero is off screen.
+   v2: paired with assets/motion.css (page-in, card and button
+   state motion, focus ring). The mtn class marks JS availability
+   for any future hook; no content depends on it to be visible. */
+document.documentElement.classList.add("mtn");
 
 /* Mobile nav: the hamburger toggles the full menu panel. This is
    function, not motion, so it runs under reduced motion too. */
