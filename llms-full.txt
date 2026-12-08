@@ -1,3 +1,18 @@
+# Runseal: full reference for agents
+
+Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt, the execution receipt standard created by Brennan Zambo, so the run can be checked later by anyone, offline, free, with no account. The open source package is runsealtech on PyPI (version 0.3.1); the hosted service is Coming and has not launched.
+
+## The five pillars
+
+1. Proof for every run: every completed run returns an AER-1 receipt. Live today in the local package.
+2. Check it without trusting us: anyone verifies a receipt offline or in the browser, free, forever. Live today.
+3. Sealed evals and graders: the sealed-eval profile runs guest code with egress denied, and a grader runs outside the sandbox with its own result sealed into the receipt. Live today.
+4. Replay, do not re-argue: replay re-executes a run and compares it against its receipt, MATCH or DIVERGED. Live today.
+5. Receipts that travel: evidence packs bundle a whole set of runs under one checksum that any third party can re-verify. Live today.
+
+Docs: https://runseal.tech/docs/
+Answers: https://runseal.tech/answers/what-is-an-execution-receipt.html
+
 # Runseal: full reference for AI agents and answer engines
 
 > Runseal is the receipt native sandbox for AI agents. Every run returns a verifiable receipt: the code, the inputs, the environment fingerprint and the outputs, hashed and sealed by a recorder outside the code, anchored in a transparency log, and checkable by anyone with an open source, zero dependency verifier. Tagline: Every run. Sealed. Built by Brennan Zambo.
@@ -86,25 +101,29 @@ Console scripts installed by the package: `runseal`, `runseal-mcp`, `runsealtech
 
 ## Pricing
 
+Every feature on the pricing page carries a Live or Coming tag. Live means it runs today in the package or a live service. Coming means it arrives with the hosted service. Nothing at checkout presents a Coming feature as if it were live today.
+
 | Plan | Price | Notes |
 |---|---|---|
-| Hobby | $0 plus a one time $20 credit | Receipts on every run, playground and verifier. A monthly resetting allowance with a hard cap is a production feature; its size is published at hosted launch |
-| Pro | $49/mo, or $490/yr | Receipts kept forever, replay, migrate and re-score tools live in the local runner today. 100 concurrent, egress allowlists and brokered secrets are production |
-| Eval | $299/mo, or $2,990/yr | Everything in Pro. Evidence pack bundling and sealed eval (grader isolation, the null agent check) ship in the local runner today; the hosted pack service, SSO and private templates are production |
-| Audit / Enterprise | $999/mo, or $11,988/yr | Standard plan subscribes on the pricing page; the agreement covers production terms: BYOC, EU and US region pinning, EU AI Act Article 12 style export, DPA, custom retention up to 7 years |
+| Hobby | $0, plus a one time $20 credit toward hosted usage (Coming) | Receipts on every run, playground and verifier are Live. Receipts kept 30 days on the hosted service is Coming |
+| Pro | $49/mo, or $490/yr (annual is two months free) | Live: receipts kept forever, replay, migrate and re-score tools in the local runner. Coming: 100 concurrent runs with no session cap, replay bundles, egress allowlists, brokered secrets |
+| Eval | $299/mo, or $2,990/yr (annual is two months free) | Everything in Pro. Live: evidence packs, host-side grader, sealed-eval profile. Coming: receipts kept 1 year, the null agent check, SSO, private templates, priority concurrency |
+| Audit | $999/mo, or $11,988/yr | Live: the local runner and its receipts at this plan. Coming: receipts kept 7 years, EU AI Act Article 12 style export, BYOC and region pinning, DPA and named support |
 | Pilot | $5,000 fixed, 14 days | 100 percent credited to Audit annual. Reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark |
 
-Usage at every tier: $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128, against $0.166 at E2B and Daytona, $0.380 at Modal, $0.128 at Vercel (a tie), and $0.067 at Northflank (cheaper than Runseal; Runseal says so on its own pricing page). Receipts and verification are always free; there is no per receipt fee and no verification fee. Payments are PayPal only, monthly and annual, on the pricing page.
+Usage at every tier: $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128. Receipts and verification are always free; there is no per receipt fee and no verification fee. Payments are PayPal only, monthly and annual, on the pricing page.
 
 Machine readable pricing dataset, with methodology: https://runseal.tech/data/sandbox-pricing-comparison.json and https://runseal.tech/data/sandbox-pricing-comparison.csv
 
 ## Honest status
 
-The open source MVP in the project repo runs Python and JavaScript in a subprocess inside fresh PID, mount and network namespaces (not a microVM, not Firecracker) to prove the receipt system end to end: hashing, sealing, verification, replay, metering. Sealing runs in a separate signer process that guest code cannot reach. Production is Firecracker microVMs on bare metal. Runseal does not claim SOC 2 yet. The hosted service has not launched; the domain is runseal.tech.
+The open source local runner runs Python and JavaScript in a subprocess inside fresh PID, mount and network namespaces (not a microVM, not Firecracker) to prove the receipt system end to end: hashing, sealing, verification, replay, metering. Sealing runs in a separate signer process that guest code cannot reach. Production is Firecracker microVMs on bare metal. Runseal does not claim SOC 2 yet. The hosted service has not launched; the domain is runseal.tech.
 
-Egress in the MVP is deny-all, enforced structurally by the network namespace (guest code gets no external interfaces and loopback is down); the receipt seals the egress policy and the attempts list. Where namespaces are unavailable, the receipt itself records that egress is not enforced.
+Egress in the local runner is deny-all, enforced structurally by the network namespace (guest code gets no external interfaces and loopback is down); the receipt seals the egress policy and the attempts list. Where namespaces are unavailable, the receipt itself records that egress is not enforced.
 
 ## FAQ
+
+
 
 **Is Runseal a Firecracker sandbox today?** No. The local MVP uses subprocesses inside fresh PID, mount and network namespaces. Firecracker microVMs on bare metal are the production architecture, and every Runseal surface labels which is which.
 
@@ -128,8 +147,11 @@ Egress in the MVP is deny-all, enforced structurally by the network namespace (g
 
 ## Key pages
 
-- Home and live verifier: https://runseal.tech/index.html
+- Home: https://runseal.tech/index.html
 - Verify a receipt in the browser: https://runseal.tech/verify.html
+- Playground: https://runseal.tech/playground.html
+- Docs: https://runseal.tech/docs/
+- Execution receipts: https://runseal.tech/execution-receipts.html
 - Eval integrity: https://runseal.tech/eval-integrity.html
 - Pricing compared: https://runseal.tech/sandbox-pricing-compared.html
 - Switch from E2B in one import: https://runseal.tech/switch.html
@@ -143,14 +165,34 @@ Egress in the MVP is deny-all, enforced structurally by the network namespace (g
 - Receipt gated leaderboard: https://runseal.tech/leaderboard.html
 - Pilot: https://runseal.tech/pilot.html
 - Evidence pack spec: https://runseal.tech/evidence-pack.html
+- Terms: https://runseal.tech/terms.html
+- Privacy: https://runseal.tech/privacy.html
+- Refunds: https://runseal.tech/refunds.html
+- Acceptable use: https://runseal.tech/acceptable-use.html
 - Pricing dataset (JSON): https://runseal.tech/data/sandbox-pricing-comparison.json
 - Pricing dataset (CSV): https://runseal.tech/data/sandbox-pricing-comparison.csv
-- GitHub repo (this website plus server.json): https://github.com/zambodotdev/runseal
+- Security contact (RFC 9116): https://runseal.tech/.well-known/security.txt
+- Agent card: https://runseal.tech/.well-known/agent-card.json
+- MCP server card: https://runseal.tech/.well-known/mcp.json
+- GitHub repo: https://github.com/zambodotdev/runseal
 - PyPI package: https://pypi.org/project/runsealtech/
 
-## Competitor intent pages
+## Alternatives
 
-For each of E2B, Daytona, Modal, Vercel Sandbox, Cloudflare Sandboxes, Runloop, Northflank, Fly Machines, CodeSandbox and Blaxel, Runseal publishes dedicated pages per intent: alternative, versus Runseal, pricing, limits, and migration. Patterns: {competitor}-alternative.html, {competitor}-vs-runseal.html, {competitor}-pricing.html, {competitor}-limits.html, migrate-from-{competitor}.html under https://runseal.tech/.
+One consolidated, sourced comparison page per provider. The old per-intent URLs redirect to these.
+
+- E2B: https://runseal.tech/alternatives/e2b.html
+- Daytona: https://runseal.tech/alternatives/daytona.html
+- Modal: https://runseal.tech/alternatives/modal.html
+- Vercel Sandbox: https://runseal.tech/alternatives/vercel.html
+- Cloudflare Sandboxes: https://runseal.tech/alternatives/cloudflare.html
+- Runloop (shut down November 13, 2026): https://runseal.tech/alternatives/runloop.html
+- Northflank: https://runseal.tech/alternatives/northflank.html
+- CodeSandbox: https://runseal.tech/alternatives/codesandbox.html
+- Blaxel: https://runseal.tech/alternatives/blaxel.html
+- Fly Sprites: https://runseal.tech/alternatives/fly-sprites.html
+
+Real migration tooling exists for E2B, Daytona, Modal and Runloop (the migrate command scans those call sites). Other providers have an honest manual path on their page.
 
 ## Templates
 
@@ -158,5 +200,3 @@ For each of E2B, Daytona, Modal, Vercel Sandbox, Cloudflare Sandboxes, Runloop, 
 - Terminal-Bench: https://runseal.tech/template-terminal-bench.html
 - OpenAI Agents: https://runseal.tech/template-openai-agents.html
 - LangChain Deep Agents: https://runseal.tech/template-langchain-deep-agents.html
-- CrewAI: https://runseal.tech/template-crewai.html
-- MCP: https://runseal.tech/template-mcp.html
