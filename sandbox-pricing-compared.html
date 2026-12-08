@@ -793,12 +793,19 @@ function restoreFallback(slot) {
   p.appendChild(a);
   el.appendChild(p);
   trackFallbackClick(a, slot);
+  setSubTermsHidden(slot, true);
 }
 function setOtHidden(slot, hidden) {
   const el = ppContainer(slot); if (!el) return;
   const card = el.closest(".card");
   const ot = card ? card.querySelector(".ot-block") : null;
   if (ot) ot.hidden = hidden;
+}
+function setSubTermsHidden(slot, hidden) {
+  const el = ppContainer(slot); if (!el) return;
+  const card = el.closest(".card");
+  const st = card ? card.querySelector(".sub-terms") : null;
+  if (st) st.hidden = hidden;
 }
 function showPeriodWait(slot) {
   const el = ppContainer(slot); if (!el || ppHasButton(slot)) return;
@@ -809,6 +816,7 @@ function showPeriodWait(slot) {
   p.textContent = "The subscribe button for the plan and period you picked is still loading, and it appears here when PayPal's script arrives. This area never swaps in a different product: the pay once link below is a separate single payment of the monthly price, and it starts no subscription.";
   el.appendChild(p);
   setOtHidden(slot, false);
+  setSubTermsHidden(slot, false);
 }
 function upgradeFallback(slot) {
   const el = ppContainer(slot); if (!el || ppHasButton(slot)) return;
@@ -819,6 +827,7 @@ function upgradeFallback(slot) {
   a.textContent = "Pay once: " + PAYPAL_ONETIME_AMT[slot] + " for one month, no auto-renew";
   a.classList.add("pp-upgraded");
   setOtHidden(slot, true);
+  setSubTermsHidden(slot, true);
   rsTrack("paypal_fallback_shown", { tier: slot, period: paypalPeriod });
 }
 function syncFallbackForPeriod(slot) {
@@ -862,11 +871,13 @@ function renderPayPalButtons(period) {
       rendered.then(() => {
         clearTimeout(ppTimers[slot]);
         setOtHidden(slot, false);
+        setSubTermsHidden(slot, false);
         ppRendered = true;
         rsTrack("paypal_button_rendered", {tier: slot, period: period});
       }).catch(() => { restoreFallback(slot); armFallback(slot); });
     } else {
       setOtHidden(slot, false);
+      setSubTermsHidden(slot, false);
       ppRendered = true;
       rsTrack("paypal_button_rendered", {tier: slot, period: period});
     }
