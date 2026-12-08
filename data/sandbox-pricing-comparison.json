@@ -35,13 +35,13 @@
     },
     {
       "provider": "Modal Sandbox",
-      "standard_shape_usd_hr": 0.38,
-      "vcpu_usd_hr": 0.1419,
+      "standard_shape_usd_hr": 0.238,
+      "vcpu_usd_hr": 0.071,
       "gib_usd_hr": 0.024,
       "plan_floor": "Team $250/mo",
       "isolation": "gVisor",
       "verifiable_receipt_per_run": false,
-      "note": "Shape recomputed from Modal's published unit rates ($0.1419 per vCPU hour, $0.024 per GiB hour): 2 x 0.1419 + 4 x 0.024 = $0.380, fully busy. Lower headline figures assume partial CPU utilization."
+      "note": "Shape recomputed from Modal's published unit rates ($0.1419 per physical core hour, one core = 2 vCPU, so $0.071 per vCPU hour; $0.024 per GiB hour): 2 x 0.071 + 4 x 0.024 = $0.238, fully busy. Matches the Prized comparison checked 2026-11-25."
     },
     {
       "provider": "Vercel Sandbox",

@@ -1,6 +1,6 @@
 # Runseal: full reference for agents
 
-Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt, the execution receipt standard created by Brennan Zambo, so the run can be checked later by anyone, offline, free, with no account. The open source package is runsealtech on PyPI (version 0.3.1); the hosted service is Coming and has not launched.
+Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), so the run can be checked later by anyone, offline, free, with no account. The open source package is runsealtech on PyPI (version 0.3.1); the hosted service is Coming and has not launched.
 
 ## The five pillars
 
@@ -21,7 +21,7 @@ This file is the extended companion to https://runseal.tech/llms.txt. The facts 
 
 ## What Runseal is
 
-Runseal runs code for AI agents and returns more than output. Alongside stdout, stderr and output files, every run returns a receipt: an AER-1 receipt (the open receipt standard created by Brennan Zambo) that binds the exact code, the exact inputs, a fingerprint of the environment and the exact outputs, sealed with an Ed25519 signature by a host side recorder, and anchored in a hash chained transparency log. Verification recomputes every hash and checks the signature and the chain, offline, with no account.
+Runseal runs code for AI agents and returns more than output. Alongside stdout, stderr and output files, every run returns a receipt: an AER-1 receipt (the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26)) that binds the exact code, the exact inputs, a fingerprint of the environment and the exact outputs, sealed with an Ed25519 signature by a host side recorder, and anchored in a hash chained transparency log. Verification recomputes every hash and checks the signature and the chain, offline, with no account.
 
 ## What a receipt proves, and what it does not
 
@@ -111,7 +111,7 @@ Every feature on the pricing page carries a Live or Coming tag. Live means it ru
 | Audit | $999/mo, or $11,988/yr | Live: the local runner and its receipts at this plan. Coming: receipts kept 7 years, EU AI Act Article 12 style export, BYOC and region pinning, DPA and named support |
 | Pilot | $5,000 fixed, 14 days | 100 percent credited to Audit annual. Reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark |
 
-Usage at every tier: $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128. Receipts and verification are always free; there is no per receipt fee and no verification fee. Payments are PayPal only, monthly and annual, on the pricing page.
+Usage at every tier: $0.040 per vCPU hour and $0.012 per GiB hour. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128 on Runseal's published hosted rate card (hosted compute is not live today; the local package is what runs today). Receipts and verification are always free; there is no per receipt fee and no verification fee. Payments are PayPal only, monthly and annual, on the pricing page.
 
 Machine readable pricing dataset, with methodology: https://runseal.tech/data/sandbox-pricing-comparison.json and https://runseal.tech/data/sandbox-pricing-comparison.csv
 

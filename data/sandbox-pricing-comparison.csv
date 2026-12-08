@@ -2,7 +2,7 @@ provider,standard_shape_usd_hr,vcpu_usd_hr,gib_usd_hr,plan_floor,isolation,verif
 Runseal,0.128,0.04,0.012,"Pro $49/mo, Hobby free","Firecracker (production), subprocess MVP",True,
 E2B,0.166,0.0504,0.0162,Pro $150/mo,Firecracker,False,
 Daytona,0.166,0.0504,0.0162,"Pay as you go, $200 credit","Container default, VM classes",False,
-Modal Sandbox,0.380,0.1419,0.024,Team $250/mo,gVisor,False,"Shape recomputed from published unit rates: 2 x 0.1419 + 4 x 0.024 = 0.380 fully busy"
+Modal Sandbox,0.238,0.071,0.024,Team $250/mo,gVisor,False,"Shape recomputed from Modal published unit rates ($0.1419 per physical core hour, one core = 2 vCPU, so $0.071 per vCPU hour; $0.024 per GiB hour): 2 x 0.071 + 4 x 0.024 = $0.238, fully busy. Matches the Prized comparison checked 2026-11-25."
 Vercel Sandbox,0.128,,0.0212,Pro $20/mo,Firecracker,False,"Rate is per active CPU hour plus provisioned GB hour, not a flat shape price"
 Cloudflare Sandbox,,0.072,0.009,Workers Paid $5/mo,Container at edge,False,"Active vCPU billing, no flat shape rate published"
 Runloop,0.317,0.108,0.0252,Pro $250/mo,Own hypervisor microVM,False,
