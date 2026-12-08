@@ -603,22 +603,28 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
    it in the panel but panel ground; the panel is composed around
    it, with the headline, the verdict bar, the plain sentence and
    the CTAs flowing below, the whole stack centered. */
-.hero-light{display:flex;flex-direction:column;min-height:calc(100vh - 96px)}
-.hero-copy{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;margin:0 auto}
-.install{margin:30vh auto 24px;width:100%}
+.hero-light{display:flex;flex-direction:column;margin-top:clamp(16px,5vh,64px)}
+.hero-copy{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;margin:0 auto}
+.hero-eyebrow{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#0d7a55}
+.install{margin:20px auto 0;width:100%}
 .hero-ctas{margin-top:16px}
-.hero h1{margin-top:16px}
-.receipt-bar{margin-top:14px;margin-bottom:14px}
+.hero h1{margin-top:0;margin-bottom:2px}
+.receipt-bar{margin-top:16px;margin-bottom:0}
 .hero-light::before{-webkit-mask-image:radial-gradient(760px 520px at 50% 45%,#000 30%,transparent 82%);mask-image:radial-gradient(760px 520px at 50% 45%,#000 30%,transparent 82%)}
 .install-row{justify-content:center}
 .install code{flex:none}
-.hero .lead{margin-left:auto;margin-right:auto}
+.hero .lead{margin:16px auto 0}
 .hero-ctas{justify-content:center}
 @media(max-width:640px){
-  .hero-light{min-height:calc(100svh - 88px)}
-  .install{margin-top:32svh;margin-bottom:24px}
+  .install{margin-top:18px}
+  .rb-file{display:none}
+  .receipt-bar{flex-wrap:nowrap;white-space:nowrap;gap:4px;padding:8px;justify-content:center}
+  .rb-step{font-size:10px;letter-spacing:-.02em}
+  .receipt-bar .stamp{font-size:10px;padding:2px 6px}
+  .hero-eyebrow{font-size:11px;margin-bottom:12px}
+  .hero-links{display:none}
   .hero .lead{font-size:1.02rem}
-  .hero h1{margin-top:18px}
+  .hero h1{margin-top:0}
 }
 </style>
 </head>
@@ -631,11 +637,12 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 <main id="main">
 <section class="hero hero-light">
 <div class="hero-copy">
+<p class="hero-eyebrow">The sandbox that proves what ran</p>
+<h1>Every run.<br><em>Sealed.</em></h1>
 <div class="install">
 <div class="install-row"><span class="prompt" aria-hidden="true">$</span><code>pip install runsealtech</code><button class="install-copy" id="install-copy" type="button" aria-label="Copy the install command">COPY</button></div>
 <div class="install-row dim"><span class="prompt" aria-hidden="true">$</span><code>runseal verify receipt.json</code><span class="install-note">then check the proof yourself</span></div>
 </div>
-<h1>Every run.<br><em>Sealed.</em></h1>
 <div class="receipt-bar" aria-label="Live check of a real receipt">
 <span class="rb-file">receipt.json</span><span class="rb-step" style="--d:.55s"><span class="tick">✓</span> code hash</span><span class="rb-step" style="--d:.75s"><span class="tick">✓</span> inputs hash</span><span class="rb-step" style="--d:.95s"><span class="tick">✓</span> signature</span><span class="stamp pass sm">PASS</span>
 </div>
