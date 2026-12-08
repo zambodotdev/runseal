@@ -1,5 +1,5 @@
 provider,standard_shape_usd_hr,vcpu_usd_hr,gib_usd_hr,plan_floor,isolation,verifiable_receipt_per_run,note
-Runseal,0.128,0.04,0.012,"Pro $49/mo, Hobby free","Firecracker (production), subprocess MVP",True,
+Runseal,0.128,0.04,0.012,"Hobby free, Starter $12/mo, Pro $49/mo, Eval $299/mo","subprocess with namespaces (local package today); Firecracker is the production design, not live",True,
 E2B,0.166,0.0504,0.0162,Pro $150/mo,Firecracker,False,
 Daytona,0.166,0.0504,0.0162,"Pay as you go, $200 credit","Container default, VM classes",False,
 Modal Sandbox,0.238,0.071,0.024,Team $250/mo,gVisor,False,"Shape recomputed from Modal published unit rates ($0.1419 per physical core hour, one core = 2 vCPU, so $0.071 per vCPU hour; $0.024 per GiB hour): 2 x 0.071 + 4 x 0.024 = $0.238, fully busy. Matches the Prized comparison checked 2026-11-25."

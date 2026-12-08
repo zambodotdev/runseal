@@ -657,10 +657,10 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
 .flag-line{margin:26px 0 0;font-size:15px}
 .hero .btn.ghost{color:#0d3b2a;border-color:rgba(9,54,36,.4);background:rgba(255,255,255,.45);box-shadow:none}
 .hero .btn.ghost:hover{background:rgba(255,255,255,.8);color:#0d3b2a;border-color:rgba(9,54,36,.55)}
-@media(max-width:640px){div.plan-row{flex-wrap:wrap;gap:4px 14px}.plan-actions{flex:1 1 100%;flex-wrap:wrap;margin-left:0;row-gap:10px}.plan-actions .plan-go{flex:1 1 140px}.plan-pay{max-width:100%}.demo-result{min-height:140px}.demo-code{font-size:11.5px}}
+@media(max-width:640px){div.plan-row{flex-wrap:wrap;gap:4px 14px}.plan-actions{flex:1 1 100%;flex-wrap:wrap;margin-left:0;row-gap:10px}.plan-actions .plan-go{flex:1 1 140px}.plan-pay{max-width:100%}.demo-result{min-height:140px}.demo-code{font-size:11.5px}pre.demo-code{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="assets/motion.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Runseal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux (Python 3.10+)", "url": "https://runseal.tech", "downloadUrl": "https://pypi.org/project/runsealtech/", "softwareVersion": "0.5.3", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": ["https://pypi.org/project/runsealtech/", "https://github.com/zambodotdev/runseal"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Runseal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux (Python 3.10+)", "url": "https://runseal.tech", "downloadUrl": "https://pypi.org/project/runsealtech/", "softwareVersion": "0.5.4", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": ["https://pypi.org/project/runsealtech/", "https://github.com/zambodotdev/runseal"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -711,7 +711,7 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
 <div class="wall-row"><div class="wall-main"><strong>Data job, outputs sealed</strong></div><div class="wall-meta"><code>code 486bd8c89d5524e4&hellip;</code><span>sorted: [1, 2, 3, 4, 5]</span><span>123 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify?r=assets/receipts/wall-data-job.json">Verify</a></div>
 <!-- WALL:END -->
 </div>
-<p class="flag-line">Proven under attack in the <a href="flagship-audit">flagship audit</a>.</p>
+<p class="flag-line">Proven under attack in the <a href="flagship-audit">flagship audit</a>, and measured in the <a href="differential-study">differential study</a>: the sealed pipeline caught the cheat the leaky one passed.</p>
 
 </section>
 
@@ -734,9 +734,9 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
 </div>
 <div class="plan-strip">
 <div class="plan-row"><span class="plan-name">Hobby</span><span class="plan-price">$0</span><span class="plan-scope">Receipts on every run. No card.</span><span class="plan-actions"><a class="plan-go" href="playground">Start free</a></span></div>
-<div class="plan-row"><span class="plan-name">Starter</span><span class="plan-price">$12/mo</span><span class="plan-scope">Hosted proof pages and the verified badge.</span><span class="plan-actions"><a class="plan-go" href="sandbox-pricing-compared#plan-starter">Pay once $12</a><a class="plan-pay" data-tier="starter" href="sandbox-pricing-compared#plan-starter">Subscribe $12/mo</a></span></div>
-<div class="plan-row"><span class="plan-name">Pro</span><span class="plan-price">$49/mo</span><span class="plan-scope">Receipts kept forever as local files.</span><span class="plan-actions"><a class="plan-go" href="sandbox-pricing-compared#plan-pro">Pay once $49</a><a class="plan-pay" data-tier="pro" href="sandbox-pricing-compared#plan-pro">Subscribe $49/mo</a></span></div>
-<div class="plan-row"><span class="plan-name">Eval</span><span class="plan-price">$299/mo</span><span class="plan-scope">Evidence packs, one checksum.</span><span class="plan-actions"><a class="plan-go" href="sandbox-pricing-compared#plan-eval">Pay once $299</a><a class="plan-pay" data-tier="eval" href="sandbox-pricing-compared#plan-eval">Subscribe $299/mo</a></span></div>
+<div class="plan-row"><span class="plan-name">Starter</span><span class="plan-price">$12/mo</span><span class="plan-scope">Hosted proof pages and the verified badge.</span><span class="plan-actions"><a class="plan-go" href="https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL" target="_blank" rel="noopener">Pay once $12</a><a class="plan-pay" data-tier="starter" href="sandbox-pricing-compared#plan-starter">Subscribe (plans page)</a></span></div>
+<div class="plan-row"><span class="plan-name">Pro</span><span class="plan-price">$49/mo</span><span class="plan-scope">Registry storage with permanent lookup links.</span><span class="plan-actions"><a class="plan-go" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" target="_blank" rel="noopener">Pay once $49</a><a class="plan-pay" data-tier="pro" href="sandbox-pricing-compared#plan-pro">Subscribe (plans page)</a></span></div>
+<div class="plan-row"><span class="plan-name">Eval</span><span class="plan-price">$299/mo</span><span class="plan-scope">Evidence packs, one checksum.</span><span class="plan-actions"><a class="plan-go" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" target="_blank" rel="noopener">Pay once $299</a><a class="plan-pay" data-tier="eval" href="sandbox-pricing-compared#plan-eval">Subscribe (plans page)</a></span></div>
 
 </div>
 <p class="flag-line">The first 20 paid organizations lock launch pricing for 24 months.</p>
@@ -893,7 +893,7 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
       stderr: err, stderr_sha256: await sha256hex(err), exit_code: exit
     };
     lastReceipt = receipt;
-    var ok = (await sha256hex(receipt.code)) === receipt.code_sha256 && (await sha256hex(receipt.stdout)) === receipt.stdout_sha256 && (await sha256hex(receipt.stderr)) === receipt.stderr_sha256;
+    var ok = (await sha256hex(receipt.code)) === receipt.code_sha256 && (await sha256hex(canonical(receipt.inputs))) === receipt.inputs_sha256 && (await sha256hex(receipt.stdout)) === receipt.stdout_sha256 && (await sha256hex(receipt.stderr)) === receipt.stderr_sha256;
     result.innerHTML = '<pre class="demo-out"></pre><p class="demo-rec"><span class="stamp pass">PASS</span><span>code ' + receipt.code_sha256.slice(0, 10) + '\u2026</span><span>stdout ' + receipt.stdout_sha256.slice(0, 10) + '\u2026</span><a href="verify" id="demo-carry">Break it in the full verifier</a><a href="playground">Full playground</a></p><p class="demo-note">Demo receipt, minted and checked on this page: ' + (ok ? "every hash recomputes." : "the hash check failed.") + ' The sealed Ed25519 receipt comes from the open source runner.</p>';
     result.querySelector(".demo-out").textContent = stdout + err;
     var card = document.getElementById("demo");

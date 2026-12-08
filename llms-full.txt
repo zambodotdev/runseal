@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08.
 
-Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), so the run can be checked later by anyone, offline, free, with no account. The open source package is runsealtech on PyPI (version 0.5.3); the hosted service is Coming and has not launched.
+Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), so the run can be checked later by anyone, offline, free, with no account. The open source package is runsealtech on PyPI (version 0.5.4); the hosted service is Coming and has not launched.
 
 
 ## Answers by question
@@ -114,9 +114,11 @@ python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out rece
 # accuracy: 0.94 ; receipt written to receipt.json (exit code 0)
 
 python3 -m runseal verify receipt.json
-# PASS: signature valid, all hashes recomputed and matching,
-# transparency entry consistent
+# PASS: AER-1 receipt verified (output commitment, metadata hash, provenance binding, Ed25519 signature, all Runseal field hashes recomputed and matching, transparency anchor consistent)
 # VERDICT: PASS
+# note: isolation mode namespaces, runner runseal-mvp-subprocess/0.5.4 (as sealed in the receipt)
+# note: no key was pinned, so this proves the receipt is authentic for the key it carries, not that the key belongs to a specific operator. Pin one with --pubkey to bind it.
+# note: no transparency log was supplied, so the receipt's log position is unproven and log completeness was not checked. Verify with --log, or as part of an evidence pack, to cover both.
 
 python3 -m runseal replay receipt.json
 # REPLAY: MATCH
@@ -130,11 +132,11 @@ Tamper with any field inside the receipt (code, inputs, environment, outputs, si
 from runseal import Sandbox, Execution, OutputFile, execute, verify_receipt, replay_receipt
 ```
 
-- `Sandbox(timeout=10, vcpu=2, memory_gib=4)`, or `Sandbox.create(template=None, timeout=10, **kwargs)`.
+- `Sandbox(timeout=60, vcpu=2, memory_gib=4)`, or `Sandbox.create(template=None, timeout=60, **kwargs)`.
 - `sandbox.run_code(code, language="python", inputs=None, timeout=None)` returns an `Execution`. Languages: "python" and "javascript". `runCode` is an alias with the same signature.
 - `Execution` fields: `.stdout`, `.stderr`, `.text`, `.exit_code`, `.error`, `.outputs` (a dict of name to `OutputFile`, collected recursively including nested paths, contents included up to per file and total caps, truncation flagged), `.receipt` (the receipt envelope as a dict), `.receipt_json()` (the receipt as JSON text).
 - `OutputFile` fields: `.text`, `.bytes`, `.sha256`, `.size_bytes`, `.truncated`.
-- `execute(code, language="python", inputs=None, timeout=10, vcpu=2, memory_gib=4)` is the lower level run function the sandbox wraps.
+- `execute(code, language="python", inputs=None, timeout=60, vcpu=2, memory_gib=4)` is the lower level run function the sandbox wraps.
 - `verify_receipt(envelope, log_entries=None, pinned_pubkey=None)` returns `(ok, reasons)`.
 - `replay_receipt(envelope)` returns `(status, details)` where status is MATCH, DIVERGED or FAIL.
 - `sandbox.kill()` (alias `close()`) ends the sandbox.
@@ -150,12 +152,16 @@ Console scripts installed by the package: `runseal`, `runseal-mcp`, `runsealtech
 - `runseal evidence-pack RECEIPT... [--out pack.json]`: bundle receipts plus their transparency chain segment into one evidence pack.
 - `runseal verify-pack PACK`: verify an evidence pack standalone.
 - `runseal migrate [PATH]`: scan a project for e2b, daytona, modal or runloop calls and print the Runseal equivalents.
+- `runseal manifest create --tasks tasks.json [--grader FILE] [--out manifest.json]` and `runseal manifest show FILE`: pre-register an eval's task set in a signed manifest; show prints one with its hash checked.
+- `runseal checkpoint`: print the signer-signed checkpoint of the local transparency log ({log_id, count, head_hash, at}).
+- `runseal redteam --grader FILE --reference FILE [--inputs inputs.json] [--out redteam-report.json]`: run the maintained cheat corpus against your grader and a reference solution that should pass it.
+- `runseal init --example cheat-check [--dir cheat-check]`: scaffold the two minute demo, an honest and a cheating candidate against one host-side grader.
 - `runseal pubkey`: print the local signer public key.
 - `runseal mcp`: run the MCP server on stdio.
 
 ## MCP server
 
-`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` in the GitHub repo: name `io.github.zambodotdev/runseal`, version 0.5.3, PyPI package `runsealtech`, website https://runseal.tech. There is no API key; an earlier draft mentioned one and it was removed because no API key exists.
+`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` in the GitHub repo: name `io.github.zambodotdev/runseal`, version 0.5.4, PyPI package `runsealtech`, website https://runseal.tech. There is no API key; an earlier draft mentioned one and it was removed because no API key exists.
 
 ## Receipt format
 
@@ -171,8 +177,8 @@ Every feature on the pricing page carries a Live or Coming tag. Live means it ru
 |---|---|---|
 | Free (the local package) | $0 | Unlimited runs on your own machine, receipts on every run, playground and verifier are Live. No card, no account |
 | Starter | $12/mo | The receipt registry: hosted retention and a lookup link for every receipt, hosted proof pages, the verified receipt badge, priority support. The registry is also a public API: https://runseal-registry.netlify.app (POST /verify, POST /receipts, GET /receipts/:id, GET /stats) |
-| Pro | $49/mo, or $490/yr (annual is two months free) | Live: receipts kept forever, replay, migrate and re-score tools in the local runner. Coming: 100 concurrent runs with no session cap, replay bundles, egress allowlists, brokered secrets |
-| Eval | $299/mo | Everything in Pro. Live: evidence packs, completeness proofs (pre-registered manifests, signed log checkpoints), host-side grader, sealed-eval profile. Coming: receipts kept 1 year, the null agent check, SSO, private templates, priority concurrency |
+| Pro | $49/mo, or $490/yr (annual is two months free) | Live: registry storage with permanent lookup links and the registry API, on top of Starter. (Receipts kept as local files, replay, migrate and re-score are free package features, live at every tier.) Coming: 100 concurrent runs with no session cap, replay bundles, egress allowlists, brokered secrets |
+| Eval | $299/mo | Everything in Pro. Evidence packs, completeness proofs (pre-registered manifests, signed log checkpoints), the host-side grader and the sealed-eval profile are free package features, live at every tier. Coming: the hosted receipt vault with 1 year retention, the null agent check, SSO, private templates, priority concurrency |
 | Grader red-team report | Scoped by email after a free pre-qualifying scan | The maintained cheat corpus against your grader and a reference solution; every verdict a verifiable receipt; scope is set in writing before anything is priced |
 | Pilot | Scoped by email after a free pre-qualifying scan | Starts with the free scan; no invoice unless the scan finds at least 3 exploitable hacks. Reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark |
 
@@ -202,7 +208,7 @@ Egress in the local runner is deny-all, enforced structurally by the network nam
 
 **Which languages run today?** Python and JavaScript in the local MVP.
 
-**Is the hosted service live?** No. The local runner, verifier, replay, migrate tool and MCP server are live today as the open source package. Hosted Firecracker capacity is production work; pricing pages label every hosted only capability as production.
+**Is the hosted service live?** No. The local runner, verifier, replay, migrate tool and MCP server are live today as the open source package. Hosted Firecracker capacity is production work; pricing pages label every hosted only capability as Coming.
 
 **Does Runseal have SOC 2?** No, not yet. The trust center says so in plain words.
 

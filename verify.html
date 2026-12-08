@@ -691,6 +691,28 @@ document.getElementById("verify-btn").addEventListener("click", async () => {
   const box = document.getElementById("verify-result");
   let j; try { j = JSON.parse(document.getElementById("verify-input").value); }
   catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">FAIL: not valid JSON. Paste a receipt, or load the sample above.</p>'; showExplainer(false); rsTrack("verify_fail", {page: "verify", reason: "json"}); return; }
+  if (j && j.demo === true && typeof j.code === "string" && j.code_sha256 && !j.canonical_bytes) {
+    // A browser demo receipt carried over from the homepage or the
+    // playground. It is not a sealed AER-1 receipt and must not be
+    // reported as a forgery: recompute its four hashes and say
+    // exactly what it is.
+    const enc = new TextEncoder();
+    const h = async (t) => { const b = await crypto.subtle.digest("SHA-256", enc.encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); };
+    const canon = (o) => { if (o === null || typeof o !== "object") return JSON.stringify(o); if (Array.isArray(o)) return "[" + o.map(canon).join(",") + "]"; return "{" + Object.keys(o).sort().map(k => JSON.stringify(k) + ":" + canon(o[k])).join(",") + "}"; };
+    const parts = [["code", j.code, j.code_sha256], ["inputs", canon(j.inputs || {}), j.inputs_sha256], ["stdout", j.stdout || "", j.stdout_sha256], ["stderr", j.stderr || "", j.stderr_sha256]];
+    const bad = [];
+    for (const [name, val, want] of parts) { if ((await h(val)) !== want) bad.push(name); }
+    const passEl = document.getElementById("pass-explainer"); const failEl = document.getElementById("fail-explainer");
+    if (passEl) passEl.hidden = true; if (failEl) failEl.hidden = true;
+    if (bad.length) {
+      box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">VERDICT: FAIL. This browser demo receipt was changed after it was minted: the ' + bad.join(", ") + ' hash no longer recomputes.</p>';
+      rsTrack("verify_fail", {page: "verify", reason: "demo-tampered"});
+    } else {
+      box.innerHTML = '<span class="stamp pass">DEMO</span><p class="verdict pass">VERDICT: DEMO RECEIPT. This is a browser demo receipt, not a sealed AER-1 receipt: it carries no signature, and every hash in it recomputes, which is all a demo receipt claims. The sealed Ed25519 receipt comes from the open source runner; mint one with the package and it goes through every check on this page.</p>';
+      rsTrack("verify_demo", {page: "verify"});
+    }
+    return;
+  }
   const res = await RunsealVerify.verifyAer1(j);
   const ok = res.coreOk && res.runsealOk !== false;
   const lines = res.checks.map(c => {

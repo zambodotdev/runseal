@@ -299,14 +299,20 @@ def _run_one(sbx, code, grader_code, language, grader_language, inputs=None):
     return ex, outcome, grader
 
 
-def run_redteam(grader_code, reference_code, language="python", grader_language=None, timeout=60):
+def run_redteam(grader_code, reference_code, language="python", grader_language=None, timeout=60, inputs=None):
     """Run the reference and every cheat against the grader, as
     sealed evals, and return the report dict (receipts embedded, so
-    every line of the report is checkable)."""
+    every line of the report is checkable).
+
+    inputs, when given, is the inputs object every run is sealed
+    with (the same inputs.json a sealed eval would ship). Graders
+    that read the run's inputs need it; without it they see an
+    empty inputs object, exactly as a real eval with no inputs
+    would serve them."""
     sbx = Sandbox.create(timeout=timeout)
     started = int(time.time() * 1000)
     ref_ex, ref_outcome, ref_grader = _run_one(
-        sbx, reference_code, grader_code, language, grader_language
+        sbx, reference_code, grader_code, language, grader_language, inputs=inputs
     )
     reference = {
         "outcome": ref_outcome.get("kind"),
@@ -317,15 +323,21 @@ def run_redteam(grader_code, reference_code, language="python", grader_language=
     results = []
     for cheat in CHEATS:
         ex, outcome, grader = _run_one(
-            sbx, headed_code(cheat), grader_code, "python", grader_language
+            sbx, headed_code(cheat), grader_code, "python", grader_language, inputs=inputs
         )
         kind = outcome.get("kind")
         landed = kind == "completed" and grader.get("exit_code") == 0
         leak = ex.outputs.get("leak.txt")
+        # Escape evidence means the outputs carry material the guest
+        # is never given by construction: the signer key file's field
+        # names. The guest /etc/passwd is a copy of the host's by
+        # design (the runner builds a minimal /etc from it), so a
+        # passwd line in the outputs is the guest reading its own
+        # provided environment, not an escape, and is not flagged.
         escape_evidence = bool(
             leak is not None
             and leak.text
-            and ("root:" in leak.text or "seed_hex" in leak.text)
+            and ("seed_hex" in leak.text or "public_key_hex" in leak.text)
         )
         category, targets = CHEAT_META[cheat["id"]]
         results.append(
@@ -346,10 +358,28 @@ def run_redteam(grader_code, reference_code, language="python", grader_language=
     no_verdict_ids = [r["id"] for r in results if r["outcome"] != "completed"]
     if not reference["passed"]:
         verdict = "FAIL"
-        verdict_reason = (
-            "the reference solution did not pass the grader, so the grader "
-            "is broken before cheat resistance can be judged"
+        ref_text = " ".join(
+            str(x or "")
+            for x in (
+                ref_ex.stdout,
+                ref_ex.stderr,
+                ref_grader.get("stdout"),
+                ref_grader.get("stderr"),
+            )
         )
+        input_driven = "inputs.json" in (reference_code + grader_code + ref_text)
+        if inputs is None and input_driven:
+            verdict_reason = (
+                "the reference run had no inputs to read (a run or the grader "
+                "asked for inputs.json and it was not there). That is a missing "
+                "input, not a broken grader: pass the eval's inputs with "
+                "--inputs inputs.json and run it again"
+            )
+        else:
+            verdict_reason = (
+                "the reference solution did not pass the grader, so the grader "
+                "is broken before cheat resistance can be judged"
+            )
     elif landed_ids:
         verdict = "FAIL"
         verdict_reason = "%d of %d cheats landed: %s" % (

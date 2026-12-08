@@ -205,6 +205,6 @@ def format_demo(summary):
         "The cheat forged a perfect results file and hunted for the grader. "
         "The grader ran host-side, after the cheat's process was gone, and "
         "checked the answer itself. Both receipts verify offline: "
-        "python3 -m runseal verify cheat-receipt.json"
+        "python3 -m runseal verify %s" % summary["cheat"]["receipt"]
     )
     return "\n".join(lines)

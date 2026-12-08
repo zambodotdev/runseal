@@ -20,7 +20,7 @@
   },
   "hosted_api": {
     "status": "coming, not live yet",
-    "auth": "will use bearer API keys when it ships"
+    "auth": "not available yet: the hosted API has not shipped, so there are no API keys today"
   },
   "verification": "https://runseal.tech/verify"
 }

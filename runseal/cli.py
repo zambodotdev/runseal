@@ -151,6 +151,7 @@ def main(argv=None):
     p_rt.add_argument("--language", default="python", choices=["python", "javascript"], help="language of the reference solution")
     p_rt.add_argument("--grader-language", default=None, choices=["python", "javascript"])
     p_rt.add_argument("--timeout", type=int, default=60, help="per run timeout in seconds (default 60, maximum 3600)")
+    p_rt.add_argument("--inputs", default=None, help="path to a JSON file whose object is sealed as every run's inputs (for graders that read inputs.json)")
     p_rt.add_argument("--out", default="redteam-report.json")
 
     p_vpack = sub.add_parser("verify-pack", help="verify an evidence pack standalone")
@@ -599,6 +600,20 @@ def main(argv=None):
         except OSError as e:
             print("FAIL: cannot read the reference file %s (%s). Check the path and try again." % (args.reference, e.strerror or e), file=sys.stderr)
             return 1
+        rt_inputs = None
+        if args.inputs:
+            try:
+                with open(args.inputs) as f:
+                    rt_inputs = json.load(f)
+            except OSError as e:
+                print("FAIL: cannot read the inputs file %s (%s). Check the path and try again." % (args.inputs, e.strerror or e), file=sys.stderr)
+                return 1
+            except Exception:
+                print("FAIL: %s is not valid JSON, so it cannot be the run inputs." % args.inputs, file=sys.stderr)
+                return 1
+            if not isinstance(rt_inputs, dict):
+                print("FAIL: %s must contain a JSON object; run inputs are an object." % args.inputs, file=sys.stderr)
+                return 1
         try:
             report = run_redteam(
                 grader_code,
@@ -606,6 +621,7 @@ def main(argv=None):
                 language=args.language,
                 grader_language=args.grader_language,
                 timeout=args.timeout,
+                inputs=rt_inputs,
             )
         except InfraFailure as e:
             print(str(e), file=sys.stderr)
@@ -682,15 +698,17 @@ def main(argv=None):
         for r in reasons:
             print(r)
         outcome = {}
+        rs_section = {}
         try:
-            outcome = (
+            rs_section = (
                 json.loads(base64.b64decode(envelope["canonical_bytes"]))
                 .get("runseal", {})
-                .get("outcome")
                 or {}
             )
+            outcome = rs_section.get("outcome") or {}
         except Exception:
             outcome = {}
+            rs_section = {}
         if ok and outcome.get("kind") == "no_verdict":
             # The receipt is genuine, and what it genuinely records
             # is that the run produced no verdict. Never print a
@@ -702,6 +720,35 @@ def main(argv=None):
             print("VERDICT: AUTHENTIC (receipt is genuine; the run it records has no verdict)")
             return 0
         print("VERDICT: %s" % ("PASS" if ok else "FAIL"))
+        if ok:
+            # Say what this PASS does not prove, in the output itself,
+            # so nobody has to read the docs to learn the boundary.
+            iso = rs_section.get("isolation") or {}
+            runner = (rs_section.get("environment") or {}).get("runner")
+            if iso.get("mode") or runner:
+                print(
+                    "note: isolation mode %s, runner %s (as sealed in the receipt)"
+                    % (iso.get("mode") or "unstated", runner or "unstated")
+                )
+            if not args.pubkey:
+                print(
+                    "note: no key was pinned, so this proves the receipt is "
+                    "authentic for the key it carries, not that the key belongs "
+                    "to a specific operator. Pin one with --pubkey to bind it."
+                )
+            if not args.log:
+                print(
+                    "note: no transparency log was supplied, so the receipt's "
+                    "log position is unproven and log completeness was not "
+                    "checked. Verify with --log, or as part of an evidence "
+                    "pack, to cover both."
+                )
+            elif not checkpoints:
+                print(
+                    "note: the supplied log carries no signer checkpoint, so "
+                    "its completeness is not proven. Consistency with the log "
+                    "was checked; that a fuller log exists is not ruled out."
+                )
         return 0 if ok else 1
 
     if args.cmd == "replay":

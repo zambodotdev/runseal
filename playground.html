@@ -679,28 +679,14 @@ document.getElementById("demo-carry").addEventListener("click", () => {
   if (!lastDemoReceipt) return;
   try { sessionStorage.setItem("rs-verify-receipt", JSON.stringify(lastDemoReceipt)); } catch (e) {}
 });
-document.getElementById("demo-publish-btn").addEventListener("click", async () => {
+document.getElementById("demo-publish-btn").addEventListener("click", () => {
   if (!lastDemoReceipt) return;
   const status = document.getElementById("demo-publish-status");
-  status.textContent = "Publishing to the registry...";
-  try {
-    const res = await fetch("https://runseal-registry.netlify.app/receipts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(lastDemoReceipt)
-    });
-    const data = await res.json();
-    if (res.ok && data && data.stored && data.id) {
-      const url = "https://runseal-registry.netlify.app/receipts/" + encodeURIComponent(data.id);
-      status.innerHTML = 'Published. Its permanent registry link: <a href="' + url + '">' + url + '</a>';
-      rsTrack("receipt_published", {page: "playground"});
-      return;
-    }
-    throw new Error("registry did not store it");
-  } catch (e) {
-    status.innerHTML = 'This browser demo receipt cannot be stored: the registry only stores sealed receipts from the runner. Hosted proof pages with a permanent link and the verified badge are <a href="sandbox-pricing-compared#plan-starter">Starter</a>.';
-    rsTrack("receipt_publish_failed", {page: "playground"});
-  }
+  // The demo receipt is unsigned by construction, and the registry
+  // only stores sealed receipts from the runner, so there is nothing
+  // to send: say so at once instead of simulating a publish attempt.
+  status.innerHTML = 'This browser demo receipt cannot be stored: the registry only stores sealed receipts from the runner. Hosted proof pages with a permanent link and the verified badge are <a href="sandbox-pricing-compared#plan-starter">Starter</a>.';
+  rsTrack("receipt_publish_failed", {page: "playground"});
 });
 </script>
 <script src="assets/motion.js"></script>

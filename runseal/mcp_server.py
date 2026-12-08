@@ -60,7 +60,7 @@ TOOLS = [
                 "inputs": {"type": "object", "default": {}},
                 "timeout": {
                     "type": "integer",
-                    "default": 10,
+                    "default": 60,
                     "minimum": 1,
                     "maximum": 3600,
                     "description": "Seconds before the run is stopped. Maximum 3600; "
@@ -92,13 +92,24 @@ def _tool_run_code(args):
     if not isinstance(args, dict) or not isinstance(args.get("code"), str):
         raise ValueError("run_code needs a 'code' string argument")
 
-    requested_timeout = int(args.get("timeout", 10))
+    # Strict types, no silent coercion: the schema declares an
+    # integer timeout and an object inputs, and a caller who sends
+    # "5", 5.7, true, or a list of inputs gets an error it can fix,
+    # not a run sealed under different terms than it asked for.
+    requested_timeout = args.get("timeout", 60)
+    if isinstance(requested_timeout, bool) or not isinstance(requested_timeout, int):
+        raise ValueError("run_code 'timeout' must be an integer number of seconds")
+    inputs = args.get("inputs")
+    if inputs is None:
+        inputs = {}
+    if not isinstance(inputs, dict):
+        raise ValueError("run_code 'inputs' must be an object")
     timeout = max(TIMEOUT_MIN, min(TIMEOUT_MAX, requested_timeout))
     sbx = Sandbox.create(timeout=timeout)
     ex = sbx.run_code(
         args["code"],
         language=args.get("language", "python"),
-        inputs=args.get("inputs") or {},
+        inputs=inputs,
     )
     outputs = {
         name: {
@@ -151,8 +162,26 @@ def _handle(req):
         }
     method = req.get("method")
     rid = req.get("id")
+    # A request with no id is a notification. Notifications are
+    # never answered and never execute anything: a tools/call with
+    # no id is dropped here, not run.
+    if "id" not in req:
+        return None
+    # params, when present, must be an object. A string, number or
+    # array here used to crash the server on params.get; it is an
+    # invalid params error instead, and the server stays alive.
+    params = req.get("params")
+    if params is not None and not isinstance(params, dict):
+        return {
+            "jsonrpc": "2.0",
+            "id": rid,
+            "error": {
+                "code": -32602,
+                "message": "invalid params: expected an object",
+            },
+        }
     if method == "initialize":
-        params = req.get("params") or {}
+        params = params or {}
         requested = params.get("protocolVersion")
         version = (
             requested if requested in SUPPORTED_PROTOCOL_VERSIONS else PROTOCOL_VERSION
@@ -171,9 +200,20 @@ def _handle(req):
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": rid, "result": {"tools": TOOLS}}
     if method == "tools/call":
-        params = req.get("params") or {}
+        params = params or {}
         name = params.get("name")
-        args = params.get("arguments") or {}
+        args = params.get("arguments")
+        if args is None:
+            args = {}
+        elif not isinstance(args, dict):
+            return {
+                "jsonrpc": "2.0",
+                "id": rid,
+                "error": {
+                    "code": -32602,
+                    "message": "invalid params: 'arguments' must be an object",
+                },
+            }
         try:
             if name == "run_code":
                 text = _tool_run_code(args)
@@ -199,8 +239,6 @@ def _handle(req):
                     "isError": True,
                 },
             }
-    if rid is None:
-        return None  # notification, no response
     return {
         "jsonrpc": "2.0",
         "id": rid,
@@ -216,8 +254,28 @@ def main():
         try:
             req = json.loads(line)
         except Exception:
+            # A line that is not JSON gets the JSON-RPC parse error,
+            # not silent acceptance, and the server keeps serving.
+            resp = {
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {"code": -32700, "message": "parse error: line is not valid JSON"},
+            }
+            sys.stdout.write(json.dumps(resp) + "\n")
+            sys.stdout.flush()
             continue
-        resp = _handle(req)
+        try:
+            resp = _handle(req)
+        except Exception as e:
+            # One bad request must never kill the server.
+            resp = {
+                "jsonrpc": "2.0",
+                "id": req.get("id") if isinstance(req, dict) else None,
+                "error": {
+                    "code": -32603,
+                    "message": "internal error: %s: %s" % (type(e).__name__, e),
+                },
+            }
         if resp is not None:
             sys.stdout.write(json.dumps(resp) + "\n")
             sys.stdout.flush()

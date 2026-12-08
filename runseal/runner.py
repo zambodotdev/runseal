@@ -815,7 +815,7 @@ def execute(
     code,
     language="python",
     inputs=None,
-    timeout=10,
+    timeout=60,
     vcpu=2,
     memory_gib=4,
     profile="standard",
@@ -875,9 +875,13 @@ def execute(
         )
     try:
         if infra is None:
-            if inputs:
-                with open(os.path.join(workdir, "inputs.json"), "w") as f:
-                    json.dump(inputs, f, sort_keys=True)
+            # inputs.json is always written, even for an empty inputs
+            # object: candidate code reads it as the stable inputs
+            # channel, and a missing file on an empty-inputs run
+            # crashed input-driven candidates with FileNotFoundError
+            # for a run that was never given inputs to read.
+            with open(os.path.join(workdir, "inputs.json"), "w") as f:
+                json.dump(inputs or {}, f, sort_keys=True)
             if language == "python":
                 fname, cmd = "main.py", [sys.executable, "main.py"]
             elif language == "javascript":
@@ -1151,7 +1155,7 @@ class Execution:
 class Sandbox:
     """Runseal sandbox. Same shape as the E2B SDK on purpose."""
 
-    def __init__(self, timeout=10, vcpu=2, memory_gib=4, profile="standard"):
+    def __init__(self, timeout=60, vcpu=2, memory_gib=4, profile="standard"):
         self.timeout = timeout
         self.vcpu = vcpu
         self.memory_gib = memory_gib
@@ -1159,7 +1163,7 @@ class Sandbox:
         self.killed = False
 
     @classmethod
-    def create(cls, template=None, timeout=10, **kwargs):
+    def create(cls, template=None, timeout=60, **kwargs):
         return cls(timeout=timeout, **kwargs)
 
     def run_code(

@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog: runsealtech releases in plain words</title>
-<meta name="description" content="Every runsealtech release from 0.1.0 to 0.5.3, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
+<meta name="description" content="Every runsealtech release from 0.1.0 to 0.5.4, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
 <link rel="canonical" href="https://runseal.tech/docs/changelog">
 <meta property="og:type" content="website"><meta property="og:title" content="Changelog: runsealtech releases in plain words">
-<meta property="og:description" content="Every runsealtech release from 0.1.0 to 0.5.3, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
+<meta property="og:description" content="Every runsealtech release from 0.1.0 to 0.5.4, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
 <meta property="og:image" content="https://runseal.tech/assets/og-docs-changelog.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/docs/changelog">
 <meta name="twitter:card" content="summary_large_image">
@@ -549,7 +549,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://runseal.tech/docs/"}, {"@type": "ListItem", "position": 3, "name": "Changelog", "item": "https://runseal.tech/docs/changelog"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Changelog: runsealtech releases in plain words", "description": "Every runsealtech release from 0.1.0 to 0.5.3, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Runseal"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Changelog: runsealtech releases in plain words", "description": "Every runsealtech release from 0.1.0 to 0.5.4, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Runseal"}}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
@@ -578,6 +578,11 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <span class="tag">Docs</span>
 <h1>Changelog: runsealtech releases in plain words</h1>
 <p>Every release of the <code>runsealtech</code> package, newest first, described by what changed for the people who use it. No internal ticket numbers, no inflated claims: if a release fixed a defect, this page says what the defect was.</p>
+
+<h2>0.5.4</h2>
+<div class="card">
+<p>Hardening from a full adversarial pass over the package, this site and the hosted registry. The MCP server now follows JSON-RPC strictly: notifications are never answered and never execute a tool, non-object params and arguments return a proper error instead of crashing the server, and one malformed line can no longer kill the session. The documented 60 second default timeout is now the real default everywhere (the Python API, the runner and the MCP server), not just the CLI. <code>runseal redteam</code> takes <code>--inputs</code>, so input-driven graders are tested with the inputs they actually grade, and its escape detector no longer flags a guest reading its own /etc/passwd as escape evidence. Inputs are always written into the run directory, even when the input set is empty, so a grader that reads inputs.json never crashes on an empty set. And <code>runseal verify</code> now states, on every PASS, what the verdict does not cover: the isolation mode the run used, whether the signer key was pinned, and whether the transparency log position was checked. Nine new tests cover the attack cases; the suite is 142 of 142.</p>
+</div>
 
 <h2>0.5.3</h2>
 <div class="card">
