@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "runsealtech"
-version = "0.5.1"
+version = "0.5.2"
 description = "Runseal: the receipt native sandbox for AI agents. Every run returns a verifiable AER-1 receipt. (PyPI distribution name is runsealtech; the import name is runseal, because plain runseal on PyPI is a different person's package.)"
 readme = "README.md"
 license = { text = "Apache-2.0" }

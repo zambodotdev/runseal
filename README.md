@@ -101,7 +101,11 @@ the reference passes.
   puts the receipt id in the score's explanation, so every score in
   an Inspect log traces to a receipt. Works with `inspect_ai`
   installed; without it, the same scorer function runs undecorated
-  for duck-typed harnesses.
+  for duck-typed harnesses. For tool-using evals,
+  `integrations/inspect-runseal` in this repo is a sandbox
+  provider package: install it and `sandbox="runseal"` makes
+  every tool command in a sample a sealed run with its own
+  receipt.
 - **promptfoo:** `runseal.promptfoo.get_assert(output, context)`
   grades the model output as a sealed eval and names the receipt id
   in the result's reason. `examples/promptfoo_assert.py` is a
@@ -115,6 +119,12 @@ the reference passes.
   `execution_func` for DeepEval's CodeCorrectnessMetric, and
   `code_correctness_metric()` builds the metric when deepeval is
   installed.
+- **LangChain Deep Agents:** `integrations/langchain-runseal`
+  in this repo is a sandbox backend (`RunsealSandbox`, a
+  `deepagents` `BaseSandbox`) whose every `execute()` is a
+  sealed run, plus a Deep Agents Code provider registered under
+  the `deepagents_code.sandbox_providers` entry point, so
+  `dcode --sandbox runseal` works after install.
 - **E2B-shaped code:** `from runseal.e2b_compat import Sandbox`
   replaces `from e2b_code_interpreter import Sandbox`.
   `runseal migrate ./my-project` scans a project for e2b, daytona,
@@ -194,9 +204,21 @@ a plain explanation.
 ## Pricing
 
 The local package, receipts and verification are free, forever.
-Paid plans (Pro $49/mo, Eval $299/mo) and the pilot are sold on
-the site: https://runseal.tech/sandbox-pricing-compared. Payments are PayPal
+Paid plans are sold on the site:
+https://runseal.tech/sandbox-pricing-compared. Payments are PayPal
 only.
+
+- Starter $12/mo: hosted proof pages for your receipts, served
+  from runseal.tech, the receipt registry, and the verified
+  receipt badge for your README and docs.
+- Pro $49/mo: everything in Starter, plus receipts stored in the
+  hosted registry with permanent lookup links and the registry
+  API.
+- Eval $299/mo: everything in Pro, for eval and benchmark teams.
+
+E2B's first paid platform tier is Pro at $150/mo and Modal's is
+Team at $250/mo. At $12/mo, Starter is the cheapest paid plan
+that includes hosted proof.
 
 ## License
 
