@@ -102,6 +102,7 @@ header.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(
 .ot-block{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
 .ot-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid var(--mint);border-radius:999px;color:var(--mint);font-weight:600;text-decoration:none}
 .ot-note{font-size:.85rem;color:var(--mut);margin:8px 0 0;line-height:1.45}
+.sub-terms{font-size:.92rem;font-weight:600;color:var(--txt);margin:12px 0 2px}
 .card-proof{font-family:var(--mono);font-size:.78rem;color:var(--mut);display:flex;align-items:center;gap:6px;margin:10px 0 0}
 .card-proof a{color:var(--mint)}
 @media(max-width:640px){.card .ot-block{order:50}}
@@ -665,7 +666,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p><a href="playground.html">Start free in the playground</a></p>
 <p class="small">Start free and check every run yourself: receipts cost nothing, verification is free forever, and no card is needed to start. You pay only when the receipts start mattering enough to keep.</p>
 <p class="small">The local open source runner is the free product: free and unlimited on your own machine, no card and no account. If a hosted Hobby tier launches later, its metering and limits publish with the launch, and the local package does not change.</p></div>
-<div class="card plan featured"><span class="plan-badge">The volume floor</span><div class="plan-tier">Pro</div>
+<div class="card plan featured" id="plan-pro"><span class="plan-badge">The volume floor</span><div class="plan-tier">Pro</div>
 <div class="plan-price"><span class="price" data-m="$49" data-a="$490">$49</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
 <p class="plan-plus">plus usage</p>
 <p class="plan-bill bill-line" data-m="Billed monthly" data-a="Billed annually, two months free">Billed monthly</p>
@@ -677,9 +678,9 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <li><span class="feat-tag">Coming</span>Replay bundles, egress allowlists, brokered secrets</li>
 </ul>
 <p class="small">Your customers will ask what your agent actually did. Pro keeps the receipts forever, so the answer you forward them is a verifiable receipt they can check themselves, not a log you wrote.</p>
-<div class="pay-area" id="paypal-button-container-pro"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-pro" data-wallet-slot="pro" hidden></div>
-<div class="ot-block"><a class="ot-link" data-tier="pro" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" target="_blank" rel="noopener">Pay once: $49, no subscription</a><p class="ot-note">One payment of the monthly price. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div></div>
-<div class="card"><div class="plan-tier">Eval</div>
+<p class="sub-terms" data-m="Subscribe: $49/mo, cancel anytime in PayPal" data-a="Subscribe: $490/yr, cancel anytime in PayPal">Subscribe: $49/mo, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-pro"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-pro" data-wallet-slot="pro" hidden></div>
+<div class="ot-block"><a class="ot-link" data-tier="pro" data-m="Pay once: $49 for one month, no auto-renew" data-a="Pay once: $49 for one month, no auto-renew" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" target="_blank" rel="noopener">Pay once: $49 for one month, no auto-renew</a><p class="ot-note" data-m="One payment of $49 buys one month of Pro. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card." data-a="Pay once is always the monthly price for one month: one payment of $49 buys one month of Pro, nothing auto-renews, and no subscription starts. There is no pay once option at the annual price. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.">One payment of $49 buys one month of Pro. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div></div>
+<div class="card" id="plan-eval"><div class="plan-tier">Eval</div>
 <div class="plan-price"><span class="price" data-m="$299" data-a="$2,990">$299</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
 <p class="plan-plus">plus usage</p>
 <p class="plan-bill bill-line" data-m="Billed monthly" data-a="Billed annually, two months free">Billed monthly</p>
@@ -694,8 +695,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </ul>
 <p class="small">Your product is a score claim, and one public cheating scandal ends it. Eval binds a whole benchmark into one evidence pack, with the grader outside the guest, so the score you publish carries evidence your customers can check.</p>
 <p class="small">For RL builders: rewards you cannot prove are rewards nobody buys. Sealed runs with the grader outside the guest make the reward claim checkable by the buyers who pay for it.</p>
-<div class="pay-area" id="paypal-button-container-eval"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-eval" data-wallet-slot="eval" hidden></div>
-<div class="ot-block"><a class="ot-link" data-tier="eval" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" target="_blank" rel="noopener">Pay once: $299, no subscription</a><p class="ot-note">One payment of the monthly price. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div></div>
+<p class="sub-terms" data-m="Subscribe: $299/mo, cancel anytime in PayPal" data-a="Subscribe: $2,990/yr, cancel anytime in PayPal">Subscribe: $299/mo, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-eval"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-eval" data-wallet-slot="eval" hidden></div>
+<div class="ot-block"><a class="ot-link" data-tier="eval" data-m="Pay once: $299 for one month, no auto-renew" data-a="Pay once: $299 for one month, no auto-renew" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" target="_blank" rel="noopener">Pay once: $299 for one month, no auto-renew</a><p class="ot-note" data-m="One payment of $299 buys one month of Eval. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card." data-a="Pay once is always the monthly price for one month: one payment of $299 buys one month of Eval, nothing auto-renews, and no subscription starts. There is no pay once option at the annual price. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.">One payment of $299 buys one month of Eval. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div></div>
 
 </div>
 </div>
@@ -726,7 +727,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 
 <h2>Start with the pilot</h2>
 <div class="card"><p><strong>$5,000 fixed, 14 days, 100% credited to an Audit annual.</strong> We reproduce at least 3 reward hack exploits on your current setup, contain and receipt them on Runseal, and re-run your benchmark with a full evidence pack. If the pack misses the agreed exploits, the fee is refunded.</p>
-<p><a class="btn" href="pilot.html">The pilot offer</a> &nbsp; <a class="btn" href="evidence-pack.html">The evidence pack spec</a></p></div> <h2>Audit, for teams that run it continuously</h2> <p class="muted">The pilot proves Runseal on one benchmark. Audit is the same sealing, always on, for production fleets and the auditors who answer for them.</p> <div class="plans teams-plans"><div class="card"><div class="plan-tier">Audit / Enterprise</div>
+<p><a class="btn" href="pilot.html">The pilot offer</a> &nbsp; <a class="btn" href="evidence-pack.html">The evidence pack spec</a></p></div> <h2>Audit, for teams that run it continuously</h2> <p class="muted">The pilot proves Runseal on one benchmark. Audit is the same sealing, always on, for production fleets and the auditors who answer for them.</p> <div class="plans teams-plans"><div class="card" id="plan-audit"><div class="plan-tier">Audit / Enterprise</div>
 <div class="plan-price"><span class="price" data-m="$999" data-a="$11,988">$999</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
 <p class="plan-plus">and up, plus usage</p>
 <p class="plan-bill bill-line" data-m="Billed monthly, by agreement" data-a="Billed annually, by agreement">Billed monthly, by agreement</p>
@@ -740,8 +741,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="small">Your auditor will ask for the record behind a run before any annual contract exists. Audit keeps that record up to 7 years, with the Article 12 style export, a DPA and BYOC, so the pack they ask for is ready when they ask.</p>
 <p class="small">For agent products: when a customer asks what your agent actually did, the receipt is the answer you can forward.</p>
 <p class="small">The agreement covers the production terms. Subscribe below to start the plan, or start with the pilot: a priced pilot is a button a champion can forward, a contact sales form is not.</p>
-<div class="pay-area" id="paypal-button-container-audit"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-audit" data-wallet-slot="audit" hidden></div>
-<div class="ot-block"><a class="ot-link" data-tier="audit" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82" target="_blank" rel="noopener">Pay once: $999, no subscription</a><p class="ot-note">One payment of the monthly price. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div>
+<p class="sub-terms" data-m="Subscribe: $999/mo, cancel anytime in PayPal" data-a="Subscribe: $11,988/yr, cancel anytime in PayPal">Subscribe: $999/mo, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-audit"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82">or pay with a PayPal payment link</a></p></div><div class="wallet-area" id="wallet-container-audit" data-wallet-slot="audit" hidden></div>
+<div class="ot-block"><a class="ot-link" data-tier="audit" data-m="Pay once: $999 for one month, no auto-renew" data-a="Pay once: $999 for one month, no auto-renew" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82" target="_blank" rel="noopener">Pay once: $999 for one month, no auto-renew</a><p class="ot-note" data-m="One payment of $999 buys one month of Audit. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card." data-a="Pay once is always the monthly price for one month: one payment of $999 buys one month of Audit, nothing auto-renews, and no subscription starts. There is no pay once option at the annual price. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.">One payment of $999 buys one month of Audit. Nothing auto-renews and no subscription starts. PayPal's page takes Apple Pay, Venmo, Pay Later or a card.</p></div>
 <p><a href="pilot.html">Or start with the pilot</a></p></div></div>
 
 <p>Before you pay anything: <a href="verify.html">verify a real receipt</a>, free, offline, no account. That is the whole pitch in one click.</p>
@@ -815,7 +816,7 @@ function upgradeFallback(slot) {
   let a = el.querySelector(".pp-fallback");
   if (!a) { restoreFallback(slot); a = el.querySelector(".pp-fallback"); }
   if (!a || a.classList.contains("pp-upgraded")) return;
-  a.textContent = "Pay once: " + PAYPAL_ONETIME_AMT[slot] + " with PayPal, no subscription";
+  a.textContent = "Pay once: " + PAYPAL_ONETIME_AMT[slot] + " for one month, no auto-renew";
   a.classList.add("pp-upgraded");
   setOtHidden(slot, true);
   rsTrack("paypal_fallback_shown", { tier: slot, period: paypalPeriod });
@@ -940,7 +941,7 @@ document.querySelectorAll(".ot-link").forEach(a => {
 const tgl = document.getElementById("annual-toggle");
 tgl.addEventListener("change", () => {
   const period = tgl.checked ? "annual" : "monthly";
-  document.querySelectorAll(".price, .per, .bill-line").forEach(s => { s.textContent = tgl.checked ? s.dataset.a : s.dataset.m; });
+  document.querySelectorAll(".price, .per, .bill-line, .ot-link, .ot-note, .sub-terms").forEach(s => { if (s.dataset.m && s.dataset.a) s.textContent = tgl.checked ? s.dataset.a : s.dataset.m; });
   renderPayPalButtons(period);
 });
 function calc() {
