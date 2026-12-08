@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog: runsealtech releases in plain words</title>
-<meta name="description" content="Every runsealtech release from 0.1.0 to 0.3.1, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
+<meta name="description" content="Every runsealtech release from 0.1.0 to 0.4.0, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
 <link rel="canonical" href="https://runseal.tech/docs/changelog.html">
 <meta property="og:type" content="website"><meta property="og:title" content="Changelog: runsealtech releases in plain words">
-<meta property="og:description" content="Every runsealtech release from 0.1.0 to 0.3.1, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
+<meta property="og:description" content="Every runsealtech release from 0.1.0 to 0.4.0, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
 <meta property="og:image" content="https://runseal.tech/assets/og-docs-changelog.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo.svg">
@@ -548,7 +548,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://runseal.tech/docs/"}, {"@type": "ListItem", "position": 3, "name": "Changelog", "item": "https://runseal.tech/docs/changelog.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Changelog: runsealtech releases in plain words", "description": "Every runsealtech release from 0.1.0 to 0.3.1, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Runseal"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Changelog: runsealtech releases in plain words", "description": "Every runsealtech release from 0.1.0 to 0.4.0, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Runseal"}}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
@@ -586,6 +586,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h2>0.3.1</h2>
 <div class="card">
 <p>A concurrency fix: parallel runs now each get their own staging, so running many runs at once no longer tangles them. A signer protocol handshake: an older signer daemon left running on your machine can no longer silently break new runs, because the client now checks the daemon speaks its protocol before sealing. And MCP results now carry a plain next step note, so an agent reading a result knows what to do next.</p>
+<p>Correction: the 0.3.1 concurrency change did not fully stop log index collisions under parallel runs; 0.4.0 fixed it with locked appends.</p>
 </div>
 
 <h2>0.3.0</h2>
