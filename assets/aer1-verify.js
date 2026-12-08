@@ -197,7 +197,7 @@
       if (got !== receipt.output_hash) fail("output_hash equals sha256(canonical_bytes)", "recomputed " + got);
       else line("output_hash equals sha256(canonical_bytes)", "PASS");
     }
-    if (raw && "canonical_byte_length" in receipt && receipt.canonical_byte_length !== raw.length) {
+    if (raw && receipt.canonical_byte_length !== raw.length) {
       fail("canonical_byte_length matches the decoded bytes");
     }
     if (receipt.metadata_hash != null) {

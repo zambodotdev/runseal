@@ -6,7 +6,7 @@ Email: rambozambo@muse.ai
 
 The canonical contact record is the security.txt at
 https://runseal.tech/.well-known/security.txt and the policy page
-is https://runseal.tech/trust-center.html. Preferred language:
+is https://runseal.tech/trust-center. Preferred language:
 English.
 
 Please include what you ran, the receipt or evidence pack involved
