@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog: runsealtech releases in plain words</title>
-<meta name="description" content="Every runsealtech release from 0.1.0 to 0.5.1, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
+<meta name="description" content="Every runsealtech release from 0.1.0 to 0.5.2, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
 <link rel="canonical" href="https://runseal.tech/docs/changelog">
 <meta property="og:type" content="website"><meta property="og:title" content="Changelog: runsealtech releases in plain words">
-<meta property="og:description" content="Every runsealtech release from 0.1.0 to 0.5.1, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
+<meta property="og:description" content="Every runsealtech release from 0.1.0 to 0.5.2, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
 <meta property="og:image" content="https://runseal.tech/assets/og-docs-changelog.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/docs/changelog">
 <meta name="twitter:card" content="summary_large_image">
@@ -549,7 +549,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://runseal.tech/docs/"}, {"@type": "ListItem", "position": 3, "name": "Changelog", "item": "https://runseal.tech/docs/changelog"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Changelog: runsealtech releases in plain words", "description": "Every runsealtech release from 0.1.0 to 0.5.1, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Runseal"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Changelog: runsealtech releases in plain words", "description": "Every runsealtech release from 0.1.0 to 0.5.2, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Runseal"}}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
@@ -578,6 +578,11 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <span class="tag">Docs</span>
 <h1>Changelog: runsealtech releases in plain words</h1>
 <p>Every release of the <code>runsealtech</code> package, newest first, described by what changed for the people who use it. No internal ticket numbers, no inflated claims: if a release fixed a defect, this page says what the defect was.</p>
+
+<h2>0.5.2</h2>
+<div class="card">
+<p>A presentation fix, no code changes. The package page on PyPI presented the paid plans starting with Pro at $49/mo and never mentioned Starter at $12/mo, so the cheapest paid plan that includes hosted proof was invisible where people install from. The README now presents the full volume set in order (Starter $12/mo, Pro $49/mo, Eval $299/mo) with what each plan includes. This page and the docs now name 0.5.2 as the current package. The release also carries two framework packages in the repository: an Inspect AI sandbox provider (integrations/inspect-runseal) that makes every tool command in a sample a sealed run, and a LangChain Deep Agents sandbox backend with a Deep Agents Code provider (integrations/langchain-runseal).</p>
+</div>
 
 <h2>0.5.1</h2>
 <div class="card">

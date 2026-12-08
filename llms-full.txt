@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08.
 
-Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), so the run can be checked later by anyone, offline, free, with no account. The open source package is runsealtech on PyPI (version 0.5.1); the hosted service is Coming and has not launched.
+Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), so the run can be checked later by anyone, offline, free, with no account. The open source package is runsealtech on PyPI (version 0.5.2); the hosted service is Coming and has not launched.
 
 ## The five pillars
 
@@ -93,7 +93,7 @@ Console scripts installed by the package: `runseal`, `runseal-mcp`, `runsealtech
 
 ## MCP server
 
-`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` in the GitHub repo: name `io.github.zambodotdev/runseal`, version 0.5.1, PyPI package `runsealtech`, website https://runseal.tech. There is no API key; an earlier draft mentioned one and it was removed because no API key exists.
+`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` in the GitHub repo: name `io.github.zambodotdev/runseal`, version 0.5.2, PyPI package `runsealtech`, website https://runseal.tech. There is no API key; an earlier draft mentioned one and it was removed because no API key exists.
 
 ## Receipt format
 
