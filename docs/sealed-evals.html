@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sealed evals | Runseal docs</title>
-<meta name="description" content="Run a grader the guest cannot reach. With --grader, grading runs host side after the guest finishes, under deny-all egress, and the receipt binds run, policy and grader.">
+<title>Isolate the grader from the agent in a benchmark | Runseal</title>
+<meta name="description" content="Isolate the grader from the agent in a benchmark by running scoring host side after the guest exits, with held out tests the agent can never read. Free.">
 <link rel="canonical" href="https://runseal.tech/docs/sealed-evals">
-<meta property="og:type" content="website"><meta property="og:title" content="Sealed evals | Runseal docs">
-<meta property="og:description" content="Run a grader the guest cannot reach. With --grader, grading runs host side after the guest finishes, under deny-all egress, and the receipt binds run, policy and grader.">
+<meta property="og:type" content="website"><meta property="og:title" content="Isolate the grader from the agent in a benchmark">
+<meta property="og:description" content="Isolate the grader from the agent in a benchmark by running scoring host side after the guest exits, with held out tests the agent can never read. Free.">
 <meta property="og:image" content="https://runseal.tech/assets/og-docs-sealed-evals.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/docs/sealed-evals">
 <meta name="twitter:card" content="summary_large_image">
@@ -567,6 +567,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="/assets/motion.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Isolate the grader from the agent in a benchmark", "acceptedAnswer": {"@type": "Answer", "text": "Put the grader in a different trust domain from the candidate: the agent runs in a sandbox, finishes, and only then does scoring code run against its outputs from outside. In Runseal the --grader program runs host side after the guest exits, so there is no path from the candidate to the tests or the score. Read the sealed evals docs: https://runseal.tech/docs/sealed-evals"}}, {"@type": "Question", "name": "Hidden tests an agent cannot access in an eval grader", "acceptedAnswer": {"@type": "Answer", "text": "Keep the tests outside the guest entirely rather than hiding them inside it with permissions. Files inside the sandbox can be probed, timed or leaked through side channels; tests that live on the host and run after the guest exits cannot be read by the candidate at all. See how to keep secrets out of a sandbox: https://runseal.tech/answers/how-to-keep-secrets-out-of-a-sandbox"}}, {"@type": "Question", "name": "Constraining egress in agent sandboxes", "acceptedAnswer": {"@type": "Answer", "text": "Start from deny-all and open nothing by default: most eval tasks need no network, and every open route is a lookup channel for answers. Runseal guests run with network egress denied unless a run explicitly allows it, and the receipt records the egress policy that applied. See how to block network access for agent code: https://runseal.tech/answers/how-to-block-network-access-for-agent-code"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -576,7 +577,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main">
 <span class="tag">Docs</span>
-<h1>Sealed evals</h1>
+<h1>How do you isolate the grader from the agent in a benchmark?</h1>
+<p class="lead"><strong>In short:</strong> A sealed eval runs the candidate code in an isolated guest, then runs the grader on the host after the guest has finished and exited. The agent never shares a filesystem, process space or network with the scoring code, and the grade is sealed into the run's receipt.</p>
 <p>An eval is only worth believing if the thing being graded could not touch the grading. A sealed eval is Runseal's answer to that problem: the candidate code runs in the sandbox, the grader runs outside it, and the receipt binds the two together so the result can be checked by anyone, later, without trusting the machine that ran it.</p>
 <h2>Run one</h2>
 <p>From the CLI, pass a grader file to <code>run</code>:</p>
@@ -606,6 +608,16 @@ python3 -m runseal verify-pack pack.json</code></pre>
 <p>Use a sealed eval whenever a number leaves your building: a benchmark you publish, eval data you sell, a leaderboard you run, a model comparison a customer will rely on. Run the same work as a plain run when only your own team will ever read the output. And for deterministic workloads, <a href="/docs/replay">replay</a> adds the second check: re-execute the run from its receipt and compare the result. Try the loop in the <a href="/playground">playground</a>, and see plan coverage on the <a href="/sandbox-pricing-compared">pricing comparison page</a>.</p>
 <p class="small">Sealed eval in one line: the grader runs host side after the guest finishes, the guest reaches neither the grader nor the network, and the receipt binds run, policy and grader together.</p>
 <p class="small">Updated December 8, 2026.</p>
+
+<h2>Questions, answered first</h2>
+<p><strong>Hidden tests an agent cannot access in an eval grader</strong><br>Keep the tests outside the guest entirely rather than hiding them inside it with permissions. Files inside the sandbox can be probed, timed or leaked through side channels; tests that live on the host and run after the guest exits cannot be read by the candidate at all. <a href="https://runseal.tech/answers/how-to-keep-secrets-out-of-a-sandbox">See how to keep secrets out of a sandbox</a>.</p>
+<p><strong>Constraining egress in agent sandboxes</strong><br>Start from deny-all and open nothing by default: most eval tasks need no network, and every open route is a lookup channel for answers. Runseal guests run with network egress denied unless a run explicitly allows it, and the receipt records the egress policy that applied. <a href="https://runseal.tech/answers/how-to-block-network-access-for-agent-code">See how to block network access for agent code</a>.</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://runseal.tech/answers/how-to-stop-reward-hacking-in-agent-benchmarks">How to detect reward hacking in coding agents</a></li>
+<li><a href="https://runseal.tech/evidence-pack">Verifiable benchmark results for AI agents</a></li>
+<li><a href="https://runseal.tech/answers/how-to-audit-an-agent-benchmark">How to audit an AI agent benchmark</a></li>
+</ul>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="/llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="/">Home</a> · <a href="/templates">Templates</a> · <a href="/framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 

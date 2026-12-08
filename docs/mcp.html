@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MCP server | Runseal docs</title>
-<meta name="description" content="Runseal ships a stdio MCP server with two tools, run_code and verify_receipt. Start it with runseal mcp, and copy config blocks for Claude Desktop, Claude Code and Cursor.">
+<title>Python package to prove code execution | Runseal</title>
+<meta name="description" content="A Python package to prove code execution for AI agents seals every run it executes: runsealtech returns a receipt that verifies offline, anywhere. Now.">
 <link rel="canonical" href="https://runseal.tech/docs/mcp">
-<meta property="og:type" content="website"><meta property="og:title" content="MCP server | Runseal docs">
-<meta property="og:description" content="Runseal ships a stdio MCP server with two tools, run_code and verify_receipt. Start it with runseal mcp, and copy config blocks for Claude Desktop, Claude Code and Cursor.">
+<meta property="og:type" content="website"><meta property="og:title" content="Python package to prove code execution">
+<meta property="og:description" content="A Python package to prove code execution for AI agents seals every run it executes: runsealtech returns a receipt that verifies offline, anywhere. Now.">
 <meta property="og:image" content="https://runseal.tech/assets/og-docs-mcp.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/docs/mcp">
 <meta name="twitter:card" content="summary_large_image">
@@ -548,7 +548,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   };
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://runseal.tech/docs/"}, {"@type": "ListItem", "position": 3, "name": "MCP", "item": "https://runseal.tech/docs/mcp"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://runseal.tech/docs/"}, {"@type": "ListItem", "position": 3, "name": "MCP server", "item": "https://runseal.tech/docs/mcp"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MCP server | Runseal docs", "description": "Runseal ships a stdio MCP server with two tools, run_code and verify_receipt. Start it with runseal mcp, and copy config blocks for Claude Desktop, Claude Code and Cursor.", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Runseal"}}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
@@ -567,6 +567,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="/assets/motion.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Python package to prove code execution for AI agents", "acceptedAnswer": {"@type": "Answer", "text": "The package has to do two jobs: execute the code under isolation, and produce the evidence. runsealtech runs the code, seals the record host side with the run's code, inputs, environment and outputs, and includes the verifier so the proof can be checked wherever the receipt travels. Read what an execution receipt is: https://runseal.tech/answers/what-is-an-execution-receipt"}}, {"@type": "Question", "name": "Python package to prove code execution in Python", "acceptedAnswer": {"@type": "Answer", "text": "In Python the flow is a few lines: install the package, run a job, get a receipt object, and verify it in process or with the CLI. The same package serves the MCP tools, so agents and scripts produce identical records. See the Python quickstart: https://runseal.tech/docs/quickstart-python"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -576,7 +577,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main">
 <span class="tag">Docs</span>
-<h1>MCP server</h1>
+<h1>What Python package proves code execution for AI agents?</h1>
+<p class="lead"><strong>In short:</strong> runsealtech is the Python package: it runs code in a local sandbox and returns a verifiable receipt for the run, and it ships an MCP server so agent clients can run and verify through tools. Proof here means a record a third party can check, not a log line.</p>
 <p>Runseal ships an MCP server, so an MCP client can run code and check receipts as tools. The server runs over stdio, on your machine, from the same package as everything else in these docs. Install it once:</p>
 <pre><code>pip install runsealtech</code></pre>
 <p>Then start it with either command. They start the same server:</p>
@@ -632,6 +634,16 @@ runseal-mcp</code></pre>
 <p>A remote hosted MCP endpoint is Coming, not live. Today the server is local and stdio only. When the hosted endpoint ships, this page will carry its config next to the local one, labeled as what it is.</p>
 <p class="small">Server commands: runseal mcp, or the runseal-mcp entry point. Tools: run_code and verify_receipt. No API key. For TypeScript projects calling this server from a TypeScript MCP client, see the <a href="/docs/quickstart-typescript">TypeScript quickstart</a>.</p>
 <p class="small">Updated December 8, 2026.</p>
+
+<h2>Questions, answered first</h2>
+<p><strong>Python package to prove code execution for AI agents</strong><br>The package has to do two jobs: execute the code under isolation, and produce the evidence. runsealtech runs the code, seals the record host side with the run's code, inputs, environment and outputs, and includes the verifier so the proof can be checked wherever the receipt travels. <a href="https://runseal.tech/answers/what-is-an-execution-receipt">Read what an execution receipt is</a>.</p>
+<p><strong>Python package to prove code execution in Python</strong><br>In Python the flow is a few lines: install the package, run a job, get a receipt object, and verify it in process or with the CLI. The same package serves the MCP tools, so agents and scripts produce identical records. <a href="https://runseal.tech/docs/quickstart-python">See the Python quickstart</a>.</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://runseal.tech/sandbox-for-vercel-ai-sdk">Vercel AI SDK code execution tool</a></li>
+<li><a href="https://runseal.tech/answers/how-to-block-network-access-for-agent-code">How to block network access for agent code</a></li>
+<li><a href="https://runseal.tech/verifiable-code-execution">Attestation for AI model evaluation</a></li>
+</ul>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="/llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="/">Home</a> · <a href="/templates">Templates</a> · <a href="/framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 
