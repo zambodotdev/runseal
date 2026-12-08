@@ -61,7 +61,7 @@ Eval and benchmark vendors, RL environment builders, data labelers, and any team
 
 ## Pricing
 
-Free (the local package): $0, unlimited runs on your own machine, no card. Pro: $49/mo, the volume floor (receipts kept forever, replay, the migrate tool). Eval: $299/mo (evidence packs, completeness proofs and the host-side grader run locally today in the package; hosted retention is a production Eval capability). Audit / Enterprise: from $999/mo (BYOC and retention up to 7 years are production Audit capabilities). Grader red-team report: $1,500 one off, delivered in 5 days, credited toward the pilot; the pilot ($5,000 fixed) starts with a free pre-qualifying scan, and no invoice is sent unless the scan finds at least 3 exploitable hacks. Every feature on the pricing page is tagged Live (runs today in the package or on this site) or Coming (arrives with the hosted service). The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour (a standard 2 vCPU, 4 GiB sandbox hour is $0.128 on that card; hosted compute is not live today and no usage is billed today). Receipts and verification are always free; there is no per receipt fee and no verification fee.
+Free (the local package): $0, unlimited runs on your own machine, no card. Starter: $12/mo (the receipt registry: hosted retention and a lookup link for every receipt, hosted proof pages, the verified badge). Pro: $49/mo, the volume floor (receipts kept forever, replay, the migrate tool). Pro annual is $490/yr. Eval: $299/mo (evidence packs, completeness proofs and the host-side grader run locally today in the package; hosted retention is a production Eval capability). Grader red-team reports and pilots are scoped by email after a free pre-qualifying scan; there is no public price, and no invoice is sent unless the scan finds at least 3 exploitable hacks. The public receipt registry is live at https://runseal-registry.netlify.app (POST /verify, POST /receipts, GET /receipts/:id, GET /stats). Every feature on the pricing page is tagged Live (runs today in the package or on this site) or Coming (arrives with the hosted service). The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour (a standard 2 vCPU, 4 GiB sandbox hour is $0.128 on that card; hosted compute is not live today and no usage is billed today). Receipts and verification are always free; there is no per receipt fee and no verification fee.
 Full pricing: https://runseal.tech/sandbox-pricing-compared
 
 ## Honest status
@@ -92,8 +92,8 @@ The open source package (runsealtech 0.5.0) runs Python and JavaScript in a subp
 
 ## Paid engagements
 
-- Grader red-team report ($1,500, 5 days, credited toward the pilot): https://runseal.tech/redteam-report
-- Pilot ($5,000 fixed, 14 days, 100% credited to Audit annual, free pre-qualifying scan first): https://runseal.tech/pilot
+- Grader red-team report (scoped by email after a free pre-qualifying scan): https://runseal.tech/redteam-report
+- Pilot (scoped by email after a free pre-qualifying scan): https://runseal.tech/pilot
 - Pilot charter, the rules in writing: https://runseal.tech/pilot-charter
 
 ## Switching from another sandbox

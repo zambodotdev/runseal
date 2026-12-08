@@ -108,11 +108,11 @@ Every feature on the pricing page carries a Live or Coming tag. Live means it ru
 | Plan | Price | Notes |
 |---|---|---|
 | Free (the local package) | $0 | Unlimited runs on your own machine, receipts on every run, playground and verifier are Live. No card, no account |
+| Starter | $12/mo | The receipt registry: hosted retention and a lookup link for every receipt, hosted proof pages, the verified receipt badge, priority support. The registry is also a public API: https://runseal-registry.netlify.app (POST /verify, POST /receipts, GET /receipts/:id, GET /stats) |
 | Pro | $49/mo, or $490/yr (annual is two months free) | Live: receipts kept forever, replay, migrate and re-score tools in the local runner. Coming: 100 concurrent runs with no session cap, replay bundles, egress allowlists, brokered secrets |
-| Eval | $299/mo, or $2,990/yr (annual is two months free) | Everything in Pro. Live: evidence packs, completeness proofs (pre-registered manifests, signed log checkpoints), host-side grader, sealed-eval profile. Coming: receipts kept 1 year, the null agent check, SSO, private templates, priority concurrency |
-| Audit | $999/mo, or $11,988/yr | Live: the local runner and its receipts at this plan. Coming: receipts kept 7 years, EU AI Act Article 12 style export, BYOC and region pinning, DPA and named support |
-| Grader red-team report | $1,500 one off, 5 days | The maintained cheat corpus against your grader and a reference solution; every verdict a verifiable receipt; the fee credits toward the pilot |
-| Pilot | $5,000 fixed, 14 days | Starts with a free pre-qualifying scan; no invoice unless the scan finds at least 3 exploitable hacks. 100 percent credited to Audit annual. Reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark |
+| Eval | $299/mo | Everything in Pro. Live: evidence packs, completeness proofs (pre-registered manifests, signed log checkpoints), host-side grader, sealed-eval profile. Coming: receipts kept 1 year, the null agent check, SSO, private templates, priority concurrency |
+| Grader red-team report | Scoped by email after a free pre-qualifying scan | The maintained cheat corpus against your grader and a reference solution; every verdict a verifiable receipt; scope is set in writing before anything is priced |
+| Pilot | Scoped by email after a free pre-qualifying scan | Starts with the free scan; no invoice unless the scan finds at least 3 exploitable hacks. Reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark |
 
 The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour; no usage is billed today. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128 on Runseal's published hosted rate card (hosted compute is not live today; the local package is what runs today). Receipts and verification are always free; there is no per receipt fee and no verification fee. Payments are PayPal only, monthly and annual, on the pricing page.
 
@@ -146,7 +146,7 @@ Egress in the local runner is deny-all, enforced structurally by the network nam
 
 **How do I switch from E2B?** Change one import to the compatibility shim, or run `runseal migrate` on the project to list every call site and its equivalent: https://runseal.tech/switch
 
-**What does the Pilot include?** $5,000 fixed, 14 days, 100 percent credited to Audit annual: reproduce at least 3 reward hack exploits against your benchmark, contain and receipt them, re-run the benchmark. https://runseal.tech/pilot
+**What does the Pilot include?** Scoped by email after a free pre-qualifying scan: reproduce at least 3 reward hack exploits against your benchmark, contain and receipt them, re-run the benchmark. https://runseal.tech/pilot
 
 ## Key pages
 
