@@ -638,14 +638,14 @@ html.mtn .demo-card{animation:demoIn .7s cubic-bezier(.22,1,.36,1) .15s backward
 div.plan-row{display:flex;gap:16px;align-items:center;padding:15px 20px;border-top:1px solid var(--line2);color:var(--body)}
 div.plan-row:first-child{border-top:0}
 div.plan-row:hover{background:rgba(255,255,255,.025)}
-.plan-actions{display:flex;gap:14px;align-items:center;flex:none}
+.plan-actions{display:flex;gap:14px;align-items:center;flex:none;min-width:0}
 .plan-actions .plan-go{text-decoration:none}
 .plan-pay{background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:13.5px;padding:8px 14px;border-radius:var(--r-sm);text-decoration:none;white-space:nowrap;transition:transform .16s ease,box-shadow .16s ease}
 .plan-pay:hover{color:var(--acc-ink);transform:translateY(-1px);box-shadow:0 8px 22px rgba(62,242,178,.25)}
 .flag-line{margin:26px 0 0;font-size:15px}
 .hero .btn.ghost{color:#0d3b2a;border-color:rgba(9,54,36,.4);background:rgba(255,255,255,.45);box-shadow:none}
 .hero .btn.ghost:hover{background:rgba(255,255,255,.8);color:#0d3b2a;border-color:rgba(9,54,36,.55)}
-@media(max-width:640px){div.plan-row{flex-wrap:wrap;gap:4px 14px}.plan-actions{margin-left:auto}.demo-result{min-height:140px}.demo-code{font-size:11.5px}}
+@media(max-width:640px){div.plan-row{flex-wrap:wrap;gap:4px 14px}.plan-actions{flex:1 1 100%;flex-wrap:wrap;margin-left:0;row-gap:10px}.plan-actions .plan-go{flex:1 1 140px}.plan-pay{max-width:100%}.demo-result{min-height:140px}.demo-code{font-size:11.5px}}
 </style>
 <link rel="stylesheet" href="assets/motion.css">
 </head>
