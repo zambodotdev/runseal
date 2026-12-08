@@ -33,7 +33,7 @@
     var parent = el.parentElement;
     if (parent && (parent.classList.contains("grid") || parent.classList.contains("plans"))) {
       var idx = Array.prototype.indexOf.call(parent.children, el);
-      el.style.transitionDelay = Math.min(idx, 5) * 60 + "ms";
+      el.style.transitionDelay = Math.min(idx, 5) * 30 + "ms";
     }
     els.push(el);
   });

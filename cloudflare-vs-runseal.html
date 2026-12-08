@@ -358,7 +358,7 @@ a.plan-row:hover{background:rgba(255,255,255,.025)}
    the .mtn class on <html> is only set when motion is allowed. */
 :root{--ease:cubic-bezier(.22,1,.36,1)}
 html.mtn .rv{opacity:0;transform:translateY(12px)}
-html.mtn .rv.in{opacity:1;transform:translateY(0);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+html.mtn .rv.in{opacity:1;transform:translateY(0);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .rc-row{animation:rcin .6s var(--ease) both}
 .rc-row:nth-child(1){animation-delay:.18s}
 .rc-row:nth-child(2){animation-delay:.25s}
@@ -584,7 +584,7 @@ table.cmp td:last-child,table.cmp th:last-child{background:var(--acc-dim)}
 <main id="main"><span class="tag">Head to head</span><h1>Cloudflare Sandbox vs Runseal</h1>
 <p class="lead">Cloudflare wins the first invoice and loses the audit. Its $0.072 active vCPU rate is real, and so is the trade underneath it: a per request platform hosting long agent sessions as guests, with persistence as a beta filesystem feature. Runseal charges more per hour than Cloudflare's floor and returns the thing Cloudflare does not sell at any tier, a verifiable receipt per run.</p>
 <p style="margin:18px 0 4px"><a class="btn" href="playground.html">Try the live demo</a> &nbsp; <a class="btn ghost" href="sandbox-pricing-compared.html">See pricing</a></p>
-<div class="card"><p><strong>The one sentence answer:</strong> for Cloudflare Sandbox users, Runseal is the head to head that adds a verifiable receipt to every run: sessions that do not sleep away mid run and state that survives a stop.</p></div>
+<div class="card"><p><strong>The one sentence answer:</strong> for Cloudflare Sandbox users, Runseal is the side by side comparison that adds a verifiable receipt to every run: sessions that do not sleep away mid run and state that survives a stop.</p></div>
 <h2>Side by side</h2>
 <table class="cmp"><tr><th></th><th>Cloudflare Sandbox</th><th>Runseal</th></tr>
 <tr><td>Standard shape hour</td><td>$0.072 per active vCPU hour plus $0.009 per GiB hour</td><td>$0.128</td></tr>
