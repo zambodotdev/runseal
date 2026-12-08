@@ -40,7 +40,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);background-attachment:fixed;color:var(--txt);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);background-attachment:fixed;color:var(--txt);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 ::selection{background:var(--acc);color:var(--acc-ink)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
 a{color:var(--acc);text-decoration-color:rgba(45,225,167,.4);text-underline-offset:3px}
@@ -48,22 +48,51 @@ a:hover{text-decoration-color:var(--acc)}
 img{max-width:100%}
 strong{color:var(--txt)}
 
-/* Header: sticky, blurred, hairline. Content aligned to the 1200 container. */
-header{position:sticky;top:0;z-index:50;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;
-  min-height:64px;padding:10px max(24px,calc(50% - 576px));
-  background:rgba(11,15,20,.8);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+/* Header: sticky, blurred, hairline. Content aligned to the 1200 container.
+   One row at every width: brand left, cluster right, nothing wraps and
+   nothing scrolls sideways. On mobile the cluster is a quiet Pricing
+   link, the compact Start free CTA and a hamburger that opens the full
+   menu as a clean panel under the header. */
+header{position:sticky;top:0;z-index:50;display:flex;gap:16px;align-items:center;justify-content:space-between;
+  min-height:62px;padding:8px max(24px,calc(50% - 576px));
+  background:rgba(11,15,20,.82);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
   border-bottom:1px solid var(--line2)}
-header nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+header .brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt);flex:none}
+header .brand img{display:block}
+header .brand strong{font-family:var(--disp);font-weight:700;letter-spacing:.14em;font-size:15px;color:var(--txt)}
+.nav-cluster{display:flex;align-items:center;gap:6px;flex:none}
+header nav.mainnav{display:flex;gap:2px;align-items:center}
 header nav a,footer a{text-decoration:none}
-header nav a{color:var(--body);font-weight:500;font-size:14.5px;padding:8px 10px;border-radius:8px;transition:color .15s ease,background-color .15s ease}
+header nav a{color:var(--body);font-weight:500;font-size:14.5px;padding:8px 10px;border-radius:8px;transition:color .15s ease,background-color .15s ease;white-space:nowrap}
 header nav a:hover{background:rgba(255,255,255,.05);color:var(--txt)}
-header .brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt);font-family:var(--disp);font-weight:700;letter-spacing:.14em;font-size:15px}
+.nav-pricing{display:none;color:var(--body);font-weight:500;font-size:14.5px;text-decoration:none;padding:8px 6px;white-space:nowrap}
+.nav-pricing:hover{color:var(--txt)}
 
 /* Header CTA: the one filled button in the nav, primary tier at nav height */
-header nav a.btn-head{display:inline-flex;align-items:center;height:36px;padding:0 16px;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:14.5px;border-radius:var(--r-sm);border:1px solid transparent;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;flex:none}
-header nav a.btn-head:hover{background:var(--acc);color:var(--acc-ink);transform:translateY(-1px);box-shadow:0 8px 22px rgba(45,225,167,.16),inset 0 1px 0 rgba(255,255,255,.25)}
+header a.btn-head{display:inline-flex;align-items:center;height:36px;padding:0 16px;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:14.5px;border-radius:var(--r-sm);border:1px solid transparent;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;flex:none;text-decoration:none;margin-left:8px}
+header a.btn-head:hover{background:var(--acc);color:var(--acc-ink);transform:translateY(-1px);box-shadow:0 8px 22px rgba(45,225,167,.16),inset 0 1px 0 rgba(255,255,255,.25)}
+.nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;padding:10px;background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer;margin-left:6px;flex:none}
+.nav-burger span{display:block;height:2px;background:var(--txt);border-radius:2px;transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+header.nav-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.nav-open .nav-burger span:nth-child(2){opacity:0}
+header.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){
+  .nav-pricing{display:inline-block}
+  .nav-burger{display:flex}
+  header a.btn-head{height:34px;padding:0 13px;font-size:14px;margin-left:2px}
+  header nav.mainnav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;
+    padding:10px max(24px,calc(50% - 576px)) 16px;background:#0B0F14;
+    border-bottom:1px solid var(--line)}
+  header.nav-open nav.mainnav{display:flex}
+  header nav.mainnav a{padding:12px 10px;font-size:15.5px}
+}
 .pay-area .pp-fallback{font-size:13px;color:var(--mut);text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px}
 .pay-area .pp-fallback:hover{color:var(--acc);text-decoration-color:var(--acc)}
+/* Slow SDK safety: if PayPal's script has not rendered a button within
+   3 seconds, the one time payment link is promoted to a real button in
+   its place, so paying is never blocked on a script. */
+.pay-area a.pp-fallback.pp-upgraded{display:inline-block;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15px;line-height:1.3;padding:12px 22px;border-radius:var(--r-sm);text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.pay-area a.pp-fallback.pp-upgraded:hover{background:var(--acc);color:var(--acc-ink)}
 footer{max-width:1200px;margin:0 auto;padding:28px 24px 40px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--mut);font-size:14px;border-top:1px solid var(--line2)}
 footer a{color:var(--mut)}
 footer a:hover{color:var(--acc)}
@@ -127,7 +156,7 @@ table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px
 .skip:focus{left:0}
 
 /* Hero (homepage): install line, copy left, the receipt itself right */
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:center;padding:104px 0 84px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:center;padding:88px 0 72px;overflow:clip}
 .hero-copy{max-width:940px}
 .hero::before{content:"";position:absolute;inset:-40px -120px auto -120px;height:560px;pointer-events:none;transform:translateY(var(--py,0px));
   background:
@@ -152,20 +181,66 @@ table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px
 .install-note{font-size:12.5px;color:var(--faint);white-space:nowrap}
 .hero h1{animation:rcin .7s cubic-bezier(.22,1,.36,1) both}
 .hero .lead{animation:rcin .7s cubic-bezier(.22,1,.36,1) .12s both}
-.hero-verdict{display:flex;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:13.5px;color:var(--mut);margin:28px 0 26px}
-.hv-file{color:var(--body)}
-.hv-step{animation:rcin .5s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0s)}
-.hv-step::before{content:"·";margin:0 10px;color:var(--faint)}
-.hv-step .tick{color:var(--acc);font-weight:600}
+/* The verdict bar: one component that never wraps. receipt.json, the
+   three checks and the PASS chip travel as a single instrument; on
+   narrow screens the file name yields and the type steps down, the
+   bar itself never breaks and the chip never floats alone. */
+.receipt-bar{display:inline-flex;align-items:center;flex-wrap:nowrap;max-width:100%;overflow:hidden;
+  border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 55%),var(--panel);
+  border-radius:10px;padding:9px 14px;margin:26px 0 24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  font-family:var(--mono);font-size:13.5px;color:var(--mut);white-space:nowrap}
+.rb-file{color:var(--body);flex:none}
+.rb-step{animation:rcin .5s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0s);flex:none}
+.rb-step::before{content:"·";margin:0 9px;color:var(--faint)}
+.rb-step .tick{color:var(--acc);font-weight:600}
 .stamp.sm{font-size:11px;padding:4px 9px;letter-spacing:.12em;border-radius:5px}
-.hv-chip{margin:0 0 0 14px;animation-delay:1.2s}
-.hv-chip::after{animation-delay:1.25s}
+.receipt-bar .stamp{margin:0 0 0 12px;flex:none;animation-delay:1.2s}
+.receipt-bar .stamp::after{animation-delay:1.25s}
+@media(max-width:520px){
+  .receipt-bar{font-size:11px;padding:8px 10px;margin:20px 0 18px}
+  .rb-file{display:none}
+  .receipt-bar .rb-step:nth-child(2)::before{content:"";margin:0}
+  .rb-step::before{margin:0 6px}
+  .receipt-bar .stamp{margin-left:9px}
+  .stamp.sm{font-size:10px;padding:3px 7px}
+}
 .hero-links{display:inline-flex;gap:26px;margin-left:10px}
 .hero-links a{color:var(--body);text-decoration:none;font-weight:500;font-size:15.5px;position:relative;padding:8px 0}
 .hero-links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .hero-links a:hover{color:var(--txt)}
 .hero-links a:hover::after{transform:scaleX(1)}
 .receipt-feature{max-width:780px;margin:0 auto;padding:4px 0 28px}
+
+/* The receipt wall: real receipts minted by the runner at build time,
+   each row carrying its own working verify link. Regenerated by
+   tools/mint_wall_receipts.py; never hand edited numbers. */
+.wall-rows{border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 50%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden;margin:22px 0 6px}
+.wall-row{display:flex;gap:18px;align-items:center;padding:16px 20px;border-top:1px solid var(--line2)}
+.wall-row:first-child{border-top:0}
+.wall-main{flex:1 1 auto;min-width:0}
+.wall-main strong{display:block;color:var(--txt);font-size:15px;font-weight:600}
+.wall-sub{color:var(--mut);font-size:13.5px}
+.wall-meta{font-family:var(--mono);font-size:12px;color:var(--faint);display:flex;flex-direction:column;gap:2px;text-align:right;flex:none}
+.wall-meta code{background:none;border:0;padding:0;color:var(--mut);font-size:12px}
+.wall-verify{flex:none;padding:8px 16px;font-size:14px}
+@media(max-width:640px){.wall-row{flex-direction:column;align-items:flex-start;gap:8px}.wall-meta{text-align:left;flex-direction:row;gap:4px 14px;flex-wrap:wrap;max-width:100%}.wall-meta code{overflow-wrap:anywhere}}
+
+/* Inline code in prose wraps instead of pushing the page sideways
+   (long unbreakable calls in migration guides did exactly that). */
+:not(pre)>code{overflow-wrap:anywhere}
+
+/* Homepage plan strip: the whole ladder on the landing page, every
+   row one click from its payment buttons. Mirrors the pricing
+   page's own words; prices come from PRICING.md. */
+.plan-strip{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);overflow:hidden;margin:22px 0 6px}
+a.plan-row{display:flex;gap:16px;align-items:center;padding:15px 20px;border-top:1px solid var(--line2);text-decoration:none;color:var(--body)}
+a.plan-row:first-child{border-top:0}
+a.plan-row:hover{background:rgba(255,255,255,.025)}
+.plan-name{font-family:var(--disp);font-weight:600;color:var(--txt);min-width:104px;flex:none}
+.plan-price{font-family:var(--mono);color:var(--txt);min-width:118px;flex:none;font-size:14.5px}
+.plan-scope{font-size:14px;flex:1 1 auto;min-width:0}
+.plan-go{color:var(--acc);font-size:14px;flex:none}
+@media(max-width:640px){a.plan-row{flex-wrap:wrap;gap:4px 14px}.plan-scope{flex-basis:100%}}
 .install .prompt{font-family:var(--mono);font-size:14px;color:var(--acc);font-weight:600;flex:none}
 .install code{flex:1;background:none;border:0;padding:0;font-size:14.5px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .install-copy{flex:none;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--body);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background-color .15s ease}
@@ -319,16 +394,19 @@ header nav a:hover::after{transform:scaleX(1)}
   .install{max-width:none}
 }
 @media(max-width:760px){
-  header{flex-wrap:wrap;row-gap:4px}
-  header nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
-  header nav::-webkit-scrollbar{display:none}
-  header nav a{white-space:nowrap;flex:none}
-  header nav a.btn-head{position:absolute;top:7px;right:24px}
   table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent 100%)}
   .tblwrap{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent 100%)}
   .tblwrap table{display:table}
 }
-@media(max-width:640px){.install-note{display:none}.hero{padding:72px 0 60px}.hero-links{margin-left:0}}
+@media(max-width:640px){
+  .install-note{display:none}
+  .hero{padding:30px 0 44px}
+  .hero h1{font-size:2.75rem;margin:14px 0 12px}
+  .install{margin-bottom:20px}
+  .hero .lead{font-size:1.13rem;line-height:1.55}
+  .hero-ctas{margin:16px 0 8px}
+  .hero-links{margin-left:0}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.splash{display:none!important}}
 @media print{body{background:#fff!important;color:#000!important}header,footer,.btn,button,.skip{display:none!important}.card,pre,textarea,table,th,td{border-color:#bbb!important;background:#fff!important;color:#000!important;box-shadow:none!important}a{color:#000!important}}
 </style><!-- ANALYTICS-CONFIG: the single analytics config block for this page.
@@ -371,8 +449,10 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a href="index.html" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt)"><img src="assets/logo.svg" width="30" height="30" alt="Runseal logo"><strong>RUNSEAL</strong></a>
-<nav><a href="switch.html">Switch</a> &nbsp; <a href="sandbox-pricing-compared.html">Pricing</a> &nbsp; <a href="leaderboard.html">Leaderboard</a> &nbsp; <a href="verify.html">Verify a receipt</a><a class="btn-head" href="playground.html">Start free</a></nav></header>
+<header>
+<a class="brand" href="index.html"><img src="assets/logo.svg" width="30" height="32" alt="Runseal logo"><strong>RUNSEAL</strong></a>
+<div class="nav-cluster"><a class="nav-pricing" href="sandbox-pricing-compared.html">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="switch.html">Switch</a><a href="eval-integrity.html">Eval integrity</a><a href="sandbox-pricing-compared.html">Pricing</a><a href="leaderboard.html">Leaderboard</a><a href="templates.html">Templates</a><a href="verify.html">Verify a receipt</a></nav><a class="btn-head" href="playground.html">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
+</header>
 <main id="main"><span class="tag">Migration</span><h1>Switching is one import</h1>
 <p class="lead">Sandbox APIs converged years ago. If switching providers feels scary, that fear is the lock in strategy of the provider you are leaving. Runseal makes the move mechanical.</p>
 <h2>Before and after</h2>

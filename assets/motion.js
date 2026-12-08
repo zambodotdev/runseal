@@ -1,6 +1,26 @@
 /* Runseal motion layer. Vanilla, transforms and opacity only.
    Reduced motion: everything in here is inert. Reveals run once,
    parallax pauses when the hero is off screen. */
+
+/* Mobile nav: the hamburger toggles the full menu panel. This is
+   function, not motion, so it runs under reduced motion too. */
+(function () {
+  var burger = document.querySelector(".nav-burger");
+  var header = document.querySelector("header");
+  if (!burger || !header) return;
+  burger.addEventListener("click", function () {
+    var open = header.classList.toggle("nav-open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  header.querySelectorAll("nav.mainnav a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      header.classList.remove("nav-open");
+      burger.setAttribute("aria-expanded", "false");
+    });
+  });
+})();
+
 (function () {
   window.__mtnReady = true;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
