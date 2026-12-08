@@ -736,6 +736,46 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p><label>Tasks <input id="calc-tasks" type="number" value="500" min="1" style="width:110px"></label> <label>Minutes per task <input id="calc-mins" type="number" value="6" min="1" style="width:80px"></label> <button class="btn" id="calc-go">Calculate</button></p>
 <p id="calc-out" style="margin-bottom:0">Standard shape math at $0.128 per sandbox hour (Runseal's hosted rate card; hosted compute is not live today), before plan.</p></div>
 
+<h2 id="per-job-cost">What one sealed job costs</h2>
+<p>A sealed job is one run of your code with the grader outside the guest, sealed into a verifiable receipt that a third party can check without trusting you or us. Runseal's runner is a local package: the compute runs on your own machine, so Runseal charges no usage fee per job today, at any volume. The paid tiers buy the proof layer around the run: hosted proof pages, the receipt registry, retention, evidence packs. Hosted compute is not live today and no usage is billed today. The rate card figures below are the published price of that hosted compute when it launches, printed now so the arithmetic is checkable before it is ever billable.</p>
+<table><tr><th>One job, standard shape</th><th>Runseal usage charge today</th><th>Runseal rate card (hosted)</th><th>E2B compute</th><th>Modal compute</th></tr>
+<tr class="us"><td>2 minutes</td><td>$0</td><td>$0.0043</td><td>$0.0055</td><td>$0.0079</td></tr>
+<tr class="us"><td>6 minutes, a typical eval task</td><td>$0</td><td>$0.0128</td><td>$0.0166</td><td>$0.0238</td></tr>
+<tr class="us"><td>30 minutes</td><td>$0</td><td>$0.064</td><td>$0.083</td><td>$0.119</td></tr>
+<tr class="us"><td>60 minutes</td><td>$0</td><td>$0.128</td><td>$0.166</td><td>$0.238</td></tr></table>
+<p>The arithmetic is minutes divided by 60, times the standard shape hour: Runseal $0.128, E2B $0.166, Modal $0.238. So a 6 minute job is 6 / 60 x $0.128 = $0.0128 at the Runseal rate card, 6 / 60 x $0.166 = $0.0166 at E2B, 6 / 60 x $0.238 = $0.0238 at Modal. The E2B and Modal columns are compute only, before their plan floors (E2B Pro $150/mo, Modal Team $250/mo), and neither run carries a verifiable receipt. On Runseal the plan is the whole bill: $0, $12, $49 or $299 a month, flat, and every job is metered and printed on its own receipt either way.</p>
+
+<h2>Cost per provable run</h2>
+<p>A provable run is a run whose result a third party can check from a verifiable receipt. Divide the plan price by the provable runs in a month and you get the cost of proof per run:</p>
+<table><tr><th>Plan</th><th>500 provable runs a month</th><th>10,000 a month</th><th>100,000 a month</th></tr>
+<tr class="us"><td>Runseal Hobby, $0/mo</td><td>$0</td><td>$0</td><td>$0</td></tr>
+<tr class="us"><td>Runseal Starter, $12/mo</td><td>$0.024</td><td>$0.0012</td><td>$0.00012</td></tr>
+<tr class="us"><td>Runseal Pro, $49/mo</td><td>$0.098</td><td>$0.0049</td><td>$0.00049</td></tr>
+<tr class="us"><td>Runseal Eval, $299/mo</td><td>$0.598</td><td>$0.0299</td><td>$0.00299</td></tr>
+<tr><td>E2B Pro, $150/mo</td><td colspan="3">No verifiable receipt at any tier, so the plan buys 0 provable runs</td></tr>
+<tr><td>Modal Team, $250/mo</td><td colspan="3">No verifiable receipt at any tier, so the plan buys 0 provable runs</td></tr></table>
+<p>The divisions, line by line: $12 / 500 = $0.024. $12 / 10,000 = $0.0012. $12 / 100,000 = $0.00012. $49 / 500 = $0.098. $49 / 10,000 = $0.0049. $299 / 10,000 = $0.0299. For E2B and Modal the division has no answer, because the denominator is zero: $150 / 0 provable runs, $250 / 0 provable runs. Their compute is real and their prices above are real. The proof is the part that is not for sale there at any price.</p>
+<p>At the top of the scale: 1,000,000 sealed runs at 6 minutes each is 100,000 standard shape hours. The compute for those million runs is 100,000 x $0.128 = $12,800 at the Runseal rate card, 100,000 x $0.166 = $16,600 at E2B rates, 100,000 x $0.238 = $23,800 at Modal rates. The Runseal plan line for the same million receipts, run locally today, is still $12 on Starter, because the plan is flat and verification is free forever.</p>
+
+<h2>Every shape, priced from the unit rates</h2>
+<p>The unit rates are published: Runseal $0.040 per vCPU hour and $0.012 per GiB hour (the hosted rate card), E2B $0.0504 and $0.0162, Modal $0.071 and $0.024. Any shape prices as vCPU times the vCPU rate plus GiB times the GiB rate. A month of always-on time is 730 hours: 8,760 hours in a year, divided by 12.</p>
+<table><tr><th>Shape</th><th>Runseal</th><th>E2B</th><th>Modal</th></tr>
+<tr class="us"><td>1 vCPU / 2 GiB</td><td>$0.064/hr, $46.72/mo</td><td>$0.0828/hr, $60.44/mo</td><td>$0.119/hr, $86.87/mo</td></tr>
+<tr class="us"><td>2 vCPU / 4 GiB, the standard shape</td><td>$0.128/hr, $93.44/mo</td><td>$0.166/hr, $121.18/mo</td><td>$0.238/hr, $173.74/mo</td></tr>
+<tr class="us"><td>4 vCPU / 8 GiB</td><td>$0.256/hr, $186.88/mo</td><td>$0.3312/hr, $241.78/mo</td><td>$0.476/hr, $347.48/mo</td></tr>
+<tr class="us"><td>8 vCPU / 16 GiB</td><td>$0.512/hr, $373.76/mo</td><td>$0.6624/hr, $483.55/mo</td><td>$0.952/hr, $694.96/mo</td></tr></table>
+<p>Worked example, 4 vCPU / 8 GiB: Runseal is 4 x $0.040 + 8 x $0.012 = $0.160 + $0.096 = $0.256 an hour, and $0.256 x 730 = $186.88 a month. E2B is 4 x $0.0504 + 8 x $0.0162 = $0.2016 + $0.1296 = $0.3312 an hour. Modal is 4 x $0.071 + 8 x $0.024 = $0.284 + $0.192 = $0.476 an hour. The Runseal column is the hosted rate card, not a bill today: hosted compute is not live, and local runs carry no usage fee at any shape. The E2B and Modal columns are their published unit rates; plan floors and credits sit on top.</p>
+
+<h2 id="cost-at-scale">Cost at scale: 100 to a million sandboxes a day</h2>
+<p>One sandbox at the standard shape for one hour, 30 days in the month. Shorter jobs scale down in proportion: a 6 minute sandbox costs a tenth of the hour.</p>
+<table><tr><th>Sandboxes a day</th><th>Sandboxes a month</th><th>Runseal rate card</th><th>E2B</th><th>Modal</th></tr>
+<tr class="us"><td>100</td><td>3,000</td><td>$384</td><td>$498</td><td>$714</td></tr>
+<tr class="us"><td>1,000</td><td>30,000</td><td>$3,840</td><td>$4,980</td><td>$7,140</td></tr>
+<tr class="us"><td>10,000</td><td>300,000</td><td>$38,400</td><td>$49,800</td><td>$71,400</td></tr>
+<tr class="us"><td>100,000</td><td>3,000,000</td><td>$384,000</td><td>$498,000</td><td>$714,000</td></tr>
+<tr class="us"><td>1,000,000</td><td>30,000,000</td><td>$3,840,000</td><td>$4,980,000</td><td>$7,140,000</td></tr></table>
+<p>Every row is the same multiplication: 30,000 x $0.128 = $3,840, 30,000 x $0.166 = $4,980, 30,000 x $0.238 = $7,140. And the Runseal difference at every row: each of those runs can carry a verifiable receipt at no per run charge, and today the local package seals them on your own machines for the flat plan price while the hosted rate card waits for launch.</p>
+
 <h2>The standard shape, every vendor</h2><table><tr><th>Provider</th><th>Standard shape, 2 vCPU / 4 GiB, 1 hour</th><th>Plan floor</th><th>Verifiable receipt per run</th></tr>
 <tr class="us"><td>Runseal</td><td>$0.128 (hosted rate card; hosted compute not live today)</td><td>Starter $12/mo</td><td>Yes, included at every tier. <a href="verify">Check one now</a></td></tr>
 <tr><td><a href="alternatives/e2b">E2B</a></td><td>$0.166</td><td>Pro $150/mo</td><td>No. Signed lifecycle webhooks on Enterprise only</td></tr>
