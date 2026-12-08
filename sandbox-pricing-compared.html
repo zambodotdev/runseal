@@ -611,6 +611,19 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 /* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
+<noscript><style>
+/* SW-06 (final pass, last fix lane): with scripting off, the billing
+   toggle is a plain checkbox, so a click still checks it and the
+   :has(#annual-toggle:checked) rules paint Annual as selected, while
+   the prices, which only the script swaps, stay monthly. The page
+   contradicted itself. This block applies only when scripting is
+   disabled and neutralizes the Annual-selected styling, so the
+   toggle keeps presenting Monthly, which is what the prices and bill
+   lines on the page actually say. With scripting on, this block does
+   not exist and the toggle behaves exactly as before. */
+.seg:has(#annual-toggle:checked) .opt-m{color:var(--txt);background:rgba(255,255,255,.08)}
+.seg:has(#annual-toggle:checked) .opt-a{color:var(--mut);background:transparent}
+</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
