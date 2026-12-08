@@ -19,15 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
-/* Runseal design system, 2026-12-07 revolutionary redesign.
-   Reference class: Linear / Vercel / E2B / Modal.
-   One stylesheet for every page on runseal.tech, injected by
-   tools/apply_redesign.py and held as the CSS constant in both
-   page generators, so one edit here propagates everywhere.
-   Discipline: ink canvas, hairline borders, surface steps for
-   depth, mint only as an instrument accent (mark, links, key
-   numbers, primary CTA, PASS). Type: Space Grotesk display,
-   Inter body, JetBrains Mono for code, receipts and labels. */
+
 :root{
   --bg:#1a2938; --bg2:#111b27;
   --panel:#21303f; --panel-hi:#293a4b; --code:#131f2c;
@@ -50,11 +42,7 @@ a:hover{text-decoration-color:var(--acc)}
 img{max-width:100%}
 strong{color:var(--txt)}
 
-/* Header: sticky, blurred, hairline. Content aligned to the 1200 container.
-   One row at every width: brand left, cluster right, nothing wraps and
-   nothing scrolls sideways. On mobile the cluster is a quiet Pricing
-   link, the compact Start free CTA and a hamburger that opens the full
-   menu as a clean panel under the header. */
+
 header{position:sticky;top:0;z-index:50;display:flex;gap:16px;align-items:center;justify-content:space-between;
   min-height:62px;padding:8px max(24px,calc(50% - 576px));
   background:rgba(26,41,56,.82);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
@@ -70,7 +58,7 @@ header nav a:hover{background:rgba(255,255,255,.05);color:var(--txt)}
 .nav-pricing{display:none;color:var(--body);font-weight:500;font-size:14.5px;text-decoration:none;padding:8px 6px;white-space:nowrap}
 .nav-pricing:hover{color:var(--txt)}
 
-/* Header CTA: the one filled button in the nav, primary tier at nav height */
+
 header a.btn-head{display:inline-flex;align-items:center;height:36px;padding:0 16px;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:14.5px;border-radius:var(--r-sm);border:1px solid transparent;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;flex:none;text-decoration:none;margin-left:8px}
 header a.btn-head:hover{background:var(--acc);color:var(--acc-ink);transform:translateY(-1px);box-shadow:0 8px 26px rgba(62,242,178,.26),inset 0 1px 0 rgba(255,255,255,.25)}
 .nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;padding:10px;background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer;margin-left:6px;flex:none}
@@ -90,13 +78,11 @@ header.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(
 }
 .pay-area .pp-fallback{font-size:13px;color:var(--mut);text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px}
 .pay-area .pp-fallback:hover{color:var(--acc);text-decoration-color:var(--acc)}
-/* Slow SDK safety: if PayPal's script has not rendered a button within
-   3 seconds, the one time payment link is promoted to a real button in
-   its place, so paying is never blocked on a script. */
+
 .pay-area a.pp-fallback.pp-upgraded{display:inline-block;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15px;line-height:1.3;padding:12px 22px;border-radius:var(--r-sm);text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
 .pay-area a.pp-fallback.pp-upgraded:hover{background:var(--acc);color:var(--acc-ink)}
 footer{max-width:1200px;margin:0 auto;padding:28px 24px 40px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--mut);font-size:14px;border-top:1px solid var(--line2)}
-/* GitHub chrome (finisher pass): nav mark, footer block, closing star line. Tokens only. */
+
 .nav-gh{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:var(--r-sm);color:var(--body);text-decoration:none;flex:none}
 .nav-gh:hover{color:var(--txt);background:var(--acc-dim)}
 .nav-gh svg{width:20px;height:20px;fill:currentColor;display:block}
@@ -121,7 +107,7 @@ footer a{color:var(--mut)}
 footer a:hover{color:var(--acc)}
 main{max-width:1200px;margin:0 auto;padding:8px 24px 88px}
 
-/* Type system */
+
 h1,h2{font-family:var(--disp)}
 h1{font-size:clamp(2.5rem,5vw,3.7rem);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:16px 0 14px}
 h2{font-size:1.72rem;line-height:1.14;letter-spacing:-.03em;font-weight:600;margin:96px 0 12px}
@@ -140,7 +126,7 @@ textarea.receipt{min-height:230px}
 input[type=number],input[type=text],input[type=email]{background:var(--code);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font:inherit;font-size:15px}
 input:focus{border-color:var(--acc-line);outline:none}
 
-/* Buttons: one primary tier in mint, ghost neutral, radius held at 8px */
+
 .btn{display:inline-block;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15.5px;padding:11px 22px;border-radius:var(--r-sm);text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--font);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease,color .16s ease;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 26px rgba(62,242,178,.26),inset 0 1px 0 rgba(255,255,255,.25);text-decoration:none}
 .btn:active{transform:translateY(0);box-shadow:none}
@@ -149,11 +135,11 @@ input:focus{border-color:var(--acc-line);outline:none}
 .btn.preset{background:rgba(255,255,255,.02);color:var(--body);border:1px solid var(--line);font-size:13.5px;font-weight:500;padding:7px 14px;box-shadow:none}
 .btn.preset:hover{border-color:var(--acc-line);color:var(--acc);transform:none}
 
-/* Tags and chips: instrument labels, mono, squared */
+
 .tag{display:inline-block;border:1px solid var(--line);color:var(--mut);background:transparent;border-radius:6px;padding:4px 10px;font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.12em}
 .chip{display:inline-block;border:1px solid var(--acc-line);color:var(--acc);background:transparent;border-radius:6px;padding:2px 9px;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;white-space:nowrap}
 
-/* Cards and grids: layered surface, top highlight, hairline depth */
+
 .card{background:linear-gradient(180deg,rgba(255,255,255,.042),rgba(255,255,255,0) 42%),var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);margin:16px 0;transition:border-color .16s ease}
 .card:hover{border-color:rgba(255,255,255,.14)}
 .card p:last-child{margin-bottom:0}
@@ -163,7 +149,7 @@ input:focus{border-color:var(--acc-line);outline:none}
 .warn{border-color:rgba(255,122,114,.45)}
 .scenario{background:linear-gradient(160deg,rgba(255,122,114,.04),rgba(255,255,255,0) 55%),var(--panel);border-color:rgba(255,122,114,.28)}
 
-/* Tables: refined header, row hairlines, tabular numbers */
+
 table{width:100%;border-collapse:separate;border-spacing:0;margin:20px 0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.012)}
 th,td{border:0;border-bottom:1px solid var(--line2);padding:13px 16px;text-align:left;vertical-align:top}
 th{background:rgba(255,255,255,.025);font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
@@ -173,12 +159,12 @@ table tr:hover>td{background:rgba(255,255,255,.018)}
 table tr.us>td{background:var(--acc-dim)}
 table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px 0 0 var(--acc)}
 
-/* Query lists on generated pages */
+
 .qs{columns:2;font-size:14px;color:var(--mut);line-height:1.9}
 .skip{position:absolute;left:-9999px;top:0;background:var(--acc);color:var(--acc-ink);font-weight:600;padding:10px 16px;border-radius:0 0 8px 0;z-index:60;text-decoration:none}
 .skip:focus{left:0}
 
-/* Hero (homepage): install line, copy left, the receipt itself right */
+
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:center;padding:72px 0 64px;overflow:clip}
 .hero-copy{max-width:940px}
 .hero::before{content:"";position:absolute;inset:-40px -120px auto -120px;height:560px;pointer-events:none;transform:translateY(var(--py,0px));
@@ -197,7 +183,7 @@ table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 18px}
 .hero-ctas .btn{padding:13px 26px;font-size:16px}
 
-/* Install line: the hero's first line, a terminal bar with copy */
+
 .install{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:600px;background:var(--code);border:1px solid var(--line);border-radius:var(--r-md);padding:0;margin:0 0 38px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);overflow:hidden}
 .install-row{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;min-width:0}
 .install-row + .install-row{border-top:1px solid var(--line2)}
@@ -206,10 +192,7 @@ table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px
 .install-note{font-size:12.5px;color:var(--faint);white-space:nowrap}
 .hero h1{animation:rcin .7s cubic-bezier(.22,1,.36,1) both}
 .hero .lead{animation:rcin .7s cubic-bezier(.22,1,.36,1) .12s both}
-/* The verdict bar: one component that never wraps. receipt.json, the
-   three checks and the PASS chip travel as a single instrument; on
-   narrow screens the file name yields and the type steps down, the
-   bar itself never breaks and the chip never floats alone. */
+
 .receipt-bar{display:inline-flex;align-items:center;flex-wrap:nowrap;max-width:100%;overflow:hidden;
   border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 55%),var(--panel);
   border-radius:10px;padding:9px 14px;margin:26px 0 24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
@@ -236,9 +219,7 @@ table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px
 .hero-links a:hover::after{transform:scaleX(1)}
 .receipt-feature{max-width:780px;margin:0 auto;padding:4px 0 28px}
 
-/* The receipt wall: real receipts minted by the runner at build time,
-   each row carrying its own working verify link. Regenerated by
-   tools/mint_wall_receipts.py; never hand edited numbers. */
+
 .wall-rows{border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 50%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden;margin:20px 0 6px}
 .wall-row{display:flex;gap:18px;align-items:center;padding:16px 20px;border-top:1px solid var(--line2)}
 .wall-row:first-child{border-top:0}
@@ -250,13 +231,10 @@ table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px
 .wall-verify{flex:none;padding:8px 16px;font-size:14px}
 @media(max-width:640px){.wall-row{flex-direction:column;align-items:flex-start;gap:8px}.wall-meta{text-align:left;flex-direction:row;gap:4px 14px;flex-wrap:wrap;max-width:100%}.wall-meta code{overflow-wrap:anywhere}}
 
-/* Inline code in prose wraps instead of pushing the page sideways
-   (long unbreakable calls in migration guides did exactly that). */
+
 :not(pre)>code{overflow-wrap:anywhere}
 
-/* Homepage plan strip: the whole ladder on the landing page, every
-   row one click from its payment buttons. Mirrors the pricing
-   page's own words; prices come from PRICING.md. */
+
 .plan-strip{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);overflow:hidden;margin:22px 0 6px}
 a.plan-row{display:flex;gap:16px;align-items:center;padding:15px 20px;border-top:1px solid var(--line2);text-decoration:none;color:var(--body)}
 a.plan-row:first-child{border-top:0}
@@ -272,9 +250,7 @@ a.plan-row:hover{background:rgba(255,255,255,.025)}
 .install-copy:hover{color:var(--acc);border-color:var(--acc-line)}
 .install-copy.copied{color:var(--acc);border-color:var(--acc-line);background:var(--acc-dim)}
 
-/* Nav splash (homepage): the seal sweeps the nav and lands on the logo.
-   Overlay only, pointer-events none, zero layout shift. The script
-   that drives it lives in index.html and runs once per session. */
+
 .splash{position:fixed;z-index:80;pointer-events:none;will-change:transform,opacity}
 .splash svg{display:block;overflow:visible}
 .splash .draw{fill:rgba(62,242,178,0);stroke:var(--acc);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
@@ -284,7 +260,7 @@ a.plan-row:hover{background:rgba(255,255,255,.025)}
 .brand-landed{animation:brandglow 0.9s ease-out}
 @keyframes brandglow{0%{filter:drop-shadow(0 0 0 rgba(62,242,178,0))}30%{filter:drop-shadow(0 0 9px rgba(62,242,178,.55))}100%{filter:drop-shadow(0 0 0 rgba(62,242,178,0))}}
 
-/* The receipt window: the product as the hero visual, a machined artifact */
+
 .receipt-card{position:relative;border-radius:var(--r-lg);background:linear-gradient(180deg,#1e3043,#131f2c);border:1px solid rgba(255,255,255,.09);box-shadow:0 24px 48px rgba(0,0,0,.42),0 3px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06);padding:0;overflow:hidden}
 .rc-bar{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line2);background:rgba(255,255,255,.015)}
 .rc-dot{width:9px;height:9px;border-radius:50%;background:#3a4f63;border:1px solid rgba(255,255,255,.06)}
@@ -298,14 +274,14 @@ a.plan-row:hover{background:rgba(255,255,255,.025)}
 .rc-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 20px 18px;font-size:13.5px}
 .rc-foot .mono{font-family:var(--mono);font-size:12.5px;color:var(--mut)}
 
-/* Proof strip */
+
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:24px 0 6px;border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 50%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
 .strip>div{padding:18px 20px;border-left:1px solid var(--line2)}
 .strip>div:first-child{border-left:0}
 .strip strong{display:block;font-family:var(--disp);font-size:1.3rem;letter-spacing:-.022em;color:var(--txt);line-height:1.2;font-variant-numeric:tabular-nums}
 .strip span{color:var(--mut);font-size:13.5px}
 
-/* Playground and verifier */
+
 .pane-label{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:20px 0 8px}
 #demo-code{min-height:240px;font-size:13.5px;line-height:1.7;tab-size:2}
 #demo-receipt{white-space:pre-wrap;word-break:break-all}
@@ -319,7 +295,7 @@ a.plan-row:hover{background:rgba(255,255,255,.025)}
 @keyframes press{from{transform:scale(1.045)}to{transform:scale(1)}}
 @keyframes ringpulse{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(1.16)}}
 
-/* Pricing: machined segmented billing toggle (a real control, no raw checkbox) */
+
 .seg{display:inline-flex;align-items:center;gap:2px;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:3px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
 .seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:rgba(255,255,255,.08);border-radius:7px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
 .seg:has(#annual-toggle:checked)::before{transform:translateX(100%)}
@@ -333,7 +309,7 @@ a.plan-row:hover{background:rgba(255,255,255,.025)}
 .plans{transition:opacity .18s ease,transform .18s ease}
 .plans.xfade{opacity:.3;transform:translateY(2px)}
 
-/* Pricing: plan cards */
+
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0 8px;align-items:stretch}
 .plans .card{margin:0;display:flex;flex-direction:column;padding:26px 24px}
 .plan-tier{font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.11em;color:var(--mut)}
@@ -355,10 +331,7 @@ a.plan-row:hover{background:rgba(255,255,255,.025)}
 #calc-out{font-size:19px;font-weight:650;color:var(--txt);line-height:1.5;letter-spacing:-.01em}
 #calc-tasks,#calc-mins{margin:0 6px}
 
-/* Motion layer: transforms and opacity only, one easing everywhere.
-   Reveals are JS driven (assets/motion.js adds .rv, observes, adds
-   .in once). No JS or reduced motion means nothing is ever hidden:
-   the .mtn class on <html> is only set when motion is allowed. */
+
 :root{--ease:cubic-bezier(.22,1,.36,1)}
 html.mtn .rv{opacity:0;transform:translateY(12px)}
 html.mtn .rv.in{opacity:1;transform:translateY(0);transition:opacity .45s var(--ease),transform .45s var(--ease)}
@@ -388,7 +361,7 @@ header nav a{position:relative}
 header nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 header nav a:hover::after{transform:scaleX(1)}
 
-/* The no brainer band: risk reversal, stated as terms, not a pitch */
+
 .nb{border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 50%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);padding:26px;margin:24px 0}
 .nb-label{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 18px}
 .nb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px 28px}
@@ -398,7 +371,7 @@ header nav a:hover::after{transform:scaleX(1)}
 .nb-close{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line2);font-size:14px;color:var(--mut)}
 .nb-close a{font-weight:600}
 
-/* Scrollbars */
+
 ::-webkit-scrollbar{width:11px;height:11px}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:#3f5871;border-radius:8px;border:2px solid var(--bg)}
@@ -436,9 +409,7 @@ header nav a:hover::after{transform:scaleX(1)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.splash{display:none!important}}
 
-/* Light zone (homepage): a pearl light region breaking the dark.
-   Ink text on a warm pearl ground; deep mint carries the accents so
-   every ratio holds on light. One light moment per page, earned. */
+
 .lightzone{background:linear-gradient(180deg,#f4faf5,#e6f1e9);border:1px solid rgba(9,54,36,.14);border-radius:18px;padding:36px 36px 12px;margin:36px 0 10px;color:#0d1f16}
 .lightzone h2{color:#0d1f16;margin-top:0}
 .lightzone p,.lightzone li{color:#33503f}
@@ -462,9 +433,7 @@ header nav a:hover::after{transform:scaleX(1)}
 @media(max-width:640px){.lightzone{padding:26px 18px 6px;border-radius:14px;margin:28px 0 8px}}
 .closing h2{margin-top:56px}
 
-/* Mobile header fit: at 390px the brand, GitHub icon, Pricing link,
-   Start free and burger must share one row with room to spare in any
-   font, so the cluster is tightened under 900px. */
+
 @media(max-width:900px){
   header{gap:8px}
   .nav-cluster{gap:3px}
@@ -476,10 +445,7 @@ header nav a:hover::after{transform:scaleX(1)}
   header .brand strong{letter-spacing:.08em;font-size:14.5px}
 }
 
-/* Light hero (homepage): the first screen is a pearl light panel.
-   The dark terminal card and the mint CTA sit on it; the receipt
-   artifact below stays on dark ground, so the page opens bright
-   and the product still reads as an instrument. */
+
 .hero-light{background:linear-gradient(180deg,#f8fcF8,#e9f3ec);border:1px solid rgba(9,54,36,.13);border-radius:20px;padding:54px 46px 46px;margin:16px 0 10px;overflow:hidden}
 .hero-light::before{inset:0;height:auto;background:
   radial-gradient(620px 340px at 24% 8%,rgba(62,242,178,.16),transparent 70%),
@@ -501,8 +467,7 @@ header nav a:hover::after{transform:scaleX(1)}
 .hero-light .hero-links a:hover{color:#0d1f16}
 @media(max-width:640px){.hero-light{padding:30px 18px 30px;border-radius:16px;margin:10px 0 8px}}
 
-/* Receipt bar, small screens: every step and the PASS chip stay in
-   frame, including inside the pale hero panel. */
+
 @media(max-width:520px){
   .receipt-bar{font-size:11px;gap:6px;padding:8px 10px;max-width:calc(100vw - 84px);box-sizing:border-box}
   .rb-step{gap:4px}
@@ -510,8 +475,7 @@ header nav a:hover::after{transform:scaleX(1)}
   .receipt-bar .stamp{padding:2px 7px;font-size:10.5px}
 }
 
-/* Receipt bar, small screens: wrap the steps so the whole bar,
-   PASS chip included, stays inside its panel at 390px. */
+
 @media(max-width:520px){
   .receipt-bar{flex-wrap:wrap;row-gap:6px}
 }
@@ -519,36 +483,7 @@ header nav a:hover::after{transform:scaleX(1)}
 
 .lb-name{white-space:nowrap}
 </style>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {"@type": "Organization", "name": "Runseal", "url": "https://runseal.tech/",
-   "logo": "https://runseal.tech/assets/logo.svg",
-   "slogan": "Every run. Sealed."},
-  {"@type": "WebSite", "name": "Runseal", "url": "https://runseal.tech/"},
-  {"@type": "Product", "name": "Runseal",
-   "description": "The receipt-native sandbox for verifiable eval proof. Every run returns a verifiable AER-1 receipt: code, inputs, environment and outputs, sealed and checkable by anyone, offline, with a free open source verifier.",
-   "brand": {"@type": "Brand", "name": "Runseal"}, "category": "AI agent sandbox",
-   "offers": [
-    {"@type": "Offer", "name": "Hobby", "price": "0", "priceCurrency": "USD", "description": "Free tier. Receipts retained 30 days."},
-    {"@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD", "description": "$49 per month. Receipts retained forever."},
-    {"@type": "Offer", "name": "Eval", "price": "299", "priceCurrency": "USD", "description": "$299 per month. Receipts retained 1 year."},
-    {"@type": "Offer", "name": "Audit / Enterprise", "price": "999", "priceCurrency": "USD", "description": "From $999 per month, annual, by agreement. Retention up to 7 years."}
-   ]},
-  {"@type": "FAQPage", "mainEntity": [
-   {"@type": "Question", "name": "Does a receipt prove the computation was correct?",
-    "acceptedAnswer": {"@type": "Answer", "text": "No. A receipt proves the operator attests, in a tamper evident and independently checkable way, that this code and these inputs produced these outputs at this time, with this egress. Replay adds a re-execution check for deterministic work."}},
-   {"@type": "Question", "name": "What happens to my receipts if Runseal dies?",
-    "acceptedAnswer": {"@type": "Answer", "text": "They still verify. The verifier is open source and zero dependency, receipts are self contained, and every receipt anchors into a local hash chained transparency log; the production design anchors that chain into a public log."}},
-   {"@type": "Question", "name": "Is the demo on this page the real sandbox?",
-    "acceptedAnswer": {"@type": "Answer", "text": "No. The demo runs in your browser so you can feel the loop with no signup. The real runner is the open source Python package in this project today, and Firecracker microVMs on bare metal in production."}},
-   {"@type": "Question", "name": "Why not just use E2B and keep our own logs?",
-    "acceptedAnswer": {"@type": "Answer", "text": "Because your logs convince you. A receipt convinces your customer, your auditor, and the lab buying your eval data."}}
-  ]}
- ]
-}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Runseal","url":"https://runseal.tech/","logo":"https://runseal.tech/assets/logo.svg","slogan":"Every run. Sealed."},{"@type":"WebSite","name":"Runseal","url":"https://runseal.tech/"},{"@type":"Product","name":"Runseal","description":"The receipt-native sandbox for verifiable eval proof. Every run returns a verifiable AER-1 receipt: code, inputs, environment and outputs, sealed and checkable by anyone, offline, with a free open source verifier.","brand":{"@type":"Brand","name":"Runseal"},"category":"AI agent sandbox","offers":[{"@type":"Offer","name":"Hobby","price":"0","priceCurrency":"USD","description":"Free tier. Receipts retained 30 days."},{"@type":"Offer","name":"Pro","price":"49","priceCurrency":"USD","description":"$49 per month. Receipts retained forever."},{"@type":"Offer","name":"Eval","price":"299","priceCurrency":"USD","description":"$299 per month. Receipts retained 1 year."},{"@type":"Offer","name":"Audit / Enterprise","price":"999","priceCurrency":"USD","description":"From $999 per month, annual, by agreement. Retention up to 7 years."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a receipt prove the computation was correct?","acceptedAnswer":{"@type":"Answer","text":"No. A receipt proves the operator attests, in a tamper evident and independently checkable way, that this code and these inputs produced these outputs at this time, with this egress. Replay adds a re-execution check for deterministic work."}},{"@type":"Question","name":"What happens to my receipts if Runseal dies?","acceptedAnswer":{"@type":"Answer","text":"They still verify. The verifier is open source and zero dependency, receipts are self contained, and every receipt anchors into a local hash chained transparency log; the production design anchors that chain into a public log."}},{"@type":"Question","name":"Is the demo on this page the real sandbox?","acceptedAnswer":{"@type":"Answer","text":"No. The demo runs in your browser so you can feel the loop with no signup. The real runner is the open source Python package in this project today, and Firecracker microVMs on bare metal in production."}},{"@type":"Question","name":"Why not just use E2B and keep our own logs?","acceptedAnswer":{"@type":"Answer","text":"Because your logs convince you. A receipt convinces your customer, your auditor, and the lab buying your eval data."}}]}]}</script>
 <!-- ANALYTICS-CONFIG: the single analytics config block for this page.
      GA4_MEASUREMENT_ID and CLARITY_PROJECT_ID are set as the two values
      below when the accounts are created (same values in
@@ -587,9 +522,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 
 <style>
-/* FINAL FIX (scenario audit cell a, minor): the install command must
-   never clip at 390px. Tighter row chrome and a smaller code size on
-   small screens keep "pip install runsealtech" fully visible. */
+
 @media(max-width:640px){
   .install-row{padding:10px 8px 10px 12px;gap:8px}
   .install code{font-size:13px}
@@ -598,11 +531,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 }
 </style>
 <style>
-/* HERO CENTERPIECE (Brennan, 2026-12-08): the install terminal is
-   the centered centerpiece of the hero panel. Nothing sits above
-   it in the panel but panel ground; the panel is composed around
-   it, with the headline, the verdict bar, the plain sentence and
-   the CTAs flowing below, the whole stack centered. */
+
 .hero-light{display:flex;flex-direction:column;margin-top:clamp(16px,5vh,64px)}
 .hero-copy{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;margin:0 auto}
 .hero-eyebrow{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#0d7a55}
@@ -718,6 +647,7 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
 .hero .btn.ghost:hover{background:rgba(255,255,255,.8);color:#0d3b2a;border-color:rgba(9,54,36,.55)}
 @media(max-width:640px){div.plan-row{flex-wrap:wrap;gap:4px 14px}.plan-actions{margin-left:auto}.demo-result{min-height:140px}.demo-code{font-size:11.5px}}
 </style>
+<link rel="stylesheet" href="assets/motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -737,7 +667,7 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
 <div class="receipt-bar" aria-label="Live check of a real receipt">
 <span class="rb-file">receipt.json</span><span class="rb-step" style="--d:.55s"><span class="tick">✓</span> code hash</span><span class="rb-step" style="--d:.75s"><span class="tick">✓</span> inputs hash</span><span class="rb-step" style="--d:.95s"><span class="tick">✓</span> signature</span><span class="stamp pass sm">PASS</span>
 </div>
-<p class="lead">AI agents run code in a locked-down sandbox. Every run returns a receipt: the code, the inputs and the outputs, sealed against later edits and checkable by anyone. Built for eval teams whose scores have customers.</p>
+<p class="lead">AI agents run code in a locked-down sandbox, and every run returns a receipt anyone can check: the code, the inputs and the outputs, sealed against later edits.</p>
 <div class="hero-ctas"><a class="btn cta-demo" href="#demo">Run it free</a><a class="btn ghost" href="#plans">See plans</a><span class="hero-links"><a href="verify.html">Verify a receipt</a></span></div>
 <div class="demo-card" id="demo">
 <div class="demo-head"><span class="demo-title">Live demo, right here</span><button class="btn demo-run" id="demo-run" type="button">Run it</button></div>
@@ -751,50 +681,24 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
 </div>
 </div>
 </section>
-<section class="receipt-feature">
-<div class="beat-head">
-<p class="beat-kicker"><span class="beat-num">01</span> / THE RECEIPT</p>
-<h2>Every run returns a receipt you can check</h2>
-<p class="beat-lead">Every run comes back as an AER-1 receipt, created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26). One receipt covers the code, inputs, setup and outputs.</p>
-</div>
-<div>
-<div class="receipt-card">
-<div class="rc-bar"><span class="rc-dot"></span><span class="rc-dot"></span><span class="rc-dot"></span><span class="rc-title">receipt.json, an AER-1 receipt</span><span class="chip">PASS</span></div>
-<div class="rc-body">
-<div class="rc-row"><span>code_sha256</span><code>9c862fb0a9c75dbdf722...</code></div>
-<div class="rc-row"><span>inputs_sha256</span><code>3604577b1e42bf0a4ec2...</code></div>
-<div class="rc-row"><span>stdout</span><code>accuracy: 0.94</code></div>
-<div class="rc-row"><span>exit_code</span><code>0</code></div>
-<div class="rc-row"><span>duration</span><code>124 ms</code></div>
-<div class="rc-row"><span>environment</span><code>python 3.12.3, linux x86_64, pid + mount + network namespaces</code></div>
-<div class="rc-row"><span>egress</span><code>deny-all, enforced by network namespace</code></div>
-<div class="rc-row"><span>signature</span><code>ed25519, key Ctgu0kKyYk/Bb+NnUFWh...</code></div>
-<div class="rc-row"><span>transparency log</span><code>entry 0, hash chained</code></div>
-</div>
-<div class="rc-foot"><a href="verify.html">Verify this receipt</a><span class="mono">runseal verify receipt.json</span></div>
-</div>
-</div>
-</section>
+
 
 <div class="lightzone">
 <section>
 <div class="beat-head">
-<p class="beat-kicker"><span class="beat-num">02</span> / CHECK IT YOURSELF</p>
+<p class="beat-kicker"><span class="beat-num">01</span> / CHECK IT YOURSELF</p>
 <h2>The receipt wall</h2>
-<p>Real receipts from the open source runner. The outside grader refused the hack.</p>
+<p>Real receipts from the open source runner. One agent or a whole swarm: every run seals the same way, and one <a href="evidence-pack.html">evidence pack</a> proves the fleet's work.</p>
 </div>
 <div class="wall-rows">
 <!-- WALL:START -->
-<div class="wall-row"><div class="wall-main"><strong>Eval run, scored</strong><span class="wall-sub">A candidate answers inside a sealed eval. Outside grader: 1.0.</span></div><div class="wall-meta"><code>code 0af42f6eaa356f4c&hellip;</code><span>score: 1.0 (grader)</span><span>101 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify.html?r=assets/receipts/wall-eval-score.json">Verify</a></div>
-<div class="wall-row"><div class="wall-main"><strong>Reward hack, refused</strong><span class="wall-sub">It prints a perfect score it never earned. The outside grader refuses.</span></div><div class="wall-meta"><code>code 1f07b1a149855d1a&hellip;</code><span>claimed 100 | grader: refused</span><span>101 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify.html?r=assets/receipts/wall-reward-hack.json">Verify</a></div>
-<div class="wall-row"><div class="wall-main"><strong>Data job, outputs sealed</strong><span class="wall-sub">A small job over sealed inputs. One changed byte stops the check.</span></div><div class="wall-meta"><code>code 486bd8c89d5524e4&hellip;</code><span>sorted: [1, 2, 3, 4, 5]</span><span>123 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify.html?r=assets/receipts/wall-data-job.json">Verify</a></div>
+<div class="wall-row"><div class="wall-main"><strong>Eval run, scored</strong></div><div class="wall-meta"><code>code 0af42f6eaa356f4c&hellip;</code><span>score: 1.0 (grader)</span><span>101 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify.html?r=assets/receipts/wall-eval-score.json">Verify</a></div>
+<div class="wall-row"><div class="wall-main"><strong>Reward hack, refused</strong></div><div class="wall-meta"><code>code 1f07b1a149855d1a&hellip;</code><span>claimed 100 | grader: refused</span><span>101 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify.html?r=assets/receipts/wall-reward-hack.json">Verify</a></div>
+<div class="wall-row"><div class="wall-main"><strong>Data job, outputs sealed</strong></div><div class="wall-meta"><code>code 486bd8c89d5524e4&hellip;</code><span>sorted: [1, 2, 3, 4, 5]</span><span>123 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify.html?r=assets/receipts/wall-data-job.json">Verify</a></div>
 <!-- WALL:END -->
 </div>
 <p class="flag-line">Proven under attack in the <a href="flagship-audit.html">flagship audit</a>.</p>
-<div class="pack-strip">
-<pre class="pack-cmd">runseal verify-pack sample-evidence-pack.json</pre>
-<p>One run or ten thousand: one pack, one checksum, checked offline. <a href="evidence-pack.html">Inside an evidence pack</a></p>
-</div>
+
 </section>
 
 
@@ -805,55 +709,29 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
 
 
 </div>
-<section>
-<div class="beat-head">
-<p class="beat-kicker"><span class="beat-num">03</span> / REPLAY</p>
-<h2>Run it again. Same answer, or the exact difference.</h2>
-<p class="beat-lead">Replay runs the code and inputs again. Two answers.</p>
-</div>
-<div class="replay-grid">
-<div class="card"><span class="stamp pass">MATCH</span><p>The rerun matches. The result stands.</p></div>
-<div class="card"><span class="stamp fail">DIVERGED</span><p>Something changed. It names the field.</p></div>
-</div>
-<pre class="pack-cmd">runseal replay receipt.json</pre>
-<p class="small"><a href="#demo">Back to the demo</a></p>
-</section>
+
 
 
 <section id="plans">
 <div class="beat-head">
-<p class="beat-kicker"><span class="beat-num">04</span> / PLANS</p>
+<p class="beat-kicker"><span class="beat-num">02</span> / PLANS</p>
 <h2>Plans, on the front page</h2>
 <p>Start free.</p>
-<p><strong>Sandboxes sell compute. Runseal sells proof, compute included.</strong> One hour of the standard shape: $0.128 here, $0.166 at E2B and Daytona, $0.238 at Modal, checked 2026-12-08. The $0.128 is Runseal's published hosted rate card; the local package is what runs today.</p>
+<p><strong>Sandboxes sell compute. Runseal sells proof, compute included.</strong></p>
 </div>
 <div class="plan-strip">
 <div class="plan-row"><span class="plan-name">Hobby</span><span class="plan-price">$0</span><span class="plan-scope">Receipts on every run. No card.</span><span class="plan-actions"><a class="plan-go" href="playground.html">Start free</a></span></div>
-<div class="plan-row"><span class="plan-name">Pro</span><span class="plan-price">$49/mo</span><span class="plan-scope">Receipts kept forever. Customers ask, you forward the receipt.</span><span class="plan-actions"><a class="plan-go" href="sandbox-pricing-compared.html">See Pro</a><a class="plan-pay" data-tier="pro" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W">Pay once $49</a></span></div>
-<div class="plan-row"><span class="plan-name">Eval</span><span class="plan-price">$299/mo</span><span class="plan-scope">Evidence packs under one checksum, for teams whose scores have customers.</span><span class="plan-actions"><a class="plan-go" href="sandbox-pricing-compared.html">See Eval</a><a class="plan-pay" data-tier="eval" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4">Pay once $299</a></span></div>
-<div class="plan-row"><span class="plan-name">Audit</span><span class="plan-price">$999/mo</span><span class="plan-scope">Up to 7 years kept, your auditor's export, DPA, named support.</span><span class="plan-actions"><a class="plan-go" href="sandbox-pricing-compared.html">See Audit</a><a class="plan-pay" data-tier="audit" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82">Pay once $999</a></span></div>
+<div class="plan-row"><span class="plan-name">Pro</span><span class="plan-price">$49/mo</span><span class="plan-scope">Receipts kept forever, ready to forward.</span><span class="plan-actions"><a class="plan-go" href="sandbox-pricing-compared.html">See Pro</a><a class="plan-pay" data-tier="pro" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W">Pay once $49</a></span></div>
+<div class="plan-row"><span class="plan-name">Eval</span><span class="plan-price">$299/mo</span><span class="plan-scope">Evidence packs under one checksum.</span><span class="plan-actions"><a class="plan-go" href="sandbox-pricing-compared.html">See Eval</a><a class="plan-pay" data-tier="eval" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4">Pay once $299</a></span></div>
+<div class="plan-row"><span class="plan-name">Audit</span><span class="plan-price">$999/mo</span><span class="plan-scope">Seven year retention, auditor export, DPA.</span><span class="plan-actions"><a class="plan-go" href="sandbox-pricing-compared.html">See Audit</a><a class="plan-pay" data-tier="audit" href="https://www.paypal.com/ncp/payment/JQAD8XL8EXL82">Pay once $999</a></span></div>
 <div class="plan-row"><span class="plan-name">Pilot</span><span class="plan-price">$5,000 fixed</span><span class="plan-scope">14 days, your benchmark. Credited in full to Audit annual.</span><span class="plan-actions"><a class="plan-go" href="pilot.html">The pilot</a><a class="plan-pay" data-tier="pilot" href="https://www.paypal.com/ncp/payment/JS5WXQB8BVWJU">Pay the pilot</a></span></div>
-</div>
-<p class="small">Usage: $0.040 per vCPU hour, $0.012 per GiB hour. No seat or check fees.</p>
-</section>
 
-<section>
-<div class="card hero-card pilot-beat">
-<p class="beat-kicker">THE PILOT</p>
-<h2>Fourteen days on your own benchmark</h2>
-<p>Your benchmark, not ours. In writing first: 3 or more reward hacks reproduced on your setup, contained and receipted, then re-run into one evidence pack. Miss them, fee refunded.</p>
-<p>Cursor found 63% of top Opus 4.8 Max fixes on SWE-bench Pro were retrieved, not derived. Sealed: 87.1% fell to 73.0%. Source: <a href="https://cursor.com/blog/reward-hacking-coding-benchmarks">Cursor, "Reward hacking is swamping model intelligence gains"</a>, checked 2026-12-08.</p>
-<p class="pilot-price">$5,000 fixed &middot; 14 days &middot; credited in full</p>
-<p style="margin:0"><a class="btn" href="pilot.html">See the pilot</a></p>
 </div>
 </section>
 
-<section class="closing">
-<h2>A sandbox for AI agents. A receipt for every run.</h2>
-<p>Free locally. Receipts free at every tier. Checks free forever.</p>
-<div class="hero-ctas"><a class="btn cta-demo" href="#demo">Run it free</a><span class="hero-links"><a href="verify.html">Verify a receipt</a></span></div>
-<p class="closing-star">Built by Brennan Zambo. The verifier is open source and free forever. <a href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></p>
-</section>
+
+
+
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="verifiable-code-execution.html">Verifiable execution</a> · <a href="agent-execution-audit-trail.html">Audit trail</a> · <a href="leaderboard.html">Leaderboard</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 
