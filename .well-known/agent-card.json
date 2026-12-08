@@ -6,6 +6,10 @@
   "pricing": "https://runseal.tech/sandbox-pricing-compared.html",
   "source": "https://github.com/zambodotdev/runseal",
   "package": "https://pypi.org/project/runsealtech/",
+  "sameAs": [
+    "https://github.com/zambodotdev/runseal",
+    "https://pypi.org/project/runsealtech/"
+  ],
   "mcp": {
     "status": "live, local stdio",
     "transport": "stdio",
