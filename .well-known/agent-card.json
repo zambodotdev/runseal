@@ -1,0 +1,22 @@
+{
+  "name": "Runseal",
+  "description": "The sandbox that proves what ran. Runseal runs AI agent code and returns a verifiable AER-1 receipt for every run: code, inputs, environment and outputs under one output hash, checkable offline by anyone, free, with no account.",
+  "url": "https://runseal.tech",
+  "documentation": "https://runseal.tech/docs/",
+  "pricing": "https://runseal.tech/sandbox-pricing-compared.html",
+  "source": "https://github.com/zambodotdev/runseal",
+  "package": "https://pypi.org/project/runsealtech/",
+  "mcp": {
+    "status": "live, local stdio",
+    "transport": "stdio",
+    "command": "runseal-mcp",
+    "install": "pip install runsealtech",
+    "tools": ["run_code", "verify_receipt"],
+    "remote_endpoint": "coming with the hosted service, not live yet"
+  },
+  "hosted_api": {
+    "status": "coming, not live yet",
+    "auth": "will use bearer API keys when it ships"
+  },
+  "verification": "https://runseal.tech/verify.html"
+}
