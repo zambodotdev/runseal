@@ -597,6 +597,30 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   .install-copy{padding:6px 9px;font-size:11px}
 }
 </style>
+<style>
+/* HERO CENTERPIECE (Brennan, 2026-12-08): the install terminal is
+   the centered centerpiece of the hero panel. Nothing sits above
+   it in the panel but panel ground; the panel is composed around
+   it, with the headline, the verdict bar, the plain sentence and
+   the CTAs flowing below, the whole stack centered. */
+.hero-light{display:flex;flex-direction:column;min-height:calc(100vh - 96px)}
+.hero-copy{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;margin:0 auto}
+.install{margin:30vh auto 24px;width:100%}
+.hero-ctas{margin-top:16px}
+.hero h1{margin-top:16px}
+.receipt-bar{margin-top:14px;margin-bottom:14px}
+.hero-light::before{-webkit-mask-image:radial-gradient(760px 520px at 50% 45%,#000 30%,transparent 82%);mask-image:radial-gradient(760px 520px at 50% 45%,#000 30%,transparent 82%)}
+.install-row{justify-content:center}
+.install code{flex:none}
+.hero .lead{margin-left:auto;margin-right:auto}
+.hero-ctas{justify-content:center}
+@media(max-width:640px){
+  .hero-light{min-height:calc(100svh - 88px)}
+  .install{margin-top:32svh;margin-bottom:24px}
+  .hero .lead{font-size:1.02rem}
+  .hero h1{margin-top:18px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
