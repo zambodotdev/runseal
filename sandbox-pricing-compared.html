@@ -607,6 +607,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (hover:none){.copy-btn{opacity:.85}}
 @media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
 </style>
+<style id="sweep-fixes-3">
+/* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
+@media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

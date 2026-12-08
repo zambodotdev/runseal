@@ -562,6 +562,18 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (hover:none){.copy-btn{opacity:.85}}
 @media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
 </style>
+<style id="sweep-fixes-2">
+/* Estate sweep (2026-12-08): template cards are full-card tap targets; framework list in two columns. */
+.card{position:relative}
+.card a.stretch::after{content:"";position:absolute;inset:0}
+.guide-list{columns:2;column-gap:44px;padding-left:20px}
+.guide-list li{break-inside:avoid;margin:0 0 9px;line-height:1.45}
+@media (max-width:700px){.guide-list{columns:1}}
+</style>
+<style id="sweep-fixes-3">
+/* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
+@media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -570,16 +582,22 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="sandbox-pricing-compared.html">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="switch.html">Switch</a><a href="eval-integrity.html">Eval integrity</a><a href="sandbox-pricing-compared.html">Pricing</a><a href="pilot.html">Pilot</a><a href="leaderboard.html">Leaderboard</a><a href="templates.html">Templates</a><a href="verify.html">Verify a receipt</a></nav><a class="btn-head" href="playground.html">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
 </header>
 <main id="main"><span class="tag">Templates</span><h1>Templates for the workloads that pay</h1>
-<div class="card"><h2 style="margin-top:0">Eval harness</h2><p>Score a task set, receipt per item, evidence pack per run. <a href="template-eval-harness.html">Open the eval harness template</a></p></div>
-<div class="card"><h2 style="margin-top:0">RL rollout worker</h2><p>Thousands of identical environments, cheap reset, replay checked samples. <a href="template-rl-rollouts.html">Open the RL rollout template</a></p></div>
-<div class="card"><h2 style="margin-top:0">Coding agent</h2><p>Let an agent edit and run code, and hand the customer a receipt for what it actually did. <a href="template-coding-agent.html">Open the coding agent template</a></p></div>
-<div class="card"><h2 style="margin-top:0">Data analysis agent</h2><p>The classic code interpreter pattern, with the numbers in the answer backed by a receipt. <a href="template-data-analysis.html">Open the data analysis template</a></p></div><h2>Launch templates: benchmarks and frameworks</h2>
-<div class="card"><h3><a href="template-swe-bench.html">SWE-bench style eval with grader isolation</a></h3><p>The Berkeley RDI fix as a template: grader outside the sandbox, null agent check included.</p></div>
-<div class="card"><h3><a href="template-terminal-bench.html">Terminal-Bench style run with trajectory export</a></h3><p>Wrapper games land in the trajectory as flags instead of passing silently.</p></div>
-<div class="card"><h3><a href="template-openai-agents.html">OpenAI Agents SDK provider package</a></h3><p>The external package route OpenAI documents, in code shape.</p></div>
-<div class="card"><h3><a href="template-langchain-deep-agents.html">LangChain Deep Agents provider</a></h3><p>The self serve entry point route: dcode --sandbox runseal.</p></div>
-<div class="card"><h3><a href="template-crewai.html">CrewAI custom tool package</a></h3><p>Exec, python and receipt tools as our own package, since in tree is closed.</p></div>
-<div class="card"><h3><a href="template-mcp.html">MCP server configuration</a></h3><p>create_sandbox, run, verify_receipt and export_evidence_pack as tools.</p></div>
+<p class="lead">Start from a working shape instead of a blank file: every template ends with a verifiable receipt, and every one runs on the local runner today.</p>
+<p style="margin:18px 0 4px"><a class="btn" href="playground.html">Try the live demo</a> &nbsp; <a class="btn ghost" href="framework-integrations.html">Framework integrations</a></p>
+<div class="card"><h2 style="margin-top:0">Eval harness</h2><p>Score a task set, receipt per item, evidence pack per run. <a href="template-eval-harness.html" class="stretch">Open the eval harness template</a></p></div>
+<div class="card"><h2 style="margin-top:0">RL rollout worker</h2><p>Thousands of identical environments, cheap reset, replay checked samples. <a href="template-rl-rollouts.html" class="stretch">Open the RL rollout template</a></p></div>
+<div class="card"><h2 style="margin-top:0">Coding agent</h2><p>Let an agent edit and run code, and hand the customer a receipt for what it actually did. <a href="template-coding-agent.html" class="stretch">Open the coding agent template</a></p></div>
+<div class="card"><h2 style="margin-top:0">Data analysis agent</h2><p>The classic code interpreter pattern, with the numbers in the answer backed by a receipt. <a href="template-data-analysis.html" class="stretch">Open the data analysis template</a></p></div><h2>Launch templates: benchmarks and frameworks</h2>
+<div class="card"><h3><a class="stretch" href="template-swe-bench.html">SWE-bench style eval with grader isolation</a></h3><p>The Berkeley RDI fix as a template: grader outside the sandbox, null agent check included.</p></div>
+<div class="card"><h3><a class="stretch" href="template-terminal-bench.html">Terminal-Bench style run with trajectory export</a></h3><p>Wrapper games land in the trajectory as flags instead of passing silently.</p></div>
+<div class="card"><h3><a class="stretch" href="template-openai-agents.html">OpenAI Agents SDK provider package</a></h3><p>The external package route OpenAI documents, in code shape.</p></div>
+<div class="card"><h3><a class="stretch" href="template-langchain-deep-agents.html">LangChain Deep Agents provider</a></h3><p>The self serve entry point route: dcode --sandbox runseal.</p></div>
+<div class="card"><h3><a class="stretch" href="template-crewai.html">CrewAI custom tool package</a></h3><p>Exec, python and receipt tools as our own package, since in tree is closed.</p></div>
+<div class="card"><h3><a class="stretch" href="template-mcp.html">MCP server configuration</a></h3><p>run_code and verify_receipt as tools any client can call.</p></div>
+<h2>Sandboxes by framework</h2>
+<p>The same templates, organized by the framework you already run. Each page carries the integration shape and its honest status.</p>
+<ul class="guide-list"><li><a href="sandbox-for-mcp.html">Sandbox for MCP</a></li><li><a href="sandbox-for-langchain.html">Sandbox for LangChain</a></li><li><a href="sandbox-for-openai-agents-sdk.html">Sandbox for the OpenAI Agents SDK</a></li><li><a href="sandbox-for-crewai.html">Sandbox for CrewAI</a></li><li><a href="sandbox-for-autogen.html">Sandbox for AutoGen</a></li><li><a href="sandbox-for-haystack.html">Sandbox for Haystack</a></li><li><a href="sandbox-for-llamaindex.html">Sandbox for LlamaIndex</a></li><li><a href="sandbox-for-anthropic-computer-use.html">Sandbox for Anthropic Computer Use</a></li><li><a href="sandbox-for-openai-code-interpreter.html">Sandbox for OpenAI Code Interpreter</a></li><li><a href="sandbox-for-vercel-ai-sdk.html">Sandbox for the Vercel AI SDK</a></li></ul>
+<p>Every integration in one index: <a href="framework-integrations.html">framework integrations</a>.</p>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="index.html">Home</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 <script src="assets/motion.js"></script>

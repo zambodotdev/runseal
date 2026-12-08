@@ -562,6 +562,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (hover:none){.copy-btn{opacity:.85}}
 @media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
 </style>
+<style id="sweep-fixes-3">
+/* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
+@media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -571,6 +575,13 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main"><span class="tag">Template</span><h1>Terminal-Bench style run with trajectory export</h1>
 <p class="lead">A runnable Terminal-Bench style template for terminal tasks: the agent works in a sealed sandbox, binary wrappers and PATH tricks land in the trajectory export as flags, and the run's receipt binds the full command history the score came from.</p>
+<pre>pip install runsealtech
+from runseal import Sandbox
+
+# one sandbox, one run: the task script works the terminal and writes its
+# command history to trajectory.txt as an output file as it goes
+sb = Sandbox.create()</pre>
+<p style="margin:14px 0 4px"><a class="btn" href="playground.html">Try the live demo</a> &nbsp; <a class="btn ghost" href="templates.html">All templates</a></p>
 <h2>The code</h2><pre>from runseal import Sandbox
 
 # one sandbox, one run: the task script works the terminal and writes its

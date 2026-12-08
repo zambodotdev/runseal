@@ -562,6 +562,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (hover:none){.copy-btn{opacity:.85}}
 @media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
 </style>
+<style id="sweep-fixes-3">
+/* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
+@media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -571,6 +575,13 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main"><span class="tag">Template</span><h1>SWE-bench style eval with grader isolation</h1>
 <p class="lead">A runnable SWE-bench style eval where the grader lives outside the agent's sandbox, the test files mount read only after the turn, and every task returns a verifiable receipt. This is the Berkeley RDI fix as a template: agent and evaluator in the same container is how a 10 line conftest hook scored 100% with zero tasks solved.</p>
+<pre>pip install runsealtech
+from runseal import Sandbox, verify_receipt
+
+# A filled SWE-bench shaped run on a toy bug: the agent writes a
+# patch, the grader scores it in its own sandbox, and the score
+# returns under a verifiable receipt. Runs as written, offline.</pre>
+<p style="margin:14px 0 4px"><a class="btn" href="playground.html">Try the live demo</a> &nbsp; <a class="btn ghost" href="templates.html">All templates</a></p>
 <h2>A filled example that runs as written</h2>
 <p>No placeholders: a complete SWE-bench shaped run on a toy bug. The agent writes a patch, the grader scores it in its own sandbox, and the score comes back under a verifiable receipt. Run it against the installed package, offline:</p>
 <pre>from runseal import Sandbox, verify_receipt

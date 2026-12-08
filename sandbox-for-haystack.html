@@ -562,6 +562,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (hover:none){.copy-btn{opacity:.85}}
 @media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
 </style>
+<style id="sweep-fixes-3">
+/* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
+@media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -571,6 +575,14 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main"><span class="tag">Framework</span><h1>A sandbox for Haystack agents that seals every run</h1>
 <p class="lead">A Haystack agent that runs code needs a sandbox whose output can be checked later, and Runseal is that sandbox: every run returns a verifiable receipt binding code, inputs, environment and outputs, checkable free by anyone, at $0.128 per standard shape hour.</p>
+<pre># works today, on your machine
+pip install runsealtech
+from runseal import Sandbox
+
+sb = Sandbox.create()
+result = sb.run_code("print(6 * 7)")
+print(result.stdout)      # 42</pre>
+<p style="margin:14px 0 4px"><a class="btn" href="playground.html">Try the live demo</a> &nbsp; <a class="btn ghost" href="templates.html">All templates</a></p>
 <h2>The gap in the Haystack stack today</h2><p>Haystack pipelines are built from components with contracts, which is exactly the discipline receipts extend: a pipeline stage that executes code should emit a record as checkable as its schema.</p>
 <h2>How the integration works</h2><div class="card"><p>Wrap the execution component: inputs and outputs are already structured in a Haystack pipeline, so sealing them costs one call and gives every pipeline run an auditable spine.</p></div>
 <h2>The shape of the call</h2><pre>from runseal import Sandbox

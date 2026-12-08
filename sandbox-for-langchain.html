@@ -562,6 +562,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (hover:none){.copy-btn{opacity:.85}}
 @media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
 </style>
+<style id="sweep-fixes-3">
+/* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
+@media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -571,6 +575,14 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main"><span class="tag">Framework</span><h1>A sandbox for LangChain agents that seals every run</h1>
 <p class="lead">A LangChain agent that runs code needs a sandbox whose output can be checked later. The Runseal package for LangChain Deep Agents is a published package spec, not yet installable. What works today is the local runner: pip install runsealtech (the import name stays runseal), and every run returns a verifiable receipt binding code, inputs, environment and outputs, checkable free by anyone, at $0.128 per standard shape hour.</p>
+<pre># works today, on your machine
+pip install runsealtech
+from runseal import Sandbox
+
+sb = Sandbox.create()
+result = sb.run_code("print(6 * 7)")
+print(result.stdout)      # 42</pre>
+<p style="margin:14px 0 4px"><a class="btn" href="playground.html">Try the live demo</a> &nbsp; <a class="btn ghost" href="templates.html">All templates</a></p>
 <h2>The gap in the LangChain stack today</h2><p>LangChain agents call tools, and the moment a tool executes code, the framework needs a sandbox behind it. LangChain's own sandbox comparison weighs authority, credentials and egress across six vendors, and not one of them attests the execution.</p>
 <h2>How the integration works</h2><div class="card"><p>Wrap Sandbox.create as a LangChain tool today and the tool returns the run output and the receipt, so the receipt rides the agent's message history and can be attached to the final answer as evidence. The Deep Agents sandbox provider package itself is a published spec, not yet installable.</p></div>
 <h2>The shape of the call</h2><p>What works today, the local runner:</p><pre>from runseal import Sandbox

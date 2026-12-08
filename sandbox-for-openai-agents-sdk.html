@@ -562,6 +562,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (hover:none){.copy-btn{opacity:.85}}
 @media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
 </style>
+<style id="sweep-fixes-3">
+/* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
+@media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -571,6 +575,14 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main"><span class="tag">Framework</span><h1>A sandbox for OpenAI Agents SDK agents that seals every run</h1>
 <p class="lead">A OpenAI Agents SDK agent that runs code needs a sandbox whose output can be checked later. The Runseal client for the Agents SDK is a package spec, a BaseSandboxClient shaped client under construction, not yet installable. What works today is the local runner: pip install runsealtech (the import name stays runseal), and every run returns a verifiable receipt binding code, inputs, environment and outputs, checkable free by anyone, at $0.128 per standard shape hour.</p>
+<pre># works today, on your machine
+pip install runsealtech
+from runseal import Sandbox
+
+sb = Sandbox.create()
+result = sb.run_code("print(6 * 7)")
+print(result.stdout)      # 42</pre>
+<p style="margin:14px 0 4px"><a class="btn" href="playground.html">Try the live demo</a> &nbsp; <a class="btn ghost" href="templates.html">All templates</a></p>
 <h2>The gap in the OpenAI Agents SDK stack today</h2><p>The Agents SDK made sandbox choice a configuration line with its hosted sandbox clients in April 2026, listing seven providers. Every one of them returns compute. None returns proof.</p>
 <h2>How the integration works</h2><div class="card"><p>Status: package spec, shipping in the launch sequence. Runseal targets that client interface shape: when the client ships, you swap the hosted client, keep the agent, and the sandbox session starts returning receipts the SDK's own tracing cannot produce.</p></div>
 <h2>The shape of the call</h2><p>Status: package spec. This is the BaseSandboxClient shaped client under construction, not yet installable:</p><pre># package: runseal-openai-agents (spec)

@@ -562,6 +562,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (hover:none){.copy-btn{opacity:.85}}
 @media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
 </style>
+<style id="sweep-fixes-3">
+/* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
+@media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -569,14 +573,29 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <a class="brand" href="index.html"><img src="assets/logo.svg" width="30" height="32" alt="Runseal logo"><strong>RUNSEAL</strong></a>
 <div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="sandbox-pricing-compared.html">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="switch.html">Switch</a><a href="eval-integrity.html">Eval integrity</a><a href="sandbox-pricing-compared.html">Pricing</a><a href="pilot.html">Pilot</a><a href="leaderboard.html">Leaderboard</a><a href="templates.html">Templates</a><a href="verify.html">Verify a receipt</a></nav><a class="btn-head" href="playground.html">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
 </header>
-<main id="main"><span class="tag">Template</span><h1>Eval harness template</h1><p class="lead">Run a task set where every item gets a verifiable receipt and the whole set gets one evidence root.</p>
-<pre>sbx = Sandbox.create()
-for item in task_set:
-    ex = sbx.run_code(score_code, inputs=item)
-    receipts.append(ex.receipt)  # one per item
-pack = evidence_pack(receipts)  # one Merkle root per set</pre>
-<div class="card"><p>Every template is receipt on by default. There is no flag to find, no enterprise tier to unlock, no log to beg support for. The receipt is the run.</p></div>
-<p><a class="btn" href="playground.html">Try the pattern in the playground</a></p></main>
+<main id="main"><span class="tag">Template</span><h1>Eval harness with a receipt per task</h1>
+<p class="lead">Run a task set where every item gets a verifiable receipt and the whole set gets one evidence root. When a score is disputed, the receipt, not a log line, settles it.</p>
+<h2>A filled example that runs as written</h2>
+<pre>pip install runsealtech
+from runseal import Sandbox, verify_receipt
+
+tasks = [
+    ("print(6 * 7)", "42"),
+    ("print(len('runseal'))", "7"),
+]
+
+sb = Sandbox.create()
+for code, expect in tasks:
+    result = sb.run_code(code)
+    ok, _reason = verify_receipt(result.receipt)
+    print("score:", result.stdout.strip() == expect, "| receipt valid:", ok)</pre>
+<h2>Why it is shaped this way</h2>
+<div class="card"><p>Every template is receipt on by default. There is no flag to find, no enterprise tier to unlock, no log to beg support for. The receipt is the run. Score each item inside the sandbox, verify each receipt as it lands, and a challenged score is a recheck, not an argument. The set level evidence pack ships as a CLI step in 0.3.0, the version now in build.</p></div>
+<h2>Questions, answered first</h2>
+<p><strong>Is the eval harness template runnable today?</strong><br>Yes. It runs on the open source local runner as written, offline, and every run returns its receipt. Hosted execution is the production tier; nothing on this page borrows credibility it has not earned.</p>
+<p><strong>What does a run of this template produce?</strong><br>Output, and a verifiable receipt: the run's code, inputs, environment and outputs sealed host side, checkable free with the open source verifier.</p>
+<p><a class="btn" href="playground.html">Try the pattern in the playground</a> &nbsp; <a class="btn ghost" href="sandbox-pricing-compared.html">See pricing</a></p>
+</main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="index.html">Home</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 <script src="assets/motion.js"></script>
 <script src="assets/copy.js"></script>
