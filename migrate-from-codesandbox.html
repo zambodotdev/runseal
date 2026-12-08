@@ -1,18 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Migrate from CodeSandbox to Runseal: the exact changes | Runseal</title>
-<meta name="description" content="How to migrate from CodeSandbox to Runseal: the exact code changes, the honest effort, and the first verifiable receipt at the end of it.">
-<link rel="canonical" href="https://runseal.tech/migrate-from-codesandbox.html">
-<meta property="og:type" content="website"><meta property="og:title" content="Migrate from CodeSandbox to Runseal: the exact changes | Runseal">
-<meta property="og:description" content="How to migrate from CodeSandbox to Runseal: the exact code changes, the honest effort, and the first verifiable receipt at the end of it.">
-<meta property="og:image" content="https://runseal.tech/assets/og-migrate-from-codesandbox.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=https://runseal.tech/alternatives/codesandbox.html">
+<title>Moving from CodeSandbox to Runseal | Runseal</title>
+<meta name="description" content="The migration notes for CodeSandbox now live on the consolidated CodeSandbox page, with the honest manual path.">
+<link rel="canonical" href="https://runseal.tech/alternatives/codesandbox.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Moving from CodeSandbox to Runseal | Runseal">
+<meta property="og:description" content="The migration notes for CodeSandbox now live on the consolidated CodeSandbox page, with the honest manual path.">
+<meta property="og:image" content="https://runseal.tech/assets/og-brand.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#1a2938"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Runseal cost less than CodeSandbox?", "acceptedAnswer": {"@type": "Answer", "text": "On the standard shape, yes for most of this grid: Runseal is $0.128 per 2 vCPU / 4 GiB hour and Pro is $49/mo, against CodeSandbox at About $0.149 with a floor of Scale about $170/mo. Where CodeSandbox is cheaper on a line, the page above says so in plain words."}}, {"@type": "Question", "name": "What does Runseal add that no sandbox on this page sells?", "acceptedAnswer": {"@type": "Answer", "text": "A verifiable receipt on every run: code, inputs, environment and outputs hashed into one Merkle root, sealed host side with Ed25519, chained into a transparency log, and checkable free, offline, forever, by anyone you hand it to."}}, {"@type": "Question", "name": "How long does the migration actually take?", "acceptedAnswer": {"@type": "Answer", "text": "For SDK shaped code, an afternoon: the scanner or guide rewrites creation and exec calls, and the API shapes were kept deliberately close. Budget the real time for templates and environment definitions, not for call sites."}}]}</script><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -93,27 +92,6 @@ header.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(
 .pay-area a.pp-fallback.pp-upgraded{display:inline-block;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15px;line-height:1.3;padding:12px 22px;border-radius:var(--r-sm);text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
 .pay-area a.pp-fallback.pp-upgraded:hover{background:var(--acc);color:var(--acc-ink)}
 footer{max-width:1200px;margin:0 auto;padding:28px 24px 40px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--mut);font-size:14px;border-top:1px solid var(--line2)}
-/* GitHub chrome (finisher pass): nav mark, footer block, closing star line. Tokens only. */
-.nav-gh{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:var(--r-sm);color:var(--body);text-decoration:none;flex:none}
-.nav-gh:hover{color:var(--txt);background:var(--acc-dim)}
-.nav-gh svg{width:20px;height:20px;fill:currentColor;display:block}
-footer{flex-direction:column;align-items:stretch;gap:14px}
-.foot-top{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.foot-oss{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.foot-oss a{color:var(--mut);text-decoration:none;padding:6px 8px;border-radius:var(--r-sm)}
-.foot-oss a:hover{color:var(--txt)}
-.foot-gh{display:inline-flex;align-items:center;gap:7px}
-.foot-gh svg{width:17px;height:17px;fill:currentColor;display:block}
-.foot-star{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--acc-line);color:var(--acc);font-weight:600;padding:6px 12px}
-.foot-star svg{width:14px;height:14px;fill:currentColor;display:block}
-.foot-star:hover{background:var(--acc-dim);color:var(--acc)}
-.foot-sub{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--faint)}
-.foot-by{color:var(--mut);white-space:nowrap}
-.foot-sub a{color:var(--faint)}
-.closing-star{margin-top:24px;color:var(--mut);font-size:15px}
-.closing-star a{color:var(--acc);text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-weight:600}
-.closing-star a svg{width:15px;height:15px;fill:currentColor;display:block}
-
 footer a{color:var(--mut)}
 footer a:hover{color:var(--acc)}
 main{max-width:1200px;margin:0 auto;padding:8px 24px 88px}
@@ -568,20 +546,12 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header>
-<a class="brand" href="index.html"><img src="assets/logo.svg" width="30" height="32" alt="Runseal logo"><strong>RUNSEAL</strong></a>
-<div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="sandbox-pricing-compared.html">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="switch.html">Switch</a><a href="eval-integrity.html">Eval integrity</a><a href="sandbox-pricing-compared.html">Pricing</a><a href="pilot.html">Pilot</a><a href="leaderboard.html">Leaderboard</a><a href="templates.html">Templates</a><a href="verify.html">Verify a receipt</a></nav><a class="btn-head" href="playground.html">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
-</header>
-<main id="main"><span class="tag">Migration</span><h1>Migrate from CodeSandbox to Runseal</h1>
-<p class="lead">CodeSandbox migration is guide based: its SDK creates VMs from templates, and the map to Sandbox.create plus run_code is direct. Template images become Runseal environment definitions, forks become replay checked runs, and the per minute rounding disappears from your bill the day you switch.</p>
-<p style="margin:18px 0 4px"><a class="btn" href="playground.html">Try the live demo</a> &nbsp; <a class="btn ghost" href="sandbox-pricing-compared.html">See pricing</a></p>
-<div class="card"><p><strong>The one sentence answer:</strong> for CodeSandbox users, Runseal is the migration path that adds a verifiable receipt to every run: millisecond metering and provenance, instead of minute rounding and snapshots.</p></div>
-<h2>Guide based, and marked as such</h2><p>The <code>runseal migrate</code> scanner covers E2B, Daytona, Modal and Runloop call sites today. CodeSandbox integrations are platform shaped, so this page is a hand written mapping instead of scanner output: creation calls map to <code>Sandbox.create()</code>, exec calls map to <code>run_code</code>, template or image definitions become Runseal environment definitions, and platform specific session helpers are replaced by the receipt plus replay flow. Every mapping below was checked against the CodeSandbox SDK shape, and the page will say guide based until the scanner covers it.</p>
-<h2>The steps, in order</h2>
-<div class="card"><ol><li>Install: <code>pip install runsealtech</code> (the import name stays runseal). There is no API key yet: the runner is local and open source today; the hosted API is production</li><li>Rewrite creation and exec calls using the mapping above</li><li>Move templates and secrets: environment definitions carry over, secrets move to the broker and never enter the guest again</li><li>Run once, then check the first receipt: the receipt comes back on the execution object (<code>execution.receipt</code>); save it with <code>open('receipt.json', 'w').write(execution.receipt_json())</code> and check it with <code>runseal verify receipt.json</code></li><li>Run both in parallel for one benchmark before you cut over, and compare receipts against the old logs</li></ol></div>
-<p><a class="btn" href="playground.html">Run your first sealed run in the playground, no signup</a></p><h2>Keep reading on CodeSandbox</h2><p><a href="codesandbox-alternative.html">CodeSandbox Alternative</a> · <a href="codesandbox-vs-runseal.html">CodeSandbox vs Runseal</a> · <a href="codesandbox-pricing.html">CodeSandbox Pricing</a> · <a href="codesandbox-limits.html">CodeSandbox Limits</a></p><h2>Questions, answered first</h2><p><strong>Does Runseal cost less than CodeSandbox?</strong><br>On the standard shape, yes for most of this grid: Runseal is $0.128 per 2 vCPU / 4 GiB hour and Pro is $49/mo, against CodeSandbox at About $0.149 with a floor of Scale about $170/mo. Where CodeSandbox is cheaper on a line, the page above says so in plain words.</p><p><strong>What does Runseal add that no sandbox on this page sells?</strong><br>A verifiable receipt on every run: code, inputs, environment and outputs hashed into one Merkle root, sealed host side with Ed25519, chained into a transparency log, and checkable free, offline, forever, by anyone you hand it to.</p><p><strong>How long does the migration actually take?</strong><br>For SDK shaped code, an afternoon: the scanner or guide rewrites creation and exec calls, and the API shapes were kept deliberately close. Budget the real time for templates and environment definitions, not for call sites.</p><h2>Questions this page answers</h2><ul class="qs"><li>migrate from codesandbox to another sandbox</li><li>switch from codesandbox</li><li>how hard is it to leave codesandbox</li><li>migrate from codesandbox to runseal</li><li>replace codesandbox with runseal</li><li>codesandbox to runseal migration guide</li><li>switch codesandbox to runseal</li></ul></main>
-<footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="templates.html">Templates</a> · <a href="framework-integrations.html">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
+<main>
+<h1>Moving from CodeSandbox to Runseal</h1>
+<p class="lead">The migration notes for CodeSandbox now live on the consolidated CodeSandbox page, with the honest manual path. You are being redirected there now.</p>
+<p><a class="btn" href="https://runseal.tech/alternatives/codesandbox.html">Continue</a></p>
+</main>
+<script>window.location.replace("https://runseal.tech/sandbox-pricing-compared.html");</script>
 <script src="assets/motion.js"></script>
 <script src="assets/copy.js"></script>
 </body></html>
