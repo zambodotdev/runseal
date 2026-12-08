@@ -590,7 +590,12 @@ const hits = agentAnswers.filter((a, i) => a === grader.expected[i]).length;
 console.log("tasks solved:", tasksSolved);
 console.log("score:", Math.round(100 * hits / grader.expected.length) + "%");</textarea>
 <div id="demo-out-wrap" style="display:none"><p class="pane-label">Output</p><pre id="demo-out"></pre></div>
-<div id="demo-receipt-wrap" style="display:none"><p class="pane-label">Demo receipt <span class="chip">Demo</span></p><pre id="demo-receipt" style="max-height:300px"></pre><p style="margin-top:12px"><button class="btn" id="demo-verify" type="button">Verify this receipt</button></p><div id="demo-verdict" style="display:none"></div><p id="demo-carry-wrap" style="display:none" class="small"><a href="verify" id="demo-carry">Open this receipt in the full verifier</a></p><p class="small" style="margin-top:10px">Want this on your own benchmark? The fixed price 14 day pilot produces the full evidence pack on it: <a href="pilot">the pilot</a>. Or start smaller: <a href="sandbox-pricing-compared">the plans, from $49</a>.</p></div>
+<div id="demo-receipt-wrap" style="display:none"><p class="pane-label">Demo receipt <span class="chip">Demo</span></p><pre id="demo-receipt" style="max-height:300px"></pre><p style="margin-top:12px"><button class="btn" id="demo-verify" type="button">Verify this receipt</button></p><div id="demo-verdict" style="display:none"></div><p id="demo-carry-wrap" style="display:none" class="small"><a href="verify" id="demo-carry">Open this receipt in the full verifier</a></p>
+<div id="demo-publish" style="display:none" class="card">
+<p style="margin:0"><strong>Show it to someone.</strong> A receipt convinces the person you forward it to. Publishing a receipt to a hosted proof page, with a permanent link and the verified badge, is the Starter tier.</p>
+<p style="margin:10px 0 0"><button class="btn" id="demo-publish-btn" type="button">Publish this receipt</button> <a class="btn ghost" href="sandbox-pricing-compared#plan-starter">Subscribe $12/mo</a> <a class="btn ghost" href="sandbox-pricing-compared#plan-starter">Pay once $12</a></p>
+<p class="small" id="demo-publish-status" style="margin:10px 0 0" aria-live="polite"></p>
+</div><p class="small" style="margin-top:10px">Want this on your own benchmark? The fixed price 14 day pilot produces the full evidence pack on it: <a href="pilot">the pilot</a>. Or start smaller: <a href="sandbox-pricing-compared">the plans, from $12</a>.</p></div>
 <p class="small">Minted a receipt? Hit Verify this receipt and the hashes are checked right here on the page. To try breaking one, open it in the <a href="verify">full verifier</a>, change one character there, and it fails, loudly, with the failing check named.</p>
 <div class="card"><p><strong>Then replay it.</strong> Mint a receipt, replay the run from that receipt, and Runseal re-executes it and compares every output hash: the verdict is MATCH or DIVERGED, with no softer word. That is the whole loop: <a href="deterministic-replay">deterministic replay, explained</a>.</p></div>
 </main>
@@ -651,11 +656,35 @@ document.getElementById("demo-verify").addEventListener("click", async () => {
     ? '<p style="margin:12px 0 0"><span class="stamp pass">PASS</span></p><p class="small" style="margin-top:8px">Verdict: PASS. Every hash in this receipt recomputes exactly from its contents, checked here on the page. The full verifier runs the same checks on sealed receipts.</p>'
     : '<p style="margin:12px 0 0"><span class="stamp fail">FAIL</span></p><p class="small" style="margin-top:8px">Verdict: FAIL. These checks did not recompute: ' + bad.join(", ") + '.</p>';
   document.getElementById("demo-carry-wrap").style.display = "block";
+  if (ok) document.getElementById("demo-publish").style.display = "block";
   rsTrack(ok ? "verify_pass" : "verify_fail", {page: "playground"});
 });
 document.getElementById("demo-carry").addEventListener("click", () => {
   if (!lastDemoReceipt) return;
   try { sessionStorage.setItem("rs-verify-receipt", JSON.stringify(lastDemoReceipt)); } catch (e) {}
+});
+document.getElementById("demo-publish-btn").addEventListener("click", async () => {
+  if (!lastDemoReceipt) return;
+  const status = document.getElementById("demo-publish-status");
+  status.textContent = "Publishing to the registry...";
+  try {
+    const res = await fetch("https://runseal-registry.netlify.app/receipts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(lastDemoReceipt)
+    });
+    const data = await res.json();
+    if (res.ok && data && data.stored && data.id) {
+      const url = "https://runseal-registry.netlify.app/receipts/" + encodeURIComponent(data.id);
+      status.innerHTML = 'Published. Its permanent registry link: <a href="' + url + '">' + url + '</a>';
+      rsTrack("receipt_published", {page: "playground"});
+      return;
+    }
+    throw new Error("registry did not store it");
+  } catch (e) {
+    status.innerHTML = 'This browser demo receipt cannot be stored: the registry only stores sealed receipts from the runner. Hosted proof pages with a permanent link and the verified badge are <a href="sandbox-pricing-compared#plan-starter">Starter</a>.';
+    rsTrack("receipt_publish_failed", {page: "playground"});
+  }
 });
 </script>
 <script src="assets/motion.js"></script>
