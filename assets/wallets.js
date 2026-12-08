@@ -49,7 +49,7 @@
   style.textContent =
     ".wallet-area{margin-top:10px}" +
     ".wallet-area[hidden]{display:none}" +
-    ".rs-applepay{-webkit-appearance:-apple-pay-button;apple-pay-button-type:buy;apple-pay-button-style:black;appearance:none;display:block;width:100%;height:44px;border:0;border-radius:10px;padding:0;margin:0 0 8px;background:transparent;cursor:pointer}" +
+    ".rs-applepay{-webkit-appearance:-apple-pay-button;apple-pay-button-type:buy;apple-pay-button-style:black;appearance:none;display:block;width:100%;height:44px;border:0;border-radius:10px;padding:0;margin:0 0 8px;background:#000;color:#fff;font-size:16px;font-weight:600;cursor:pointer}" +
     ".rs-gpay{margin:0 0 8px}" +
     ".rs-wallet-note{font-size:13px;margin:4px 0 0}";
   document.head.appendChild(style);
@@ -144,6 +144,7 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "rs-applepay";
+      btn.textContent = "\uF8FF Pay";
       btn.setAttribute("aria-label", "Buy with Apple Pay");
       btn.addEventListener("click", function () { applePayClicked(c); });
       c.appendChild(btn);
@@ -341,14 +342,18 @@
 // One silent diagnostic report per load: what this browser exposed
 // for the wallets (ApplePaySession, PayPal eligibility, what
 // rendered), so visibility problems are diagnosed from real devices.
-window.runsealDiag = { sent: false };
+window.runsealDiag = { sent: 0 };
 window.runsealDiagSend = async function (extra) {
-  if (window.runsealDiag.sent) return; window.runsealDiag.sent = true;
+  if (window.runsealDiag.sent >= 2) return; window.runsealDiag.sent += 1;
   try {
     var d = { ua: navigator.userAgent, applePaySession: !!window.ApplePaySession,
       canMakePayments: null, appleEligible: null, appleError: "",
       renderedApple: !!document.querySelector("[data-wallet-slot] .rs-applepay"),
-      renderedGoogle: !!document.querySelector("[data-wallet-slot] .rs-gpay") };
+      renderedGoogle: !!document.querySelector("[data-wallet-slot] .rs-gpay"),
+      slots: Array.prototype.map.call(document.querySelectorAll("[data-wallet-slot]"), function (s) {
+        var a = s.querySelector(".rs-applepay"), g = s.querySelector(".rs-gpay");
+        return (s.getAttribute("data-wallet-slot") || "?") + ":a" + (a ? a.offsetHeight : "-") + "/g" + (g ? g.offsetHeight : "-");
+      }).join(",").slice(0, 200) };
     if (window.ApplePaySession && ApplePaySession.canMakePayments) {
       try { d.canMakePayments = !!ApplePaySession.canMakePayments(); } catch (e) {}
     }
