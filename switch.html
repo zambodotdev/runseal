@@ -594,7 +594,7 @@ sbx = Sandbox.create()
 execution = sbx.run_code("print(1 + 1)")
 print(execution.text)        # same
 print(execution.receipt)     # new: proof it ran</pre>
-<p>There is no API key yet: the runner is local and open source today; the hosted API is production. Install it with <code>pip install runsealtech</code> (the import name stays runseal) and drop your <code>E2B_API_KEY</code> entirely. That is the whole diff for most codebases.</p>
+<p>There is no API key yet: the runner is local and open source today; the hosted API is Coming, not live yet. Install it with <code>pip install runsealtech</code> (the import name stays runseal) and drop your <code>E2B_API_KEY</code> entirely. That is the whole diff for most codebases.</p>
 <h2>Scan your project first</h2>
 <pre>runseal migrate ./my-project</pre>
 <p>The migrate CLI is read only. It scans for e2b, daytona, modal and runloop sandbox calls and prints the exact line changes, file by file. It never edits your code.</p>

@@ -540,7 +540,7 @@ header nav a:hover::after{transform:scaleX(1)}
    {"@type": "Question", "name": "Does a receipt prove the computation was correct?",
     "acceptedAnswer": {"@type": "Answer", "text": "No. A receipt proves the operator attests, in a tamper evident and independently checkable way, that this code and these inputs produced these outputs at this time, with this egress. Replay adds a re-execution check for deterministic work."}},
    {"@type": "Question", "name": "What happens to my receipts if Runseal dies?",
-    "acceptedAnswer": {"@type": "Answer", "text": "They still verify. The verifier is open source and zero dependency, receipts are self contained, and production receipts anchor into a public transparency log."}},
+    "acceptedAnswer": {"@type": "Answer", "text": "They still verify. The verifier is open source and zero dependency, receipts are self contained, and every receipt anchors into a local hash chained transparency log; the production design anchors that chain into a public log."}},
    {"@type": "Question", "name": "Is the demo on this page the real sandbox?",
     "acceptedAnswer": {"@type": "Answer", "text": "No. The demo runs in your browser so you can feel the loop with no signup. The real runner is the open source Python package in this project today, and Firecracker microVMs on bare metal in production."}},
    {"@type": "Question", "name": "Why not just use E2B and keep our own logs?",
