@@ -597,7 +597,8 @@ grader exit code 0 (verdict is the grader's, sealed in the receipt)
 answer: 81
 
 $ python3 -m runseal verify eval-receipt.json
-VERDICT: PASS</code></pre><p>What verification proves, and how to tamper test it, is covered in <a href="https://runseal.tech/answers/how-to-verify-an-eval-result">how to verify an eval result</a>.</p><h2>Try it now</h2>
+VERDICT: PASS</code></pre><p>What verification proves, and how to tamper test it, is covered in <a href="https://runseal.tech/answers/how-to-verify-an-eval-result">how to verify an eval result</a>.</p><p>Measured, not claimed: in the <a href="/differential-study">differential study</a>, the same candidates passed 4 of 8 runs with the leak open and 2 of 8 sealed, and all 16 verifiable receipts check out.</p>
+<h2>Try it now</h2>
 <p>Run the same commands on your own machine: <code>pip install runsealtech</code> is free, takes under a minute, and needs no account. Or run the demo in the <a href="https://runseal.tech/playground">playground</a> first, and check a receipt on the <a href="https://runseal.tech/verify">verify page</a>. When you need this across a whole benchmark, the <a href="https://runseal.tech/sandbox-pricing-compared">pricing page</a> shows the plans, and receipts and verification stay free on every tier.</p>
 <h2>Sources</h2>
 <ul>
