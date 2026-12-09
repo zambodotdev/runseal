@@ -13,9 +13,15 @@
  * 2. Runseal layer, when the payload carries a runseal member: the
  *    committed run record with every field hash recomputed, the
  *    outputs Merkle root, the transparency anchor, and a required
- *    signature (browser demo receipts, which are signed with an
- *    ephemeral in-page key or unsigned where WebCrypto lacks
- *    Ed25519, are the one named exception).
+ *    Ed25519 signature that must actually verify. A Runseal receipt
+ *    with no signature, or with no Ed25519 signature, fails; there
+ *    is no signer-mode exception, because the signer record sits
+ *    inside the payload anyone can write. Browser demo receipts are
+ *    a separate flat shape (demo: true), never reach this layer, and
+ *    the pages give them a DEMO verdict, never a PASS.
+ *    If this browser cannot check Ed25519 at all (no WebCrypto
+ *    support), the result carries sigUnverified and the pages must
+ *    not issue a PASS for a sealed receipt whose seal went unchecked.
  */
 (function () {
   "use strict";
@@ -255,6 +261,9 @@
       if (sigChecked && sigOk) line("Ed25519 signature verifies over the canonical bytes", "PASS");
       if (sigSkipped && !sigChecked) line("Ed25519 signature", "SKIP", "WebCrypto Ed25519 is unavailable in this browser; the CLI verifier checks the signature offline");
     }
+    const sigPresent = Array.isArray(sigs) && sigs.length > 0;
+    const sigHasEd = sigPresent && sigs.some(function (e) { return e && e.algorithm === "Ed25519"; });
+    const sigUnverified = sigPresent && !!raw && sigHasEd && !sigChecked;
     coreOk = checks.every(function (c) { return c.status !== "FAIL"; });
 
     /* ---- Runseal layer ---- */
@@ -322,16 +331,17 @@
           else line("runseal: transparency anchor binds prev_hash and output_hash", "PASS");
         } catch (e) { rfail("transparency anchor is well formed"); }
       }
-      const signerMode = rs.signer && rs.signer.mode ? String(rs.signer.mode) : "";
-      const isDemo = signerMode.indexOf("browser-demo") === 0;
       if (!Array.isArray(sigs) || !sigs.length) {
-        if (isDemo) line("runseal: signature", "SKIP", "browser demo receipt without an in-page key; the demo is unsigned by design");
-        else rfail("a signature is present (Runseal receipts are signed)");
+        rfail("a signature is present (Runseal receipts are signed)");
+      } else if (!sigHasEd) {
+        rfail("an Ed25519 signature is present (Runseal receipts are sealed with Ed25519)");
+      } else if (sigUnverified) {
+        line("runseal: signature", "SKIP", "the seal could not be checked in this browser (WebCrypto Ed25519 unavailable), so no PASS is issued; the CLI verifier checks the signature offline");
       }
       outcome = rs.outcome || null;
       runsealOk = runsealOk && checks.every(function (c) { return c.status !== "FAIL"; });
     }
-    return { coreOk: coreOk, runsealOk: runsealOk, checks: checks, outcome: outcome };
+    return { coreOk: coreOk, runsealOk: runsealOk, checks: checks, outcome: outcome, sigUnverified: sigUnverified };
   }
 
   window.RunsealVerify = {

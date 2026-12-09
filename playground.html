@@ -669,7 +669,7 @@ document.getElementById("demo-verify").addEventListener("click", async () => {
   const v = document.getElementById("demo-verdict");
   v.style.display = "block";
   v.innerHTML = ok
-    ? '<p style="margin:12px 0 0"><span class="stamp pass">PASS</span></p><p class="small" style="margin-top:8px">Verdict: PASS. Every hash in this receipt recomputes exactly from its contents, checked here on the page. The full verifier runs the same checks on sealed receipts.</p>'
+    ? '<p style="margin:12px 0 0"><span class="stamp pass">DEMO</span></p><p class="small" style="margin-top:8px">Verdict: DEMO RECEIPT. This is a browser demo receipt, not a sealed AER-1 receipt: it carries no signature, and every hash in it recomputes, which is all a demo receipt claims. The full verifier gives this same receipt a DEMO verdict; the sealed Ed25519 receipt comes from the open source runner.</p>'
     : '<p style="margin:12px 0 0"><span class="stamp fail">FAIL</span></p><p class="small" style="margin-top:8px">Verdict: FAIL. These checks did not recompute: ' + bad.join(", ") + '.</p>';
   document.getElementById("demo-carry-wrap").style.display = "block";
   if (ok) document.getElementById("demo-publish").style.display = "block";
