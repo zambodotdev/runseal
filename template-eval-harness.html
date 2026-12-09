@@ -569,7 +569,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </style>
 <link rel="stylesheet" href="assets/motion.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Eval harness template", "item": "https://runseal.tech/template-eval-harness"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Execution-based evaluation for LLM generated code", "acceptedAnswer": {"@type": "Answer", "text": "Instead of judging code by similarity or by a model's opinion, you run it: inputs go in, outputs come out, and a grader compares outputs with expected results. Sealing each run means the evaluation itself leaves evidence, not just a final accuracy number. See how sealed evals work: https://runseal.tech/docs/sealed-evals"}}, {"@type": "Question", "name": "Build a code generation eval harness in Python", "acceptedAnswer": {"@type": "Answer", "text": "A Python harness needs a task set, an isolated runner, an external grader and a record format. The template wires Runseal's runner and host side grader together so each task produces a receipt, and the set can be bundled into an evidence pack when the run is done. Read the framework adapters docs: https://runseal.tech/docs/framework-adapters"}}]}</script>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

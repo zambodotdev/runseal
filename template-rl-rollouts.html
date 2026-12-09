@@ -569,7 +569,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </style>
 <link rel="stylesheet" href="assets/motion.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "RL rollout template", "item": "https://runseal.tech/template-rl-rollouts"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Reward hacking in RL code rollouts", "acceptedAnswer": {"@type": "Answer", "text": "Rollouts hack rewards the same way eval agents hack graders: any path from the trained code to the scoring code will eventually be found and used. Run the reward computation host side after the episode ends, and keep a receipt per episode so suspicious reward spikes can be audited run by run. See how sealed evals work: https://runseal.tech/docs/sealed-evals"}}, {"@type": "Question", "name": "Verifiable rewards: code execution sandbox for RL", "acceptedAnswer": {"@type": "Answer", "text": "A verifiable reward is one computed outside the sandbox and recorded in the episode's receipt: the reward value, the code that produced it and the outputs it judged. Training teams can then re-derive any episode's reward instead of trusting the pipeline's bookkeeping. See how to replay an agent run: https://runseal.tech/answers/how-to-replay-an-agent-run"}}]}</script>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

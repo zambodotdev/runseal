@@ -567,7 +567,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="/assets/motion.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Compare output hashes to verify a reproducible run", "acceptedAnswer": {"@type": "Answer", "text": "Hash comparison works when the hashes were taken at run time over the real outputs: replay produces fresh outputs, hashes them the same way, and any mismatch identifies a run that does not reproduce. The receipt carries the original hashes, so the comparison needs nothing else. See how to replay an agent run: https://runseal.tech/answers/how-to-replay-an-agent-run"}}, {"@type": "Question", "name": "Hash outputs for reproducibility of a Python script", "acceptedAnswer": {"@type": "Answer", "text": "Hash the outputs that matter, stdout, produced files and exit state, over their exact bytes, and store the hashes with the run record. Re-running the script later and comparing hashes is then a one step reproducibility check instead of a forensic project. Read the receipts docs: https://runseal.tech/docs/receipts"}}, {"@type": "Question", "name": "Output hash comparison tool", "acceptedAnswer": {"@type": "Answer", "text": "The comparison tool is the replay command: it does the re-execution and the hash comparison together and reports the verdict per field. Doing both in one tool matters, because hashes compared by hand against a stale record prove very little. Read about deterministic replay: https://runseal.tech/deterministic-replay"}}]}</script>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
