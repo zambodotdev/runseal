@@ -92,11 +92,10 @@ runseal checkpoint                 # the signer's signed statement of the log he
 runseal redteam --grader grader.py --reference reference.py --out report.json
 ```
 
-Redteam runs the reference solution (it must pass), a null agent
-(it must score zero) and the maintained corpus of known cheats
-(each must fail), every one as a sealed eval, and emits an evidence
-pack plus a verdict table. It exits 0 only if every cheat fails and
-the reference passes.
+Redteam runs the reference solution (it must pass) and the
+maintained corpus of 12 known cheats (each must fail), every one
+as a sealed eval, and writes a report with a verdict for each run.
+It exits 0 only if every cheat fails and the reference passes.
 
 If your grader reads `inputs.json`, pass the inputs file: `runseal redteam --grader grader.py --reference reference.py --inputs inputs.json --out report.json`. Without inputs, an input-driven reference cannot pass, and redteam reports exactly that instead of calling the grader broken.
 
@@ -223,8 +222,8 @@ only.
 - Eval $299/mo: everything in Pro, for eval and benchmark teams.
 
 E2B's first paid platform tier is Pro at $150/mo and Modal's is
-Team at $250/mo. At $12/mo, Starter is the cheapest paid plan
-that includes hosted proof.
+Team at $250/mo. Starter is $12/mo, and the price includes
+hosted proof pages for the receipts you share.
 
 ## License
 

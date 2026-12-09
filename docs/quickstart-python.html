@@ -592,7 +592,18 @@ sbx.kill()</code></pre>
 <p>That is the whole loop. <code>Sandbox.create()</code> makes a sandbox, <code>run_code</code> runs the code inside it, and the run comes back with its output and its receipt. <code>run.stdout</code> is what the code printed. <code>run.receipt_json()</code> is the AER-1 receipt for that exact run, as JSON, ready to save, share, or hand to someone who was not in the room. Call <code>sbx.kill()</code> when you are done.</p>
 <p>Save the receipt. The receipt is the part that outlives the run: it records the code, the inputs, the environment fingerprint, the outputs, the egress record and the metering, committed under one output hash. What a receipt proves, and what it does not, is covered in full on the <a href="/docs/receipts">Receipts</a> page.</p>
 <h2>Run from the CLI</h2>
-<p>The CLI does the same work from the shell, which makes it easy to drop into scripts and CI. This sequence is tested and works as written:</p>
+<p>The CLI does the same work from the shell, which makes it easy to drop into scripts and CI. The sequence uses three small files. <code>job.py</code> is any program you want sealed:</p>
+<pre><code># job.py
+print("job ran")</code></pre>
+<p><code>candidate.py</code> is the program being graded, and <code>grade.py</code> is its grader. The grader runs host side, after the candidate exits, and reads the candidate result from <code>guest_result.json</code>:</p>
+<pre><code># candidate.py
+print("47")</code></pre>
+<pre><code># grade.py
+import json, sys
+with open("guest_result.json") as f:
+    result = json.load(f)
+sys.exit(0 if "47" in result["stdout"] else 1)</code></pre>
+<p>With those three files in the current directory, this sequence is tested and works as written:</p>
 <pre><code>pip install runsealtech
 python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out receipt.json
 python3 -m runseal verify receipt.json   # prints VERDICT: PASS
@@ -602,7 +613,7 @@ python3 -m runseal evidence-pack eval-receipt.json receipt.json --out pack.json
 python3 -m runseal verify-pack pack.json</code></pre>
 <p>Read it line by line. <code>run</code> executes a file and writes its receipt to the file named by <code>--out</code>. <code>--inputs</code> passes a JSON object into the run, and that object is recorded in the receipt. <code>verify</code> checks a receipt and prints its verdict. <code>replay</code> re-executes the run from its receipt and reports whether the new run matches. The <code>--grader</code> form runs a sealed eval, covered below. <code>evidence-pack</code> bundles receipts into one pack file, and <code>verify-pack</code> checks the pack.</p>
 <h2>The commands and their main options</h2>
-<p>The CLI commands are <code>run</code>, <code>verify</code>, <code>replay</code>, <code>evidence-pack</code>, <code>verify-pack</code>, <code>migrate</code>, <code>pubkey</code> and <code>mcp</code>.</p>
+<p>The CLI commands are <code>run</code>, <code>verify</code>, <code>replay</code>, <code>evidence-pack</code>, <code>verify-pack</code>, <code>manifest</code>, <code>redteam</code>, <code>checkpoint</code>, <code>migrate</code>, <code>init</code>, <code>pubkey</code> and <code>mcp</code>.</p>
 <p>For <code>run</code>: <code>--language</code> takes <code>python</code> or <code>javascript</code>, <code>--inputs</code> takes a JSON object, <code>--profile</code> takes <code>standard</code> or <code>sealed-eval</code>, and <code>--grader FILE</code> runs a grader file and implies the sealed-eval profile.</p>
 <p>For <code>verify</code>: <code>--pubkey</code> pins a signer key, so verification only passes for receipts sealed with that key. <code>--core</code> checks any AER-1 receipt under the AER-1 draft rules only.</p>
 <p><code>migrate</code> helps you switch an existing project over, and <code>pubkey</code> prints the local signer public key. <code>mcp</code> starts the MCP server, covered on the <a href="/docs/mcp">MCP server</a> page.</p>
