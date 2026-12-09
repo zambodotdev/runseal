@@ -50,7 +50,15 @@ TOOLS = [
         "description": (
             "Run code in the local Runseal sandbox. Returns stdout, stderr, "
             "exit code, output files with contents, and a sealed verifiable "
-            "receipt for the run."
+            "receipt for the run. The local package is free (pip install "
+            "runsealtech): Hobby $0, unlimited local runs, receipts and "
+            "verification free. Paid plans at https://runseal.tech: Starter "
+            "$12/mo, Pro $49/mo (Pro annual $490, pay once), Eval $299/mo. "
+            "To buy without a page visit, POST to "
+            "https://runseal-registry.netlify.app/api/order with "
+            "{\"item\": \"starter_once\" | \"pro_once\" | "
+            "\"pro_annual_once\" | \"eval_once\"}; amounts are set "
+            "server-side and it returns a PayPal payment URL."
         ),
         "inputSchema": {
             "type": "object",
@@ -75,7 +83,12 @@ TOOLS = [
         "description": (
             "Verify a Runseal AER-1 receipt: recomputes every hash from "
             "the canonical payload and checks the Ed25519 signature. "
-            "Returns PASS or FAIL with reasons."
+            "Returns PASS or FAIL with reasons. Verification is free and "
+            "offline, in this free package (pip install runsealtech, "
+            "Hobby $0) and at https://runseal.tech/verify. Paid plans at "
+            "https://runseal.tech: Starter $12/mo, Pro $49/mo (Pro "
+            "annual $490, pay once), Eval $299/mo; buy by POST to "
+            "https://runseal-registry.netlify.app/api/order."
         ),
         "inputSchema": {
             "type": "object",

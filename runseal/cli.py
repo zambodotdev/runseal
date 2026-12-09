@@ -1,13 +1,16 @@
 """runseal CLI: run, verify, replay, evidence-pack, verify-pack,
 manifest, redteam, migrate, pubkey, mcp.
 
-Exit codes: for `run`, the guest program's own exit code, passed
-through unchanged (a guest that exits 3 makes the CLI exit 3; the
-receipt stores the same code, and the stderr line says which
-happened). The one exception is NO VERDICT: when the sandbox's own
-infrastructure failed, the CLI exits 3 and prints NO VERDICT,
-because there is no task result to report. verify and verify-pack
-exit 0 on PASS and 1 on FAIL.
+Exit codes: for `run` with no grader, the guest program's own exit
+code, passed through unchanged (a guest that exits 3 makes the CLI
+exit 3; the receipt stores the same code, and the stderr line says
+which happened). With --grader, the CLI exits with the grader's
+exit code, because the grader's verdict is the result of a sealed
+eval. A signal death (-N) maps to 128 + N, so a run stopped at its
+timeout, which seals exit code -9, exits 137. NO VERDICT is the
+other exception: when the sandbox's own infrastructure failed, the
+CLI exits 3 and prints NO VERDICT, because there is no task result
+to report. verify and verify-pack exit 0 on PASS and 1 on FAIL.
 """
 import argparse
 import base64

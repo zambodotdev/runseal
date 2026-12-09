@@ -60,7 +60,10 @@ MAX_MESSAGE_BYTES = 64 * 1024 * 1024
 # surfaced as NO VERDICT. The client now checks the protocol on
 # ping and takes over from an incompatible daemon instead (see
 # ensure_signer).
-PROTOCOL_VERSION = 2
+# Version 3 (0.5.6) changes no wire shape: it exists so a pre-0.5.6
+# daemon, whose sealing code still emits the dropped
+# execution_context member, is taken over instead of reused.
+PROTOCOL_VERSION = 3
 
 
 def key_dir():

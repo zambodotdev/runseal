@@ -530,7 +530,14 @@ def build_payload(run, signer_mode, pk=None):
 
 def seal_run_core(run, seed, pk, log=None, signer_mode="separate-process-daemon"):
     """Build, log and sign. Runs inside the signer daemon (or in the
-    explicit key / in-process dev modes). Returns the AER-1 receipt."""
+    explicit key / in-process dev modes). Returns the AER-1 receipt.
+
+    0.5.6: no execution_context member is emitted. It sat outside the
+    signed payload and the metadata block, no verifier checked it, and
+    it only duplicated the signed runseal.environment record; the
+    signed record is the environment statement. Receipts from 0.5.5
+    and earlier that carry the member still verify: it was never read.
+    """
     payload = build_payload(run, signer_mode, pk=pk)
     raw = canonical_bytes(payload)
     output_hash = "sha256:" + sha256_hex(raw)
@@ -558,10 +565,6 @@ def seal_run_core(run, seed, pk, log=None, signer_mode="separate-process-daemon"
         "prev_hash": entry["prev_hash"],
         "entry_hash": entry["entry_hash"],
         "output_hash": output_hash,
-    }
-    env = run["environment"]
-    receipt["execution_context"] = {
-        "environment": "%s (%s)" % (env.get("runner", ""), env.get("isolation", ""))
     }
     # AER-1 Ed25519 signature profile: sign the raw canonical bytes.
     sig = ed25519.signature(raw, seed, pk)
