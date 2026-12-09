@@ -191,7 +191,7 @@ Every feature on the pricing page carries a Live or Coming tag. Live means it ru
 
 | Plan | Price | Notes |
 |---|---|---|
-| Free (the local package) | $0 | Unlimited runs on your own machine, receipts on every run, playground and verifier are Live. No card, no account |
+| Hobby (the free local package) | $0 | Unlimited runs on your own machine, receipts on every run, playground and verifier are Live. No card, no account |
 | Starter | $12/mo | The receipt registry: hosted retention and a lookup link for every receipt, hosted proof pages, the verified receipt badge, priority support. The registry is also a public API: https://runseal-registry.netlify.app (POST /verify, POST /receipts, GET /receipts/:id, GET /stats) |
 | Pro | $49/mo, or $490 pay once for the year | Live: registry storage with lookup links and the registry API, on top of Starter. (Receipts kept as local files, replay, migrate and re-score are free package features, live at every tier.) Coming: 100 concurrent runs with no session cap, replay bundles, egress allowlists, brokered secrets |
 | Eval | $299/mo | Everything in Pro. Evidence packs, completeness proofs (pre-registered manifests, signed log checkpoints), the host-side grader and the sealed-eval profile are free package features, live at every tier. Coming: the hosted receipt vault with 1 year retention, the null agent check, SSO, private templates, priority concurrency |
