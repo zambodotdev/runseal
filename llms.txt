@@ -134,7 +134,10 @@ JSONEOF
 python3 -m runseal manifest create --tasks tasks.json --grader grade.py --out manifest.json
 python3 -m runseal run candidate.py --grader grade.py --manifest manifest.json --task 0 --inputs '{"numbers": [1, 2, 3]}' --out r0.json
 
-A manifest commits to hashes of the task code and inputs; it does not carry the inputs themselves. Every manifest run must pass the same inputs it registered with --inputs, or the run seals different inputs and the pack step refuses it as a run the manifest never registered.
+# A manifest commits to hashes of the task code and inputs; it does not carry the
+# inputs themselves. Every manifest run must pass the same inputs it registered
+# with --inputs, or the run seals different inputs and the pack step refuses it
+# as a run the manifest never registered.
 python3 -m runseal evidence-pack r0.json --manifest manifest.json --all --out completeness-pack.json
 python3 -m runseal verify-pack completeness-pack.json   # fails if a manifest task is missing, extra, or regraded
 python3 -m runseal checkpoint   # the signer-signed log checkpoint: {log_id, count, head_hash, at}

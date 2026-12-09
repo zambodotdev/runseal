@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.zambodotdev/runseal",
+  "description": "Receipt-native sandboxes: every run sealed, every score verifiable.",
+  "version": "0.5.5",
+  "repository": {
+    "url": "https://github.com/zambodotdev/runseal",
+    "source": "github"
+  },
+  "websiteUrl": "https://runseal.tech",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "runsealtech",
+      "version": "0.5.5",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
