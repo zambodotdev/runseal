@@ -614,6 +614,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h2>What this page checks</h2>
 <p>Every AER-1 core check the standalone verifier runs: the receipt's hashes recomputed from its own content, the metadata and input commitments, the output files' hashes, and the Ed25519 signature where WebCrypto supports it. It also shows the Runseal run record the receipt commits to: the exit code, the grader's verdict when the run was a sealed eval, and the transparency log index. What a receipt proves, and what it does not, is written out in <a href="llms.txt">llms.txt</a> and in the <a href="docs/receipts">receipts doc</a>.</p>
 
+<h2>Questions, answered first</h2>
+<p><strong>Verify an AI agent completed a task before payment</strong><br>Ask for the receipt for the work: it binds the code that ran, the inputs it was given and the outputs it produced, with a seal the agent cannot forge or edit. Verification is free and offline, so the paying side can check the evidence before releasing anything. See how to prove what an agent ran: https://runseal.tech/answers/how-to-prove-what-an-ai-agent-ran</p>
 <h2>Related</h2>
 <ul>
 <li><a href="https://runseal.tech/trust-center">EU AI Act model evaluation evidence</a></li>

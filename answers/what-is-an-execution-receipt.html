@@ -604,6 +604,7 @@ print(result.receipt)</code></pre>
 <p class="small">Updated December 8, 2026.</p>
 
 <h2>Questions, answered first</h2>
+<p><strong>What is an execution receipt?</strong><br>An execution receipt is a verifiable record of one code run, covering the code, inputs, environment, outputs, policy, and network activity, committed under a hash so any change is detectable. Anyone with the receipt can check it offline, without trusting the system that ran the code.</p>
 <p><strong>Cryptographic proof of code execution in Python</strong><br>The receipt binds hashes of the code, inputs and outputs with an Ed25519 seal applied host side, and anchors into a hash chained transparency log. Verification recomputes the hashes and checks the seal, which is why a Python verifier with zero dependencies can check a receipt anywhere. <a href="https://runseal.tech/glossary-host-side-signing">Read about host side signing</a>.</p>
 <p><strong>Execution receipt in Python</strong><br>In Python a receipt is a JSON document produced by the runsealtech package at run time and checked by its verifier module. You can create one with the run command, verify it offline, and replay it to confirm the outputs still reproduce. <a href="https://runseal.tech/docs/quickstart-python">See the Python quickstart</a>.</p>
 <h2>Related</h2>

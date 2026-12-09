@@ -14,8 +14,8 @@ chained transparency log. The grader runs host-side, after the
 candidate's process is gone. Verification is offline and free
 forever.
 
-Site: https://runseal.tech · Source:
-https://github.com/zambodotdev/runseal · PyPI: runsealtech
+Site: https://runseal.tech | Source:
+https://github.com/zambodotdev/runseal | PyPI: runsealtech
 
 ## Install
 
@@ -74,6 +74,10 @@ the signed head of the log. The tasks file is a JSON list of tasks; each task is
 [{"code_file": "task.py"}]
 ```
 
+One condition: `--all` requires the pack to cover the whole transparency log, so this flow assumes a fresh log. If you ran the cheat-check example above in the same home, its runs are already in the log and the pack step will refuse, naming the missing indices. Run this flow with a fresh `RUNSEAL_HOME`, or pass every receipt in the log to `evidence-pack` instead of one receipt with `--all`.
+
+If a task reads `inputs.json`, register the inputs in the tasks file (an `inputs` object on the task) or pass matching inputs with `--inputs` on the run. A run whose inputs differ from the pre-registered ones still seals, but it does not count toward manifest coverage; a task that expects inputs and gets none fails inside the sandbox, and that failure is what its receipt seals. `verify-pack` proves coverage and integrity, not that the grade passed.
+
 ```bash
 runseal manifest create --tasks tasks.json --grader grader.py --out manifest.json
 runseal run task.py --manifest manifest.json --task 0 --grader grader.py --out r0.json
@@ -93,6 +97,8 @@ Redteam runs the reference solution (it must pass), a null agent
 (each must fail), every one as a sealed eval, and emits an evidence
 pack plus a verdict table. It exits 0 only if every cheat fails and
 the reference passes.
+
+If your grader reads `inputs.json`, pass the inputs file: `runseal redteam --grader grader.py --reference reference.py --inputs inputs.json --out report.json`. Without inputs, an input-driven reference cannot pass, and redteam reports exactly that instead of calling the grader broken.
 
 ## Framework adapters
 
