@@ -627,6 +627,9 @@ result = check_correctness(problem, sample)
 # {"task_id": ..., "passed": bool, "result": "...", "receipt_id": ...}</pre>
 <p>Example: <a href="https://github.com/zambodotdev/runseal/blob/main/examples/lm_eval_check.py">examples/lm_eval_check.py</a>.</p>
 
+<h2>Sandbox provider packages: Inspect AI and LangChain Deep Agents</h2>
+<p>Two fuller integrations ship as their own packages in the repo's integrations directory. <strong>inspect-runseal</strong> is an Inspect AI sandbox provider: install it and <code>sandbox="runseal"</code> makes every tool command in a sample a sealed run with its own receipt, alongside the in-package sealed scorer above. <strong>langchain-runseal</strong> is a LangChain Deep Agents sandbox backend: <code>RunsealSandbox</code> extends the deepagents <code>BaseSandbox</code>, so every <code>execute()</code> is a sealed run, and it registers a Deep Agents Code provider under the name <code>runseal</code>. Both live at <a href="https://github.com/zambodotdev/runseal/tree/main/integrations">github.com/zambodotdev/runseal/tree/main/integrations</a>.</p>
+
 <h2>The redteam corpus, in your framework</h2>
 <p>Every adapter above grades candidates. To grade your grader, run the cheat corpus against it: <code>python3 -m runseal redteam --grader grade.py --reference solution.py</code>, or the two minute scaffold: <code>python3 -m runseal init --example cheat-check</code>. The demo grader pair (one weak, one strong) is in <a href="https://github.com/zambodotdev/runseal/blob/main/examples/redteam/README.md">examples/redteam/</a>.</p>
 <p class="small">Related: <a href="/docs/sealed-evals">sealed evals</a>, <a href="/docs/receipts">receipts</a>, <a href="/docs/mcp">MCP</a>, <a href="/framework-integrations">framework integrations overview</a>.</p>

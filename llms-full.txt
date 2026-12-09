@@ -1,6 +1,6 @@
 # Runseal: full reference for agents
 
-Last updated: 2026-12-08.
+Last updated: 2026-12-09.
 
 Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), so the run can be checked later by anyone, offline, free, with no account. The open source package is runsealtech on PyPI (version 0.5.5); the hosted service is Coming and has not launched.
 
@@ -146,22 +146,24 @@ from runseal import Sandbox, Execution, OutputFile, execute, verify_receipt, rep
 
 Console scripts installed by the package: `runseal`, `runseal-mcp`, `runsealtech` (the last two start the MCP server). The module form `python3 -m runseal` accepts the same subcommands:
 
-- `runseal run FILE [--language python|javascript] [--inputs JSON] [--out receipt.json] [--profile standard|sealed-eval] [--grader GRADER]`: run a code file, write a receipt. `--grader` implies sealed-eval: the grader runs host side after the guest finishes.
+- `runseal run FILE [--language python|javascript] [--inputs JSON] [--out receipt.json] [--profile standard|sealed-eval] [--grader GRADER] [--grader-language python|javascript] [--agent NAME] [--manifest FILE] [--task N] [--timeout SECONDS]`: run a code file, write a receipt. `--grader` implies sealed-eval: the grader runs host side after the guest finishes. `--agent` stamps the run with an agent name, so manifests, packs and coverage are provable per agent. The CLI exits with the guest program's own exit code (2 usage, 124 timeout, 125 runner failure).
 - `runseal verify RECEIPT [--log LOG.jsonl] [--pubkey HEX] [--core]`: independently verify a receipt. Exit code 0 on PASS, 1 on FAIL. `--core` checks the AER-1 core alone, for any AER-1 receipt.
 - `runseal replay RECEIPT`: re-execute a receipt and compare output hashes.
-- `runseal evidence-pack RECEIPT... [--out pack.json]`: bundle receipts plus their transparency chain segment into one evidence pack.
+- `runseal evidence-pack RECEIPT... [--out pack.json] [--manifest FILE] [--all] [--range A:B] [--log FILE]`: bundle receipts plus their transparency chain segment into one evidence pack. `--all` commits the pack to the whole transparency log; `--range` selects log indexes.
 - `runseal verify-pack PACK`: verify an evidence pack standalone.
 - `runseal migrate [PATH]`: scan a project for e2b, daytona, modal or runloop calls and print the Runseal equivalents.
-- `runseal manifest create --tasks tasks.json [--grader FILE] [--out manifest.json]` and `runseal manifest show FILE`: pre-register an eval's task set in a signed manifest; show prints one with its hash checked.
-- `runseal checkpoint`: print the signer-signed checkpoint of the local transparency log ({log_id, count, head_hash, at}).
-- `runseal redteam --grader FILE --reference FILE [--inputs inputs.json] [--out redteam-report.json]`: run the maintained cheat corpus against your grader and a reference solution that should pass it.
-- `runseal init --example cheat-check [--dir cheat-check]`: scaffold the two minute demo, an honest and a cheating candidate against one host-side grader.
+- `runseal manifest create --tasks tasks.json [--grader FILE] [--out manifest.json] [--label TEXT] [--no-anchor]` and `runseal manifest show FILE`: pre-register an eval's task set in a signed manifest; show prints one with its hash checked.
+- `runseal checkpoint [--out FILE]`: print the signer-signed checkpoint of the local transparency log ({log_id, count, head_hash, at}).
+- `runseal redteam --grader FILE --reference FILE [--inputs inputs.json] [--out redteam-report.json]`: run the maintained corpus of 12 known cheats against your grader and a reference solution that should pass it (a null agent must score zero; it exits 0 only if every cheat fails and the reference passes).
+- `runseal init --example cheat-check [--dir cheat-check] [--no-run]`: scaffold the two minute demo, an honest and a cheating candidate against one host-side grader.
 - `runseal pubkey`: print the local signer public key.
 - `runseal mcp`: run the MCP server on stdio.
 
 ## MCP server
 
-`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` in the GitHub repo: name `io.github.zambodotdev/runseal`, version 0.5.5, PyPI package `runsealtech`, website https://runseal.tech. There is no API key; an earlier draft mentioned one and it was removed because no API key exists.
+`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` in the GitHub repo: name `runseal`, version 0.5.5, PyPI package `runsealtech`, website https://runseal.tech.
+
+CI: the Runseal Verify GitHub Action verifies receipts in a workflow: `uses: zambodotdev/runseal-action@v1` (https://github.com/zambodotdev/runseal-action). Framework integrations beyond the in-package adapters: the Inspect AI sandbox provider package inspect-runseal (sandbox="runseal") and the LangChain Deep Agents backend package langchain-runseal (RunsealSandbox), both at https://github.com/zambodotdev/runseal/tree/main/integrations. There is no API key; an earlier draft mentioned one and it was removed because no API key exists.
 
 ## Receipt format
 
@@ -177,7 +179,7 @@ Every feature on the pricing page carries a Live or Coming tag. Live means it ru
 |---|---|---|
 | Free (the local package) | $0 | Unlimited runs on your own machine, receipts on every run, playground and verifier are Live. No card, no account |
 | Starter | $12/mo | The receipt registry: hosted retention and a lookup link for every receipt, hosted proof pages, the verified receipt badge, priority support. The registry is also a public API: https://runseal-registry.netlify.app (POST /verify, POST /receipts, GET /receipts/:id, GET /stats) |
-| Pro | $49/mo, or $490/yr (annual is two months free) | Live: registry storage with permanent lookup links and the registry API, on top of Starter. (Receipts kept as local files, replay, migrate and re-score are free package features, live at every tier.) Coming: 100 concurrent runs with no session cap, replay bundles, egress allowlists, brokered secrets |
+| Pro | $49/mo, or $490 pay once for the year | Live: registry storage with permanent lookup links and the registry API, on top of Starter. (Receipts kept as local files, replay, migrate and re-score are free package features, live at every tier.) Coming: 100 concurrent runs with no session cap, replay bundles, egress allowlists, brokered secrets |
 | Eval | $299/mo | Everything in Pro. Evidence packs, completeness proofs (pre-registered manifests, signed log checkpoints), the host-side grader and the sealed-eval profile are free package features, live at every tier. Coming: the hosted receipt vault with 1 year retention, the null agent check, SSO, private templates, priority concurrency |
 | Grader red-team report | Scoped by email after a free pre-qualifying scan | The maintained cheat corpus against your grader and a reference solution; every verdict a verifiable receipt; scope is set in writing before anything is priced |
 | Pilot | Scoped by email after a free pre-qualifying scan | Starts with the free scan; no invoice unless the scan finds at least 3 exploitable hacks. Reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark |

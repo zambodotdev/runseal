@@ -213,17 +213,23 @@ Paid plans are sold on the site:
 https://runseal.tech/sandbox-pricing-compared. Payments are PayPal
 only.
 
+- Hobby $0: the local package, unlimited runs on your own
+  machine, receipts and verification free forever.
 - Starter $12/mo: hosted proof pages for your receipts, served
   from runseal.tech, the receipt registry, and the verified
   receipt badge for your README and docs.
 - Pro $49/mo: everything in Starter, plus receipts stored in the
   hosted registry with permanent lookup links and the registry
-  API.
+  API. Pro annual is $490, pay once for the year.
 - Eval $299/mo: everything in Pro, for eval and benchmark teams.
 
 E2B's first paid platform tier is Pro at $150/mo and Modal's is
 Team at $250/mo. Starter is $12/mo, and the price includes
 hosted proof pages for the receipts you share.
+
+CI: verify receipts in GitHub Actions with the Runseal Verify
+action, `uses: zambodotdev/runseal-action@v1`
+(https://github.com/zambodotdev/runseal-action).
 
 ## License
 

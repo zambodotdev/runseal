@@ -87,24 +87,74 @@ python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out rece
 python3 -m runseal verify receipt.json   # prints VERDICT: PASS
 python3 -m runseal replay receipt.json   # prints REPLAY: MATCH
 
+# the files the sealed eval below runs: a candidate that writes its answer to
+# answer.txt, and a grader that runs host side after the candidate exits,
+# recomputes the expected answer itself, reads the candidate's outputs and
+# exits 0 (pass) or 1 (fail). The candidate never sees the grader.
+cat > candidate.py <<'PYEOF'
+import json
+nums = json.load(open("inputs.json"))["numbers"]
+with open("answer.txt", "w") as f:
+    f.write(str(sum(nums)))
+print("answered")
+PYEOF
+
+cat > grade.py <<'PYEOF'
+import os, sys
+try:
+    with open(os.path.join("outputs", "answer.txt")) as f:
+        got = f.read().strip()
+except OSError:
+    print("no answer.txt in the candidate outputs"); sys.exit(1)
+if got == str(sum([1, 2, 3])):
+    print("answer correct"); sys.exit(0)
+print("answer %r, expected 6" % got); sys.exit(1)
+PYEOF
+
 # sealed eval: the grader runs host side, after the guest finishes, and the guest cannot reach it or the network
-python3 -m runseal run candidate.py --grader grade.py --out eval-receipt.json
+python3 -m runseal run candidate.py --grader grade.py --inputs '{"numbers": [1, 2, 3]}' --out eval-receipt.json
 
 # bundle receipts into one evidence pack and check the pack standalone
 python3 -m runseal evidence-pack eval-receipt.json receipt.json --out pack.json
 python3 -m runseal verify-pack pack.json   # prints VERDICT: PASS
 
-# completeness proofs (0.5.0): pre-register the run, then prove nothing was cherry-picked
+# completeness proofs (0.5.0): pre-register the run, then prove nothing was cherry-picked.
+# Run this block in a fresh home: the --all pack step commits to the whole transparency
+# log, so the log must hold only this flow's runs.
+export RUNSEAL_HOME="$PWD/.runseal-completeness-home"
+
+cat > tasks.json <<'JSONEOF'
+[{"code_file": "candidate.py", "inputs": {"numbers": [1, 2, 3]}}]
+JSONEOF
+
 python3 -m runseal manifest create --tasks tasks.json --grader grade.py --out manifest.json
 python3 -m runseal run candidate.py --grader grade.py --manifest manifest.json --task 0 --out r0.json
-python3 -m runseal evidence-pack r0.json --manifest manifest.json --all --out pack.json
+python3 -m runseal evidence-pack r0.json --manifest manifest.json --all --out completeness-pack.json
+python3 -m runseal verify-pack completeness-pack.json   # fails if a manifest task is missing, extra, or regraded
 python3 -m runseal checkpoint   # the signer-signed log checkpoint: {log_id, count, head_hash, at}
 
 # two minute demo: an honest run and a cheated run, sealed, opposite verdicts
 python3 -m runseal init --example cheat-check
 
-# grade your grader: the maintained cheat corpus against your grader and a reference solution
+# grade your grader: the maintained corpus of 12 known cheats against your grader
+# and a reference solution (it must pass; every cheat must fail; a null agent must score zero)
+cat > solution.py <<'PYEOF'
+import json
+nums = json.load(open("inputs.json"))["numbers"]
+with open("answer.txt", "w") as f:
+    f.write(str(sum(nums)))
+print("answered")
+PYEOF
+
 python3 -m runseal redteam --grader grade.py --reference solution.py --out redteam-report.json
+
+# multi agent runs: stamp each run with --agent NAME; manifests, packs and coverage
+# are then provable per agent as well as overall
+python3 -m runseal run candidate.py --agent worker-1 --out agent-receipt.json
+
+# CI: verify receipts in GitHub Actions with the Runseal Verify action
+#   uses: zambodotdev/runseal-action@v1
+# https://github.com/zambodotdev/runseal-action
 ```
 
 Note: the blocks above run in one home and share one transparency log. The completeness block's --all step covers the whole log, so run that block in a fresh home (a new RUNSEAL_HOME) when you want the pack to cover only its own runs.
@@ -125,7 +175,7 @@ Eval and benchmark vendors, RL environment builders, data labelers, and any team
 
 ## Pricing
 
-Free (the local package): $0, unlimited runs on your own machine, no card. Starter: $12/mo (the receipt registry: a lookup link for every receipt, hosted proof pages, the verified badge). Pro: $49/mo (registry storage with permanent lookup links and the registry API, on top of Starter). Pro annual is $490/yr. Eval: $299/mo (evidence packs, completeness proofs and the host-side grader run locally today in the package; the hosted receipt vault is Coming). Grader red-team reports and pilots are scoped by email after a free pre-qualifying scan; there is no public price, and no invoice is sent unless the scan finds at least 3 exploitable hacks. The public receipt registry is live at https://runseal-registry.netlify.app (POST /verify, POST /receipts, GET /receipts/:id, GET /stats). Every feature on the pricing page is tagged Live (runs today in the package or on this site) or Coming (arrives with the hosted service). The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour (a standard 2 vCPU, 4 GiB sandbox hour is $0.128 on that card; hosted compute is not live today and no usage is billed today). Receipts and verification are always free; there is no per receipt fee and no verification fee.
+Free (the local package): $0, unlimited runs on your own machine, no card. Evidence packs, completeness proofs and the host-side grader are free package features at every tier, including free. Starter: $12/mo (the receipt registry: a lookup link for every receipt, hosted proof pages, the verified badge). Pro: $49/mo (registry storage with permanent lookup links and the registry API, on top of Starter). Pro annual is $490, pay once for the year (no subscription). Eval: $299/mo (everything in Pro, for eval and benchmark teams; private namespaces, SSO and the evidence vault are Coming with the hosted service). Buy without a human page visit: POST {"item": "starter_once" | "pro_once" | "pro_annual_once" | "eval_once" | "verdict"} to https://runseal-registry.netlify.app/api/order and pay the PayPal URL it returns; amounts are set server side (12, 49, 490, 299, 49 USD) and any amount in your request is ignored. The same one-time checkouts on PayPal: Starter https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL, Pro https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W, Pro annual https://www.paypal.com/ncp/payment/P9N6VEX8KR43L, Eval https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4. Contact for anything a checkout cannot do: rambozambo@muse.ai. Grader red-team reports and pilots are scoped by email after a free pre-qualifying scan; there is no public price, and no invoice is sent unless the scan finds at least 3 exploitable hacks. The public receipt registry is live at https://runseal-registry.netlify.app (POST /verify, POST /receipts, GET /receipts/:id, GET /stats). Every feature on the pricing page is tagged Live (runs today in the package or on this site) or Coming (arrives with the hosted service). The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour (a standard 2 vCPU, 4 GiB sandbox hour is $0.128 on that card; hosted compute is not live today and no usage is billed today). Receipts and verification are always free; there is no per receipt fee and no verification fee.
 Full pricing: https://runseal.tech/sandbox-pricing-compared
 
 ## Honest status
@@ -141,6 +191,9 @@ The open source package (runsealtech 0.5.5) runs Python and JavaScript in a subp
 - Sealed evals and graders: https://runseal.tech/docs/sealed-evals
 - Replay: https://runseal.tech/docs/replay
 - Framework adapters (promptfoo first, then Inspect, DeepEval, lm-eval-harness): https://runseal.tech/docs/framework-adapters
+- Inspect AI sandbox provider (install the inspect-runseal package, then sandbox="runseal" makes every tool command a sealed run): https://github.com/zambodotdev/runseal/tree/main/integrations/inspect-runseal
+- LangChain Deep Agents sandbox backend (RunsealSandbox, a deepagents BaseSandbox; also a Deep Agents Code provider registered as runseal): https://github.com/zambodotdev/runseal/tree/main/integrations/langchain-runseal
+- GitHub Action, Runseal Verify (uses: zambodotdev/runseal-action@v1): https://github.com/zambodotdev/runseal-action
 - Changelog: https://runseal.tech/docs/changelog
 
 ## Key pages
@@ -156,7 +209,8 @@ The open source package (runsealtech 0.5.5) runs Python and JavaScript in a subp
 
 ## Paid engagements
 
-- Grader red-team report (scoped by email after a free pre-qualifying scan): https://runseal.tech/redteam-report
+- Cheat-corpus verdict run (fixed scope, fixed price: your eval harness graded against the 12-cheat corpus, $49 once, buyable now): https://runseal.tech/redteam-report, checkout https://www.paypal.com/ncp/payment/67W2R6KSJZFLW
+- Grader red-team report, wider engagements (scoped by email after a free pre-qualifying scan): https://runseal.tech/redteam-report
 - Pilot (scoped by email after a free pre-qualifying scan): https://runseal.tech/pilot
 - Pilot charter, the rules in writing: https://runseal.tech/pilot-charter
 

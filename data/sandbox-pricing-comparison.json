@@ -1,7 +1,7 @@
 {
   "title": "AI agent sandbox pricing comparison",
   "publisher": "Runseal",
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "standard_shape": "2 vCPU / 4 GiB / 1 hour, fully busy",
   "methodology": "https://runseal.tech/sandbox-pricing-methodology",
   "license": "Cite freely with attribution to Runseal and the date above",
@@ -11,7 +11,7 @@
       "standard_shape_usd_hr": 0.128,
       "vcpu_usd_hr": 0.04,
       "gib_usd_hr": 0.012,
-      "plan_floor": "Hobby free, Starter $12/mo, Pro $49/mo, Eval $299/mo",
+      "plan_floor": "Hobby free, Starter $12/mo, Pro $49/mo, Pro annual $490 pay-once, Eval $299/mo",
       "isolation": "subprocess with namespaces (local package today); Firecracker is the production design, not live",
       "verifiable_receipt_per_run": true
     },

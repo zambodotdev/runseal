@@ -15,12 +15,48 @@
     "transport": "stdio",
     "command": "runseal-mcp",
     "install": "pip install runsealtech",
-    "tools": ["run_code", "verify_receipt"],
+    "tools": [
+      "run_code",
+      "verify_receipt"
+    ],
     "remote_endpoint": "coming with the hosted service, not live yet"
   },
   "hosted_api": {
     "status": "coming, not live yet",
     "auth": "not available yet: the hosted API has not shipped, so there are no API keys today"
   },
-  "verification": "https://runseal.tech/verify"
+  "verification": "https://runseal.tech/verify",
+  "version": "0.5.5",
+  "contact": "rambozambo@muse.ai",
+  "prices": {
+    "Hobby": {
+      "usd_per_month": 0
+    },
+    "Starter": {
+      "usd_per_month": 12
+    },
+    "Pro": {
+      "usd_per_month": 49,
+      "annual_pay_once_usd": 490
+    },
+    "Eval": {
+      "usd_per_month": 299
+    },
+    "currency": "USD",
+    "payments": "PayPal only",
+    "verification": "free forever"
+  },
+  "checkout": "POST {\"item\": \"starter_once\" | \"pro_once\" | \"pro_annual_once\" | \"eval_once\" | \"verdict\"} to https://runseal-registry.netlify.app/api/order; amounts are set server side",
+  "features": [
+    "verifiable AER-1 receipt on every run (Ed25519, offline verification, free)",
+    "sealed evals: host-side grader the candidate cannot reach",
+    "completeness proofs: pre-registered manifests and evidence packs",
+    "cheat corpus redteam: 12 known cheats against your grader",
+    "framework adapters: promptfoo, Inspect AI, DeepEval, lm-eval-harness",
+    "Inspect AI sandbox provider and LangChain Deep Agents backend packages",
+    "GitHub Action: Runseal Verify (zambodotdev/runseal-action@v1)",
+    "multi agent runs with per-agent coverage (--agent)",
+    "MCP server on stdio (run_code, verify_receipt)",
+    "public receipt registry API (verify, store, lookup, stats)"
+  ]
 }
