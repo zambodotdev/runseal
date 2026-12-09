@@ -595,7 +595,7 @@ for code, expect in tasks:
     ok, _reason = verify_receipt(result.receipt)
     print("score:", result.stdout.strip() == expect, "| receipt valid:", ok)</pre>
 <h2>Why it is shaped this way</h2>
-<div class="card"><p>Every template is receipt on by default. There is no flag to find, no enterprise tier to unlock, no log to beg support for. The receipt is the run. Score each item inside the sandbox, verify each receipt as it lands, and a challenged score is a recheck, not an argument. The set level evidence pack ships as a CLI step in 0.3.0, live on PyPI now.</p></div>
+<div class="card"><p>Every template is receipt on by default. There is no flag to find, no enterprise tier to unlock, no log to beg support for. The receipt is the run. Score each item inside the sandbox, verify each receipt as it lands, and a challenged score is a recheck, not an argument. The set level evidence pack shipped as a CLI step in 0.3.0 and is in the current release, runsealtech 0.5.5, live on PyPI now.</p></div>
 <h2>Questions, answered first</h2>
 <p><strong>Execution-based evaluation for LLM generated code</strong><br>Instead of judging code by similarity or by a model&#x27;s opinion, you run it: inputs go in, outputs come out, and a grader compares outputs with expected results. Sealing each run means the evaluation itself leaves evidence, not just a final accuracy number. See how sealed evals work: https://runseal.tech/docs/sealed-evals</p>
 <p><strong>Is the eval harness template runnable today?</strong><br>Yes. It runs on the open source local runner as written, offline, and every run returns its receipt. Hosted execution is the production tier; nothing on this page borrows credibility it has not earned.</p>
