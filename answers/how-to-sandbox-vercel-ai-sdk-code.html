@@ -594,6 +594,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h2>What to watch for</h2>
 <p>Do not quietly fall back to local evaluation when the sandbox is unavailable. A fallback that runs the same code in your app process removes the protection at exactly the moment something is already wrong. Return a clear tool error instead, and let the model or the user retry. Your run record should show the error and the reason, not a silent change of execution mode.</p>
 <p>Keep the bridge narrow and boring. It should accept a code string, call one sandbox tool, and return text plus a receipt reference. It should not forward your server environment, your request headers, or your database handles into the guest. Pass only the inputs that step needs, and store the receipt with the same run identifier your AI SDK tracing already uses, so the two records line up without extra work.</p>
+<h2>Try it now</h2>
+<p>Run the same commands on your own machine: <code>pip install runsealtech</code> is free, takes under a minute, and needs no account. Or run the demo in the <a href="https://runseal.tech/playground">playground</a> first, and check a receipt on the <a href="https://runseal.tech/verify">verify page</a>. When you need this across a whole benchmark, the <a href="https://runseal.tech/sandbox-pricing-compared">pricing page</a> shows the plans, and receipts and verification stay free on every tier.</p>
 <h2>Sources</h2>
 <ul>
 <li><a href="https://ai-sdk.dev/docs">Vercel AI SDK documentation</a></li>

@@ -595,6 +595,8 @@ crew_record["receipt"] = result.receipt</code></pre>
 <h2>What to watch for</h2>
 <p>Do not pass your whole host environment into the sandbox to make things convenient. Pass only the inputs that step needs, as explicit values or files created for that run. If a tool needs a secret, do that call on the host side and pass only the result the sandboxed code needs, or keep that step out of the sandbox entirely. Convenience copies of credentials are how sandboxes stop protecting you.</p>
 <p>Also decide what happens on failure before you ship. A sandboxed step can time out, return a nonzero exit, or produce no output. Your crew should treat those as normal tool results with a receipt attached, not as crashes that lose the whole run record. Log the receipt either way, because a failed run with a clear record is far easier to debug than a missing run.</p>
+<h2>Try it now</h2>
+<p>Run the same commands on your own machine: <code>pip install runsealtech</code> is free, takes under a minute, and needs no account. Or run the demo in the <a href="https://runseal.tech/playground">playground</a> first, and check a receipt on the <a href="https://runseal.tech/verify">verify page</a>. When you need this across a whole benchmark, the <a href="https://runseal.tech/sandbox-pricing-compared">pricing page</a> shows the plans, and receipts and verification stay free on every tier.</p>
 <h2>Sources</h2>
 <ul>
 <li><a href="https://docs.crewai.com/">CrewAI documentation</a></li>

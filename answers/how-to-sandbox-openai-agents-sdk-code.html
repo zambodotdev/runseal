@@ -597,6 +597,8 @@ def run_python_tool(code: str) -> str:
 <h2>What to watch for</h2>
 <p>Be explicit about which tools get the sandbox. Tools that call a fixed API with fixed parameters do not need it. Tools that execute, transform, or evaluate model supplied content do. Mixing the two behind one vague tool name makes review harder and policy unclear. Give the sandboxed tool a plain name, a narrow input, and a text output, and keep every other tool separate.</p>
 <p>Keep secrets on the host. If a later step needs an API, make that call in host code and pass only the data the sandboxed step needs. The guest environment is built from the run inputs only, and the signer and its key never enter the guest. That protection only holds if your tool does not copy host environment variables or files into the run by default.</p>
+<h2>Try it now</h2>
+<p>Run the same commands on your own machine: <code>pip install runsealtech</code> is free, takes under a minute, and needs no account. Or run the demo in the <a href="https://runseal.tech/playground">playground</a> first, and check a receipt on the <a href="https://runseal.tech/verify">verify page</a>. When you need this across a whole benchmark, the <a href="https://runseal.tech/sandbox-pricing-compared">pricing page</a> shows the plans, and receipts and verification stay free on every tier.</p>
 <h2>Sources</h2>
 <ul>
 <li><a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK documentation</a></li>

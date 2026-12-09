@@ -597,6 +597,8 @@ def sandboxed_python(code: str) -> str:
 <h2>What to watch for</h2>
 <p>Keep the tool contract narrow. One tool that runs code and returns text is easier to reason about than several tools with overlapping powers. Do not add file write back, network fetch, or package install helpers to the same tool unless a step truly needs them, and if it does, record that choice in the run policy so a later reader knows what the guest was allowed to do.</p>
 <p>Watch your callbacks as well. LangChain makes it easy to log everything, and logs that copy secrets or full prompts into the same store as receipts create a second problem. Store the receipt and the output, keep secrets out of both, and pass only explicit inputs into the guest. The guest environment in Runseal is built from the run inputs only, which helps, but only if your tool does not forward the host environment by habit.</p>
+<h2>Try it now</h2>
+<p>Run the same commands on your own machine: <code>pip install runsealtech</code> is free, takes under a minute, and needs no account. Or run the demo in the <a href="https://runseal.tech/playground">playground</a> first, and check a receipt on the <a href="https://runseal.tech/verify">verify page</a>. When you need this across a whole benchmark, the <a href="https://runseal.tech/sandbox-pricing-compared">pricing page</a> shows the plans, and receipts and verification stay free on every tier.</p>
 <h2>Sources</h2>
 <ul>
 <li><a href="https://python.langchain.com/docs/">LangChain documentation</a></li>
