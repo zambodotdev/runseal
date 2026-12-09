@@ -19,8 +19,10 @@ what actually ran.
 
 ## Install
 
+Install from this repo until the package is published to PyPI:
+
 ```
-pip install inspect-runseal
+pip install git+https://github.com/zambodotdev/runseal#subdirectory=integrations/inspect-runseal
 ```
 
 Installing the package registers the sandbox type `runseal` with Inspect
@@ -39,12 +41,14 @@ from inspect_ai.tool import bash
 @task
 def kernel_task():
     return Task(
-        dataset=[Sample(input="Write the answer to answer.txt")],
+        dataset=[Sample(input="Write the answer to answer.txt", target="answer.txt")],
         solver=[use_tools(bash()), generate()],
         scorer=includes(),
         sandbox="runseal",
     )
 ```
+
+Set target to the text the scorer should find in the model output.
 
 Run it the usual way:
 
@@ -65,6 +69,14 @@ sandbox = SandboxEnvironmentSpec(
     RunsealSandboxConfig(timeout=600, receipts_dir="receipts"),
 )
 ```
+
+Pass the spec to eval or to the task:
+
+```python
+logs = eval(kernel_task, model="openai/gpt-5", sandbox=sandbox)
+```
+
+A task can carry the same spec instead: `Task(..., sandbox=sandbox)`.
 
 | Field | Default | Means |
 | --- | --- | --- |
@@ -112,11 +124,7 @@ verification fails if a task is missing, extra, or regraded. See the
 
 ## Pricing
 
-The package, the receipts and verification are free, forever. Hosted
-proof pages, the registry and the verified badge are Starter at $12/mo;
-Pro is $49/mo and Eval is $299/mo. E2B's first paid platform tier is Pro at $150/mo and
-Modal's is Team at $250/mo, so at $12/mo Starter is the cheapest paid
-plan that includes hosted proof. Plans: https://runseal.tech/sandbox-pricing-compared
+The package, the receipts and verification are free. Hosted proof pages, the registry and the verified badge are Starter at $12/mo; Pro is $49/mo and Eval is $299/mo. Plans: https://runseal.tech/sandbox-pricing-compared
 
 ## License
 

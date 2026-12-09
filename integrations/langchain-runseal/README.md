@@ -19,8 +19,10 @@ auditor, or a benchmark maintainer.
 
 ## Install
 
+Install from this repo until the package is published to PyPI:
+
 ```
-pip install langchain-runseal
+pip install git+https://github.com/zambodotdev/runseal#subdirectory=integrations/langchain-runseal
 ```
 
 ## Deep Agents backend
@@ -57,6 +59,8 @@ the sealed workspace.
 Installing the package also registers a `runseal` provider under the
 `deepagents_code.sandbox_providers` entry point group, the same mechanism
 `langchain-e2b` uses for its `e2b` provider:
+
+The dcode command comes from the Deep Agents Code package. With that package installed, this package registers a runseal provider for it:
 
 ```
 dcode --sandbox runseal
@@ -99,11 +103,7 @@ runseal verify <receipts-dir>/<receipt-id>.json
 
 ## Pricing
 
-The package, the receipts and verification are free, forever. Hosted
-proof pages, the registry and the verified badge are Starter at $12/mo;
-Pro is $49/mo and Eval is $299/mo. E2B's first paid platform tier is Pro at $150/mo and
-Modal's is Team at $250/mo, so at $12/mo Starter is the cheapest paid
-plan that includes hosted proof. Plans: https://runseal.tech/sandbox-pricing-compared
+The package, the receipts and verification are free. Hosted proof pages, the registry and the verified badge are Starter at $12/mo; Pro is $49/mo and Eval is $299/mo. Plans: https://runseal.tech/sandbox-pricing-compared
 
 ## License
 
