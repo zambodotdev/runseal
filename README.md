@@ -53,8 +53,8 @@ runseal verify receipt.json        # VERDICT: PASS
 runseal replay receipt.json        # REPLAY: MATCH
 ```
 
-For `run`, the CLI exits with the guest program's own exit code,
-passed through unchanged. `verify` exits 0 on PASS and 1 on FAIL.
+For `run` with no grader, the CLI exits with the guest program's own exit code,
+passed through unchanged. With `--grader`, the CLI exits with the grader's exit code, because the grader's verdict is the result of a sealed eval; the guest's code stays in the receipt. `verify` exits 0 on PASS and 1 on FAIL.
 
 ## Evidence packs and completeness
 
@@ -219,7 +219,7 @@ only.
   from runseal.tech, the receipt registry, and the verified
   receipt badge for your README and docs.
 - Pro $49/mo: everything in Starter, plus receipts stored in the
-  hosted registry with permanent lookup links and the registry
+  hosted registry with lookup links and the registry
   API. Pro annual is $490, pay once for the year.
 - Eval $299/mo: everything in Pro, for eval and benchmark teams.
 
@@ -230,6 +230,16 @@ hosted proof pages for the receipts you share.
 CI: verify receipts in GitHub Actions with the Runseal Verify
 action, `uses: zambodotdev/runseal-action@v1`
 (https://github.com/zambodotdev/runseal-action).
+
+Minimal workflow step:
+
+```yaml
+- uses: zambodotdev/runseal-action@v1
+  with:
+    receipt: receipts
+```
+
+Inputs: receipt (a receipt file or a directory of receipt files), pack (an evidence pack file), manifest (a pre-registered run manifest), fail-on (any or never, default any). At least one of receipt or pack is required. The action outputs a verdict of PASS or FAIL and writes a verdict table to the job summary. Every receipt it checks carries a verifiable receipt record, and verification runs locally in the job.
 
 ## License
 

@@ -574,7 +574,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <a class="brand" href="/"><img src="/assets/logo.svg" width="30" height="32" alt="Runseal logo"><strong>RUNSEAL</strong></a>
-<div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="/sandbox-pricing-compared">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="/switch">Switch</a><a href="/eval-integrity">Eval integrity</a><a href="/sandbox-pricing-compared">Pricing</a><a href="/pilot">Pilot</a><a href="/leaderboard">Leaderboard</a><a href="/templates">Templates</a><a href="/verify">Verify a receipt</a></nav><a class="btn-head" href="/playground">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
+<div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="/sandbox-pricing-compared">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="/switch">Switch</a><a href="/eval-integrity">Eval integrity</a><a href="/pilot">Pilot</a><a href="/leaderboard">Leaderboard</a><a href="/templates">Templates</a><a href="/verify">Verify a receipt</a></nav><a class="btn-head" href="/playground">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
 </header>
 <main id="main"><span class="tag">Docs</span>
 <h1>How do Inspect AI custom scorers run code execution?</h1>
@@ -583,7 +583,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 
 <h2>promptfoo</h2>
 <p>A Python assertion that grades with a sealed run. The model output is the candidate program; a grader from the test's vars runs host-side and its exit code is the verdict.</p>
-<pre># promptfoo config
+<pre># promptfoo config, tests fragment to merge into your config
 tests:
   - vars:
       grader: |
@@ -596,11 +596,12 @@ tests:
         value: file://./promptfoo_assert.py</pre>
 <pre># promptfoo_assert.py
 from runseal.promptfoo import get_assert  # noqa: F401</pre>
+<p>Merge this fragment into a config that already defines your prompts and providers. The assertion file sits next to the config.</p>
 <p>Without a grader var, the assertion passes when the candidate itself exits 0. The result's reason names the receipt id. Example: <a href="https://github.com/zambodotdev/runseal/blob/main/examples/promptfoo_assert.py">examples/promptfoo_assert.py</a>.</p>
 
 <h2>Inspect (UK AISI)</h2>
 <p>A scorer that runs the model's completion as a sealed eval and scores the grader's verdict.</p>
-<pre>pip install runsealtech inspect_ai
+<pre>pip install runsealtech inspect-ai
 
 from runseal.inspect import sealed_scorer
 
@@ -620,7 +621,8 @@ metric = code_correctness_metric()</pre>
 <p>Example: <a href="https://github.com/zambodotdev/runseal/blob/main/examples/deepeval_execution.py">examples/deepeval_execution.py</a>.</p>
 
 <h2>lm-eval-harness</h2>
-<p>HumanEval and MBPP run as <code>unsafe_code</code> in the harness: an acknowledgement flag, then host execution. <code>check_correctness</code> keeps the human-eval function shape and result keys, and moves the execution into a sealed run.</p>
+<p>This adapter is a function, not a harness plugin. Call it from your own evaluation loop in place of host execution. HumanEval and MBPP run as <code>unsafe_code</code> in the harness: an acknowledgement flag, then host execution. <code>check_correctness</code> keeps the human-eval function shape and result keys, and moves the execution into a sealed run.</p>
+<p><code>problem</code> is a dict with <code>task_id</code>, <code>test</code> and <code>entry_point</code>. <code>sample</code> is the model completion as a string. The result is {"task_id": ..., "passed": bool, "result": "...", "receipt_id": ...}, and the receipt_id names the verifiable receipt for the run. lm-eval has no config key that swaps in this function; wiring it into a forked harness task is a code change in that task.</p>
 <pre>from runseal.lm_eval import check_correctness
 
 result = check_correctness(problem, sample)
@@ -628,7 +630,7 @@ result = check_correctness(problem, sample)
 <p>Example: <a href="https://github.com/zambodotdev/runseal/blob/main/examples/lm_eval_check.py">examples/lm_eval_check.py</a>.</p>
 
 <h2>Sandbox provider packages: Inspect AI and LangChain Deep Agents</h2>
-<p>Two fuller integrations ship as their own packages in the repo's integrations directory. <strong>inspect-runseal</strong> is an Inspect AI sandbox provider: install it and <code>sandbox="runseal"</code> makes every tool command in a sample a sealed run with its own receipt, alongside the in-package sealed scorer above. <strong>langchain-runseal</strong> is a LangChain Deep Agents sandbox backend: <code>RunsealSandbox</code> extends the deepagents <code>BaseSandbox</code>, so every <code>execute()</code> is a sealed run, and it registers a Deep Agents Code provider under the name <code>runseal</code>. Both live at <a href="https://github.com/zambodotdev/runseal/tree/main/integrations">github.com/zambodotdev/runseal/tree/main/integrations</a>.</p>
+<p>Two fuller integrations ship as their own packages in the repo's integrations directory. <strong>inspect-runseal</strong> is an Inspect AI sandbox provider: install it from the repo with <code>pip install git+https://github.com/zambodotdev/runseal#subdirectory=integrations/inspect-runseal</code>, and <code>sandbox="runseal"</code> makes every tool command in a sample a sealed run with its own receipt, alongside the in-package sealed scorer above. <strong>langchain-runseal</strong> is a LangChain Deep Agents sandbox backend: install it from the repo with <code>pip install git+https://github.com/zambodotdev/runseal#subdirectory=integrations/langchain-runseal</code>. <code>RunsealSandbox</code> extends the deepagents <code>BaseSandbox</code>, so every <code>execute()</code> is a sealed run, and it registers a Deep Agents Code provider under the name <code>runseal</code>. Both live at <a href="https://github.com/zambodotdev/runseal/tree/main/integrations">github.com/zambodotdev/runseal/tree/main/integrations</a>.</p>
 
 <h2>The redteam corpus, in your framework</h2>
 <p>Every adapter above grades candidates. To grade your grader, run the cheat corpus against it: <code>python3 -m runseal redteam --grader grade.py --reference solution.py</code>, or the two minute scaffold: <code>python3 -m runseal init --example cheat-check</code>. The demo grader pair (one weak, one strong) is in <a href="https://github.com/zambodotdev/runseal/blob/main/examples/redteam/README.md">examples/redteam/</a>.</p>

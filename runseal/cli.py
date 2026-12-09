@@ -37,7 +37,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="runseal", description="Runseal: the receipt native sandbox")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p_run = sub.add_parser("run", help="run a code file and write a receipt")
+    p_run = sub.add_parser(
+        "run",
+        help="run a code file and write a receipt",
+        epilog="exit codes: the guest program's code passes through unchanged (with --grader, the grader's code); 3 means NO VERDICT (infrastructure failure, no task result); 2 means a usage error.",
+    )
     p_run.add_argument("file")
     p_run.add_argument("--language", default="python", choices=["python", "javascript"])
     p_run.add_argument("--out", default="receipt.json")

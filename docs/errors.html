@@ -572,25 +572,27 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <a class="brand" href="/"><img src="/assets/logo.svg" width="30" height="32" alt="Runseal logo"><strong>RUNSEAL</strong></a>
-<div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="/sandbox-pricing-compared">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="/switch">Switch</a><a href="/eval-integrity">Eval integrity</a><a href="/sandbox-pricing-compared">Pricing</a><a href="/pilot">Pilot</a><a href="/leaderboard">Leaderboard</a><a href="/templates">Templates</a><a href="/verify">Verify a receipt</a></nav><a class="btn-head" href="/playground">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
+<div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="/sandbox-pricing-compared">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="/switch">Switch</a><a href="/eval-integrity">Eval integrity</a><a href="/pilot">Pilot</a><a href="/leaderboard">Leaderboard</a><a href="/templates">Templates</a><a href="/verify">Verify a receipt</a></nav><a class="btn-head" href="/playground">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
 </header>
 <main id="main">
 <span class="tag">Docs</span>
 <h1>Errors and exit codes: what Runseal tells you</h1>
-<p>Runseal errors are plain sentences. No stack traces for ordinary failures, no numeric codes you have to look up in a table. When something goes wrong, the message says what happened and, where it can, what to do next. The command line adds three exit codes, and only three, so a script can branch on the outcome without parsing prose.</p>
+<p>Runseal errors are plain sentences. No stack traces for ordinary failures, no numeric codes you have to look up in a table. When something goes wrong, the message says what happened and, where it can, what to do next. Exit codes depend on the command. The contract below lets a script branch on the outcome without pretending every command shares one small code list.</p>
 
-<h2>The three exit codes</h2>
+<h2>Exit codes by command</h2>
 <div class="card">
-<h3>0, 1 and 3. That is the whole list.</h3>
-<p><strong>0</strong> means success: the run completed, or the verification passed. <strong>1</strong> means the task failed, or a verification failed: the run happened and its result is a failure, or the receipt did not check out. <strong>3</strong> means NO VERDICT: the sandbox's own infrastructure failed, so there is no result to report at all.</p>
+<h3>For run, the guest code passes through.</h3>
+<p>Exit codes depend on the command. For run, the CLI passes the guest program's exit code through unchanged, so any code your program can exit with can come back; a signal death maps to 128 plus the signal number, and a run stopped at its time limit exits 137. With --grader, the grader's exit code comes back instead. Three codes have fixed meanings across commands: 2 is a usage error (bad arguments, or a --timeout outside 1 to 3600), 3 is NO VERDICT (the sandbox infrastructure failed and there is no task result), and verify, verify-pack and manifest show exit 0 on PASS and 1 on FAIL. Because a guest can itself exit 2 or 3, read the receipt outcome or the stderr line when the distinction matters.</p>
+<p>A guest program can exit 2 or 3 itself, and that code passes through unchanged, so 2 and 3 are ambiguous on their own. Check whether a receipt was written and read its outcome field: a NO VERDICT run says NO VERDICT on stderr, and its receipt, when one exists, carries outcome kind no_verdict. A receipt that is authentic but records a NO VERDICT run makes verify exit 0 and prints VERDICT: AUTHENTIC instead of PASS, so a script that must reject no-verdict runs should check the printed verdict line or the receipt outcome, not the exit code alone.</p>
 </div>
-<pre><code>0  success
-1  task failure, or verification failure
-3  NO VERDICT: infrastructure failed, no result exists</code></pre>
+<pre><code>run: guest code passed through; with --grader, grader code
+2: usage error, or a guest that exited 2
+3: NO VERDICT, or a guest that exited 3
+verify, verify-pack, manifest show: 0 on PASS, 1 on FAIL</code></pre>
 
 <h2>NO VERDICT deserves its own paragraph</h2>
 <p>NO VERDICT exists because the worst thing a receipts tool can do is dress up its own failure as your task's result. If the sandbox infrastructure fails, for example if the signer cannot seal, then no receipt is produced and the outcome is NO VERDICT with exit code 3. It is never a zero for the task, because the task never got a fair run. It is never a pass, because nothing was proven. It says: our machinery broke, here is exactly that, rerun when it is fixed.</p>
-<p>Treat code 3 differently in your pipelines. A 1 is an answer about the task or the receipt. A 3 is an answer about Runseal, and the right response is to fix the infrastructure problem or retry, not to record the task as failed.</p>
+<p>Treat a confirmed NO VERDICT differently in your pipelines. First check whether a receipt was written and what its outcome says, because a guest can also exit 3. A confirmed NO VERDICT is an answer about Runseal, and the right response is to fix the infrastructure problem or retry, not to record the task as failed.</p>
 
 <h2>Error messages that exist today</h2>
 <p>These are real messages from the shipped package, quoted as they appear:</p>

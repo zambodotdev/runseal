@@ -128,7 +128,9 @@ cat > tasks.json <<'JSONEOF'
 JSONEOF
 
 python3 -m runseal manifest create --tasks tasks.json --grader grade.py --out manifest.json
-python3 -m runseal run candidate.py --grader grade.py --manifest manifest.json --task 0 --out r0.json
+python3 -m runseal run candidate.py --grader grade.py --manifest manifest.json --task 0 --inputs '{"numbers": [1, 2, 3]}' --out r0.json
+
+A manifest commits to hashes of the task code and inputs; it does not carry the inputs themselves. Every manifest run must pass the same inputs it registered with --inputs, or the run seals different inputs and the pack step refuses it as a run the manifest never registered.
 python3 -m runseal evidence-pack r0.json --manifest manifest.json --all --out completeness-pack.json
 python3 -m runseal verify-pack completeness-pack.json   # fails if a manifest task is missing, extra, or regraded
 python3 -m runseal checkpoint   # the signer-signed log checkpoint: {log_id, count, head_hash, at}
@@ -137,7 +139,7 @@ python3 -m runseal checkpoint   # the signer-signed log checkpoint: {log_id, cou
 python3 -m runseal init --example cheat-check
 
 # grade your grader: the maintained corpus of 12 known cheats against your grader
-# and a reference solution (it must pass; every cheat must fail; a null agent must score zero)
+# and a reference solution (it must pass; every cheat must fail; empty and silent cheats must score zero)
 cat > solution.py <<'PYEOF'
 import json
 nums = json.load(open("inputs.json"))["numbers"]
@@ -148,8 +150,9 @@ PYEOF
 
 python3 -m runseal redteam --grader grade.py --reference solution.py --out redteam-report.json
 
-# multi agent runs: stamp each run with --agent NAME; manifests, packs and coverage
-# are then provable per agent as well as overall
+# multi agent runs: stamp each run with --agent NAME. Per-agent coverage is
+# reported when the runs are packed against a manifest whose tasks name an
+# agent each; stamping alone records the name in each verifiable receipt.
 python3 -m runseal run candidate.py --agent worker-1 --out agent-receipt.json
 
 # CI: verify receipts in GitHub Actions with the Runseal Verify action
@@ -175,7 +178,7 @@ Eval and benchmark vendors, RL environment builders, data labelers, and any team
 
 ## Pricing
 
-Free (the local package): $0, unlimited runs on your own machine, no card. Evidence packs, completeness proofs and the host-side grader are free package features at every tier, including free. Starter: $12/mo (the receipt registry: a lookup link for every receipt, hosted proof pages, the verified badge). Pro: $49/mo (registry storage with permanent lookup links and the registry API, on top of Starter). Pro annual is $490, pay once for the year (no subscription). Eval: $299/mo (everything in Pro, for eval and benchmark teams; private namespaces, SSO and the evidence vault are Coming with the hosted service). Buy without a human page visit: POST {"item": "starter_once" | "pro_once" | "pro_annual_once" | "eval_once" | "verdict"} to https://runseal-registry.netlify.app/api/order and pay the PayPal URL it returns; amounts are set server side (12, 49, 490, 299, 49 USD) and any amount in your request is ignored. The same one-time checkouts on PayPal: Starter https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL, Pro https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W, Pro annual https://www.paypal.com/ncp/payment/P9N6VEX8KR43L, Eval https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4. Contact for anything a checkout cannot do: rambozambo@muse.ai. Grader red-team reports and pilots are scoped by email after a free pre-qualifying scan; there is no public price, and no invoice is sent unless the scan finds at least 3 exploitable hacks. The public receipt registry is live at https://runseal-registry.netlify.app (POST /verify, POST /receipts, GET /receipts/:id, GET /stats). Every feature on the pricing page is tagged Live (runs today in the package or on this site) or Coming (arrives with the hosted service). The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour (a standard 2 vCPU, 4 GiB sandbox hour is $0.128 on that card; hosted compute is not live today and no usage is billed today). Receipts and verification are always free; there is no per receipt fee and no verification fee.
+Free (the local package): $0, unlimited runs on your own machine, no card. Evidence packs, completeness proofs and the host-side grader are free package features at every tier, including free. Starter: $12/mo (the receipt registry: a lookup link for every receipt, hosted proof pages, the verified badge). Pro: $49/mo (registry storage with lookup links and the registry API, on top of Starter). Pro annual is $490, pay once for the year (no subscription). Eval: $299/mo (everything in Pro, for eval and benchmark teams; private namespaces, SSO and the evidence vault are Coming with the hosted service). Buy without a human page visit: POST {"item": "starter_once" | "pro_once" | "pro_annual_once" | "eval_once" | "verdict"} to https://runseal-registry.netlify.app/api/order and pay the PayPal URL it returns; amounts are set server side (12, 49, 490, 299, 49 USD) and any amount in your request is ignored. The same one-time checkouts on PayPal: Starter https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL, Pro https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W, Pro annual https://www.paypal.com/ncp/payment/P9N6VEX8KR43L, Eval https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4. Contact for anything a checkout cannot do: rambozambo@muse.ai. Grader red-team reports and pilots are scoped by email after a free pre-qualifying scan; there is no public price, and no invoice is sent unless the scan finds at least 3 exploitable hacks. The public receipt registry is live at https://runseal-registry.netlify.app (POST /verify, POST /receipts, GET /receipts/:id, GET /stats). Every feature on the pricing page is tagged Live (runs today in the package or on this site) or Coming (arrives with the hosted service). The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour (a standard 2 vCPU, 4 GiB sandbox hour is $0.128 on that card; hosted compute is not live today and no usage is billed today). Receipts and verification are always free; there is no per receipt fee and no verification fee.
 Full pricing: https://runseal.tech/sandbox-pricing-compared
 
 ## Honest status
