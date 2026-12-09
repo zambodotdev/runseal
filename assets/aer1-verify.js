@@ -22,6 +22,13 @@
  *    If this browser cannot check Ed25519 at all (no WebCrypto
  *    support), the result carries sigUnverified and the pages must
  *    not issue a PASS for a sealed receipt whose seal went unchecked.
+ *
+ * Known browser divergence: JSON.parse represents integers above
+ * 2^53 as doubles, and JavaScript number formatting and UTF-16 key
+ * ordering can differ from Python in extreme payloads. A genuine
+ * foreign receipt using those edge cases can therefore fail the
+ * browser byte-exact check while passing the reference CLI. This is
+ * a false-FAIL interop limit, never a reason to accept a receipt.
  */
 (function () {
   "use strict";
@@ -126,6 +133,31 @@
   const B64_RE = /^[A-Za-z0-9+/]*={0,2}$/;
   const RFC3339_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
   const PROV_RE = /^(EXECUTED BY [A-Z0-9][A-Z0-9 ._-]*|OBSERVED VIA GATEWAY|LOGGED BY AGENT)$/;
+  const HEX64_RE = /^[0-9a-f]{64}$/;
+  const B58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  function bytesToHex(bytes) {
+    return [...bytes].map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+  function b58encode(bytes) {
+    const digits = [0];
+    for (const byte of bytes) {
+      let carry = byte;
+      for (let i = 0; i < digits.length; i++) {
+        const n = digits[i] * 256 + carry;
+        digits[i] = n % 58;
+        carry = Math.floor(n / 58);
+      }
+      while (carry) { digits.push(carry % 58); carry = Math.floor(carry / 58); }
+    }
+    let out = "";
+    for (const byte of bytes) { if (byte === 0) out += "1"; else break; }
+    return out + digits.reverse().map(function (d) { return B58_ALPHABET[d]; }).join("");
+  }
+  function didKeyFor(pkBytes) {
+    const marked = new Uint8Array(pkBytes.length + 2);
+    marked[0] = 0xed; marked[1] = 0x01; marked.set(pkBytes, 2);
+    return "did:key:z" + b58encode(marked);
+  }
 
   function calendarOk(ts) {
     if (typeof ts !== "string" || !RFC3339_RE.test(ts)) return false;
@@ -171,7 +203,13 @@
     else line("id is a lowercase UUID", "PASS");
     if (typeof receipt.receipt_schema_version !== "string" || !receipt.receipt_schema_version) fail("receipt_schema_version is a non-empty string");
     if (!calendarOk(receipt.created_at)) fail("created_at is a calendar-valid RFC 3339 timestamp", String(receipt.created_at));
-    else line("created_at is a calendar-valid RFC 3339 timestamp", "PASS");
+    else {
+      line("created_at is a calendar-valid RFC 3339 timestamp", "PASS");
+      const createdMs = Date.parse(receipt.created_at);
+      if (Number.isFinite(createdMs) && createdMs > Date.now() + 5 * 60 * 1000) {
+        fail("created_at is not in the future", "created_at is more than five minutes ahead of this browser clock");
+      } else line("created_at is not in the future", "PASS");
+    }
     const tool = receipt.tool;
     if (!tool || typeof tool !== "object" || !["name", "version", "scope"].every(function (k) { return typeof tool[k] === "string" && tool[k]; })) {
       fail("tool names name, version and scope");
@@ -203,7 +241,7 @@
       if (got !== receipt.output_hash) fail("output_hash equals sha256(canonical_bytes)", "recomputed " + got);
       else line("output_hash equals sha256(canonical_bytes)", "PASS");
     }
-    if (raw && receipt.canonical_byte_length !== raw.length) {
+    if (raw && receipt.canonical_byte_length != null && receipt.canonical_byte_length !== raw.length) {
       fail("canonical_byte_length matches the decoded bytes");
     }
     if (receipt.metadata_hash != null) {
@@ -243,6 +281,7 @@
     }
     // Signature profile layer.
     let sigChecked = false, sigOk = true, sigSkipped = false;
+    let verifiedSignerPublicKeyHex = null, verifiedSignerDid = null;
     const sigs = receipt.signatures;
     if (Array.isArray(sigs) && sigs.length && raw) {
       for (const entry of sigs) {
@@ -255,6 +294,10 @@
           const key = await crypto.subtle.importKey("raw", pk, { name: "Ed25519" }, false, ["verify"]);
           const good = await crypto.subtle.verify({ name: "Ed25519" }, key, sig, raw);
           sigChecked = true;
+          if (good && !verifiedSignerPublicKeyHex) {
+            verifiedSignerPublicKeyHex = bytesToHex(pk);
+            verifiedSignerDid = didKeyFor(pk);
+          }
           if (!good) { fail("Ed25519 signature verifies over the canonical bytes"); sigOk = false; }
         } catch (e) { sigSkipped = true; }
       }
@@ -264,6 +307,10 @@
     const sigPresent = Array.isArray(sigs) && sigs.length > 0;
     const sigHasEd = sigPresent && sigs.some(function (e) { return e && e.algorithm === "Ed25519"; });
     const sigUnverified = sigPresent && !!raw && sigHasEd && !sigChecked;
+    const unsignedCore = !!raw && !sigChecked && !sigSkipped;
+    if (unsignedCore) {
+      line("a signature is present", "SKIP", sigPresent ? "no Ed25519 signature entry was verified" : "this receipt carries no signature");
+    }
     coreOk = checks.every(function (c) { return c.status !== "FAIL"; });
 
     /* ---- Runseal layer ---- */
@@ -283,24 +330,27 @@
       }
       const inp = payload.inputs || {};
       const outp = payload.outputs || {};
-      async function fieldHash(name, value, want) {
-        if (want == null) return;
+      async function fieldHash(name, value, want, required) {
+        if (want == null) {
+          if (required) rfail(name + " is present", "the Runseal profile requires this field hash");
+          return;
+        }
         const got = await sha256hexText(typeof value === "string" ? value : canonRaw(value));
         if (got !== want) rfail(name + " recomputes", "recomputed " + got);
         else line("runseal: " + name + " recomputes", "PASS");
       }
-      await fieldHash("code_sha256", inp.code != null ? inp.code : "", inp.code_sha256);
-      await fieldHash("inputs_sha256", inp.inputs != null ? inp.inputs : null, inp.inputs_sha256);
-      await fieldHash("environment_sha256", rs.environment, rs.environment_sha256);
-      await fieldHash("egress_sha256", rs.egress, rs.egress_sha256);
+      await fieldHash("code_sha256", inp.code != null ? inp.code : "", inp.code_sha256, true);
+      await fieldHash("inputs_sha256", inp.inputs != null ? inp.inputs : null, inp.inputs_sha256, true);
+      await fieldHash("environment_sha256", rs.environment, rs.environment_sha256, true);
+      await fieldHash("egress_sha256", rs.egress, rs.egress_sha256, true);
       await fieldHash("browser_events_sha256", rs.browser_events, rs.browser_events_sha256);
       if (rs.policy != null) await fieldHash("policy_sha256", rs.policy, rs.policy_sha256);
       if (rs.grader) {
         await fieldHash("grader code_sha256", rs.grader.code != null ? rs.grader.code : "", rs.grader.code_sha256);
         await fieldHash("grader stdout_sha256", rs.grader.stdout != null ? rs.grader.stdout : "", rs.grader.stdout_sha256);
       }
-      await fieldHash("stdout_sha256", outp.stdout != null ? outp.stdout : "", outp.stdout_sha256);
-      await fieldHash("stderr_sha256", outp.stderr != null ? outp.stderr : "", outp.stderr_sha256);
+      await fieldHash("stdout_sha256", outp.stdout != null ? outp.stdout : "", outp.stdout_sha256, true);
+      await fieldHash("stderr_sha256", outp.stderr != null ? outp.stderr : "", outp.stderr_sha256, true);
       const files = Array.isArray(outp.files) ? outp.files : [];
       const hashes = [];
       for (const f of files) {
@@ -322,14 +372,20 @@
       const t = receipt.transparency;
       if (!t || typeof t !== "object") rfail("transparency anchor is present");
       else {
-        try {
-          const ohHex = String(receipt.output_hash).split(":")[1];
-          const both = new Uint8Array(64);
-          both.set(hexToBytes(t.prev_hash)); both.set(hexToBytes(ohHex), 32);
-          const expect = await sha256hexBytes(both);
-          if (expect !== t.entry_hash) rfail("transparency entry_hash binds prev_hash and output_hash");
-          else line("runseal: transparency anchor binds prev_hash and output_hash", "PASS");
-        } catch (e) { rfail("transparency anchor is well formed"); }
+        if (t.output_hash !== receipt.output_hash) rfail("transparency anchor names the receipt output_hash", "anchor names " + String(t.output_hash));
+        if (typeof t.prev_hash !== "string" || !HEX64_RE.test(t.prev_hash) || typeof t.entry_hash !== "string" || !HEX64_RE.test(t.entry_hash)) {
+          rfail("transparency anchor hashes are 64 lowercase hex characters");
+        } else {
+          try {
+            const ohHex = String(receipt.output_hash).split(":")[1];
+            if (!HEX64_RE.test(ohHex)) throw new Error("output hash is malformed");
+            const both = new Uint8Array(64);
+            both.set(hexToBytes(t.prev_hash)); both.set(hexToBytes(ohHex), 32);
+            const expect = await sha256hexBytes(both);
+            if (expect !== t.entry_hash) rfail("transparency entry_hash binds prev_hash and output_hash");
+            else line("runseal: transparency anchor binds prev_hash and output_hash", "PASS");
+          } catch (e) { rfail("transparency anchor is well formed"); }
+        }
       }
       if (!Array.isArray(sigs) || !sigs.length) {
         rfail("a signature is present (Runseal receipts are signed)");
@@ -338,10 +394,24 @@
       } else if (sigUnverified) {
         line("runseal: signature", "SKIP", "the seal could not be checked in this browser (WebCrypto Ed25519 unavailable), so no PASS is issued; the CLI verifier checks the signature offline");
       }
+      if (verifiedSignerPublicKeyHex) {
+        const signerRec = rs.signer && typeof rs.signer === "object" ? rs.signer : {};
+        if (signerRec.public_key_hex != null && String(signerRec.public_key_hex).toLowerCase() !== verifiedSignerPublicKeyHex) {
+          rfail("signer record names the key that signed", "the committed signer record names a different key");
+        } else if (signerRec.did != null && signerRec.did !== verifiedSignerDid) {
+          rfail("signer DID names the key that signed", "the committed signer DID does not match the verified signing key");
+        } else line("runseal: signer record names the key that signed", "PASS");
+      }
       outcome = rs.outcome || null;
       runsealOk = runsealOk && checks.every(function (c) { return c.status !== "FAIL"; });
     }
-    return { coreOk: coreOk, runsealOk: runsealOk, checks: checks, outcome: outcome, sigUnverified: sigUnverified };
+    return {
+      coreOk: coreOk, runsealOk: runsealOk, checks: checks, outcome: outcome,
+      sigUnverified: sigUnverified, isLegacy: isLegacy, unsignedCore: unsignedCore,
+      signatureVerified: !!verifiedSignerPublicKeyHex,
+      verifiedSignerPublicKeyHex: verifiedSignerPublicKeyHex,
+      verifiedSignerDid: verifiedSignerDid
+    };
   }
 
   window.RunsealVerify = {
