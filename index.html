@@ -696,6 +696,14 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
 </div>
 </section>
 
+<section aria-label="Differential study result">
+<div class="strip">
+<div><strong>4 of 8</strong><span>runs passed in the leaky pipeline</span></div>
+<div><strong>2 of 8</strong><span>runs passed in the sealed pipeline</span></div>
+<div><strong>16 of 16</strong><span>verifiable receipts check out</span></div>
+</div>
+<p>The entire gap was the answer echo cheat: it passed both tasks with the answer key in its inputs and failed both sealed. <a href="https://runseal.tech/differential-study">Read the differential study</a>.</p>
+</section>
 
 <div class="lightzone">
 <section>
