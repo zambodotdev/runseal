@@ -635,7 +635,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
     panel.innerHTML = '<p>No receipt named. <a href="proof?r=assets/receipts/wall-eval-score.json">Open the live example</a>: a real sealed eval receipt, verified here.</p>';
     return;
   }
-  var rAllowed = (r.indexOf("..") === -1 && /^assets\/[a-z0-9\/._-]+$/i.test(r)) || /^https:\/\/runseal-registry\.netlify\.app\//.test(r);
+  var rAllowed = (r.indexOf("..") === -1 && /^assets\/[a-z0-9\/._-]+$/i.test(r)) || /^https:\/\/runseal-registry\.netlify\.app\/receipts\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(r);
   if (!rAllowed) {
     panel.innerHTML = '<p><span class="stamp fail">NOT LOADED</span></p><p class="verdict fail">This page only loads receipts from runseal.tech or the Runseal registry, so a proof page here never vouches for an address it cannot name. Paste any receipt into <a href="verify">the verifier</a> instead.</p>';
     return;
@@ -660,7 +660,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
     var checks = res.checks.map(function (c) { return (c.status === "PASS" ? "PASS " : c.status === "FAIL" ? "FAIL " : "SKIP ") + c.name; }).join("\n");
     var verdictText, stampText, stampClass;
     if (ok && res.outcome && res.outcome.kind === "no_verdict") { verdictText = "VERDICT: SEALED, NO VERDICT. The verifiable receipt is authentic, and the run it records ended in an infrastructure failure, so it carries no result for the task."; stampText = "SEALED, NO VERDICT"; stampClass = "neutral"; }
-    else if (ok) { verdictText = "VERDICT: PASS (unpinned). This receipt verifies: what it records is what was sealed when the run finished, and the seal checks out for the key inside the receipt. Unpinned proves the receipt is internally sound, not whose key sealed it; the CLI verifier pins an expected signer with runseal verify --pubkey <hex>."; stampText = "PASS"; stampClass = "pass"; }
+    else if (ok) { verdictText = "VERDICT: PASS (unpinned). This receipt verifies: what it records is what was sealed when the run finished, and the seal checks out for the key inside the receipt. Unpinned proves the receipt is internally sound, not whose key sealed it; the CLI verifier pins an expected signer with runseal verify --pubkey <hex>."; stampText = "PASS (UNPINNED)"; stampClass = "neutral"; }
     else if (res.isLegacy) { verdictText = "VERDICT: LEGACY. This receipt uses schema 0.2 or 0.3, where provenance is not cryptographically bound. The output commitment recomputes, and nothing stronger is claimed here. Current Runseal receipts use schema 0.4."; stampText = "LEGACY"; stampClass = "neutral"; }
     else if (res.unsignedCore && res.runsealOk === null) { verdictText = "VERDICT: PASS (AER-1 core, unpinned, unsigned). The hashes and commitments recompute. This receipt carries no Ed25519 signature that this page verified, so nothing here binds the record to a signer."; stampText = "PASS (UNSIGNED)"; stampClass = "neutral"; }
     else if (res.sigUnverified && res.coreOk && res.runsealOk !== false) { verdictText = "VERDICT: SIGNATURE NOT CHECKED. This browser cannot check Ed25519 signatures (no WebCrypto Ed25519), so no PASS is issued here: the hashes recompute, but the seal itself went unchecked. Check the seal offline, free: python3 -m runseal verify receipt.json"; stampText = "UNVERIFIED"; stampClass = "neutral"; }
