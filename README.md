@@ -209,6 +209,7 @@ Conformance is checked against the standalone AER-1 reference
 verifier and the reference corpus, not only Runseal's own verifier
 (tests/test_aer1.py). The field-by-field mapping is AER1-PROFILE.md
 in this repo and https://runseal.tech/docs/receipts.
+The receipt format itself is specified at https://runseal.tech/receipt-format.
 
 Receipts from runsealtech 0.2.x and earlier used a different
 envelope shape. That was a build error; 0.3.0 corrected the format
@@ -225,8 +226,9 @@ only.
 - Hobby $0: the local package, unlimited runs on your own
   machine, receipts and verification free forever.
 - Starter $12/mo: hosted proof pages for your receipts, served
-  from runseal.tech, the receipt registry, and the verified
-  receipt badge for your README and docs.
+  from runseal.tech, and the verified receipt badge for your
+  README and docs. The receipt registry itself is public and
+  free at https://runseal-registry.netlify.app.
 - Pro $49/mo: everything in Starter, plus receipts stored in the
   hosted registry with lookup links and the registry
   API. Pro annual is $490, pay once for the year.
