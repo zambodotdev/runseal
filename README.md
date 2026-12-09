@@ -230,8 +230,9 @@ only.
   README and docs. The receipt registry itself is public and
   free at https://runseal-registry.netlify.app.
 - Pro $49/mo: everything in Starter, plus receipts stored in the
-  hosted registry with lookup links and the registry
-  API. Pro annual is $490, pay once for the year.
+  hosted registry with lookup links (the registry API itself is
+  public: anyone can verify and look up receipts free). Pro
+  annual is $490, pay once for the year.
 - Eval $299/mo: everything in Pro, for eval and benchmark teams.
 
 E2B's first paid platform tier is Pro at $150/mo and Modal's is
