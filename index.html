@@ -558,7 +558,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 }
 </style>
 <style id="sweep-fixes">
-/* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
+
 :root{--faint:#8ba583}
 header{background:rgba(26,41,56,.95)}
 pre{position:relative}
@@ -569,14 +569,11 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
 </style>
 <style id="sweep-fixes-3">
-/* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
+
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <style id="finalpass-home">
-/* Final pass, homepage beats: one kicker system for the whole scroll.
-   Existing tokens only. Mint number, muted label, Space Grotesk
-   headlines at the h2 scale, the estate h2 rhythm carried by the
-   beat head instead of the headline itself. */
+
 .beat-kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
 .beat-kicker .beat-num{color:var(--acc);font-weight:600}
 .beat-head{margin:88px 0 6px}
@@ -598,10 +595,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 .pack-strip p{max-width:720px;margin:0}
 .pilot-price{font-family:var(--mono);font-size:13.5px;color:var(--acc);letter-spacing:.04em;margin:0 0 18px}
 @media(max-width:640px){.beat-head{margin-top:60px}.receipt-feature .beat-head{margin-top:30px}}
-/* Feel pass 2 (finalpass2): settle time, measure, artifact width.
-   Tokens only. The receipt card lands as one object in under a
-   second; long text beats get a reading measure; command artifacts
-   read as instruments, not banners; the terms grid breathes. */
+
 .receipt-card .rc-row{animation-duration:.38s}
 .receipt-card .rc-row:nth-child(1){animation-delay:.05s}
 .receipt-card .rc-row:nth-child(2){animation-delay:.1s}
@@ -619,7 +613,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 .replay-grid .card{padding:26px}
 </style>
 <style id="homerebuild">
-/* Homepage rebuild (2026-12-08): inline demo, direct pay links. */
+
 .demo-card{margin:26px auto 0;width:100%;max-width:760px;align-self:stretch;text-align:left;background:var(--code);border:1px solid rgba(9,54,36,.3);border-radius:var(--r-lg);box-shadow:0 24px 60px rgba(9,54,36,.20);overflow:hidden}
 .demo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
 .demo-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a7bca9}
@@ -636,7 +630,7 @@ pre.demo-code{margin:0;padding:14px 16px;background:transparent;border:0;border-
 .demo-note a,.demo-rec a{color:var(--acc)}
 html.mtn .demo-card{animation:demoIn .7s cubic-bezier(.22,1,.36,1) .15s backwards}
 @keyframes demoIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-/* UX elevation: the demo verdict lands like a seal, not a label. */
+
 @keyframes sealpress{0%{opacity:0;transform:scale(1.55) rotate(-7deg)}55%{opacity:1;transform:scale(.96) rotate(-2.1deg)}100%{opacity:1;transform:scale(1) rotate(-2.5deg)}}
 .demo-result .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) both;font-size:13.5px;padding:7px 14px}
 .demo-out{animation:rcin .4s cubic-bezier(.22,1,.36,1) both}
@@ -659,7 +653,77 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
 .hero .btn.ghost:hover{background:rgba(255,255,255,.8);color:#0d3b2a;border-color:rgba(9,54,36,.55)}
 @media(max-width:640px){div.plan-row{flex-wrap:wrap;gap:4px 14px}.plan-actions{flex:1 1 100%;flex-wrap:wrap;margin-left:0;row-gap:10px}.plan-actions .plan-go{flex:1 1 140px}.plan-pay{max-width:100%}.demo-result{min-height:140px}.demo-code{font-size:11.5px}pre.demo-code{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
-<link rel="stylesheet" href="assets/motion.css">
+<style>
+/* Runseal motion layer v2, shared by every page on runseal.tech.
+   Companion to assets/motion.js. Rules here animate transform and
+   opacity only: no layout shift, nothing is ever hidden waiting for
+   JS, and every animation is inert under prefers-reduced-motion.
+   Buy buttons, demos and forms get state feedback only; nothing in
+   this file delays, gates or reorders them. */
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Page-in: the whole main column settles in once per load. */
+  @keyframes mtn-pagein {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  main { animation: mtn-pagein .5s cubic-bezier(.22, 1, .36, 1) both; }
+
+  /* Cards: a quiet lift on hover, a press on the way down. */
+  .card, .nb {
+    transition: transform .25s cubic-bezier(.22, 1, .36, 1),
+                box-shadow .25s ease, border-color .25s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--acc-line, rgba(62, 242, 178, .38));
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .28);
+    }
+  }
+
+  /* Buttons and button-like links: hover lift, tactile press. */
+  .btn, .btn-head, a.btn, button.btn {
+    transition: transform .16s cubic-bezier(.22, 1, .36, 1),
+                box-shadow .2s ease, background-color .2s ease,
+                border-color .2s ease, filter .2s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover, .btn-head:hover, a.btn:hover { transform: translateY(-1px); }
+  }
+  .btn:active, .btn-head:active, a.btn:active, button.btn:active {
+    transform: translateY(0) scale(.98);
+  }
+
+  /* Nav and inline links: colour eases instead of snapping. */
+  header nav a, .mainnav a { transition: color .18s ease, background-color .18s ease; }
+  main a { transition: color .18s ease; }
+
+  /* Rows, plan actions and form fields: the same ease, so a hover or a
+     focus feels like the same hand made it anywhere on the estate. */
+  a.plan-row, div.plan-row, .wall-row { transition: background-color .18s ease; }
+  .plan-pay { transition: transform .16s cubic-bezier(.22, 1, .36, 1), box-shadow .2s ease, background-color .2s ease; }
+  .install-copy, .copy-btn { transition: color .16s ease, border-color .16s ease, background-color .16s ease, opacity .16s ease; }
+  .foot-star { transition: background-color .18s ease, color .18s ease; }
+  input, textarea, select { transition: border-color .18s ease, box-shadow .18s ease; }
+
+  /* Plan cards: the featured card keeps a slow, subtle glow pulse. */
+  @keyframes mtn-glow {
+    0%, 100% { box-shadow: 0 0 0 1px var(--acc-line, rgba(62, 242, 178, .38)), 0 10px 30px rgba(0, 0, 0, .22); }
+    50% { box-shadow: 0 0 0 1px var(--acc, #3ef2b2), 0 12px 36px rgba(0, 0, 0, .3); }
+  }
+  .plans .card.featured, .plans .card.popular { animation: mtn-glow 3.6s ease-in-out infinite; }
+}
+
+/* Keyboard focus is state feedback, not decoration: always on. */
+:focus-visible {
+  outline: 2px solid var(--acc, #3ef2b2);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Runseal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux (Python 3.10+)", "url": "https://runseal.tech", "downloadUrl": "https://pypi.org/project/runsealtech/", "softwareVersion": "0.5.5", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": ["https://pypi.org/project/runsealtech/", "https://github.com/zambodotdev/runseal"]}</script>
 </head>
 <body>
