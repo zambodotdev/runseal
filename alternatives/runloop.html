@@ -615,7 +615,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h2>The switch</h2>
 <p>The <code>runseal migrate</code> tool scans a project for Runloop calls and prints the mapping, file by file. It is read only and never edits your code. Against a small Runloop shaped project it flagged the import and the devbox creation sites: <code>from runloop_api_client import RunloopSDK</code> and <code>client.devboxes.create(name="eval-box")</code> both map to Runseal's <code>from runseal import Sandbox</code> and <code>Sandbox.create()</code>, with exec calls following the same shape into <code>run_code</code>. Run it from your project root, rewrite the flagged lines, move your blueprint setup into code and inputs, move secrets to the broker pattern, then run once and check the first receipt with <code>runseal verify receipt.json</code>. The full walkthrough is on <a href="/migrate-from-runloop">migrate from Runloop</a> and in the <a href="/docs/migrate">migrate docs</a>. If you are also weighing the other hosted options, the <a href="/alternatives/e2b">E2B alternative page</a> covers the closest SDK shaped neighbour.</p>
 
-<p>Measured, not claimed: in the <a href="/differential-study">differential study</a>, the same candidates passed 4 of 8 runs with the leak open and 2 of 8 sealed, and all 16 verifiable receipts check out.</p>
+<p>Measured, not claimed: in the <a href="https://runseal.tech/differential-study">differential study</a>, leaky 4 of 8 vs sealed 2 of 8, 16 verifiable receipts.</p>
 <h2>Questions, answered straight</h2>
 <div class="card">
 <h3>Is Runloop coming back as a standalone service?</h3>
