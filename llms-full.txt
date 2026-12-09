@@ -184,9 +184,11 @@ Every feature on the pricing page carries a Live or Coming tag. Live means it ru
 | Grader red-team report | Scoped by email after a free pre-qualifying scan | The maintained cheat corpus against your grader and a reference solution; every verdict a verifiable receipt; scope is set in writing before anything is priced |
 | Pilot | Scoped by email after a free pre-qualifying scan | Starts with the free scan; no invoice unless the scan finds at least 3 exploitable hacks. Reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark |
 
-The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour; no usage is billed today. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128 on Runseal's published hosted rate card (hosted compute is not live today; the local package is what runs today). Receipts and verification are always free; there is no per receipt fee and no verification fee. Payments are PayPal only, monthly and annual, on the pricing page.
+The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour; no usage is billed today. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128 on Runseal's published hosted rate card (hosted compute is not live today; the local package is what runs today). Receipts and verification are always free; there is no per receipt fee and no verification fee. Payments are PayPal only. Buy without a human page visit: POST {"item": "starter_once" | "pro_once" | "pro_annual_once" | "eval_once" | "verdict"} to https://runseal-registry.netlify.app/api/order and pay the PayPal URL it returns; amounts are set server side (12, 49, 490, 299, 49 USD) and any amount in your request is ignored. The same one-time checkouts on PayPal: Starter https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL, Pro https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W, Pro annual https://www.paypal.com/ncp/payment/P9N6VEX8KR43L, Eval https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4. Contact for anything a checkout cannot do: rambozambo@muse.ai.
 
 Machine readable pricing dataset, with methodology: https://runseal.tech/data/sandbox-pricing-comparison.json and https://runseal.tech/data/sandbox-pricing-comparison.csv
+
+Cheat-corpus verdict run (fixed scope, fixed price: your eval harness graded against the 12-cheat corpus, $49 once, buyable now): https://runseal.tech/redteam-report, checkout https://www.paypal.com/ncp/payment/67W2R6KSJZFLW, or order it through the orders endpoint above with item "verdict".
 
 ## Honest status
 

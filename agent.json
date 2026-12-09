@@ -58,5 +58,11 @@
   "sameAs": [
     "https://github.com/zambodotdev/runseal",
     "https://pypi.org/project/runsealtech/"
-  ]
+  ],
+  "paypal_checkout_links": {
+    "Starter": "https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL",
+    "Pro": "https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W",
+    "Pro annual": "https://www.paypal.com/ncp/payment/P9N6VEX8KR43L",
+    "Eval": "https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4"
+  }
 }

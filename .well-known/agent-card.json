@@ -58,5 +58,11 @@
     "multi agent runs with per-agent coverage (--agent)",
     "MCP server on stdio (run_code, verify_receipt)",
     "public receipt registry API (verify, store, lookup, stats)"
-  ]
+  ],
+  "paypal_checkout_links": {
+    "Starter": "https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL",
+    "Pro": "https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W",
+    "Pro annual": "https://www.paypal.com/ncp/payment/P9N6VEX8KR43L",
+    "Eval": "https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4"
+  }
 }
