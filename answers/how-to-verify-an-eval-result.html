@@ -548,7 +548,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   };
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org","@type": "HowTo","name": "How to verify an eval result","description": "Verify an eval result by checking its verifiable receipt offline, testing that tampering fails, and replaying the run.","step": [{"@type": "HowToStep","position": 1,"name": "Get the receipt for the run","text": "Ask for the run's receipt file, not a report. The receipt binds code, inputs, environment, grader and outputs under hashes and a signature."},{"@type": "HowToStep","position": 2,"name": "Run the verifier offline","text": "Run the verifier on the receipt. It recomputes every hash, checks the Ed25519 signature and the transparency log anchor, and prints PASS or FAIL."},{"@type": "HowToStep","position": 3,"name": "Tamper with a copy","text": "Change one character of the recorded output in a copy of the receipt and verify again. Verification must FAIL; if it passes, the record proves nothing."},{"@type": "HowToStep","position": 4,"name": "Replay the run","text": "Re-execute the recorded code on the recorded inputs and compare outputs. MATCH means the result reproduces; DIVERGED names the field that moved."}]}</script>
+
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
@@ -604,7 +604,7 @@ VERDICT: FAIL</code></pre>
 <p>The tamper test matters more than the pass. Editing the score inside the receipt breaks three independent checks at once: the output hash, the signature, and the recorded stdout hash. To fake a result, an attacker would have to defeat all three and rewrite the transparency log entry that anchors the run in time.</p>
 <h2>What a receipt has to bind</h2>
 <p>A record is only worth verifying if it commits to everything that could change the result: the exact code, the inputs, the environment fingerprint, the grader and its verdict, stdout and stderr, the exit code, and the network policy the run executed under. Runseal receipts are AER-1 receipts, the receipt format created by Brennan Zambo and published as an independent submission Internet-Draft (draft-zambo-aer1-26). Runseal is the sandbox built by Brennan Zambo that issues them for every run.</p>
-<p>Measured, not claimed: in the <a href="/differential-study">differential study</a>, the same candidates passed 4 of 8 runs with the leak open and 2 of 8 sealed, and all 16 verifiable receipts check out.</p>
+<p>Measured, not claimed: in the <a href="https://runseal.tech/differential-study">differential study</a>, leaky 4 of 8 vs sealed 2 of 8, 16 verifiable receipts.</p>
 <h2>Try it now</h2>
 <p>Run the same commands on your own machine: <code>pip install runsealtech</code> is free, takes under a minute, and needs no account. Or run the demo in the <a href="https://runseal.tech/playground">playground</a> first. When you need this across a whole benchmark, the <a href="https://runseal.tech/sandbox-pricing-compared">pricing page</a> shows the plans, and receipts and verification stay free on every tier.</p>
 <h2>Sources</h2>
