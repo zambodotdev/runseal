@@ -1,5 +1,7 @@
 # Runseal Security Audit
 
+Audit scope note, updated 2026-12-09: this audit covered runsealtech 0.5.1 (the scope text below names the 0.5.0/0.5.1 builds it ran against). The current release is runsealtech 0.5.5; later fixes are listed in the changelog.
+
 Date: 2026-12-08. Auditor: the Runseal security swarm (first-party,
 adversarial). Scope: the shipped `runsealtech` 0.5.0 package from
 PyPI, the live receipt registry and order endpoints at
@@ -75,7 +77,7 @@ All against `runseal verify` on the shipped build.
 | Future created_at | HELD: FAIL |
 | Transparency anchor edited | HELD: FAIL |
 | Extra valid attacker signature appended | PASSES, harmless by construction: identity is governed by the first Ed25519 entry plus the committed signer record; the appended entry changes neither |
-| Full self-sign (tampered payload, every hash recomputed, re-signed with an attacker key, signer record rewritten) | PASSES unpinned verification, FAILS when pinned to the genuine key, FAILS replay (DIVERGED), FAILS against the real transparency log. This is the inherent property of a self-signed receipt: unpinned verification authenticates the key the receipt carries, not a specific operator. Pinning, replay, and the log are the binding layers, and the docs say so |
+| Full self-sign (tampered payload, every hash recomputed, re-signed with an attacker key, signer record rewritten) | PASSES unpinned verification, FAILS when pinned to the genuine key, FAILS replay (DIVERGED), FAILS against the real transparency log. This is the inherent property of a receipt sealed under its own carried key: unpinned verification authenticates the key the receipt carries, not a specific operator. Pinning, replay, and the log are the binding layers, and the docs say so |
 
 ## 6. Transparency log tampering
 
@@ -136,7 +138,7 @@ Probed 2026-12-08 with curl. No order was captured; $0 moved.
 | Probe | Verdict |
 |---|---|
 | POST /verify, genuine receipt | PASS, HTTP 200 |
-| POST /verify, forged self-signed receipt | PASS: the registry verifies the key the receipt carries (the section 5 property) and its response names exactly the checks it ran |
+| POST /verify, forged receipt sealed under an attacker key | PASS: the registry verifies the key the receipt carries (the section 5 property) and its response names exactly the checks it ran |
 | POST /verify, tampered payload | FAIL |
 | POST /verify, non-JSON or empty body | **BROKE (minor), FIXED in source, redeploy pending.** The live function returned HTTP 500 echoing the JSON parser's own message ("Unexpected token 'o', ... is not valid JSON"). No internals or env values leaked, but a client error must not be a 500 and parser text must not be echoed. Fix: hand-rolled body parsing returns 400 {"error":"invalid JSON body"}, and the top-level handler returns a generic 500 body. Proven locally against a blobs stub: garbage and empty bodies get the fixed 400 |
 | POST /verify, JSON array or junk fields | FAIL verdict, HTTP 200, clean |

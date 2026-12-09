@@ -167,7 +167,7 @@ Console scripts installed by the package: `runseal`, `runseal-mcp`, `runsealtech
 
 ## MCP server
 
-`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` in the GitHub repo: name `runseal`, version 0.5.5, PyPI package `runsealtech`, website https://runseal.tech. The file at mcp/server.json is the client config reference. The file at the repo root is the registry record. Both describe the same server at version 0.5.5.
+`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` at the root of the GitHub repo (https://github.com/zambodotdev/runseal/blob/main/server.json): name `io.github.zambodotdev/runseal`, version 0.5.5, PyPI package `runsealtech`, website https://runseal.tech. On the website the MCP card is https://runseal.tech/mcp.json, and https://runseal.tech/server.json serves the same registry record. The file at mcp/server.json in the repo is the client config reference.
 
 CI: the Runseal Verify GitHub Action verifies receipts in a workflow: `uses: zambodotdev/runseal-action@v1` (https://github.com/zambodotdev/runseal-action).
 

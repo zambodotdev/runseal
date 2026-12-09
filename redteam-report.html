@@ -569,7 +569,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="assets/motion.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Null agent baseline and benchmark validity", "acceptedAnswer": {"@type": "Answer", "text": "The null baseline is the cheapest validity test there is: run an agent that cannot solve anything and read its score. Every point it earns is a defect in the benchmark, and the pattern of those points usually points straight at the leaking component. See the reward hacking guide: https://runseal.tech/answers/how-to-stop-reward-hacking-in-agent-benchmarks"}}, {"@type": "Question", "name": "Check a benchmark task is solvable: reference solution", "acceptedAnswer": {"@type": "Answer", "text": "The companion check runs the other direction: a reference solution must pass, cleanly, through the same sealed path candidates take. A task the reference fails is broken; a task the null agent passes is leaked; a healthy benchmark sits between those two results. See how sealed evals work: https://runseal.tech/docs/sealed-evals"}}]}</script>
+
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Grader red-team report", "item": "https://runseal.tech/redteam-report"}]}</script>
 </head>
 <body>
@@ -593,7 +593,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h2>Start it</h2>
 <p><a class="btn" href="https://www.paypal.com/ncp/payment/67W2R6KSJZFLW">Buy the verdict run: $49 once</a></p>
 <div class="wallet-area" id="wallet-container-verdict" data-wallet-slot="verdict" hidden></div>
-<p>One sealed verdict run: your eval harness graded against the 12-cheat corpus, delivered as a verifiable evidence pack with a hosted report. Apple Pay and card on the next screen.</p>
+<p>One sealed verdict run: your eval harness graded against the 12-cheat corpus, delivered as a verifiable evidence pack with a written report. Apple Pay and card on the next screen.</p>
 <p><a href="mailto:rambozambo@muse.ai?subject=Grader%20red-team%20report">Start the report by email</a></p>
 <p class="small">The 5 days run from the agreed start, and the fee credits toward the <a href="pilot">pilot</a>. After paying, email your grader program (or your harness repo) and a reference solution that should pass it, so the start date and scope are set in writing.</p>
 <p>Prefer to agree the scope first? Email <a href="mailto:rambozambo@muse.ai?subject=Grader%20red-team%20report">rambozambo@muse.ai</a> with your grader program (or your harness repo) and a reference solution that should pass it. You get a written scope back before any invoice exists: what will run, what the report will contain, and the delivery date. If your grader cannot be tested in this shape, that is the answer you get, before money, not after.</p>
@@ -607,7 +607,7 @@ python3 -m runseal init --example cheat-check</pre>
 <p><a class="btn ghost" href="pilot">The pilot: the full benchmark engagement</a></p>
 
 <h2>Questions, answered first</h2>
-<p><strong>Null agent baseline and benchmark validity</strong><br>The null baseline is the cheapest validity test there is: run an agent that cannot solve anything and read its score. Every point it earns is a defect in the benchmark, and the pattern of those points usually points straight at the leaking component. <a href="https://runseal.tech/answers/how-to-stop-reward-hacking-in-agent-benchmarks">See the reward hacking guide</a>.</p>
+<p><strong>Null agent baseline and benchmark validity</strong><br>The null baseline is the simplest validity test there is: run an agent that cannot solve anything and read its score. Every point it earns is a defect in the benchmark, and the pattern of those points usually points straight at the leaking component. <a href="https://runseal.tech/answers/how-to-stop-reward-hacking-in-agent-benchmarks">See the reward hacking guide</a>.</p>
 <p><strong>Check a benchmark task is solvable: reference solution</strong><br>The companion check runs the other direction: a reference solution must pass, cleanly, through the same sealed path candidates take. A task the reference fails is broken; a task the null agent passes is leaked; a healthy benchmark sits between those two results. <a href="https://runseal.tech/docs/sealed-evals">See how sealed evals work</a>.</p>
 <h2>Related</h2>
 <ul>

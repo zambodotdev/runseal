@@ -606,7 +606,7 @@ console.log("score:", Math.round(100 * hits / grader.expected.length) + "%");</t
 <div id="demo-out-wrap" style="display:none"><p class="pane-label">Output</p><pre id="demo-out"></pre></div>
 <div id="demo-receipt-wrap" style="display:none"><p class="pane-label">Demo receipt <span class="chip">Demo</span></p><pre id="demo-receipt" style="max-height:300px"></pre><p class="small">Demo receipt: made in your browser to show the shape. A receipt from the free package is sealed on your machine and can be published and checked against a named signer.</p><div class="card"><h3>Get a real receipt on your own code</h3><p>This demo runs in your browser. The free package runs on your own machine and returns a verifiable receipt for every run: pip install runsealtech, then runseal run job.py --out receipt.json, then runseal verify receipt.json. Full steps: <a href="docs/quickstart-python">Python quickstart</a>.</p></div><p style="margin-top:12px"><button class="btn" id="demo-verify" type="button">Verify this receipt</button></p><div id="demo-verdict" style="display:none"></div><p id="demo-carry-wrap" style="display:none" class="small"><a href="verify" id="demo-carry">Open this receipt in the full verifier</a></p>
 <div id="demo-publish" style="display:none" class="card">
-<p style="margin:0"><strong>Show it to someone.</strong> This demo receipt is made in your browser and is not sealed by the package, so it cannot be published. Receipts you make with the free package can be published to a hosted proof page on the Starter plan, $12.</p>
+<p style="margin:0"><strong>Show it to someone.</strong> This demo receipt is made in your browser and is not sealed by the package, so it cannot be published. Receipts you make with the free package can be published to a hosted proof page on the Starter plan, $12/mo or $12 pay once.</p>
 <p class="pub-actions" style="margin:14px 0 0"><button class="btn" id="demo-publish-btn" type="button">How publishing works</button></p>
 <p class="small" style="margin:10px 0 0">The registry stores any receipt that passes its checks, and verification does not pin a specific operator key. The package mints receipts the registry accepts.</p>
 <p class="small" id="demo-publish-status" style="margin:10px 0 0" aria-live="polite"></p>
@@ -687,7 +687,7 @@ document.getElementById("demo-publish-btn").addEventListener("click", () => {
   // The demo receipt is unsigned by construction, and the registry
   // stores receipts that pass its checks, so there is nothing
   // to send: say so at once instead of simulating a publish attempt.
-  status.innerHTML = 'This browser demo receipt cannot be stored: it is unsigned, and the registry stores receipts that pass its checks. Hosted proof pages with a permanent link and the verified badge are <a href="sandbox-pricing-compared#plan-starter">Starter</a>.';
+  status.innerHTML = 'This browser demo receipt cannot be stored: it is unsigned, and the registry stores receipts that pass its checks. Hosted proof pages with a lookup link and the verified badge are <a href="sandbox-pricing-compared#plan-starter">Starter</a>.';
   rsTrack("receipt_publish_failed", {page: "playground"});
 });
 </script>
