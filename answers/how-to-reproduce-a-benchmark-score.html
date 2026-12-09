@@ -548,7 +548,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
   };
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org","@type": "HowTo","name": "How to reproduce a benchmark score","description": "Reproduce a benchmark score by replaying the recorded run and comparing outputs field by field.","step": [{"@type": "HowToStep","position": 1,"name": "Record the run completely","text": "Hash and keep the code, the inputs, the environment fingerprint and the grader. Anything not recorded cannot be reproduced."},{"@type": "HowToStep","position": 2,"name": "Replay the recorded run","text": "Re-execute the recorded code on the recorded inputs in a clean environment."},{"@type": "HowToStep","position": 3,"name": "Compare field by field","text": "Compare stdout, stderr, exit code and output files against the record. MATCH means the score reproduces."},{"@type": "HowToStep","position": 4,"name": "Read a divergence honestly","text": "DIVERGED means the score depended on something unrecorded or nondeterministic. Treat the score as unproven until the run is made deterministic and recorded."}]}</script>
+
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
