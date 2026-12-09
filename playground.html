@@ -607,7 +607,7 @@ console.log("score:", Math.round(100 * hits / grader.expected.length) + "%");</t
 <div id="demo-publish" style="display:none" class="card">
 <p style="margin:0"><strong>Show it to someone.</strong> A receipt convinces the person you forward it to. Publishing a receipt to a hosted proof page, with a permanent link and the verified badge, is the Starter tier.</p>
 <p class="pub-actions" style="margin:14px 0 0"><button class="btn" id="demo-publish-btn" type="button">Publish this receipt</button> <a class="btn ghost" href="sandbox-pricing-compared#plan-starter">Subscribe $12/mo</a> <a class="btn ghost" href="https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL" target="_blank" rel="noopener">Pay once $12</a></p>
-<p class="small" style="margin:10px 0 0">The registry only stores sealed receipts from the runner, so this unsigned demo receipt cannot be published. The package mints receipts the registry accepts.</p>
+<p class="small" style="margin:10px 0 0">The registry stores any receipt that passes its checks, and verification does not pin a specific operator key. This demo receipt is unsigned, so it cannot pass those checks and cannot be published. The package mints receipts the registry accepts.</p>
 <p class="small" id="demo-publish-status" style="margin:10px 0 0" aria-live="polite"></p>
 </div><p class="small" style="margin-top:10px">Want this on your own benchmark? The 14 day pilot, scoped in writing after a free scan, produces the full evidence pack on it: <a href="pilot">the pilot</a>. Or start smaller: <a href="sandbox-pricing-compared">the plans, from $12</a>.</p></div>
 <p class="small">Minted a receipt? Hit Verify this receipt and the hashes are checked right here on the page. To try breaking one, open it in the <a href="verify">full verifier</a>, change one character there, and it fails, loudly, with the failing check named.</p>
@@ -683,9 +683,9 @@ document.getElementById("demo-publish-btn").addEventListener("click", () => {
   if (!lastDemoReceipt) return;
   const status = document.getElementById("demo-publish-status");
   // The demo receipt is unsigned by construction, and the registry
-  // only stores sealed receipts from the runner, so there is nothing
+  // stores receipts that pass its checks, so there is nothing
   // to send: say so at once instead of simulating a publish attempt.
-  status.innerHTML = 'This browser demo receipt cannot be stored: the registry only stores sealed receipts from the runner. Hosted proof pages with a permanent link and the verified badge are <a href="sandbox-pricing-compared#plan-starter">Starter</a>.';
+  status.innerHTML = 'This browser demo receipt cannot be stored: it is unsigned, and the registry stores receipts that pass its checks. Hosted proof pages with a permanent link and the verified badge are <a href="sandbox-pricing-compared#plan-starter">Starter</a>.';
   rsTrack("receipt_publish_failed", {page: "playground"});
 });
 </script>
