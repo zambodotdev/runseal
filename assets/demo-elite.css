@@ -9,8 +9,8 @@
 .rsd [hidden]{display:none!important}
 .rsd.shell{background:var(--code);border:1px solid var(--rsd-line);
   border-radius:var(--r-lg);box-shadow:0 24px 60px rgba(3,10,18,.35);overflow:hidden}
-.rsd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:11px 16px;border-bottom:1px solid var(--rsd-line)}
+.rsd-head{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;
+  flex-wrap:wrap;padding:11px 16px;border-bottom:1px solid var(--rsd-line)}
 .rsd-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;
   text-transform:uppercase;color:#a7bca9}
 .rsd-env{font-family:var(--mono);font-size:11px;color:#8ba583;
@@ -36,7 +36,7 @@
 .rsd-gutter-in{display:flex;flex-direction:column;align-items:flex-end;padding-right:10px;
   font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#54655a}
 .rsd-gutter-in span{height:calc(12.5px * 1.55)}
-.rsd-codewrap{position:relative;flex:1;min-width:0;height:248px}
+.rsd-codewrap{position:relative;flex:1;min-width:0;height:232px}
 .rsd-hl{position:absolute;inset:0;margin:0;padding:14px 16px;overflow:hidden;
   background:transparent;border:0;box-shadow:none;pointer-events:none}
 .rsd-hl code{display:block;font-family:var(--mono);font-size:12.5px;line-height:1.55;
@@ -113,6 +113,7 @@ html.mtn .rsd-receipt.fresh .stamp{animation:sealpress .55s cubic-bezier(.22,1,.
   letter-spacing:.1em;text-transform:uppercase;color:#8ba583;padding-top:1px}
 .rsd-row dd{margin:0;min-width:0;font-family:var(--mono);font-size:12.5px;color:#d9e8dc;
   overflow-wrap:anywhere}
+.rsd-row[data-row="outputs"] dd{white-space:pre-wrap}
 .rsd-row.bound dt{color:var(--acc)}
 .rsd-row.bound{background:linear-gradient(90deg,rgba(62,242,178,.07),transparent 70%)}
 .rsd-row.badrow dt{color:var(--bad)}
@@ -149,7 +150,7 @@ html.mtn .rsd-verdict .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) 
 .rsd-foot{padding:0 16px 16px;font-size:12.5px;color:#8ba583;margin:0}
 .rsd-foot a{color:var(--acc)}
 @media(max-width:640px){
-  .rsd-codewrap{height:228px}
+  .rsd-codewrap{height:214px}
   .rsd-scen{flex:1 1 100%}
   .rsd-step-name{font-size:9.5px;letter-spacing:.04em}
   .rsd-row{flex-direction:column;gap:2px}

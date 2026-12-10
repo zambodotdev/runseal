@@ -103,7 +103,7 @@
     if (!SCENARIOS[scenario]) scenario = "cheat";
     var lastReceipt = null, tampered = false, flipIndex = -1, running = false;
     el.innerHTML =
-      '<div class="rsd-head"><span class="rsd-title">Live demo, right here</span>' +
+      '<div class="rsd-head"><span class="rsd-title">Live demo</span>' +
       '<span class="rsd-env" data-env>JavaScript · browser sandbox</span></div>' +
       '<div class="rsd-scenarios" role="tablist" aria-label="Demo scenarios">' +
       Object.keys(SCENARIOS).map(function (k) {
@@ -126,7 +126,7 @@
       '<div class="rsd-row" data-row="inputs"><dt>Inputs</dt><dd></dd></div>' +
       '<div class="rsd-row" data-row="outputs"><dt>Outputs</dt><dd></dd></div>' +
       '<div class="rsd-row" data-row="grade" hidden><dt>Grade</dt><dd></dd></div>' +
-      '<div class="rsd-row" data-row="seal"><dt>Seal</dt><dd>SHA-256 hashes, minted in this browser. The open source runner seals the same shape with Ed25519.</dd></div>' +
+      '<div class="rsd-row" data-row="seal"><dt>Seal</dt><dd>Demo seal: SHA-256 hashes only, minted in this browser. A real Runseal receipt is sealed by the runner with an Ed25519 signature.</dd></div>' +
       '</dl>' +
       '<details class="rsd-raw"><summary>Raw receipt JSON</summary><pre id="demo-receipt"></pre></details>' +
       '<div class="rsd-actions">' +
@@ -137,7 +137,7 @@
       '<button type="button" class="btn ghost" data-act="store">Store in registry</button>' +
       '</div><p class="rsd-status" hidden></p></div>' +
       '<div class="rsd-verdict" hidden></div>' +
-      '<div class="rsd-strip" hidden><p>This demo ran locally in your browser. The real sandbox seals every run the same way, on your machine or in CI, and anyone can check the receipt. Run it yourself with <code>pip install runsealtech</code>, or put hosted proof pages on it:</p>' +
+      '<div class="rsd-strip" hidden><p>This demo ran in your browser. The real sandbox seals every run the same way, and anyone can check the receipt. Paid plans add hosted proof pages and the verified badge:</p>' +
       '<div class="rsd-plans">' +
       '<a class="btn" href="' + PAYPAL.starter + '" target="_blank" rel="noopener">Starter, pay once $12</a>' +
       '<a class="btn" href="' + PAYPAL.pro + '" target="_blank" rel="noopener">Pro, pay once $49</a>' +
@@ -336,7 +336,7 @@
         verdictEl.innerHTML = '<p style="margin:0"><span class="stamp fail">FAIL</span></p><p>VERDICT: FAIL. This browser demo receipt was changed after it was minted: ' + names + " no longer recomputes.</p>";
         track("verify_fail", { page: page, reason: "demo-tampered" });
       } else {
-        verdictEl.innerHTML = '<p style="margin:0"><span class="stamp neutral">DEMO</span></p><p>VERDICT: DEMO RECEIPT. This page recomputed its code, inputs, stdout and stderr hashes and they all recompute, which is all a demo receipt claims: no signature, no signer. The sealed Ed25519 receipt comes from the open source runner, and the <a href="verify">full verifier</a> gives this same receipt the same DEMO verdict.</p>';
+        verdictEl.innerHTML = '<p style="margin:0"><span class="stamp neutral">DEMO</span></p><p>VERDICT: DEMO RECEIPT. This page recomputed the code, inputs, stdout and stderr hashes: all four recompute. That is all a demo receipt claims: no signature, no signer. The <a href="verify">full verifier</a> gives this receipt the same DEMO verdict; sealed Ed25519 receipts come from the open source runner.</p>';
         track("verify_pass", { page: page });
       }
       verdictEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
@@ -390,7 +390,7 @@
         entries.forEach(function (e) {
           if (e.isIntersecting && !once) { once = true; io.disconnect(); run(); }
         });
-      }, { threshold: 0.35 });
+      }, { threshold: 0.12 });
       io.observe(card);
     }
     document.querySelectorAll(".cta-demo").forEach(function (a) {
