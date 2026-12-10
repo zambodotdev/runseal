@@ -495,6 +495,36 @@ header nav a:hover::after{transform:scaleX(1)}
 .hero-light .hero-links a::after{background:#067a56}
 .hero-light .hero-links a:hover{color:#0d1f16}
 @media(max-width:640px){.hero-light{padding:30px 18px 30px;border-radius:16px;margin:10px 0 8px}}
+/* Pearl hero, subpage band: dark on pearl overrides for the opening section */
+.hero-light{color:#22392c}
+.hero-light p,.hero-light li{color:#33503f}
+.hero-light strong{color:#0d1f16}
+.hero-light .tag{color:#33503f;border-color:rgba(9,54,36,.28);background:rgba(255,255,255,.45);justify-self:start;align-self:flex-start}
+.hero-light .small{color:#4c6857}
+.hero-light a:not(.btn){color:#067a56;text-decoration-color:rgba(6,122,86,.4)}
+.hero-light a:not(.btn):hover{color:#0d1f16}
+.hero-light .btn.ghost{color:#0d1f16;border-color:rgba(9,54,36,.32);background:rgba(255,255,255,.5)}
+.hero-light .btn.ghost:hover{border-color:rgba(9,54,36,.5)}
+.hero-light .pane-label{color:#4c6857}
+.hero-light h2{color:#0d1f16}
+.hero-light h3{color:#0d1f16}
+.hero-light .chip{color:#067a56;border-color:rgba(6,122,86,.45);background:rgba(255,255,255,.45);justify-self:start;align-self:flex-start}
+.hero-light .feat-tag{color:#4c6857;border-color:rgba(9,54,36,.25)}
+.hero-light code{background:rgba(9,54,36,.07);border-color:rgba(9,54,36,.16);color:#0d1f16}
+.hero-light pre code{background:none;border:0;color:inherit}
+.hero-light [style*="color:var(--faint)"],.hero-light [style*="color: var(--faint)"]{color:#4c6857!important}
+.hero-light [style*="color:var(--mut)"],.hero-light [style*="color: var(--mut)"]{color:#4c6857!important}
+.hero-light .stamp.fail{color:#b3261e;border-color:rgba(179,38,30,.45);background:rgba(255,122,114,.14)}
+.hero-light .card{color:var(--txt)}
+.hero-light .card p,.hero-light .card li{color:var(--body)}
+.hero-light .card h2,.hero-light .card h3{color:var(--txt)}
+.hero-light .card strong{color:var(--txt)}
+.hero-light .card a:not(.btn){color:var(--acc);text-decoration-color:rgba(62,242,178,.4)}
+.hero-light .card code{background:rgba(255,255,255,.05);border-color:var(--line2);color:#e3f0e7}
+.hero-light .card pre code{background:none;border:0;color:inherit}
+.hero-light .card .small{color:var(--mut)}
+.hero-light .card .chip{color:var(--acc);border-color:var(--acc-line);background:transparent}
+.hero-light .card .tag{color:var(--mut);border-color:var(--line);background:transparent}
 
 /* Receipt bar, small screens: every step and the PASS chip stay in
    frame, including inside the pale hero panel. */
@@ -610,13 +640,13 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <a class="brand" href="./"><img src="assets/logo.svg" width="30" height="32" alt="Runseal logo"><strong>RUNSEAL</strong></a>
 <div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="sandbox-pricing-compared">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="switch">Switch</a><a href="eval-integrity">Eval integrity</a><a href="pilot">Pilot</a><a href="leaderboard">Leaderboard</a><a href="templates">Templates</a><a href="verify">Verify a receipt</a></nav><a class="btn-head" href="playground">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
 </header>
-<main id="main"><span class="tag">The verifier</span>
+<main id="main"><section class="hero hero-light"><span class="tag">The verifier</span>
 <h1>How do you verify an eval receipt offline with an open source verifier?</h1>
 <p class="lead"><strong>In short:</strong> Verification is deliberately boring: recompute the hashes of the code, inputs and outputs, check the Ed25519 seal, and recompute the transparency anchor from the receipt itself. The CLI also checks the anchor against the full log when you pass one with --log. The verifier is open source, has zero dependencies, and needs no account or network.</p>
 <p class="lead">This page is the AER-1 offline verifier. Runseal receipts are AER-1 receipts, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), and this verifier checks any AER-1 receipt, from Runseal or anyone else, entirely in your browser: no network, no account, no upload, the receipt never leaves this page. Full conformance to AER-1 draft 26 ships in runsealtech 0.5.6, live on PyPI now.</p>
 
 <p><button class="btn ghost" id="load-sample">Load a real receipt minted by the local runner</button> &nbsp; <button class="btn ghost" id="tamper">Tamper with the output</button></p><p class="small">The sample receipt was minted by runsealtech 0.3.0 on 2026-12-08 and is kept as a worked example; current receipts name runsealtech 0.5.6. What changed in 0.5.6: <a href="docs/changelog">the changelog</a>.</p><p class="small">Prefer an API? The public receipt registry checks and stores receipts: <a href="registry">the registry page</a> (API at runseal-registry.netlify.app: POST /verify, POST /receipts, GET /receipts/:id, GET /stats). <span id="registry-live" hidden>Live count: <strong data-reg-stored></strong> receipts stored, <strong data-reg-verified></strong> verification checks.</span></p>
-<label class="pane-label" for="verify-input">Receipt JSON</label>
+</section><label class="pane-label" for="verify-input">Receipt JSON</label>
 <textarea class="receipt" id="verify-input" placeholder="Paste receipt JSON here"></textarea>
 <label class="pane-label" for="verify-pin">Expected signer public key (optional pin)</label>
 <p class="small" style="margin:0 0 8px">Leave empty for an unpinned check: the seal is verified against the key inside the receipt, which proves the receipt is internally sound, not whose key sealed it. Paste the signer's public key hex to pin it. The check compares your pin to the key that actually verified the signature on this page, and a receipt sealed by any other key fails here. The CLI pins the same key the same way: <code>runseal verify --pubkey &lt;hex&gt;</code>.</p>
