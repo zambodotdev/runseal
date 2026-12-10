@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://runseal.tech/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://runseal.tech/agent-execution-audit-trail</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://runseal.tech/agent-execution-audit-trail</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://runseal.tech/agent-sandbox-explained</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://runseal.tech/deterministic-replay</loc><lastmod>2026-12-09</lastmod></url>
-<url><loc>https://runseal.tech/egress-and-secrets</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://runseal.tech/egress-and-secrets</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://runseal.tech/eval-integrity</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://runseal.tech/evidence-pack</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://runseal.tech/flagship-audit</loc><lastmod>2026-12-08</lastmod></url>
@@ -52,9 +52,9 @@
 <url><loc>https://runseal.tech/sandbox-pricing-compared</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://runseal.tech/sandbox-pricing-methodology</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://runseal.tech/security-and-isolation</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://runseal.tech/sessions-and-persistence</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://runseal.tech/sessions-and-persistence</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://runseal.tech/swarms</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://runseal.tech/switch</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://runseal.tech/switch</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://runseal.tech/template-coding-agent</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://runseal.tech/template-crewai</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://runseal.tech/template-data-analysis</loc><lastmod>2026-12-08</lastmod></url>
@@ -66,7 +66,7 @@
 <url><loc>https://runseal.tech/template-swe-bench</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://runseal.tech/template-terminal-bench</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://runseal.tech/templates</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://runseal.tech/trust-center</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://runseal.tech/trust-center</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://runseal.tech/verifiable-code-execution</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://runseal.tech/verify</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://runseal.tech/proof</loc><lastmod>2026-12-08</lastmod></url>
@@ -130,4 +130,5 @@
 <url><loc>https://runseal.tech/answers/how-to-detect-benchmark-contamination</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://runseal.tech/answers/how-to-reproduce-a-benchmark-score</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://runseal.tech/answers/how-to-audit-an-agent-benchmark</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://runseal.tech/answers/eu-ai-act-article-12-logging-for-agents</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>
