@@ -164,7 +164,7 @@ python3 -m runseal redteam --grader grade.py --reference solution.py --inputs in
 # multi agent runs: stamp each run with --agent NAME. Per-agent coverage is
 # reported when the runs are packed against a manifest whose tasks name an
 # agent each; stamping alone records the name in each verifiable receipt.
-python3 -m runseal run candidate.py --agent worker-1 --out agent-receipt.json
+python3 -m runseal run candidate.py --agent worker-1 --inputs '{"numbers": [1, 2, 3]}' --out agent-receipt.json
 
 # CI: verify receipts in GitHub Actions with the Runseal Verify action
 #   uses: zambodotdev/runseal-action@v1
