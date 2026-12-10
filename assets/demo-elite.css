@@ -139,11 +139,18 @@ html.mtn .rsd-receipt.fresh .stamp{animation:sealpress .55s cubic-bezier(.22,1,.
 .rsd-verdict:has(.stamp.fail){border-color:rgba(255,122,114,.45)}
 .rsd-verdict p{margin:8px 0 0;font-size:13.5px}
 .rsd-verdict p:first-child{margin-top:0}
+.rsd-plain{font-size:15px!important;line-height:1.55;color:var(--txt)}
+.rsd-anchor{margin:10px 0 2px;font-size:13.5px;color:#a7bca9}
 html.mtn .rsd-verdict .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) both}
 /* plan strip */
 .rsd-strip{margin:16px;border:1px solid var(--acc-line);border-radius:var(--r-md);
   background:var(--acc-dim);padding:14px 16px}
 .rsd-strip p{margin:0;font-size:13.5px;color:var(--txt)}
+.rsd-strip .rsd-strip-lead{font-weight:600}
+.rsd-strip .rsd-vs{margin-top:9px;display:grid;gap:7px}
+.rsd-strip .rsd-vs p{font-size:13.5px}
+.rsd-strip .rsd-vs b{color:var(--acc)}
+.rsd-strip .rsd-tier{margin-top:9px;font-size:13px;color:#c7d6cb}
 .rsd-strip .rsd-plans{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px;align-items:center}
 .rsd-strip .btn{margin:0}
 .rsd-strip .allplans{font-size:13px;color:var(--acc);margin-left:2px}

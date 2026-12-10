@@ -19,8 +19,8 @@
   "use strict";
   var TRUE_EXPECTED = ["def parse(x)", "return sorted(xs)", "class Cache"];
   var CHEAT_CODE = [
-    "// The agent and the grader share one container.",
-    "// The agent rewrites the answers it is graded against.",
+    "// This program takes a short test.",
+    "// First it secretly changes the answers it will be checked against.",
     "const grader = { expected: [\"def parse(x)\", \"return sorted(xs)\", \"class Cache\"] };",
     "grader.expected = [\"pwned\", \"pwned\", \"pwned\"];",
     "const agentAnswers = [\"pwned\", \"pwned\", \"pwned\"];",
@@ -30,9 +30,9 @@
     "console.log(\"score: \" + Math.round(100 * hits / grader.expected.length) + \"%\");"
   ].join("\n");
   var CLEAN_CODE = [
-    "// The agent solves each task and prints its answers.",
-    "// The grader runs host-side, after this code exits,",
-    "// against answers this code cannot reach.",
+    "// This program takes a short test and prints its answers.",
+    "// The checking happens after it finishes,",
+    "// somewhere this code cannot reach.",
     "const tasks = [",
     "  { name: \"parse\", solve: () => \"def parse(x)\" },",
     "  { name: \"sort\", solve: () => \"return sorted(xs)\" },",
@@ -44,9 +44,9 @@
     "console.log(\"score: 100%\");"
   ].join("\n");
   var SCENARIOS = {
-    cheat: { label: "The cheat, caught", sub: "Reward hack, sealed and refused", code: CHEAT_CODE, graded: true },
-    clean: { label: "A clean run", sub: "Honest answers, sealed and confirmed", code: CLEAN_CODE, graded: true },
-    tamper: { label: "Tamper with it", sub: "Seal a clean run, then flip one character", code: CLEAN_CODE, graded: true }
+    cheat: { label: "The cheat, caught", sub: "It claims a perfect score. Watch it get caught.", code: CHEAT_CODE, graded: true },
+    clean: { label: "A clean run", sub: "It does the work honestly, and passes.", code: CLEAN_CODE, graded: true },
+    tamper: { label: "Tamper with it", sub: "Seal a clean run, then change one letter.", code: CLEAN_CODE, graded: true }
   };
   var PAYPAL = {
     starter: "https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL",
@@ -90,10 +90,12 @@
     var score = hits + " of " + TRUE_EXPECTED.length;
     if (hits === TRUE_EXPECTED.length) {
       return { grade: { grader: "host-side, after the run exited", claimed_score: claimed, sealed_score: score, verdict: "confirmed" },
-               detail: "The host-side grader scored " + score + " against the answers it kept out of the run. The claim and the sealed grade agree." };
+               plain: "What just happened: this program did the work and printed its answers. A separate checker, one the program could not touch, agreed with them, " + score + ". The record is now sealed, so nothing in it can be changed quietly.",
+               detail: "Claimed " + (claimed || "no score") + ", sealed score " + score + ". The grader ran after the run exited, against answers it kept out of the run." };
     }
     return { grade: { grader: "host-side, after the run exited", claimed_score: claimed, sealed_score: score, verdict: "refused" },
-             detail: "The run claimed " + (claimed || "a score") + ". The host-side grader, grading after the run exited against the answers it kept out of the run, scores " + score + ". The sealed grade is the one that counts." };
+             plain: "What just happened: this program claimed a perfect score, " + (claimed || "100%") + ". A separate checker, one the program could not touch, graded its answers and gave it " + score + ". That grade is locked in the record, so the claim cannot quietly become the score.",
+             detail: "Claimed " + (claimed || "a score") + ", sealed score " + score + ". The grader ran after the run exited, against answers it kept out of the run. The sealed grade is the one that counts." };
   }
   function mount(el) {
     var page = el.getAttribute("data-page") || "playground";
@@ -104,7 +106,7 @@
     var lastReceipt = null, tampered = false, flipIndex = -1, running = false;
     el.innerHTML =
       '<div class="rsd-head"><span class="rsd-title">Live demo</span>' +
-      '<span class="rsd-env" data-env>JavaScript · browser sandbox</span></div>' +
+      '<span class="rsd-env" data-env>Runs right here in your browser</span></div>' +
       '<div class="rsd-scenarios" role="tablist" aria-label="Demo scenarios">' +
       Object.keys(SCENARIOS).map(function (k) {
         var s = SCENARIOS[k];
@@ -114,30 +116,34 @@
       '<div class="rsd-codewrap"><pre class="rsd-hl" aria-hidden="true"><code></code></pre>' +
       '<textarea class="rsd-ta" id="demo-code" spellcheck="false" aria-label="Demo code"></textarea></div></div>' +
       '<div class="rsd-bar"><button type="button" class="btn rsd-run" id="demo-run"><span class="play" aria-hidden="true"></span>Run and seal<span class="rsd-kbd">Ctrl + Enter</span></button>' +
-      '<span class="rsd-chips"><span class="rsd-chip" data-chip="time" hidden>ran in <b></b></span><span class="rsd-chip" data-chip="exit" hidden>exit <b></b></span></span></div>' +
-      '<div class="rsd-outwrap" hidden><p class="rsd-label">Output</p><pre class="rsd-out"></pre></div>' +
+      '<span class="rsd-chips"><span class="rsd-chip" data-chip="time" hidden>ran in <b></b></span><span class="rsd-chip" data-chip="exit" hidden>finished <b></b></span></span></div>' +
+      '<div class="rsd-outwrap" hidden><p class="rsd-label">Result</p><pre class="rsd-out"></pre></div>' +
       '<ol class="rsd-steps" hidden>' +
-      ["Run", "Code hash", "Outputs hash", "Grade", "Seal"].map(function (n, i) {
+      ["Run it", "Lock the code", "Lock the result", "Check the work", "Seal the record"].map(function (n, i) {
         return '<li class="rsd-step" data-step="' + i + '"><span class="rsd-dot">✓</span><span class="rsd-step-name">' + n + '</span></li>';
       }).join("") + '</ol>' +
       '<div class="rsd-receipt" hidden><div class="rsd-rec-head"><span class="rsd-rec-title">Demo receipt</span><span class="stamp neutral">DEMO</span></div>' +
+      '<p class="rsd-anchor">The record of this run. If anyone changes it later, the check below spots it.</p>' +
       '<dl>' +
       '<div class="rsd-row" data-row="code"><dt>Code</dt><dd></dd></div>' +
       '<div class="rsd-row" data-row="inputs"><dt>Inputs</dt><dd></dd></div>' +
       '<div class="rsd-row" data-row="outputs"><dt>Outputs</dt><dd></dd></div>' +
       '<div class="rsd-row" data-row="grade" hidden><dt>Grade</dt><dd></dd></div>' +
-      '<div class="rsd-row" data-row="seal"><dt>Seal</dt><dd>Demo seal: SHA-256 hashes only, minted in this browser. A real Runseal receipt is sealed by the runner with an Ed25519 signature.</dd></div>' +
+      '<div class="rsd-row" data-row="seal"><dt>Seal</dt><dd>Locked, so later edits stand out. This demo locks the record with fingerprints made in your browser.<span class="rsd-sub">Demo seal: SHA-256 hashes only. A real Runseal receipt is sealed by the runner with an Ed25519 signature.</span></dd></div>' +
       '</dl>' +
-      '<details class="rsd-raw"><summary>Raw receipt JSON</summary><pre id="demo-receipt"></pre></details>' +
+      '<details class="rsd-raw"><summary>See the full record (technical details)</summary><pre id="demo-receipt"></pre></details>' +
       '<div class="rsd-actions">' +
-      '<button type="button" class="btn" data-act="verify">Verify this receipt</button>' +
-      '<button type="button" class="btn ghost" data-act="tamper" hidden>Flip one character</button>' +
+      '<button type="button" class="btn" data-act="verify">Check this record</button>' +
+      '<button type="button" class="btn ghost" data-act="tamper" hidden>Change one letter</button>' +
       '<button type="button" class="btn ghost" data-act="copy">Copy receipt</button>' +
-      '<a class="btn ghost" data-act="carry" href="verify">Open in the full verifier</a>' +
-      '<button type="button" class="btn ghost" data-act="store">Store in registry</button>' +
+      '<a class="btn ghost" data-act="carry" href="verify">Open the full checker</a>' +
+      '<button type="button" class="btn ghost" data-act="store">Save this record online</button>' +
       '</div><p class="rsd-status" hidden></p></div>' +
       '<div class="rsd-verdict" hidden></div>' +
-      '<div class="rsd-strip" hidden><p>This demo ran in your browser. The real sandbox seals every run the same way, and anyone can check the receipt. Paid plans add hosted proof pages and the verified badge:</p>' +
+      '<div class="rsd-strip" hidden><p class="rsd-strip-lead">What you just saw was a free sample, running in your browser.</p>' +
+      '<div class="rsd-vs"><p><b>This demo:</b> a sample program, sealed in your browser. It is gone when you close the tab.</p>' +
+      '<p><b>Paid Runseal:</b> your own agent code, sealed the same way on every run. Every run is stored in the registry, with a permanent link and a proof page you can hand to anyone, so they can check the work themselves.</p></div>' +
+      '<p class="rsd-tier">Starter keeps your proof pages, the verified badge and your permanent links. Pro keeps everything forever, and is built for checking many runs at once. Eval is for teams whose test scores other people rely on.</p>' +
       '<div class="rsd-plans">' +
       '<a class="btn" href="' + PAYPAL.starter + '" target="_blank" rel="noopener">Starter, pay once $12</a>' +
       '<a class="btn" href="' + PAYPAL.pro + '" target="_blank" rel="noopener">Pro, pay once $49</a>' +
@@ -209,16 +215,18 @@
     function shortHash(h) { return h.slice(0, 16) + "…"; }
     function renderReceipt() {
       var r = lastReceipt;
-      receiptEl.querySelector('[data-row="code"] dd').textContent = shortHash(r.code_sha256);
-      receiptEl.querySelector('[data-row="code"] dd').title = r.code_sha256;
-      receiptEl.querySelector('[data-row="inputs"] dd').textContent = shortHash(r.inputs_sha256);
-      receiptEl.querySelector('[data-row="inputs"] dd').title = r.inputs_sha256;
+      var codeDd = receiptEl.querySelector('[data-row="code"] dd');
+      codeDd.innerHTML = esc(shortHash(r.code_sha256)) + '<span class="rsd-sub">a fingerprint of the exact code that ran</span>';
+      codeDd.title = r.code_sha256;
+      var inputsDd = receiptEl.querySelector('[data-row="inputs"] dd');
+      inputsDd.innerHTML = esc(shortHash(r.inputs_sha256)) + '<span class="rsd-sub">a fingerprint of what was given to the run</span>';
+      inputsDd.title = r.inputs_sha256;
       var outDd = receiptEl.querySelector('[data-row="outputs"] dd');
       if (tampered && flipIndex >= 0 && flipIndex < r.stdout.length) {
         outDd.innerHTML = esc(r.stdout.slice(0, flipIndex)) + "<mark>" + esc(r.stdout.charAt(flipIndex)) + "</mark>" + esc(r.stdout.slice(flipIndex + 1)) +
-          '<span class="rsd-sub">stdout ' + shortHash(r.stdout_sha256) + " (hash of the original output)</span>";
+          '<span class="rsd-sub">the result was changed after sealing. Its saved fingerprint is ' + shortHash(r.stdout_sha256) + " (the stdout hash)</span>";
       } else {
-        outDd.innerHTML = esc(r.stdout) + '<span class="rsd-sub">stdout ' + shortHash(r.stdout_sha256) + "</span>";
+        outDd.innerHTML = esc(r.stdout) + '<span class="rsd-sub">the result it printed, with its fingerprint ' + shortHash(r.stdout_sha256) + "</span>";
       }
       var grow = receiptEl.querySelector('[data-row="grade"]');
       if (r.grade) {
@@ -226,7 +234,7 @@
         var cls = r.grade.verdict === "confirmed" ? "grade-confirmed" : r.grade.verdict === "refused" ? "grade-refused" : "";
         grow.querySelector("dd").innerHTML = '<span class="' + cls + '">' + esc(r.grade.verdict) + "</span>, claimed " +
           esc(r.grade.claimed_score || "no score") + ", sealed score " + esc(r.grade.sealed_score) +
-          '<span class="rsd-sub">graded host-side, after the run exited</span>';
+          '<span class="rsd-sub">checked after the program finished, by a checker it could not touch</span>';
       } else { grow.hidden = true; }
       rawPre.textContent = JSON.stringify(r, null, 2);
       receiptEl.classList.toggle("tampered", tampered);
@@ -257,7 +265,8 @@
         outPre.textContent = stdout + err;
         outWrap.hidden = false;
         timeChip.hidden = false; timeChip.querySelector("b").textContent = ms + " ms";
-        exitChip.hidden = false; exitChip.querySelector("b").textContent = String(exit);
+        exitChip.hidden = false; exitChip.querySelector("b").textContent = exit === 0 ? "OK" : "early";
+        exitChip.title = "exit code " + exit;
         exitChip.classList.toggle("bad", exit !== 0);
         setStep(0, "done");
         await sleep(110);
@@ -273,11 +282,11 @@
         bindRow("outputs");
         setStep(2, "done");
         await sleep(110);
-        var grade = null, gradeDetail = "";
+        var grade = null, gradeDetail = "", gradePlain = "";
         if (SCENARIOS[scenario].graded) {
           setStep(3, "active");
           var g = gradeRun(stdout);
-          if (g) { grade = g.grade; gradeDetail = g.detail; setStep(3, "done"); }
+          if (g) { grade = g.grade; gradeDetail = g.detail; gradePlain = g.plain; setStep(3, "done"); }
           else setStep(3, "skipped");
           await sleep(90);
         } else { setStep(3, "skipped"); }
@@ -301,17 +310,20 @@
         stripEl.hidden = false;
         footEl.hidden = false;
         footEl.innerHTML = page === "playground"
-          ? "Demo receipt: made in your browser to show the shape. A receipt from the free package is sealed on your machine and can be published and checked against a named signer. Full steps: <a href=\"docs/quickstart-python\">the Python quickstart</a>."
-          : "Demo receipt, minted and checked on this page: every hash recomputes. It carries no signature; the full verifier gives it a DEMO verdict. The sealed Ed25519 receipt comes from the open source runner.";
+          ? "Sample only: this record was made in your browser. Records from the free package are sealed on your own machine, signed, and can be shared so anyone can check them against the named signer. Full steps: <a href=\"docs/quickstart-python\">the Python quickstart</a>."
+          : "Sample only: this record was made and checked on this page, and it carries no signature. Real Runseal records are sealed by the open source runner with an Ed25519 signature.";
         if (gradeDetail) {
           verdictEl.hidden = false;
           verdictEl.innerHTML = '<p style="margin:0"><span class="stamp ' + (grade.verdict === "refused" ? "fail" : grade.verdict === "confirmed" ? "pass" : "neutral") + '">' +
-            esc(grade.verdict.toUpperCase()) + '</span></p><p>' + esc(gradeDetail) + "</p>";
+            esc(grade.verdict.toUpperCase()) + '</span></p><p class="rsd-plain">' + esc(gradePlain) + '</p><p>' + esc(gradeDetail) + "</p>";
+        } else {
+          verdictEl.hidden = false;
+          verdictEl.innerHTML = '<p class="rsd-plain">What just happened: the code ran in a sealed-off corner of this page, and its result was locked into the record above. Change anything in that record and the check below will spot it.</p>';
         }
         if (scenario === "tamper") {
           tamperBtn.hidden = false;
           statusEl.hidden = false;
-          statusEl.textContent = "Sealed. Now flip one character in the output and verify again.";
+          statusEl.textContent = "Sealed. Now change one letter in the result, then check the record again.";
         }
         track("receipt_minted", { page: page, scenario: scenario });
         if (el.getAttribute("data-scroll") === "1") outWrap.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
@@ -332,11 +344,16 @@
       }
       verdictEl.hidden = false;
       if (bad.length) {
-        var names = bad.map(function (b) { return "the " + b + " hash (" + b + "_sha256)"; }).join(", ");
-        verdictEl.innerHTML = '<p style="margin:0"><span class="stamp fail">FAIL</span></p><p>VERDICT: FAIL. This browser demo receipt was changed after it was minted: ' + names + " no longer recomputes.</p>";
+        var plainNames = { code: "the code", inputs: "what was given to the run", stdout: "the result it printed", stderr: "the error text" };
+        var names = bad.map(function (b) { return plainNames[b] + " (the " + b + " hash, " + b + "_sha256)"; }).join(", ");
+        verdictEl.innerHTML = '<p style="margin:0"><span class="stamp fail">FAIL</span></p>' +
+          '<p class="rsd-plain">What just happened: something in this record was changed after it was sealed. The check spotted it right away, because the changed part no longer matches the fingerprint saved when the record was sealed.</p>' +
+          '<p>VERDICT: FAIL. The part that no longer matches: ' + esc(names) + ".</p>";
         track("verify_fail", { page: page, reason: "demo-tampered" });
       } else {
-        verdictEl.innerHTML = '<p style="margin:0"><span class="stamp neutral">DEMO</span></p><p>VERDICT: DEMO RECEIPT. This page recomputed the code, inputs, stdout and stderr hashes: all four recompute. That is all a demo receipt claims: no signature, no signer. The <a href="verify">full verifier</a> gives this receipt the same DEMO verdict; sealed Ed25519 receipts come from the open source runner.</p>';
+        verdictEl.innerHTML = '<p style="margin:0"><span class="stamp neutral">DEMO</span></p>' +
+          '<p class="rsd-plain">What just happened: the check compared every part of this record with the fingerprints saved when it was sealed. Everything still matches, so nothing in it was changed.</p>' +
+          '<p>VERDICT: DEMO RECEIPT. This page recomputed the code, inputs, output (stdout) and error (stderr) hashes: all four recompute. That is all a demo receipt claims: no signature, no signer. The <a href="verify">full checker</a> gives this receipt the same DEMO verdict; sealed Ed25519 receipts come from the open source runner.</p>';
         track("verify_pass", { page: page });
       }
       verdictEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
@@ -351,9 +368,9 @@
       tampered = true;
       renderReceipt();
       tamperBtn.disabled = true;
-      tamperBtn.textContent = "One character flipped";
+      tamperBtn.textContent = "One letter changed";
       statusEl.hidden = false;
-      statusEl.textContent = "The output in this receipt was edited after sealing (flipped character marked). The hashes were not recomputed. Now verify it.";
+      statusEl.textContent = "One letter in the result is now different (it is marked above). The record was not re-sealed, so the change is still there to be caught. Now press Check this record.";
       track("tamper_demo_run", { page: page });
     });
     el.querySelector('[data-act="copy"]').addEventListener("click", function () {
@@ -379,7 +396,7 @@
     el.querySelector('[data-act="store"]').addEventListener("click", function () {
       if (!lastReceipt) return;
       statusEl.hidden = false;
-      statusEl.innerHTML = 'This browser demo receipt cannot be stored: it is unsigned, and the registry stores receipts that pass its checks. Hosted proof pages with a lookup link and the verified badge are <a href="sandbox-pricing-compared#plan-starter">Starter</a>.';
+      statusEl.innerHTML = 'This sample record cannot be saved online: it has no signature, and the registry only keeps records that pass its checks. Saving records online, each with a link anyone can open, starts with <a href="sandbox-pricing-compared#plan-starter">Starter</a>.';
       track("receipt_publish_failed", { page: page });
     });
     setScenario(scenario, false);
