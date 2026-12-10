@@ -407,7 +407,7 @@
         entries.forEach(function (e) {
           if (e.isIntersecting && !once) { once = true; io.disconnect(); run(); }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.08 });
       io.observe(card);
     }
     document.querySelectorAll(".cta-demo").forEach(function (a) {
