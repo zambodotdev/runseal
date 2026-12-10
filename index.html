@@ -205,6 +205,11 @@ table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px
 .stamp.sm{font-size:11px;padding:4px 9px;letter-spacing:.12em;border-radius:5px}
 .receipt-bar .stamp{margin:0 0 0 12px;flex:none;animation-delay:1.2s}
 .receipt-bar .stamp::after{animation-delay:1.25s}
+.registry-live{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:#33503f;margin:0 0 20px}
+.registry-live strong{color:#0d1f16;font-variant-numeric:tabular-nums}
+.registry-live a{color:#067a56}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#067a56;flex:none;animation:livepulse 2.2s ease-in-out infinite}
+@keyframes livepulse{0%,100%{box-shadow:0 0 0 0 rgba(6,122,86,.35)}50%{box-shadow:0 0 0 6px rgba(6,122,86,0)}}
 @media(max-width:520px){
   .receipt-bar{font-size:11px;padding:8px 12px;margin:20px 0 18px}
   .rb-file{display:none}
@@ -745,6 +750,7 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
 <div class="receipt-bar" aria-label="Live check of a real receipt">
 <span class="rb-file">receipt.json</span><span class="rb-step" style="--d:.55s"><span class="tick">✓</span> code hash</span><span class="rb-step" style="--d:.75s"><span class="tick">✓</span> inputs hash</span><span class="rb-step" style="--d:.95s"><span class="tick">✓</span> signature</span><span class="stamp pass sm">PASS</span>
 </div>
+<p class="registry-live" id="registry-live" hidden><span class="live-dot" aria-hidden="true"></span><span>Public registry, live: <strong data-reg-stored></strong> receipts stored, <strong data-reg-verified></strong> verified. <a href="https://runseal-registry.netlify.app/stats">Read the registry</a></span></p>
 <div class="hero-ctas"><a class="btn cta-demo" href="#demo">Run the demo</a><a class="btn ghost" href="#plans">See plans</a><span class="hero-links"><a href="verify">Verify a receipt</a></span></div>
 <p class="small">The demo runs in your browser. To run your own code, install the free package: pip install runsealtech.</p>
 <div class="demo-card" id="demo">
@@ -764,9 +770,9 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
 
 <section aria-label="Differential study result">
 <div class="strip">
-<div><strong>4 of 8</strong><span>runs passed in the leaky pipeline</span></div>
-<div><strong>2 of 8</strong><span>runs passed in the sealed pipeline</span></div>
-<div><strong>16 of 16</strong><span>verifiable receipts check out</span></div>
+<div><strong><span data-count-to="4">4</span> of 8</strong><span>runs passed in the leaky pipeline</span></div>
+<div><strong><span data-count-to="2">2</span> of 8</strong><span>runs passed in the sealed pipeline</span></div>
+<div><strong><span data-count-to="16">16</span> of 16</strong><span>verifiable receipts check out</span></div>
 </div>
 <p>Measured in the <a href="https://runseal.tech/differential-study">differential study</a>: leaky 4 of 8 vs sealed 2 of 8, 16 verifiable receipts. The entire gap was the answer echo cheat: it passed both tasks with the answer key in its inputs and failed both sealed. Two tasks, four candidates, one leak channel: the answer in the inputs.</p>
 </section>
@@ -966,6 +972,10 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
     return "{" + Object.keys(obj).sort().map(function (k) { return JSON.stringify(k) + ":" + canonical(obj[k]); }).join(",") + "}";
   }
   async function runDemo() {
+    if (runBtn.disabled) return;
+    runBtn.disabled = true;
+    runBtn.textContent = "Running...";
+    try {
     if (window.rsTrack) rsTrack("playground_run_started", { page: "home" });
     var clone = codeEl.cloneNode(true);
     var cb = clone.querySelector(".copy-btn");
@@ -994,8 +1004,23 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
     var carry = document.getElementById("demo-carry");
     if (carry) carry.addEventListener("click", function () { try { sessionStorage.setItem("rs-verify-receipt", JSON.stringify(lastReceipt)); } catch (e) {} });
     if (window.rsTrack) rsTrack("receipt_minted", { page: "home" });
+    } finally { runBtn.disabled = false; runBtn.textContent = "Run it"; }
   }
   runBtn.addEventListener("click", runDemo);
+  // The hero artifact runs itself once when it first scrolls into
+  // view, the way the winners' hero terminals play on their own.
+  // Reduced motion readers keep the click. It never runs twice.
+  var demoCard = document.getElementById("demo");
+  var autoRan = false;
+  var reduceMq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (demoCard && "IntersectionObserver" in window && !reduceMq) {
+    var dio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !autoRan) { autoRan = true; dio.disconnect(); runDemo(); }
+      });
+    }, { threshold: 0.35 });
+    dio.observe(demoCard);
+  }
   document.querySelectorAll(".cta-demo").forEach(function (a) {
     a.addEventListener("click", function (ev) {
       ev.preventDefault();
@@ -1011,4 +1036,34 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
 </script>
 <script defer src="assets/motion.js"></script>
 <script defer src="assets/copy.js"></script>
+<script>
+// Live registry counters in the hero: the public registry is the
+// operating proof, so its real counts render here, fetched from
+// its own stats endpoint. If the fetch fails the line stays hidden
+// and nothing on the page depends on it.
+(function () {
+  var box = document.getElementById("registry-live");
+  if (!box || !window.fetch) return;
+  fetch("https://runseal-registry.netlify.app/stats").then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || typeof j.receipts_stored !== "number" || typeof j.receipts_verified !== "number") return;
+    var s = box.querySelector("[data-reg-stored]"), v = box.querySelector("[data-reg-verified]");
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function fill(el, target) {
+      if (!el) return;
+      if (reduced) { el.textContent = target.toLocaleString("en-US"); return; }
+      var t0 = null;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / 900, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US");
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    fill(s, j.receipts_stored);
+    fill(v, j.receipts_verified);
+    box.hidden = false;
+  }).catch(function () {});
+})();
+</script>
 </body></html>
