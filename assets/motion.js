@@ -52,6 +52,46 @@ document.documentElement.classList.add("mtn");
     els.forEach(function (el) { el.classList.add("in"); });
   }
 
+  /* Count-up numbers and drawn bars: elements opt in with
+     data-count-to (final integer) and data-bar-to (final width
+     percent). Static HTML carries the final values, so readers
+     without JS see the real numbers; this only animates the
+     approach, once, when the element first becomes visible. */
+  function animateCount(el) {
+    var target = parseInt(el.getAttribute("data-count-to"), 10);
+    if (isNaN(target)) return;
+    var t0 = null, dur = 900;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString("en-US");
+      if (p < 1) requestAnimationFrame(step);
+    }
+    el.textContent = "0";
+    requestAnimationFrame(step);
+  }
+  function animateBar(el) {
+    var target = parseFloat(el.getAttribute("data-bar-to"));
+    if (isNaN(target)) return;
+    el.style.width = "0%";
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { el.style.width = target + "%"; });
+    });
+  }
+  var fx = document.querySelectorAll("[data-count-to], [data-bar-to]");
+  if (fx.length && "IntersectionObserver" in window) {
+    var fio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        fio.unobserve(e.target);
+        if (e.target.hasAttribute("data-count-to")) animateCount(e.target);
+        if (e.target.hasAttribute("data-bar-to")) animateBar(e.target);
+      });
+    }, { threshold: 0.35 });
+    fx.forEach(function (el) { fio.observe(el); });
+  }
+
   /* Pricing: crossfade the plan grid while prices swap. */
   var toggle = document.getElementById("annual-toggle");
   if (toggle) {
