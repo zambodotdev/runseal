@@ -12,16 +12,28 @@ document.documentElement.classList.add("mtn");
   var burger = document.querySelector(".nav-burger");
   var header = document.querySelector("header");
   if (!burger || !header) return;
-  burger.addEventListener("click", function () {
-    var open = header.classList.toggle("nav-open");
+  // Bind once: if this file is ever executed twice on one page
+  // (a duplicated script tag, a late re-injection), a second click
+  // handler would toggle the menu twice per click and the menu
+  // could never open.
+  if (burger.getAttribute("data-rs-nav-bound")) return;
+  burger.setAttribute("data-rs-nav-bound", "1");
+  function setOpen(open) {
+    header.classList.toggle("nav-open", open);
     burger.setAttribute("aria-expanded", open ? "true" : "false");
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  burger.addEventListener("click", function () {
+    setOpen(!header.classList.contains("nav-open"));
   });
   header.querySelectorAll("nav.mainnav a").forEach(function (a) {
-    a.addEventListener("click", function () {
-      header.classList.remove("nav-open");
-      burger.setAttribute("aria-expanded", "false");
-    });
+    a.addEventListener("click", function () { setOpen(false); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && header.classList.contains("nav-open")) {
+      setOpen(false);
+      burger.focus();
+    }
   });
 })();
 
