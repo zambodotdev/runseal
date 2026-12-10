@@ -634,6 +634,7 @@ import json, sys
 with open("guest_result.json") as f:
     result = json.load(f)
 sys.exit(0 if "47" in result["stdout"] else 1)</code></pre>
+<p>The grader also receives the guest's output files under <code>outputs/</code>, with the same relative paths the guest wrote. That is the shape the <a href="/llms.txt">llms.txt</a> agent walk uses: its candidate writes <code>answer.txt</code> and its grader reads <code>outputs/answer.txt</code>.</p>
 <p>With those three files in the current directory, this sequence is tested and works as written:</p>
 <pre><code>pip install runsealtech
 python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out receipt.json
