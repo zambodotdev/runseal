@@ -687,6 +687,8 @@ document.getElementById("load-sample").addEventListener("click", loadSample);
 document.getElementById("tamper").addEventListener("click", () => {
   rsTrack("tamper_demo_run", {page: "verify"});
   const el = document.getElementById("verify-input");
+  const before = el.value;
+  let parsed = true;
   try {
     const j = JSON.parse(el.value);
     if (j.canonical_bytes) {
@@ -695,7 +697,36 @@ document.getElementById("tamper").addEventListener("click", () => {
       j.canonical_bytes = RunsealVerify.b64encodeBytes(new TextEncoder().encode(RunsealVerify.canonRaw(payload)));
     } else { j.stdout = "tampered output, trust me"; }
     el.value = JSON.stringify(j, null, 2);
-  } catch(e) { el.value = el.value.replace("accuracy", "tampered"); }
+  } catch(e) { parsed = false; el.value = el.value.replace("accuracy", "tampered"); }
+  const box = document.getElementById("verify-result");
+  if (el.value !== before || parsed) {
+    // The receipt in the box just changed, so any verdict already
+    // on screen no longer describes it. Clear it instead of
+    // leaving a stale PASS next to a tampered receipt.
+    box.innerHTML = '<p class="verdict neutral">The receipt was tampered with. Verify it again to see it fail.</p>';
+    const passCard = document.getElementById("pass-explainer");
+    const failCard = document.getElementById("fail-explainer");
+    if (passCard) passCard.hidden = true;
+    if (failCard) failCard.hidden = true;
+  } else {
+    // Nothing in the box could be tampered (empty or unparseable
+    // with no replaceable text). Say so instead of doing nothing.
+    box.innerHTML = '<p class="verdict neutral">Nothing to tamper with yet. Load the sample receipt first, then tamper with it.</p>' + RS_NEXT_STEP;
+  }
+});
+// A verdict describes the exact bytes in the box. Any edit by hand
+// makes a shown verdict stale, so clear it on input; programmatic
+// loads (sample, ?r=, carried receipts) set .value directly and do
+// not fire this event, so the auto-check flows are unaffected.
+document.getElementById("verify-input").addEventListener("input", () => {
+  const box = document.getElementById("verify-result");
+  if (box && box.innerHTML) {
+    box.innerHTML = "";
+    const passCard = document.getElementById("pass-explainer");
+    const failCard = document.getElementById("fail-explainer");
+    if (passCard) passCard.hidden = true;
+    if (failCard) failCard.hidden = true;
+  }
 });
 function showExplainer(ok) {
   const passCard = document.getElementById("pass-explainer");
