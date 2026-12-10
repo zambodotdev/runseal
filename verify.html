@@ -615,7 +615,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="lead"><strong>In short:</strong> Verification is deliberately boring: recompute the hashes of the code, inputs and outputs, check the Ed25519 seal, and recompute the transparency anchor from the receipt itself. The CLI also checks the anchor against the full log when you pass one with --log. The verifier is open source, has zero dependencies, and needs no account or network.</p>
 <p class="lead">This page is the AER-1 offline verifier. Runseal receipts are AER-1 receipts, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), and this verifier checks any AER-1 receipt, from Runseal or anyone else, entirely in your browser: no network, no account, no upload, the receipt never leaves this page. Full conformance to AER-1 draft 26 ships in runsealtech 0.5.6, live on PyPI now.</p>
 
-<p><button class="btn ghost" id="load-sample">Load a real receipt minted by the local runner</button> &nbsp; <button class="btn ghost" id="tamper">Tamper with the output</button></p><p class="small">The sample receipt was minted by runsealtech 0.3.0 on 2026-12-08 and is kept as a worked example; current receipts name runsealtech 0.5.6.</p><p class="small">Prefer an API? The public receipt registry checks and stores receipts: <a href="https://runseal-registry.netlify.app/stats">runseal-registry.netlify.app</a> (POST /verify, POST /receipts, GET /receipts/:id, GET /stats). <span id="registry-live" hidden>Live count: <strong data-reg-stored></strong> receipts stored, <strong data-reg-verified></strong> verified.</span></p>
+<p><button class="btn ghost" id="load-sample">Load a real receipt minted by the local runner</button> &nbsp; <button class="btn ghost" id="tamper">Tamper with the output</button></p><p class="small">The sample receipt was minted by runsealtech 0.3.0 on 2026-12-08 and is kept as a worked example; current receipts name runsealtech 0.5.6. What changed in 0.5.6: <a href="docs/changelog">the changelog</a>.</p><p class="small">Prefer an API? The public receipt registry checks and stores receipts: <a href="registry">the registry page</a> (API at runseal-registry.netlify.app: POST /verify, POST /receipts, GET /receipts/:id, GET /stats). <span id="registry-live" hidden>Live count: <strong data-reg-stored></strong> receipts stored, <strong data-reg-verified></strong> verification checks.</span></p>
 <label class="pane-label" for="verify-input">Receipt JSON</label>
 <textarea class="receipt" id="verify-input" placeholder="Paste receipt JSON here"></textarea>
 <label class="pane-label" for="verify-pin">Expected signer public key (optional pin)</label>
@@ -801,11 +801,26 @@ document.getElementById("verify-btn").addEventListener("click", async () => {
     }).catch(function () {});
     return;
   }
-  if (!/^assets\/receipts\/[a-z0-9-]+\.json$/.test(r)) return;
-  fetch(r).then(function (res) { return res.json(); }).then(function (j) {
-    document.getElementById("verify-input").value = JSON.stringify(j, null, 2);
-    document.getElementById("verify-btn").click();
-  }).catch(function () {});
+  var regRe = /^https:\/\/runseal-registry\.netlify\.app\/receipts\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  if (/^assets\/receipts\/[a-z0-9-]+\.json$/.test(r) || regRe.test(r)) {
+    var loadWithTimeout = Promise.race([
+      fetch(r),
+      new Promise(function (_, reject) { setTimeout(function () { reject(new Error("load timed out")); }, 10000); })
+    ]);
+    loadWithTimeout.then(function (res) { if (!res.ok) throw new Error("fetch failed"); return res.json(); }).then(function (j) {
+      document.getElementById("verify-input").value = JSON.stringify(j, null, 2);
+      document.getElementById("verify-btn").click();
+    }).catch(function () {
+      document.getElementById("verify-result").innerHTML = '<p class="verdict fail">The receipt this link points to could not be loaded, so nothing was checked. Paste the receipt JSON above and press Verify this receipt, or open it as a <a href="proof?r=' + encodeURIComponent(r) + '">proof page</a>.</p>';
+    });
+    return;
+  }
+  // A ?r= this page cannot auto-load (a proof link for another
+  // surface, a shortened or mistyped link) used to strand the
+  // visitor on an empty box with no word about why. Say so, point
+  // at the proof page that does take this address, and leave the
+  // paste path one click away.
+  document.getElementById("verify-result").innerHTML = '<p class="verdict fail">This link carries a receipt address the verifier cannot auto-load: it auto-loads receipt wall links and Runseal registry receipt links. Open this address as a <a href="proof?r=' + encodeURIComponent(r) + '">proof page</a> instead, or paste the receipt JSON above and press Verify this receipt.</p>';
 })();
 </script>
 <script>
