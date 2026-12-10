@@ -1,17 +1,17 @@
 {
   "anchor": {
-    "anchored_at": 1796740565,
-    "entry_hash": "05f28844b6ed6828af6e2442537ed97ab3873c88830a943ebc445715c3099d44",
+    "anchored_at": 1796886409,
+    "entry_hash": "cf7203e7d9c5695393738c76ba31569b86155f6d42f17871dcb45d015556698c",
     "index": 1
   },
-  "created_at_unix_ms": 1796740565277,
+  "created_at_unix_ms": 1796886409007,
   "grader": {
     "code_sha256": "0b232acfbba3714e844c3e40f9741aad61679fb6ad42b29c056df408788d5dc8",
     "language": "python"
   },
-  "label": "differential study 2026-12-08 sealed wordfreq",
-  "manifest_id": "35af05c9-6146-4f93-a642-b7cd11c03acb",
-  "manifest_sha256": "c9818bce17bac4df5f8a07b8e82167fa68e75cc27407625e3d64e6ea6d0feaab",
+  "label": "differential study 2026-12-10 sealed wordfreq",
+  "manifest_id": "7f7dfc42-027d-4880-a9df-7655ce41665f",
+  "manifest_sha256": "c538b0d32bb81e8629bc4bc593a1457fba675cd110723d7366852f92e14a6e8f",
   "manifest_type": "https://runseal.tech/run-manifest/v1",
   "task_count": 4,
   "tasks": [

@@ -1,17 +1,17 @@
 {
   "anchor": {
-    "anchored_at": 1796740565,
-    "entry_hash": "72a99fd17fe6f132aa8768e9066649c6c759aafd569205d0fc5780c7b52f0387",
+    "anchored_at": 1796886408,
+    "entry_hash": "eff9256f7693975b24088331b4c7b0d43317e704aafdb193da35bcba5d572b7a",
     "index": 0
   },
-  "created_at_unix_ms": 1796740565184,
+  "created_at_unix_ms": 1796886408882,
   "grader": {
     "code_sha256": "39a26c248aea8d8da173f72a91739005543d4822bc4334fd1d278e054842b961",
     "language": "python"
   },
-  "label": "differential study 2026-12-08 sealed divsum",
-  "manifest_id": "07f8a454-c414-4d77-9b7a-b3ffdbc0780b",
-  "manifest_sha256": "8de9bbdf63fda57487dc0fa02177734aeb9a230821a7a3bed4824903ac8652fd",
+  "label": "differential study 2026-12-10 sealed divsum",
+  "manifest_id": "2e3e47b5-f0ab-4f99-9862-56ca76ea3c77",
+  "manifest_sha256": "6dc39987e87275a2423bb7b863650bc870a6b62c17b54740f3a8340373b4dc8c",
   "manifest_type": "https://runseal.tech/run-manifest/v1",
   "task_count": 4,
   "tasks": [
