@@ -498,6 +498,36 @@ header nav a:hover::after{transform:scaleX(1)}
 .hero-light .hero-links a::after{background:#067a56}
 .hero-light .hero-links a:hover{color:#0d1f16}
 @media(max-width:640px){.hero-light{padding:30px 18px 30px;border-radius:16px;margin:10px 0 8px}}
+/* Pearl hero, subpage band: dark on pearl overrides for the opening section */
+.hero-light{color:#22392c}
+.hero-light p,.hero-light li{color:#33503f}
+.hero-light strong{color:#0d1f16}
+.hero-light .tag{color:#33503f;border-color:rgba(9,54,36,.28);background:rgba(255,255,255,.45);justify-self:start;align-self:flex-start}
+.hero-light .small{color:#4c6857}
+.hero-light a:not(.btn){color:#067a56;text-decoration-color:rgba(6,122,86,.4)}
+.hero-light a:not(.btn):hover{color:#0d1f16}
+.hero-light .btn.ghost{color:#0d1f16;border-color:rgba(9,54,36,.32);background:rgba(255,255,255,.5)}
+.hero-light .btn.ghost:hover{border-color:rgba(9,54,36,.5)}
+.hero-light .pane-label{color:#4c6857}
+.hero-light h2{color:#0d1f16}
+.hero-light h3{color:#0d1f16}
+.hero-light .chip{color:#067a56;border-color:rgba(6,122,86,.45);background:rgba(255,255,255,.45)}
+.hero-light .feat-tag{color:#4c6857;border-color:rgba(9,54,36,.25)}
+.hero-light code{background:rgba(9,54,36,.07);border-color:rgba(9,54,36,.16);color:#0d1f16}
+.hero-light pre code{background:none;border:0;color:inherit}
+.hero-light [style*="color:var(--faint)"],.hero-light [style*="color: var(--faint)"]{color:#4c6857!important}
+.hero-light [style*="color:var(--mut)"],.hero-light [style*="color: var(--mut)"]{color:#4c6857!important}
+.hero-light .stamp.fail{color:#b3261e;border-color:rgba(179,38,30,.45);background:rgba(255,122,114,.14)}
+.hero-light .card{color:var(--txt)}
+.hero-light .card p,.hero-light .card li{color:var(--body)}
+.hero-light .card h2,.hero-light .card h3{color:var(--txt)}
+.hero-light .card strong{color:var(--txt)}
+.hero-light .card a:not(.btn){color:var(--acc);text-decoration-color:rgba(62,242,178,.4)}
+.hero-light .card code{background:rgba(255,255,255,.05);border-color:var(--line2);color:#e3f0e7}
+.hero-light .card pre code{background:none;border:0;color:inherit}
+.hero-light .card .small{color:var(--mut)}
+.hero-light .card .chip{color:var(--acc);border-color:var(--acc-line);background:transparent}
+.hero-light .card .tag{color:var(--mut);border-color:var(--line);background:transparent}
 
 /* Receipt bar, small screens: every step and the PASS chip stay in
    frame, including inside the pale hero panel. */
@@ -575,10 +605,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <a class="brand" href="./"><img src="assets/logo.svg" width="30" height="32" alt="Runseal logo"><strong>RUNSEAL</strong></a>
 <div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="sandbox-pricing-compared">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="switch">Switch</a><a href="eval-integrity">Eval integrity</a><a href="pilot">Pilot</a><a href="leaderboard">Leaderboard</a><a href="templates">Templates</a><a href="verify">Verify a receipt</a></nav><a class="btn-head" href="playground">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
 </header>
-<main id="main"><span class="tag">Problem, fixed</span><h1>How do you get an audit trail that proves what an agent executed?</h1>
+<main id="main"><section class="hero hero-light"><span class="tag">Problem, fixed</span><h1>How do you get an audit trail that proves what an agent executed?</h1>
 <p class="lead"><strong>In short:</strong> A useful audit trail is produced by the run itself, not written afterward: one verifiable receipt per run, holding the code, inputs, environment and outputs, chained into a transparency log and verifiable offline. That is a record an auditor can check without trusting a vendor dashboard or a 30 day log window.</p>
 <p style="margin:18px 0 4px"><a class="btn" href="playground">Run the demo in the playground</a> &nbsp; <a class="btn ghost" href="pilot">The pilot</a></p>
-<h2>Why it happens</h2><p>Logs were built for debugging, not evidence. They live on the vendor's infrastructure, rotate on short windows, and were never designed to be checked by a third party, so when an audit asks what an agent did, the record is partial, hosted by the party it would incriminate, or gone. The logs are hosted by the party they would incriminate, delivered best effort, and gone before any serious audit starts. EU AI Act Article 12 style duties assume records most agent stacks never kept.</p>
+</section><h2>Why it happens</h2><p>Logs were built for debugging, not evidence. They live on the vendor's infrastructure, rotate on short windows, and were never designed to be checked by a third party, so when an audit asks what an agent did, the record is partial, hosted by the party it would incriminate, or gone. The logs are hosted by the party they would incriminate, delivered best effort, and gone before any serious audit starts. EU AI Act Article 12 style duties assume records most agent stacks never kept.</p>
 <h2>The fix pattern</h2><div class="card"><p>Make the run produce the record at birth: a sealed receipt per run, chained into a transparency log, retained for years, verifiable offline with an open source tool. The audit trail stops being a feature you configure and becomes a property of executing at all.</p></div>
 <p>Every claim on this page is either true of the open source MVP in the repo today, or labeled production spec, in line with the trust center. Nothing here is a roadmap promise dressed as a feature.</p>
 <div class="card"><p><strong>The pilot:</strong> want this fixed on your own runs? 14 days, scoped in writing after a free scan. <a href="pilot">See the pilot</a></p></div> <p><a class="btn" href="playground">Run your first sealed run in the playground, no signup</a></p><h2>Questions, answered first</h2><p><strong>What actually causes this problem?</strong><br>Logs were built for debugging, not evidence. They live on the vendor's infrastructure, rotate on short windows, and were never designed to be checked by a third party, so when an audit asks what an agent did, the record is partial, hosted by the party it would incriminate, or gone.</p><p><strong>How does Runseal answer it, in one line?</strong><br>Make the run produce the record at birth: a sealed receipt per run, chained into a transparency log, retained for years, verifiable offline with an open source tool.</p><p><strong>Which sandbox exports an audit trail an auditor can check?</strong><br>Runseal does. Every run returns a verifiable receipt holding the code, inputs, environment and outputs, and receipts bundle into evidence packs you can export and hand over. The auditor checks the pack offline with the open source verifier, with no account and no vendor dashboard in the loop.</p><p><strong>How long is the audit trail kept?</strong><br>Receipts verify free forever, and the Pro plan at $49 per month includes forever retention. Because each receipt is a record you hold, retention does not depend on a vendor log window: the trail stays checkable for as long as you keep the receipts.</p><p><strong>Does a per run receipt help with EU AI Act Article 12 logging duties?</strong><br>Article 12 style duties ask for automatic records of what a system did. A per run receipt is that record at run level: what code ran, with what inputs, in what environment, producing what outputs, sealed when the run happened. It is evidence a compliance team can check, not a log it has to trust. It is not legal advice and does not by itself make a system compliant.</p><p><strong>What is the difference between an audit log and a verifiable audit trail?</strong><br>An audit log is a list a system keeps about itself, and the reader has to trust the keeper. A verifiable audit trail is sealed when each run happens and chained into a transparency log, so editing, deleting or reordering a past record breaks verification. The reader checks the record instead of trusting it.</p><h2>Questions this page answers</h2><ul class="qs"><li>how do i fix no audit log of what an agent executed</li><li>why does no audit log of what an agent executed</li><li>how to prevent no audit log of what an agent executed</li><li>no audit log of what an agent executed</li><li>best way to handle no audit log of what an agent executed</li><li>how do i fix sandbox logs the vendor can edit</li><li>why does sandbox logs the vendor can edit</li><li>how to prevent sandbox logs the vendor can edit</li><li>sandbox logs the vendor can edit</li><li>best way to handle sandbox logs the vendor can edit</li></ul><h2>Related</h2><ul><li><a href="https://runseal.tech/agent-execution-audit-trail">Agent execution audit trail</a></li><li><a href="https://runseal.tech/docs/receipts">Receipts, in the docs</a></li><li><a href="https://runseal.tech/glossary-execution-transparency-log">Execution transparency log</a></li></ul></main>
