@@ -618,6 +618,14 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p>The MCP route is the fastest first test. The Runseal MCP stdio server works from any MCP client, so you can call run_code on a real task today, check the first receipt, and decide from that evidence whether the proof layer earns a permanent place in your pipeline.</p>
 
 <p>Measured, not claimed: in the <a href="https://runseal.tech/differential-study">differential study</a>, leaky 4 of 8 vs sealed 2 of 8, 16 verifiable receipts.</p>
+<h2>Plans</h2>
+<style>.plan-actions{display:flex;gap:14px;align-items:center;flex:none;min-width:0}.plan-actions .plan-go{text-decoration:none;display:inline-flex;align-items:center;min-height:40px}.plan-pay{background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:13.5px;padding:11px 14px;border-radius:var(--r-sm);text-decoration:none;white-space:nowrap}.plan-pay:hover{color:var(--acc-ink)}@media(max-width:640px){.plan-actions{flex:1 1 100%;flex-wrap:wrap;margin-left:0;row-gap:10px}.plan-actions .plan-go{flex:1 1 140px}.plan-pay{max-width:100%}}</style>
+<div class="plan-strip">
+<div class="plan-row"><span class="plan-name">Hobby</span><span class="plan-price">$0</span><span class="plan-scope">Receipts on every run. No card.</span><span class="plan-actions"><a class="plan-go" href="/playground">Start free</a></span></div>
+<div class="plan-row"><span class="plan-name">Starter</span><span class="plan-price">$12/mo</span><span class="plan-scope">Hosted proof pages and the verified badge.</span><span class="plan-actions"><a class="plan-go" href="https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL" target="_blank" rel="noopener">Pay once $12</a><a class="plan-pay" data-tier="starter" href="/sandbox-pricing-compared#plan-starter">Subscribe (plans page)</a></span></div>
+<div class="plan-row"><span class="plan-name">Pro</span><span class="plan-price">$49/mo</span><span class="plan-scope">Everything in Starter, with priority support.</span><span class="plan-actions"><a class="plan-go" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" target="_blank" rel="noopener">Pay once $49</a><a class="plan-go" href="https://www.paypal.com/ncp/payment/P9N6VEX8KR43L" target="_blank" rel="noopener">Pay once $490 (annual)</a><a class="plan-pay" data-tier="pro" href="/sandbox-pricing-compared#plan-pro">Subscribe (plans page)</a></span></div>
+<div class="plan-row"><span class="plan-name">Eval</span><span class="plan-price">$299/mo</span><span class="plan-scope">Everything in Pro, for eval and benchmark teams.</span><span class="plan-actions"><a class="plan-go" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" target="_blank" rel="noopener">Pay once $299</a><a class="plan-pay" data-tier="eval" href="/sandbox-pricing-compared#plan-eval">Subscribe (plans page)</a></span></div>
+</div>
 <h2>Questions</h2>
 <h3>Are Sprites cheaper than Runseal?</h3>
 <p>It depends on the workload shape, and both answers are documented here. A fully busy hour at Sprites unit rates, $0.0385 per CPU hour and $0.021875 per GB hour, adds up to about $0.165 for 2 vCPU and 4 GiB, before storage, against Runseal at $0.128. A mostly idle Sprite charges no compute while asleep, so its compute cost for bursty work can be far lower than a flat shape price suggests.</p>
@@ -634,6 +642,19 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </ul>
 <p>Runseal is not affiliated with Fly.io.</p>
 <p class="small">Updated December 8, 2026.</p>
+<h2>Related</h2>
+<ul>
+<li><a href="/migrate-from-fly-sprites">Migrating from Fly Sprites, step by step</a></li>
+<li><a href="/alternatives/e2b">The E2B comparison page</a></li>
+<li><a href="/alternatives/daytona">Daytona pricing, checked against Runseal</a></li>
+<li><a href="/alternatives/modal">Modal alternative</a></li>
+<li><a href="/alternatives/vercel">Vercel pricing and limits</a></li>
+<li><a href="/alternatives/cloudflare">Runseal vs Cloudflare</a></li>
+<li><a href="/alternatives/runloop">Runloop sandbox limits, compared</a></li>
+<li><a href="/alternatives/northflank">The Northflank comparison page</a></li>
+<li><a href="/alternatives/codesandbox">CodeSandbox pricing, checked against Runseal</a></li>
+<li><a href="/alternatives/blaxel">Blaxel alternative</a></li>
+</ul>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="/llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="/">Home</a> · <a href="/templates">Templates</a> · <a href="/framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 
