@@ -632,7 +632,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="reg-live"><span class="live-dot" aria-hidden="true"></span><span>Live from the registry, counted as receipts are stored and checks are run.</span></p>
 </div>
 </section><h2>What stored means</h2>
-<p>A receipt is stored when someone saves it to the registry. The registry keeps the exact bytes under the receipt's own id, and the first write wins: a different receipt offered under an id that already exists is refused, so what was saved is what is served back. A stored receipt has a permanent address anyone can open, here as a <a href="proof">proof page</a> or as the raw receipt JSON.</p>
+<p>A receipt is stored when someone saves it to the registry. The registry keeps the exact bytes under the receipt's own id, and the first write wins: a different receipt offered under an id that already exists is refused, so what was saved is what is served back. A stored receipt gets an address anyone can open, here as a <a href="proof">proof page</a> or as the raw receipt JSON.</p>
 <h2>What a verification check means</h2>
 <p>A check is one run of the verifier against one receipt: the hashes are recomputed from the receipt's own content, the Ed25519 seal is checked, and a verdict comes back. A check can run against any receipt, one stored in this registry or one pasted in fresh, and the same receipt can be checked many times by many people. That is why the check count runs ahead of the stored count: the gap between the two numbers is receipts being re-checked, not receipts that do not exist.</p>
 <h2>Check a receipt now</h2>
