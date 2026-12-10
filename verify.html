@@ -615,7 +615,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="lead"><strong>In short:</strong> Verification is deliberately boring: recompute the hashes of the code, inputs and outputs, check the Ed25519 seal, and recompute the transparency anchor from the receipt itself. The CLI also checks the anchor against the full log when you pass one with --log. The verifier is open source, has zero dependencies, and needs no account or network.</p>
 <p class="lead">This page is the AER-1 offline verifier. Runseal receipts are AER-1 receipts, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), and this verifier checks any AER-1 receipt, from Runseal or anyone else, entirely in your browser: no network, no account, no upload, the receipt never leaves this page. Full conformance to AER-1 draft 26 ships in runsealtech 0.5.6, live on PyPI now.</p>
 
-<p><button class="btn ghost" id="load-sample">Load a real receipt minted by the local runner</button> &nbsp; <button class="btn ghost" id="tamper">Tamper with the output</button></p><p class="small">The sample receipt was minted by runsealtech 0.3.0 on 2026-12-08 and is kept as a worked example; current receipts name runsealtech 0.5.6.</p><p class="small">Prefer an API? The public receipt registry checks and stores receipts: <a href="https://runseal-registry.netlify.app/stats">runseal-registry.netlify.app</a> (POST /verify, POST /receipts, GET /receipts/:id, GET /stats).</p>
+<p><button class="btn ghost" id="load-sample">Load a real receipt minted by the local runner</button> &nbsp; <button class="btn ghost" id="tamper">Tamper with the output</button></p><p class="small">The sample receipt was minted by runsealtech 0.3.0 on 2026-12-08 and is kept as a worked example; current receipts name runsealtech 0.5.6.</p><p class="small">Prefer an API? The public receipt registry checks and stores receipts: <a href="https://runseal-registry.netlify.app/stats">runseal-registry.netlify.app</a> (POST /verify, POST /receipts, GET /receipts/:id, GET /stats). <span id="registry-live" hidden>Live count: <strong data-reg-stored></strong> receipts stored, <strong data-reg-verified></strong> verified.</span></p>
 <label class="pane-label" for="verify-input">Receipt JSON</label>
 <textarea class="receipt" id="verify-input" placeholder="Paste receipt JSON here"></textarea>
 <label class="pane-label" for="verify-pin">Expected signer public key (optional pin)</label>
@@ -692,7 +692,7 @@ function plainForFail(c) {
   if (n.indexOf("provenance") !== -1 || n.indexOf("schema_version") !== -1 || n.indexOf("uuid") !== -1 || n.indexOf("created_at") !== -1 || n.indexOf("verification_status") !== -1 || n.indexOf("tool names") !== -1 || n.indexOf("core members") !== -1) return "The receipt's identity fields do not agree with each other. The receipt was edited after it was sealed, or it was never minted the way it claims.";
   return "This receipt does not match what was sealed when the run finished. Something in it was changed, or it was never a complete receipt.";
 }
-document.getElementById("verify-btn").addEventListener("click", async () => {
+async function doVerify() {
   const box = document.getElementById("verify-result");
   let j; try { j = JSON.parse(document.getElementById("verify-input").value); }
   catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">FAIL: not valid JSON. Paste a receipt, or load the sample above.</p>' + RS_NEXT_STEP; showExplainer(false); rsTrack("verify_fail", {page: "verify", reason: "json"}); return; }
@@ -766,6 +766,14 @@ document.getElementById("verify-btn").addEventListener("click", async () => {
   box.querySelector("pre").textContent = lines;
   showExplainer(stampOk && (stampText === "PASS" || stampText === "PASS (UNPINNED)"));
   rsTrack(stampOk ? "verify_pass" : "verify_fail", {page: "verify"});
+}
+document.getElementById("verify-btn").addEventListener("click", async () => {
+  const btn = document.getElementById("verify-btn");
+  if (btn.disabled) return;
+  btn.disabled = true;
+  const label = btn.textContent;
+  btn.textContent = "Checking...";
+  try { await doVerify(); } finally { btn.disabled = false; btn.textContent = label; }
 });
 </script>
 <script src="assets/motion.js"></script>
@@ -785,10 +793,33 @@ document.getElementById("verify-btn").addEventListener("click", async () => {
     }
   } catch (e) {}
   var r = new URLSearchParams(window.location.search).get("r");
-  if (!r || !/^assets\/receipts\/[a-z0-9-]+\.json$/.test(r)) return;
+  if (!r) {
+    // Cold arrival with nothing carried in: preload the worked
+    // example and check it, so the first proof takes zero clicks.
+    loadSample().then(function () {
+      if (document.getElementById("verify-input").value.trim()) document.getElementById("verify-btn").click();
+    }).catch(function () {});
+    return;
+  }
+  if (!/^assets\/receipts\/[a-z0-9-]+\.json$/.test(r)) return;
   fetch(r).then(function (res) { return res.json(); }).then(function (j) {
     document.getElementById("verify-input").value = JSON.stringify(j, null, 2);
     document.getElementById("verify-btn").click();
+  }).catch(function () {});
+})();
+</script>
+<script>
+// Live registry counters next to the registry mention above,
+// fetched from the registry's own stats endpoint. If the fetch
+// fails the span stays hidden and nothing depends on it.
+(function () {
+  var box = document.getElementById("registry-live");
+  if (!box || !window.fetch) return;
+  fetch("https://runseal-registry.netlify.app/stats").then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || typeof j.receipts_stored !== "number" || typeof j.receipts_verified !== "number") return;
+    box.querySelector("[data-reg-stored]").textContent = j.receipts_stored.toLocaleString("en-US");
+    box.querySelector("[data-reg-verified]").textContent = j.receipts_verified.toLocaleString("en-US");
+    box.hidden = false;
   }).catch(function () {});
 })();
 </script>
