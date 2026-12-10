@@ -838,8 +838,8 @@ document.getElementById("verify-btn").addEventListener("click", async () => {
   try { await doVerify(); } finally { btn.disabled = false; btn.textContent = label; }
 });
 </script>
-<script src="assets/motion.js"></script>
-<script src="assets/copy.js"></script>
+<script defer src="assets/motion.js"></script>
+<script defer src="assets/copy.js"></script>
 <script>
 // Receipt wall links land here with ?r=assets/receipts/<name>.json:
 // load that receipt and verify it in one click. The path is pinned
