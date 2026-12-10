@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Long sessions and persistence, stated exactly | Runseal</title>
-<meta name="description" content="Runseal session and persistence semantics with no marketing fog: the MVP has no sessions and wipes every run, and the production spec defines pause, resume, snapshot and fork in exact terms.">
+<title>How sandbox sessions and persistence work | Runseal</title>
+<meta name="description" content="Sandbox sessions and persistence in Runseal, stated exactly: no sessions in the local runner, a wiped workdir per run, and receipts that persist. Free.">
 <link rel="canonical" href="https://runseal.tech/sessions-and-persistence">
-<meta property="og:type" content="website"><meta property="og:title" content="Long sessions and persistence, stated exactly | Runseal">
-<meta property="og:description" content="Runseal session and persistence semantics with no marketing fog: the MVP has no sessions and wipes every run, and the production spec defines pause, resume, snapshot and fork in exact terms.">
+<meta property="og:type" content="website"><meta property="og:title" content="How sandbox sessions and persistence work">
+<meta property="og:description" content="Sandbox sessions and persistence in Runseal, stated exactly: no sessions in the local runner, a wiped workdir per run, and receipts that persist. Free.">
 <meta property="og:image" content="https://runseal.tech/assets/og-sessions-and-persistence.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/sessions-and-persistence">
@@ -569,6 +569,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="assets/motion.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Sessions and persistence", "item": "https://runseal.tech/sessions-and-persistence"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -576,9 +577,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <a class="brand" href="./"><img src="assets/logo.svg" width="30" height="32" alt="Runseal logo"><strong>RUNSEAL</strong></a>
 <div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="sandbox-pricing-compared">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="switch">Switch</a><a href="eval-integrity">Eval integrity</a><a href="pilot">Pilot</a><a href="leaderboard">Leaderboard</a><a href="templates">Templates</a><a href="verify">Verify a receipt</a></nav><a class="btn-head" href="playground">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
 </header>
-<main id="main"><span class="tag">Semantics, in writing</span><h1>Long sessions and persistence, stated exactly</h1>
+<main id="main"><span class="tag">Semantics, in writing</span><h1>How do sandbox sessions and persistence work in Runseal?</h1>
 
-<p class="lead">In the Runseal MVP there are no sessions and nothing persists between runs. Every call is one run: a fresh temporary directory, a hard wall clock timeout (60 seconds by default in the local runner, set per call), and the directory is wiped when the run ends. The only things that survive a run are its verifiable receipt and its line in the metering ledger. Anything else you have read about pause, resume and snapshots on this page is the production spec, labeled as such, that we intend to be held to.</p>
+<p class="lead"><strong>In short:</strong> In the local runner there are no sessions and nothing persists between runs: every call is one run in a fresh directory, with a hard wall clock timeout you set per call (60 seconds by default), and the directory is wiped when the run ends. The only things that survive a run are its verifiable receipt and its line in the metering ledger.</p>
+<p>Anything else you have read about pause, resume and snapshots on this page is the production spec, labeled as such, that we intend to be held to.</p>
 <h2>Why this page exists</h2>
 <p>Persistence is the minefield of this category. One vendor's pause keeps memory and files, another's stop throws processes away, a third has no pause at all and calls a filesystem snapshot the same word. Teams find out which meaning they bought after a stopped sandbox comes back empty. We would rather define every word before we sell it.</p>
 <h2>The vocabulary, defined here and nowhere else</h2>
@@ -588,7 +590,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <tr><td>Pause</td><td>Production only: a snapshot of memory plus filesystem. Resume restores both, or fails loudly and says why. Never a silent downgrade to filesystem only.</td><td>Anything from full memory state to "your files are probably still there".</td></tr>
 <tr><td>Snapshot</td><td>A content addressed image of a paused session, identified by the same hash that appears in the receipt of the run that resumes from it.</td><td>A backup with no identity you can check.</td></tr>
 <tr><td>Fork</td><td>Production only: copy on write branching from a snapshot, so two runs share a past and diverge. Each fork gets its own receipt naming the snapshot it came from.</td><td>A full copy, billed like one too.</td></tr>
-<tr><td>Receipt</td><td>The record that outlives everything above. Retention, stated plainly: local receipts are yours as long as you keep the files, at every tier including free. The public registry keeps a lookup copy of any receipt it stores, free, with no plan gate. The hosted vault keeps Eval receipts for one year (Coming).</td><td>A log line, retained 30 days if you are lucky.</td></tr></table>
+<tr><td>Receipt</td><td>The record that outlives everything above. Retention, stated plainly: local receipts are yours as long as you keep the files, at every tier including free. On Starter, the registry stores a lookup copy of each receipt with a hosted proof page. Hosted vault retention tiers are Coming, not live today.</td><td>A log line, retained 30 days if you are lucky.</td></tr></table>
 <h2>The production session spec, in plain terms</h2>
 <div class="card"><ul>
 <li>Timeouts are explicit: set at creation, visible in the API response, printed in the first receipt of the session.</li>
@@ -596,7 +598,12 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <li>Pause retention windows are stated per plan before you pay, the same table as receipt retention.</li>
 <li>A resume that cannot restore memory state does not pretend. It fails, and the failure is the receipt.</li>
 </ul></div>
-<p>See also: <a href="deterministic-replay">deterministic replay</a>, the other half of reproducibility, and the <a href="trust-center">trust center</a> for what any of this proves.</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://runseal.tech/deterministic-replay">Why LLM eval scores differ between runs</a></li>
+<li><a href="https://runseal.tech/trust-center">EU AI Act Article 12 logging and audit evidence</a></li>
+<li><a href="https://runseal.tech/egress-and-secrets">Sandbox egress controls and secrets brokering</a></li>
+</ul>
 
 <h2>Questions, answered straight</h2><div class="card"><h3>How long can a run last in the Runseal MVP?</h3><p>A run lasts 60 seconds by default in the local runner, and the limit is a per call setting with a hard wall clock kill. There are no long running sessions in the MVP at all. Session length belongs to the production spec on this page, and it is labeled as a spec, not a live feature.</p></div><div class="card"><h3>Does anything persist between runs?</h3><p>No. The working directory is created fresh for each run and wiped when the run ends. The only artifacts that persist are the verifiable receipt and the metering ledger line, which is the point: the evidence persists, the machine does not.</p></div><div class="card"><h3>What does pause mean at Runseal?</h3><p>In the production spec, pause means a snapshot of memory plus filesystem, and resume restores both or fails loudly. The MVP has no pause, because the MVP has no sessions. We define the word now so there is exactly one meaning to hold us to later.</p></div>
 <h2>Try it now</h2>
