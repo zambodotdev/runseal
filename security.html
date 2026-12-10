@@ -7,7 +7,47 @@
 <title>Security | Runseal</title>
 <meta name="description" content="Runseal security documentation lives in the docs: the security model, the signer, and what the local runner does and does not isolate. Redirecting there now.">
 <link rel="canonical" href="https://runseal.tech/docs/security">
+<meta property="og:type" content="website"><meta property="og:title" content="Security | Runseal">
+<meta property="og:description" content="Runseal security documentation lives in the docs: the security model, the signer, and what the local runner does and does not isolate. Redirecting there now.">
+<meta property="og:image" content="https://runseal.tech/assets/og-docs-security.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:url" content="https://runseal.tech/docs/security">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg">
+<!-- ANALYTICS-CONFIG: the single analytics config block for this page.
+     GA4_MEASUREMENT_ID and CLARITY_PROJECT_ID are set as the two values
+     below when the accounts are created (same values in
+     tools/generate_pages.py and tools/generate_scale_pages.py, so one
+     edit propagates). Empty means not configured yet: no loader fires,
+     and rsTrack calls are safe no-ops. No cookies beyond what GA4 and
+     Clarity set themselves, no fingerprinting. -->
+<script>
+window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
+(function () {
+  var cfg = window.RUNSEAL_ANALYTICS;
+  if (cfg.ga4) {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + cfg.ga4;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", cfg.ga4);
+  }
+  if (cfg.clarity) {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var c = document.createElement("script");
+    c.async = true;
+    c.src = "https://www.clarity.ms/tag/" + cfg.clarity;
+    document.head.appendChild(c);
+  }
+  window.rsTrack = function (name, params) {
+    params = params || {};
+    try { if (window.gtag && cfg.ga4) { gtag("event", name, params); } } catch (e) {}
+    try { if (window.clarity && cfg.clarity) { clarity("set", name, params.tier || params.page || "1"); } } catch (e) {}
+  };
+})();
+</script>
 </head><body>
 <p>Runseal security documentation has moved to <a href="https://runseal.tech/docs/security">the security docs</a>. See also <a href="https://runseal.tech/security-and-isolation">security and isolation</a> and the <a href="https://runseal.tech/trust-center">trust center</a>.</p>
 </body></html>
