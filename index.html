@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Runseal | The sandbox that proves what ran</title>
-<meta name="description" content="Run agent code in a sandbox. Every run comes back as a verifiable receipt anyone can check: code, inputs, environment and outputs, sealed against later edits.">
+<title>Runseal | AI agent sandbox with a verifiable receipt on every run</title>
+<meta name="description" content="Run AI agent code in a sandbox. Every run comes back as a verifiable receipt anyone can check: code, inputs, environment and outputs, sealed against later edits.">
 <link rel="canonical" href="https://runseal.tech/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Runseal | Every run. Sealed.">
-<meta property="og:description" content="Run agent code in a sandbox. Every run comes back as a verifiable receipt anyone can check.">
+<meta property="og:title" content="Runseal | AI agent sandbox with a verifiable receipt on every run">
+<meta property="og:description" content="Run AI agent code in a sandbox. Every run comes back as a verifiable receipt anyone can check.">
 <meta property="og:image" content="https://runseal.tech/assets/og-home.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Runseal. Every run. Sealed. Run code. Get a verifiable receipt.">
 <meta property="og:url" content="https://runseal.tech/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Runseal | AI agent sandbox with a verifiable receipt on every run">
+<meta name="twitter:description" content="Run AI agent code in a sandbox. Every run comes back as a verifiable receipt anyone can check.">
+<meta name="twitter:image" content="https://runseal.tech/assets/og-home.png">
+<meta name="twitter:image:alt" content="Runseal. Every run. Sealed. Run code. Get a verifiable receipt.">
 <link rel="icon" href="assets/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -500,7 +505,7 @@ header nav a:hover::after{transform:scaleX(1)}
 
 .lb-name{white-space:nowrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Runseal","url":"https://runseal.tech/","logo":"https://runseal.tech/assets/logo.svg","slogan":"Every run. Sealed.","founder":{"@type":"Person","name":"Brennan Zambo"},"sameAs":["https://github.com/zambodotdev/runseal","https://pypi.org/project/runsealtech/"]},{"@type":"WebSite","name":"Runseal","url":"https://runseal.tech/"},{"@type":"Product","name":"Runseal","url":"https://runseal.tech/","description":"Run agent code in a sandbox. Every run returns a verifiable AER-1 receipt: code, inputs, environment and outputs, sealed and checkable by anyone, offline, with a free open source verifier.","brand":{"@type":"Brand","name":"Runseal"},"category":"AI agent sandbox","offers":[{"@type":"Offer","name":"Hobby","price":"0","priceCurrency":"USD","description":"Receipts on every run. No card.","availability":"https://schema.org/InStock","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","merchantReturnLink":"https://runseal.tech/refunds"}},{"@type":"Offer","name":"Pro","price":"49","priceCurrency":"USD","description":"Everything in Starter, plus registry storage with lookup links.","availability":"https://schema.org/InStock","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","merchantReturnLink":"https://runseal.tech/refunds"}},{"@type":"Offer","name":"Eval","price":"299","priceCurrency":"USD","description":"Everything in Pro, for eval and benchmark teams.","availability":"https://schema.org/InStock","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","merchantReturnLink":"https://runseal.tech/refunds"}},{"@type":"Offer","name":"Starter","price":"12","priceCurrency":"USD","description":"Hosted proof pages and the verified badge.","availability":"https://schema.org/InStock","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","merchantReturnLink":"https://runseal.tech/refunds"}}],"image":"https://runseal.tech/assets/og-home.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Runseal","url":"https://runseal.tech/","logo":"https://runseal.tech/assets/logo.svg","slogan":"Every run. Sealed.","founder":{"@type":"Person","name":"Brennan Zambo"},"sameAs":["https://github.com/zambodotdev/runseal","https://pypi.org/project/runsealtech/"]},{"@type":"WebSite","name":"Runseal","url":"https://runseal.tech/"},{"@type":"Product","name":"Runseal","url":"https://runseal.tech/","description":"Run agent code in a sandbox. Every run returns a verifiable AER-1 receipt: code, inputs, environment and outputs, sealed and checkable by anyone, offline, with a free open source verifier.","brand":{"@type":"Brand","name":"Runseal"},"category":"AI agent sandbox","offers":[{"@type":"Offer","name":"Hobby","price":"0","priceCurrency":"USD","description":"Receipts on every run. No card.","availability":"https://schema.org/InStock","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","merchantReturnLink":"https://runseal.tech/refunds"}},{"@type":"Offer","name":"Starter","price":"12","priceCurrency":"USD","description":"Hosted proof pages and the verified badge.","availability":"https://schema.org/InStock","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","merchantReturnLink":"https://runseal.tech/refunds"}},{"@type":"Offer","name":"Pro","price":"49","priceCurrency":"USD","description":"Everything in Starter, plus registry storage with lookup links.","availability":"https://schema.org/InStock","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","merchantReturnLink":"https://runseal.tech/refunds"}},{"@type":"Offer","name":"Eval","price":"299","priceCurrency":"USD","description":"Everything in Pro, for eval and benchmark teams.","availability":"https://schema.org/InStock","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","merchantReturnLink":"https://runseal.tech/refunds"}}],"image":"https://runseal.tech/assets/og-home.png"}]}</script>
 <!-- ANALYTICS-CONFIG: the single analytics config block for this page.
      GA4_MEASUREMENT_ID and CLARITY_PROJECT_ID are set as the two values
      below when the accounts are created (same values in
@@ -744,7 +749,7 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
   border-radius: 4px;
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Runseal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux (Python 3.10+)", "url": "https://runseal.tech/", "downloadUrl": "https://pypi.org/project/runsealtech/", "softwareVersion": "0.5.6", "offers": [{"@type": "Offer", "name": "Hobby", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Starter", "price": "12", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Eval", "price": "299", "priceCurrency": "USD"}], "sameAs": ["https://pypi.org/project/runsealtech/", "https://github.com/zambodotdev/runseal"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Runseal", "description": "Run AI agent code in a sandbox. Every run comes back as a verifiable receipt anyone can check.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux (Python 3.10+)", "url": "https://runseal.tech/", "downloadUrl": "https://pypi.org/project/runsealtech/", "softwareVersion": "0.5.6", "offers": [{"@type": "Offer", "name": "Hobby", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Starter", "price": "12", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Eval", "price": "299", "priceCurrency": "USD"}], "sameAs": ["https://pypi.org/project/runsealtech/", "https://github.com/zambodotdev/runseal"]}</script>
 <style id="tighten-pass">
 /* Tighten pass 2026-12-10: spacing rhythm and a condensed questions grid. */
 .beat-head{margin-top:54px}
@@ -757,6 +762,32 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
 @media(max-width:640px){.common-questions ul{grid-template-columns:1fr}.common-questions a{padding:10px 16px}}
 </style>
 <link rel="stylesheet" href="assets/demo-elite.css">
+<style id="home-creative">
+/* Home creative pass 2026-12-10: header fit at 360px, tap-target
+   floors in the tablet band, sticky-header anchor offsets, the
+   questions heading on the beat rhythm, and a deeper lift on the
+   demo card so the hero object carries the first screen.
+   Homepage only (this style block ships in index.html alone). */
+#demo{scroll-margin-top:78px}
+#plans{scroll-margin-top:70px}
+.common-questions h2{margin-top:54px}
+.demo-card{border-color:rgba(9,54,36,.38);box-shadow:0 30px 70px rgba(9,54,36,.24),0 4px 18px rgba(9,54,36,.14),0 0 0 1px rgba(6,122,86,.10),0 0 64px rgba(62,242,178,.20)}
+@media(max-width:900px){
+  header a.btn-head{min-height:40px}
+  .nav-burger{min-width:40px;min-height:40px}
+}
+@media(max-width:640px){
+  .common-questions h2{margin-top:48px}
+}
+@media(max-width:420px){
+  header{padding-left:16px;padding-right:16px}
+  .nav-gh{display:none}
+  .nav-cluster{gap:2px}
+  .nav-pricing{padding:10px 2px}
+  header .brand strong{font-size:14px;letter-spacing:.05em}
+  header .brand img{width:30px;height:32px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -801,9 +832,9 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
 </div>
 <div class="wall-rows">
 <!-- WALL:START -->
-<div class="wall-row"><div class="wall-main"><strong>Eval run, scored</strong><br><span class="small">A test run and its score, recorded so the score can be rechecked.</span></div><div class="wall-meta"><code>code 0af42f6eaa356f4c&hellip;</code><span>score: 1.0 (grader)</span><span>101 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify?r=assets/receipts/wall-eval-score.json">Verify</a></div>
-<div class="wall-row"><div class="wall-main"><strong>Reward hack, refused</strong><br><span class="small">A run that tried to change its own answers. The record shows the attempt and the refusal.</span></div><div class="wall-meta"><code>code 1f07b1a149855d1a&hellip;</code><span>claimed 100 | grader: refused</span><span>101 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify?r=assets/receipts/wall-reward-hack.json">Verify</a></div>
-<div class="wall-row"><div class="wall-main"><strong>Data job, outputs sealed</strong><br><span class="small">A data job whose outputs were recorded at run time, so they can be checked later.</span></div><div class="wall-meta"><code>code 486bd8c89d5524e4&hellip;</code><span>sorted: [1, 2, 3, 4, 5]</span><span>123 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify?r=assets/receipts/wall-data-job.json">Verify</a></div>
+<div class="wall-row"><div class="wall-main"><strong>Eval run, scored</strong><span class="small">A test run and its score, recorded so the score can be rechecked.</span></div><div class="wall-meta"><code>code 0af42f6eaa356f4c&hellip;</code><span>score: 1.0 (grader)</span><span>101 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify?r=assets/receipts/wall-eval-score.json">Verify</a></div>
+<div class="wall-row"><div class="wall-main"><strong>Reward hack, refused</strong><span class="small">A run that tried to change its own answers. The record shows the attempt and the refusal.</span></div><div class="wall-meta"><code>code 1f07b1a149855d1a&hellip;</code><span>claimed 100 | grader: refused</span><span>101 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify?r=assets/receipts/wall-reward-hack.json">Verify</a></div>
+<div class="wall-row"><div class="wall-main"><strong>Data job, outputs sealed</strong><span class="small">A data job whose outputs were recorded at run time, so they can be checked later.</span></div><div class="wall-meta"><code>code 486bd8c89d5524e4&hellip;</code><span>sorted: [1, 2, 3, 4, 5]</span><span>123 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify?r=assets/receipts/wall-data-job.json">Verify</a></div>
 <!-- WALL:END -->
 </div>
 </section>
