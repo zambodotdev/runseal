@@ -786,7 +786,7 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
 <div class="beat-head">
 <p class="beat-kicker"><span class="beat-num">01</span> / CHECK IT YOURSELF</p>
 <h2>The receipt wall</h2>
-<p>Real receipts from the open source runner. One agent or <a href="swarms">a whole swarm</a>, one <a href="evidence-pack">evidence pack</a> proves the fleet's work.</p>
+<p>Real receipts from the open source runner, proven under attack in the <a href="flagship-audit">flagship audit</a>. One agent or <a href="swarms">a whole swarm</a>, one <a href="evidence-pack">evidence pack</a> proves the fleet's work.</p>
 </div>
 <div class="wall-rows">
 <!-- WALL:START -->
@@ -795,8 +795,6 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
 <div class="wall-row"><div class="wall-main"><strong>Data job, outputs sealed</strong><br><span class="small">A data job whose outputs were recorded at run time, so they can be checked later.</span></div><div class="wall-meta"><code>code 486bd8c89d5524e4&hellip;</code><span>sorted: [1, 2, 3, 4, 5]</span><span>123 ms &middot; 07:52 UTC</span></div><a class="btn ghost wall-verify" href="verify?r=assets/receipts/wall-data-job.json">Verify</a></div>
 <!-- WALL:END -->
 </div>
-<p class="flag-line">Proven under attack in the <a href="flagship-audit">flagship audit</a>, and measured in the <a href="differential-study">differential study</a>: the sealed pipeline caught the cheat the leaky one passed.</p>
-
 </section>
 
 
@@ -814,17 +812,15 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
 <div class="beat-head">
 <p class="beat-kicker"><span class="beat-num">02</span> / IN THE PACKAGE</p>
 <h2>What the package already does</h2>
-<p>The free package, runsealtech 0.5.6, today. Paid plans buy the proof layer around these runs: hosted proof pages, the verified badge and priority support.</p>
+<p>The free package, runsealtech 0.5.6, today.</p>
 </div>
 <div class="grid">
 <div class="card"><h3>Sealed evals</h3><p>The checker does its work after the program finishes, in a place the program cannot reach. Its score is locked into the receipt. <a href="/docs/sealed-evals">How sealed evals work</a>.</p></div>
 <div class="card"><h3>Completeness proofs</h3><p>You list every task before anything runs. Afterwards, the records must cover the whole list: one missing or extra record fails the check, and the gap is named. <a href="/evidence-pack">Evidence packs</a>.</p></div>
 <div class="card"><h3>Redteam corpus</h3><p>A ready-made set of 12 known ways programs cheat on tests, run against your checker as sealed runs, so a weak checker is caught before a candidate finds the hole.</p></div>
 <div class="card"><h3>Replay</h3><p>Run the job again from its receipt and compare every result. The verdict is MATCH or DIVERGED, with no softer word. <a href="/docs/replay">Replay, explained</a>.</p></div>
-<div class="card"><h3>Swarm runs</h3><p>Tag each run with the name of the agent that did it, so the work of a whole team packs into one bundle of records.</p></div>
 <div class="card"><h3>Framework adapters</h3><p>Adapters for promptfoo, Inspect, DeepEval and lm-eval-harness ship in the package, with separate integration packages for Inspect and LangChain Deep Agents. <a href="/docs/framework-adapters">The adapters</a>.</p></div>
-<div class="card"><h3>MCP server</h3><p>A zero-dependency MCP server on stdio, with run_code and verify_receipt tools for any MCP client. <a href="/docs/mcp">The MCP server</a>.</p></div>
-<div class="card"><h3>CI checks and migration</h3><p>The Runseal Verify GitHub Action checks receipts in CI. The CLI passes the guest exit code through unchanged, and a compatibility import plus the migrate scanner move existing sandbox code over. <a href="/docs/migrate">Migration</a>.</p></div>
+<div class="card"><h3>MCP server and CI</h3><p>A zero-dependency MCP server on stdio, with run_code and verify_receipt tools for any MCP client. The Runseal Verify GitHub Action checks receipts in CI, the CLI passes the guest exit code through unchanged, and a compatibility import plus the migrate scanner move existing sandbox code over. <a href="/docs/mcp">The MCP server</a>. <a href="/docs/migrate">Migration</a>.</p></div>
 </div>
 </section>
 
