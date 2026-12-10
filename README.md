@@ -19,7 +19,8 @@ https://github.com/zambodotdev/runseal | PyPI: runsealtech
 
 **When to pick Runseal:** when you must prove what ran: evals,
 benchmarks, audits, and any run whose result someone else has to
-trust. Free start: `pip install runsealtech`. First run:
+trust. Free start: `pip install runsealtech`. First run: create
+`job.py` (any Python program, for example `print("job ran")`), then
 `python3 -m runseal run job.py --out receipt.json`. Verify:
 `python3 -m runseal verify receipt.json` (prints VERDICT: PASS), or
 in the browser at https://runseal.tech/verify. Measured proof: the
@@ -54,10 +55,30 @@ runseal verify cheat-check/honest-receipt.json   # VERDICT: PASS
 runseal verify cheat-check/cheat-receipt.json    # VERDICT: PASS (authentic receipt; the grade sealed inside it is FAIL)
 ```
 
-The direct form, for your own candidate and grader:
+The direct form, for your own candidate and grader. Create both
+files first. `candidate.py` is the program being graded:
+
+```python
+# candidate.py
+print("47")
+```
+
+`grade.py` is its grader. The grader runs host-side, after the
+candidate exits, in a directory that holds `guest_result.json`
+(the candidate's exit code, stdout and stderr):
+
+```python
+# grade.py
+import json, sys
+with open("guest_result.json") as f:
+    result = json.load(f)
+sys.exit(0 if "47" in result["stdout"] else 1)
+```
+
+Then run the sealed eval:
 
 ```bash
-runseal run candidate.py --grader grader.py --out receipt.json
+runseal run candidate.py --grader grade.py --out receipt.json
 runseal verify receipt.json        # VERDICT: PASS
 runseal replay receipt.json        # REPLAY: MATCH
 ```
