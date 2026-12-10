@@ -1,0 +1,168 @@
+/* Runseal elite demo component (homepage + playground).
+   One component, both pages: scenario picker, editor with line
+   numbers and syntax tint, animated seal sequence, receipt card
+   with in-place verify and tamper. Guest code still runs only
+   through assets/demo-runner.js (sandboxed iframe + worker);
+   this file is presentation only. */
+.rsd{--rsd-line:rgba(255,255,255,.08);--rsd-line2:rgba(255,255,255,.05);
+  color:var(--body);font-family:var(--font);text-align:left}
+.rsd [hidden]{display:none!important}
+.rsd.shell{background:var(--code);border:1px solid var(--rsd-line);
+  border-radius:var(--r-lg);box-shadow:0 24px 60px rgba(3,10,18,.35);overflow:hidden}
+.rsd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 16px;border-bottom:1px solid var(--rsd-line)}
+.rsd-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:#a7bca9}
+.rsd-env{font-family:var(--mono);font-size:11px;color:#8ba583;
+  border:1px solid var(--rsd-line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.rsd-env.lit{color:var(--acc);border-color:var(--acc-line)}
+/* scenario picker */
+.rsd-scenarios{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px 0}
+.rsd-scen{flex:1 1 150px;appearance:none;background:rgba(255,255,255,.03);
+  border:1px solid var(--rsd-line);border-radius:var(--r-md);padding:10px 12px;
+  cursor:pointer;text-align:left;color:var(--body);font-family:var(--font);
+  transition:border-color .18s ease,background .18s ease}
+.rsd-scen:hover{border-color:rgba(255,255,255,.22)}
+.rsd-scen:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rsd-scen[aria-selected="true"]{background:var(--acc-dim);border-color:var(--acc-line)}
+.rsd-scen b{display:block;font-family:var(--disp);font-weight:600;font-size:14.5px;color:var(--txt)}
+.rsd-scen span{display:block;font-size:12px;color:#8ba583;margin-top:2px}
+.rsd-scen[aria-selected="true"] span{color:#a7bca9}
+/* editor */
+.rsd-editor{display:flex;margin:14px 16px 0;background:#0d1620;
+  border:1px solid var(--rsd-line);border-radius:var(--r-md);overflow:hidden}
+.rsd-gutter{flex:none;width:44px;padding:14px 0;background:rgba(255,255,255,.02);
+  border-right:1px solid var(--rsd-line2);overflow:hidden}
+.rsd-gutter-in{display:flex;flex-direction:column;align-items:flex-end;padding-right:10px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#54655a}
+.rsd-gutter-in span{height:calc(12.5px * 1.55)}
+.rsd-codewrap{position:relative;flex:1;min-width:0;height:248px}
+.rsd-hl{position:absolute;inset:0;margin:0;padding:14px 16px;overflow:hidden;
+  background:transparent;border:0;box-shadow:none;pointer-events:none}
+.rsd-hl code{display:block;font-family:var(--mono);font-size:12.5px;line-height:1.55;
+  color:#d9e8dc;white-space:pre;will-change:transform}
+.rsd-hl .copy-btn{display:none!important}
+.rsd-ta{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:14px 16px;
+  background:transparent;border:0;border-radius:0;box-shadow:none;resize:none;
+  font-family:var(--mono);font-size:12.5px;line-height:1.55;color:transparent;
+  caret-color:var(--acc);white-space:pre;overflow:auto}
+.rsd-ta:focus{outline:none}
+.rsd-codewrap:focus-within{box-shadow:inset 0 0 0 1px var(--acc-line)}
+.rsd-ta::selection{background:rgba(62,242,178,.28)}
+.tk-c{color:#6f8672;font-style:italic}
+.tk-s{color:#ffd479}
+.tk-n{color:#7ee0ff}
+.tk-k{color:#3ef2b2}
+.tk-f{color:#c4b5fd}
+/* run bar */
+.rsd-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px 0}
+.rsd-run{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;font-size:14.5px}
+.rsd-run .play{width:0;height:0;border-left:9px solid currentColor;
+  border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
+.rsd-kbd{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;opacity:.75;
+  border:1px solid rgba(3,33,23,.35);border-radius:5px;padding:2px 6px}
+.rsd-chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.rsd-chip{font-family:var(--mono);font-size:11.5px;color:#a7bca9;
+  border:1px solid var(--rsd-line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.rsd-chip b{color:var(--txt);font-weight:600}
+.rsd-chip.bad b{color:var(--bad)}
+/* output */
+.rsd-outwrap{padding:14px 16px 0}
+.rsd-label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:#8ba583;margin:0 0 8px}
+.rsd-out{margin:0;padding:12px 14px;background:#0d1620;border:1px solid var(--rsd-line2);
+  border-radius:var(--r-md);color:#f4faf6;font-family:var(--mono);font-size:12.5px;
+  line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+/* seal stepper */
+.rsd-steps{display:flex;align-items:flex-start;gap:0;padding:18px 16px 2px;list-style:none;margin:0}
+.rsd-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;
+  text-align:center;position:relative;min-width:0}
+.rsd-step::before{content:"";position:absolute;top:7px;left:-50%;width:100%;height:2px;
+  background:var(--rsd-line)}
+.rsd-step:first-child::before{display:none}
+.rsd-step.done::before{background:var(--acc-line)}
+.rsd-dot{width:16px;height:16px;border-radius:50%;border:2px solid #54655a;
+  background:var(--code);position:relative;z-index:1;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;line-height:1;color:transparent}
+.rsd-step.active .rsd-dot{border-color:var(--acc);color:transparent;
+  box-shadow:0 0 0 4px rgba(62,242,178,.15)}
+html.mtn .rsd-step.active .rsd-dot{animation:rsdpulse 1s ease-in-out infinite}
+@keyframes rsdpulse{0%,100%{box-shadow:0 0 0 3px rgba(62,242,178,.18)}50%{box-shadow:0 0 0 6px rgba(62,242,178,.05)}}
+.rsd-step.done .rsd-dot{border-color:var(--acc);background:var(--acc);color:#032117}
+.rsd-step.skipped .rsd-dot{border-style:dashed}
+.rsd-step-name{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:#8ba583}
+.rsd-step.active .rsd-step-name{color:var(--txt)}
+.rsd-step.done .rsd-step-name{color:#a7bca9}
+/* receipt card */
+.rsd-receipt{margin:14px 16px 0;border:1px solid var(--rsd-line);border-radius:var(--r-md);
+  background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 55%),#0d1620;
+  padding:14px 16px 16px}
+.rsd-receipt.tampered{border-color:rgba(255,122,114,.45)}
+.rsd-rec-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rsd-rec-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:#a7bca9}
+.rsd-rec-head .stamp{margin-left:auto}
+html.mtn .rsd-receipt.fresh .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes sealpress{0%{opacity:0;transform:scale(1.55) rotate(-7deg)}55%{opacity:1;transform:scale(.96) rotate(-2.1deg)}100%{opacity:1;transform:scale(1) rotate(-2.5deg)}}
+.rsd-row{display:flex;gap:14px;padding:8px 2px;border-top:1px solid var(--rsd-line2);
+  align-items:baseline;transition:background .5s ease}
+.rsd-row:first-of-type{margin-top:10px}
+.rsd-row dt{flex:none;width:92px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.1em;text-transform:uppercase;color:#8ba583;padding-top:1px}
+.rsd-row dd{margin:0;min-width:0;font-family:var(--mono);font-size:12.5px;color:#d9e8dc;
+  overflow-wrap:anywhere}
+.rsd-row.bound dt{color:var(--acc)}
+.rsd-row.bound{background:linear-gradient(90deg,rgba(62,242,178,.07),transparent 70%)}
+.rsd-row.badrow dt{color:var(--bad)}
+.rsd-row .grade-refused{color:var(--bad);font-weight:600}
+.rsd-row .grade-confirmed{color:var(--acc);font-weight:600}
+.rsd-row mark{background:rgba(255,122,114,.3);color:#ffb4ae;border-radius:3px;padding:0 2px}
+.rsd-raw{margin-top:12px}
+.rsd-raw summary{cursor:pointer;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.08em;text-transform:uppercase;color:#8ba583}
+.rsd-raw summary:hover{color:var(--txt)}
+.rsd-raw pre{margin:10px 0 0;max-height:300px;overflow:auto;font-size:12px;
+  white-space:pre-wrap;overflow-wrap:anywhere;background:#0a1219;
+  border:1px solid var(--rsd-line2);border-radius:var(--r-md);padding:12px 14px;color:#c7d6cb}
+.rsd-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.rsd-actions .btn{margin:0}
+.rsd-tamper-btn{border-color:rgba(255,122,114,.5)!important;color:#ffb4ae!important}
+.rsd-status{font-size:12.5px;color:#8ba583;margin:12px 0 0}
+.rsd-status a{color:var(--acc)}
+/* verdict */
+.rsd-verdict{margin:14px 16px 0;padding:14px 16px;border:1px solid var(--rsd-line);
+  border-radius:var(--r-md);background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 55%),var(--panel)}
+.rsd-verdict:has(.stamp.pass),.rsd-verdict:has(.stamp.neutral){border-color:var(--acc-line)}
+.rsd-verdict:has(.stamp.fail){border-color:rgba(255,122,114,.45)}
+.rsd-verdict p{margin:8px 0 0;font-size:13.5px}
+.rsd-verdict p:first-child{margin-top:0}
+html.mtn .rsd-verdict .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) both}
+/* plan strip */
+.rsd-strip{margin:16px;border:1px solid var(--acc-line);border-radius:var(--r-md);
+  background:var(--acc-dim);padding:14px 16px}
+.rsd-strip p{margin:0;font-size:13.5px;color:var(--txt)}
+.rsd-strip .rsd-plans{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px;align-items:center}
+.rsd-strip .btn{margin:0}
+.rsd-strip .allplans{font-size:13px;color:var(--acc);margin-left:2px}
+.rsd-foot{padding:0 16px 16px;font-size:12.5px;color:#8ba583;margin:0}
+.rsd-foot a{color:var(--acc)}
+@media(max-width:640px){
+  .rsd-codewrap{height:228px}
+  .rsd-scen{flex:1 1 100%}
+  .rsd-step-name{font-size:9.5px;letter-spacing:.04em}
+  .rsd-row{flex-direction:column;gap:2px}
+  .rsd-row dt{width:auto}
+  .rsd-chips{margin-left:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .rsd *,html.mtn .rsd *{animation:none!important;transition:none!important}
+}
+/* Estate overrides: the shared stylesheet styles #demo-code and
+   bare textarea/pre elements for the old demo; the editor overlay
+   needs its own exact metrics or the tint drifts off the text. */
+.rsd .rsd-ta#demo-code{min-height:0;font-size:12.5px;line-height:1.55;tab-size:2}
+.rsd .stamp.neutral{color:var(--txt);border-color:var(--line);background:rgba(255,255,255,.04)}
+.rsd .stamp{margin:0}
+.rsd-sub{display:block;color:#8ba583;font-size:11.5px;margin-top:3px;letter-spacing:0;text-transform:none}
