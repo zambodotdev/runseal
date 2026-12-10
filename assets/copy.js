@@ -38,8 +38,15 @@
         ta.style.position = "fixed"; ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand("copy"); ok(); } catch (e) {}
+        // COPIED shows only when the copy command reports success;
+        // it used to run unconditionally, claiming a copy that
+        // never happened when both clipboard paths failed.
+        var copied = false;
+        try { copied = document.execCommand("copy"); } catch (e) {}
         ta.remove();
+        if (copied) { ok(); return; }
+        b.textContent = "NOT COPIED";
+        setTimeout(function () { b.textContent = "COPY"; }, 1400);
       }
     });
     pre.appendChild(b);
