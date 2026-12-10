@@ -628,7 +628,13 @@ function canonical(obj){
   return "{" + Object.keys(obj).sort().map(k=>JSON.stringify(k)+":"+canonical(obj[k])).join(",") + "}";
 }
 let lastDemoReceipt = null;
-document.getElementById("demo-run").addEventListener("click", async () => {
+const demoRunBtn = document.getElementById("demo-run");
+demoRunBtn.addEventListener("click", async () => {
+  if (demoRunBtn.disabled) return;
+  demoRunBtn.disabled = true;
+  const demoRunLabel = demoRunBtn.textContent;
+  demoRunBtn.textContent = "Running...";
+  try {
   rsTrack("playground_run_started", {page: "playground"});
   const code = document.getElementById("demo-code").value;
   // Demo code runs in a sandboxed iframe (assets/demo-runner.js):
@@ -656,6 +662,7 @@ document.getElementById("demo-run").addEventListener("click", async () => {
   document.getElementById("demo-receipt-wrap").style.display = "block";
   document.getElementById("demo-out-wrap").scrollIntoView({ behavior: "smooth", block: "start" });
   rsTrack("receipt_minted", {page: "playground"});
+  } finally { demoRunBtn.disabled = false; demoRunBtn.textContent = demoRunLabel; }
 });
 document.getElementById("demo-verify").addEventListener("click", async () => {
   if (!lastDemoReceipt) return;
