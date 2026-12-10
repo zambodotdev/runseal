@@ -174,3 +174,14 @@ html.mtn .rsd-verdict .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) 
 .rsd .stamp.neutral{color:var(--txt);border-color:var(--line);background:rgba(255,255,255,.04)}
 .rsd .stamp{margin:0}
 .rsd-sub{display:block;color:#8ba583;font-size:11.5px;margin-top:3px;letter-spacing:0;text-transform:none}
+
+/* Home creative pass 2026-12-10: home mount only. On small screens
+   the seal-step names sit in a uniform two-line block instead of
+   wrapping ragged, and the keyboard shortcut hint (meaningless on
+   touch) is hidden. The selector requires data-page="home", so the
+   playground mount (data-page="playground") never matches and its
+   rendering is unchanged. */
+@media (max-width:640px){
+  .rsd-mount[data-page="home"] .rsd-step-name{font-size:9.5px;letter-spacing:.03em;line-height:1.4;min-height:2.8em;text-wrap:balance}
+  .rsd-mount[data-page="home"] .rsd-kbd{display:none}
+}
