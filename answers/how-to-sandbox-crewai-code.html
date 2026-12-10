@@ -597,6 +597,12 @@ crew_record["receipt"] = result.receipt</code></pre>
 <p>Also decide what happens on failure before you ship. A sandboxed step can time out, return a nonzero exit, or produce no output. Your crew should treat those as normal tool results with a receipt attached, not as crashes that lose the whole run record. Log the receipt either way, because a failed run with a clear record is far easier to debug than a missing run.</p>
 <h2>Try it now</h2>
 <p>Run the same commands on your own machine: <code>pip install runsealtech</code> is free, takes under a minute, and needs no account. Or run the demo in the <a href="https://runseal.tech/playground">playground</a> first, and check a receipt on the <a href="https://runseal.tech/verify">verify page</a>. When you need this across a whole benchmark, the <a href="https://runseal.tech/sandbox-pricing-compared">pricing page</a> shows the plans, and receipts and verification stay free on every tier.</p>
+<h2>Related answers</h2>
+<ul>
+<li><a href="https://runseal.tech/answers/how-to-sandbox-langchain-code">How do you sandbox LangChain code?</a></li>
+<li><a href="https://runseal.tech/answers/how-to-sandbox-openai-agents-sdk-code">Sandboxing code written for the OpenAI Agents SDK</a></li>
+<li><a href="https://runseal.tech/answers/how-to-give-an-mcp-client-a-code-sandbox">How to give an MCP client a code sandbox</a></li>
+</ul>
 <h2>Sources</h2>
 <ul>
 <li><a href="https://docs.crewai.com/">CrewAI documentation</a></li>

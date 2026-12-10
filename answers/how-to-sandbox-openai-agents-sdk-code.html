@@ -599,6 +599,12 @@ def run_python_tool(code: str) -> str:
 <p>Keep secrets on the host. If a later step needs an API, make that call in host code and pass only the data the sandboxed step needs. The guest environment is built from the run inputs only, and the signer and its key never enter the guest. That protection only holds if your tool does not copy host environment variables or files into the run by default.</p>
 <h2>Try it now</h2>
 <p>Run the same commands on your own machine: <code>pip install runsealtech</code> is free, takes under a minute, and needs no account. Or run the demo in the <a href="https://runseal.tech/playground">playground</a> first, and check a receipt on the <a href="https://runseal.tech/verify">verify page</a>. When you need this across a whole benchmark, the <a href="https://runseal.tech/sandbox-pricing-compared">pricing page</a> shows the plans, and receipts and verification stay free on every tier.</p>
+<h2>Related answers</h2>
+<ul>
+<li><a href="https://runseal.tech/answers/how-to-sandbox-crewai-code">Running CrewAI code inside a sandbox</a></li>
+<li><a href="https://runseal.tech/answers/how-to-sandbox-langchain-code">Running LangChain code inside a sandbox</a></li>
+<li><a href="https://runseal.tech/answers/how-to-sandbox-vercel-ai-sdk-code">How Vercel AI SDK code runs in a sandbox</a></li>
+</ul>
 <h2>Sources</h2>
 <ul>
 <li><a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK documentation</a></li>
