@@ -877,9 +877,28 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
         if (window.rsTrack) rsTrack("install_copy", { page: "home" });
         setTimeout(function () { copyBtn.textContent = "COPY"; copyBtn.classList.remove("copied"); }, 1600);
       };
+      var failed = function () {
+        copyBtn.textContent = "NOT COPIED";
+        setTimeout(function () { copyBtn.textContent = "COPY"; }, 1600);
+      };
+      // COPIED is shown only when a copy actually happened: the
+      // clipboard promise resolving, or the fallback command
+      // reporting success. A denied clipboard used to fall through
+      // to done() either way, claiming a copy that never happened.
+      var fallback = function () {
+        var ta = document.createElement("textarea");
+        ta.value = "pip install runsealtech";
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var okCopy = false;
+        try { okCopy = document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+        if (okCopy) { done(); } else { failed(); }
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText("pip install runsealtech").then(done, done);
-      } else { done(); }
+        navigator.clipboard.writeText("pip install runsealtech").then(done, fallback);
+      } else { fallback(); }
     });
   }
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
