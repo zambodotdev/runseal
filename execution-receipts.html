@@ -609,7 +609,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main"><section class="hero hero-light"><span class="tag">Receipts, explained</span><h1>How do you keep provenance for machine learning evaluation results?</h1>
 <p class="lead"><strong>In short:</strong> Provenance means a score can be traced, step by step, to the runs that produced it, with each run's code, inputs, environment and outputs recorded and sealed. Receipts are that provenance layer for evaluation results.</p>
-<p class="lead">An execution receipt is a portable record of one run: the code, the inputs, the environment, the outputs, sealed so any change to any field breaks verification. Think of it as the difference between a shopkeeper saying you paid, and holding the receipt.</p>
+<p class="lead">An execution receipt is a portable record of one run: the code, the inputs, the environment, the outputs, sealed so any change to any field breaks verification. Think of it as the difference between a shopkeeper saying you paid, and holding the receipt. Two pages go deeper: <a href="verifiable-code-execution">prove an AI agent ran this code</a> covers how the record is checked, and the <a href="agent-execution-audit-trail">sandbox execution proof and tamper-evident audit trail</a> page covers how receipts chain into a record an auditor can walk.</p>
 </section><h2>Anatomy of a Runseal receipt</h2>
 <p class="small">A real receipt minted by runsealtech 0.3.0 on 2026-12-08, kept as the worked example; a receipt names the package version that produced it in its tool entry, and current receipts name runsealtech 0.5.6 there. The field layout is unchanged.</p>
 <pre>{
