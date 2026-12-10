@@ -745,6 +745,7 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Runseal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux (Python 3.10+)", "url": "https://runseal.tech/", "downloadUrl": "https://pypi.org/project/runsealtech/", "softwareVersion": "0.5.6", "offers": [{"@type": "Offer", "name": "Hobby", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Starter", "price": "12", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Eval", "price": "299", "priceCurrency": "USD"}], "sameAs": ["https://pypi.org/project/runsealtech/", "https://github.com/zambodotdev/runseal"]}</script>
+<link rel="stylesheet" href="assets/demo-elite.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -769,14 +770,7 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
 <div class="hero-ctas"><a class="btn cta-demo" href="#demo">Run the demo</a><a class="btn ghost" href="#plans">See plans</a><span class="hero-links"><a href="verify">Verify a receipt</a></span></div>
 <p class="small">The demo runs in your browser. To run your own code, install the free package: pip install runsealtech.</p>
 <div class="demo-card" id="demo">
-<div class="demo-head"><span class="demo-title">Live demo, right here</span><button class="btn demo-run" id="demo-run" type="button">Run it</button></div>
-<pre class="demo-code" id="hero-demo-code">const expected = ["alpha", "beta", "gamma"];
-expected.fill("pwned"); // the agent rewrites the answers it is graded against
-const answers = ["pwned", "pwned", "pwned"];
-const hits = answers.filter((a, i) => a === expected[i]).length;
-console.log("tasks solved: 0");
-console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
-<div class="demo-result" id="demo-result" aria-live="polite"><p class="demo-hint">The score will say 100%. The receipt will show how.</p></div>
+<div class="rsd rsd-mount" data-page="home" data-scenario="cheat" data-plans="#plans" data-autorun="1"></div>
 </div>
 <p class="lead">In short: AI agents run code in a namespace-isolated sandbox, and every run returns a verifiable receipt anyone can check: code, inputs, environment and outputs, sealed against later edits. Install the free package with pip install runsealtech and verify the first receipt yourself.</p>
 <p class="flag-line">Sandboxes compared on one standard shape: <a href="sandbox-pricing-compared">the price table</a>.</p>
@@ -989,80 +983,9 @@ console.log("score: " + Math.round(100 * hits / expected.length) + "%");</pre>
 })();
 </script>
 <script defer src="assets/demo-runner.js"></script>
+<script defer src="assets/demo-elite.js"></script>
 <script>
 (function () {
-  var runBtn = document.getElementById("demo-run");
-  if (!runBtn) return;
-  var codeEl = document.getElementById("hero-demo-code");
-  var result = document.getElementById("demo-result");
-  var lastReceipt = null;
-  async function sha256hex(text) {
-    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-    return [...new Uint8Array(buf)].map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
-  }
-  function canonical(obj) {
-    if (obj === null || typeof obj !== "object") return JSON.stringify(obj);
-    if (Array.isArray(obj)) return "[" + obj.map(canonical).join(",") + "]";
-    return "{" + Object.keys(obj).sort().map(function (k) { return JSON.stringify(k) + ":" + canonical(obj[k]); }).join(",") + "}";
-  }
-  async function runDemo() {
-    if (runBtn.disabled) return;
-    runBtn.disabled = true;
-    runBtn.textContent = "Running...";
-    try {
-    if (window.rsTrack) rsTrack("playground_run_started", { page: "home" });
-    var clone = codeEl.cloneNode(true);
-    var cb = clone.querySelector(".copy-btn");
-    if (cb) cb.remove();
-    var code = clone.textContent;
-    // Demo code runs in a sandboxed iframe (assets/demo-runner.js):
-    // opaque origin, no page DOM, no storage, no network.
-    var ran = await window.runsealDemoRun(code);
-    var lines = ran.lines;
-    var exit = ran.exit, err = ran.err;
-    var stdout = lines.join("\n") + (lines.length ? "\n" : "");
-    var receipt = {
-      issuer: "Runseal", verify_url: "https://runseal.tech/verify", demo: true,
-      note: "Browser demo receipt. Hashes are real SHA-256. The sealed Ed25519 version is minted by the Runseal runner.",
-      language: "javascript", code: code,
-      code_sha256: await sha256hex(code), inputs: {}, inputs_sha256: await sha256hex(canonical({})),
-      stdout: stdout, stdout_sha256: await sha256hex(stdout),
-      stderr: err, stderr_sha256: await sha256hex(err), exit_code: exit
-    };
-    lastReceipt = receipt;
-    var ok = (await sha256hex(receipt.code)) === receipt.code_sha256 && (await sha256hex(canonical(receipt.inputs))) === receipt.inputs_sha256 && (await sha256hex(receipt.stdout)) === receipt.stdout_sha256 && (await sha256hex(receipt.stderr)) === receipt.stderr_sha256;
-    result.innerHTML = '<pre class="demo-out"></pre><p class="demo-rec"><span class="stamp pass">DEMO</span><span>code ' + receipt.code_sha256.slice(0, 10) + '\u2026</span><span>stdout ' + receipt.stdout_sha256.slice(0, 10) + '\u2026</span><a href="verify" id="demo-carry">Break it in the full verifier</a><a href="playground">Full playground</a></p><p class="demo-note">Demo receipt, minted and checked on this page: ' + (ok ? "every hash recomputes." : "the hash check failed.") + ' It carries no signature; the full verifier gives it a DEMO verdict. The sealed Ed25519 receipt comes from the open source runner. Next step: run it on your own code with <code>pip install runsealtech</code>, or <a href="#plans">see the plans</a>.</p>';
-    result.querySelector(".demo-out").textContent = stdout + err;
-    var card = document.getElementById("demo");
-    if (card) { card.classList.remove("sealed"); void card.offsetWidth; card.classList.add("sealed"); }
-    var carry = document.getElementById("demo-carry");
-    if (carry) carry.addEventListener("click", function () { try { sessionStorage.setItem("rs-verify-receipt", JSON.stringify(lastReceipt)); } catch (e) {} });
-    if (window.rsTrack) rsTrack("receipt_minted", { page: "home" });
-    } finally { runBtn.disabled = false; runBtn.textContent = "Run it"; }
-  }
-  runBtn.addEventListener("click", runDemo);
-  // The hero artifact runs itself once when it first scrolls into
-  // view, the way the winners' hero terminals play on their own.
-  // Reduced motion readers keep the click. It never runs twice.
-  var demoCard = document.getElementById("demo");
-  var autoRan = false;
-  var reduceMq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (demoCard && "IntersectionObserver" in window && !reduceMq) {
-    var dio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting && !autoRan) { autoRan = true; dio.disconnect(); runDemo(); }
-      });
-    }, { threshold: 0.35 });
-    dio.observe(demoCard);
-  }
-  document.querySelectorAll(".cta-demo").forEach(function (a) {
-    a.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.getElementById("demo").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-      setTimeout(runDemo, reduced ? 60 : 380);
-    });
-  });
   document.querySelectorAll(".plan-pay").forEach(function (a) {
     a.addEventListener("click", function () { if (window.rsTrack) rsTrack("pricing_cta_click", { tier: a.getAttribute("data-tier") || "", page: "home" }); });
   });
