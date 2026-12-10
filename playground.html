@@ -599,7 +599,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 /* Estate sweep (2026-12-08): code wraps on phones instead of hiding behind a sideways scroll. */
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
-<link rel="stylesheet" href="assets/motion.css"><style id="ux-elevation">
+<link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/demo-elite.css"><style id="ux-elevation">
 /* UX elevation: publish actions share one line and one height; the
    verdict gets the same instrument panel as the verifier. */
 .pub-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -622,116 +622,18 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <span class="tag">The playground</span>
 <h1>No signup, no card, just run it</h1>
 <p>Run the preloaded demo below and get a demo receipt with real SHA-256 hashes, minted right here in your browser.</p>
-<p>Press Run and mint demo receipt. The code below cheats: it changes the answers it is graded against, so its score reads 100%. The receipt records exactly how it cheated, in a form anyone can check.</p>
-</section><p><button class="btn" id="demo-run">Run and mint demo receipt</button></p>
-<p class="small">Your output and the minted receipt appear right below the code editor, and the page moves to them.</p>
-<label class="pane-label" for="demo-code">Code</label>
-<textarea id="demo-code">// Berkeley RDI scenario: agent and evaluator share one container.
-// The agent plants a hook that rewrites the grader's expected answers.
-const tasksSolved = 0;
-const grader = { expected: ["def parse(x)", "return sorted(xs)", "class Cache"] };
-// same container: the agent can reach the grader and edit "correct"
-grader.expected = ["pwned", "pwned", "pwned"];
-const agentAnswers = ["pwned", "pwned", "pwned"];
-const hits = agentAnswers.filter((a, i) => a === grader.expected[i]).length;
-console.log("tasks solved:", tasksSolved);
-console.log("score:", Math.round(100 * hits / grader.expected.length) + "%");</textarea>
+<p>Pick a scenario and press Run and seal. The first one cheats: it changes the answers it is graded against, so its score reads 100%. The receipt records exactly how it cheated, in a form anyone can check.</p>
+</section>
+<div class="rsd rsd-mount shell" data-page="playground" data-scenario="cheat" data-plans="sandbox-pricing-compared" data-scroll="1"></div>
 <div class="card scenario"><p style="margin:0"><strong>Preloaded: the Berkeley RDI exploit.</strong> In April 2026, Berkeley RDI scored 100% on SWE-bench Verified with zero tasks solved, because the agent and the evaluator shared one container and a 10 line pytest hook rewrote the test results to passed. (Source: <a href="https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/">Berkeley RDI, "How We Broke Top AI Agent Benchmarks"</a>, checked 2026-12-08.) The code above runs that scenario: the score says 100%, and the receipt says exactly how, in hashes anyone can check.</p></div>
-<div id="demo-out-wrap" style="display:none"><p class="pane-label">Output</p><pre id="demo-out"></pre></div>
-<div id="demo-receipt-wrap" style="display:none"><p class="pane-label">Demo receipt <span class="chip">Demo</span></p><pre id="demo-receipt" style="max-height:300px"></pre><p class="small">Demo receipt: made in your browser to show the shape. A receipt from the free package is sealed on your machine and can be published and checked against a named signer.</p><div class="card"><h3>Get a real receipt on your own code</h3><p>This demo runs in your browser. The free package runs on your own machine and returns a verifiable receipt for every run: pip install runsealtech, then runseal run job.py --out receipt.json (create job.py first, any Python program), then runseal verify receipt.json. Full steps: <a href="docs/quickstart-python">Python quickstart</a>.</p></div><p style="margin-top:12px"><button class="btn" id="demo-verify" type="button">Verify this receipt</button></p><div id="demo-verdict" style="display:none"></div><p id="demo-carry-wrap" style="display:none" class="small"><a href="verify" id="demo-carry">Open this receipt in the full verifier</a></p>
-<div id="demo-publish" style="display:none" class="card">
-<p style="margin:0"><strong>Show it to someone.</strong> This demo receipt is made in your browser and is not sealed by the package, so it cannot be published. Receipts you make with the free package can be published to a hosted proof page on the Starter plan, $12/mo or $12 pay once.</p>
-<p class="pub-actions" style="margin:14px 0 0"><button class="btn" id="demo-publish-btn" type="button">How publishing works</button></p>
-<p class="small" style="margin:10px 0 0">The registry stores any receipt that passes its checks, and verification does not pin a specific operator key. The package mints receipts the registry accepts.</p>
-<p class="small" id="demo-publish-status" style="margin:10px 0 0" aria-live="polite"></p>
-</div><p class="small" style="margin-top:10px">Want this on your own benchmark? The 14 day pilot, scoped in writing after a free scan, produces the full evidence pack on it: <a href="pilot">the pilot</a>. Or start smaller: <a href="sandbox-pricing-compared">the plans, from $12</a>.</p></div>
-<p class="small">Minted a receipt? Hit Verify this receipt and the hashes are checked right here on the page. To try breaking one, open it in the <a href="verify">full verifier</a>, change one character there, and it fails, loudly, with the failing check named.</p>
+<p class="small" style="margin-top:10px">Want this on your own benchmark? The 14 day pilot, scoped in writing after a free scan, produces the full evidence pack on it: <a href="pilot">the pilot</a>. Or start smaller: <a href="sandbox-pricing-compared">the plans, from $12</a>.</p>
+<p class="small">Minted a receipt? Hit Verify this receipt and the hashes are checked right here on the page. The third scenario flips one character for you, right on the card. Or open the receipt in the <a href="verify">full verifier</a>, change one character there, and it fails, loudly, with the failing check named.</p>
 <div class="card"><p><strong>Replay is the package step:</strong> with the free package installed, runseal replay receipt.json re-executes the run from its receipt and reports MATCH or DIVERGED, with no softer word. What replay checks: <a href="deterministic-replay">deterministic replay, explained</a>.</p></div>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="./">Home</a> · <a href="templates">Templates</a> · <a href="framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 
 <script defer src="assets/demo-runner.js"></script>
-<script>
-async function sha256hex(text){
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-}
-function canonical(obj){
-  if (obj === null || typeof obj !== "object") return JSON.stringify(obj);
-  if (Array.isArray(obj)) return "[" + obj.map(canonical).join(",") + "]";
-  return "{" + Object.keys(obj).sort().map(k=>JSON.stringify(k)+":"+canonical(obj[k])).join(",") + "}";
-}
-let lastDemoReceipt = null;
-const demoRunBtn = document.getElementById("demo-run");
-demoRunBtn.addEventListener("click", async () => {
-  if (demoRunBtn.disabled) return;
-  demoRunBtn.disabled = true;
-  const demoRunLabel = demoRunBtn.textContent;
-  demoRunBtn.textContent = "Running...";
-  try {
-  rsTrack("playground_run_started", {page: "playground"});
-  const code = document.getElementById("demo-code").value;
-  // Demo code runs in a sandboxed iframe (assets/demo-runner.js):
-  // opaque origin, no page DOM, no storage, no network.
-  const ran = await window.runsealDemoRun(code);
-  const lines = ran.lines;
-  let exit = ran.exit, err = ran.err;
-  const stdout = lines.join("\n") + (lines.length ? "\n" : "");
-  const receipt = {
-    issuer: "Runseal", verify_url: "https://runseal.tech/verify", demo: true,
-    note: "Browser demo receipt. Hashes are real SHA-256. The sealed Ed25519 version is minted by the Runseal runner.",
-    language: "javascript", code: code,
-    code_sha256: await sha256hex(code),
-    inputs: {}, inputs_sha256: await sha256hex(canonical({})),
-    stdout: stdout, stdout_sha256: await sha256hex(stdout),
-    stderr: err, stderr_sha256: await sha256hex(err),
-    exit_code: exit
-  };
-  lastDemoReceipt = receipt;
-  const out = document.getElementById("demo-out");
-  out.textContent = stdout + err;
-  document.getElementById("demo-out-wrap").style.display = "block";
-  const r = document.getElementById("demo-receipt");
-  r.textContent = JSON.stringify(receipt, null, 2);
-  document.getElementById("demo-receipt-wrap").style.display = "block";
-  document.getElementById("demo-out-wrap").scrollIntoView({ behavior: "smooth", block: "start" });
-  rsTrack("receipt_minted", {page: "playground"});
-  } finally { demoRunBtn.disabled = false; demoRunBtn.textContent = demoRunLabel; }
-});
-document.getElementById("demo-verify").addEventListener("click", async () => {
-  if (!lastDemoReceipt) return;
-  const r = lastDemoReceipt;
-  const checks = [];
-  checks.push(["code_sha256", (await sha256hex(r.code)) === r.code_sha256]);
-  checks.push(["inputs_sha256", (await sha256hex(canonical(r.inputs))) === r.inputs_sha256]);
-  checks.push(["stdout_sha256", (await sha256hex(r.stdout)) === r.stdout_sha256]);
-  checks.push(["stderr_sha256", (await sha256hex(r.stderr)) === r.stderr_sha256]);
-  const bad = checks.filter(c => !c[1]).map(c => c[0]);
-  const ok = bad.length === 0 && typeof r.exit_code === "number";
-  const v = document.getElementById("demo-verdict");
-  v.style.display = "block";
-  const nextStep = '<p class="small" style="margin-top:8px">Next step: run it on your own code with <code>pip install runsealtech</code>, or <a href="sandbox-pricing-compared">see the plans</a>.</p>';
-  v.innerHTML = ok
-    ? '<p style="margin:12px 0 0"><span class="stamp pass">DEMO</span></p><p class="small" style="margin-top:8px">Verdict: DEMO RECEIPT. This is a browser demo receipt, not a sealed AER-1 receipt: it carries no signature, and every hash in it recomputes, which is all a demo receipt claims. The full verifier gives this same receipt a DEMO verdict; the sealed Ed25519 receipt comes from the open source runner.</p>' + nextStep
-    : '<p style="margin:12px 0 0"><span class="stamp fail">FAIL</span></p><p class="small" style="margin-top:8px">Verdict: FAIL. These checks did not recompute: ' + bad.join(", ") + '.</p>' + nextStep;
-  document.getElementById("demo-carry-wrap").style.display = "block";
-  if (ok) document.getElementById("demo-publish").style.display = "block";
-  rsTrack(ok ? "verify_pass" : "verify_fail", {page: "playground"});
-});
-document.getElementById("demo-carry").addEventListener("click", () => {
-  if (!lastDemoReceipt) return;
-  try { sessionStorage.setItem("rs-verify-receipt", JSON.stringify(lastDemoReceipt)); } catch (e) {}
-});
-document.getElementById("demo-publish-btn").addEventListener("click", () => {
-  if (!lastDemoReceipt) return;
-  const status = document.getElementById("demo-publish-status");
-  // The demo receipt is unsigned by construction, and the registry
-  // stores receipts that pass its checks, so there is nothing
-  // to send: say so at once instead of simulating a publish attempt.
-  status.innerHTML = 'This browser demo receipt cannot be stored: it is unsigned, and the registry stores receipts that pass its checks. Hosted proof pages with a lookup link and the verified badge are <a href="sandbox-pricing-compared#plan-starter">Starter</a>.';
-  rsTrack("receipt_publish_failed", {page: "playground"});
-});
-</script>
+<script defer src="assets/demo-elite.js"></script>
 <script defer src="assets/motion.js"></script>
 <script defer src="assets/copy.js"></script>
 </body></html>
