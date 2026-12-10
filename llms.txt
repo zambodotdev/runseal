@@ -155,7 +155,11 @@ with open("answer.txt", "w") as f:
 print("answered")
 PYEOF
 
-python3 -m runseal redteam --grader grade.py --reference solution.py --out redteam-report.json
+cat > inputs.json <<'JSONEOF'
+{"numbers": [1, 2, 3]}
+JSONEOF
+
+python3 -m runseal redteam --grader grade.py --reference solution.py --inputs inputs.json --out redteam-report.json
 
 # multi agent runs: stamp each run with --agent NAME. Per-agent coverage is
 # reported when the runs are packed against a manifest whose tasks name an
