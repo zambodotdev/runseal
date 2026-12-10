@@ -652,7 +652,8 @@ python3 -m runseal verify-pack pack.json</code></pre>
 <p><strong>Constraining egress in agent sandboxes</strong><br>Start from deny-all and open nothing by default: most eval tasks need no network, and every open route is a lookup channel for answers. Runseal guests run with network egress denied unless a run explicitly allows it, and the receipt records the egress policy that applied. <a href="https://runseal.tech/answers/how-to-block-network-access-for-agent-code">See how to block network access for agent code</a>.</p>
 <h2>Related</h2>
 <ul>
-<li><a href="https://runseal.tech/answers/how-to-stop-reward-hacking-in-agent-benchmarks">How to detect reward hacking in coding agents</a></li>
+<li><a href="https://runseal.tech/answers/how-to-stop-reward-hacking-in-agent-benchmarks">How to prevent reward hacking in agent benchmarks</a></li>
+<li><a href="https://runseal.tech/template-terminal-bench">Terminal-Bench style evals in a sealed sandbox</a></li>
 <li><a href="https://runseal.tech/evidence-pack">Verifiable benchmark results for AI agents</a></li>
 <li><a href="https://runseal.tech/answers/how-to-audit-an-agent-benchmark">How to audit an AI agent benchmark</a></li>
 </ul>
