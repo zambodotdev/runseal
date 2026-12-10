@@ -1,6 +1,10 @@
 {
   "name": "runseal",
   "description": "Runseal MCP server: run Python or JavaScript in the local Runseal sandbox and get a verifiable AER-1 receipt for every run, and verify receipts offline. Ships in the runsealtech Python package.",
+  "product": "Runseal",
+  "tagline": "Every run. Sealed.",
+  "founder": "Brennan Zambo",
+  "receipt_standard": "AER-1 (draft-zambo-aer1-26), an independent submission Internet-Draft created by Brennan Zambo. It is not an adopted IETF standard.",
   "version": "0.5.6",
   "transport": "stdio",
   "command": "runseal-mcp",
@@ -30,7 +34,8 @@
       "usd_per_month": 299
     },
     "currency": "USD",
-    "payments": "PayPal only"
+    "payments": "PayPal only",
+    "verification": "free forever"
   },
   "checkout": "POST {\"item\": \"starter_once\" | \"pro_once\" | \"pro_annual_once\" | \"eval_once\" | \"verdict\"} to https://runseal-registry.netlify.app/api/order; amounts are set server side",
   "paypal_checkout_links": {

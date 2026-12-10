@@ -1,8 +1,11 @@
 {
   "name": "Runseal",
   "description": "The sandbox that proves what ran. Runseal runs AI agent code and returns a verifiable AER-1 receipt for every run: code, inputs, environment and outputs under one output hash, checkable offline by anyone, free, with no account.",
+  "tagline": "Every run. Sealed.",
+  "founder": "Brennan Zambo",
+  "receipt_standard": "AER-1 (draft-zambo-aer1-26), an independent submission Internet-Draft created by Brennan Zambo. It is not an adopted IETF standard.",
   "url": "https://runseal.tech",
-  "documentation": "https://runseal.tech/docs/",
+  "documentation": "https://runseal.tech/docs.html",
   "pricing": "https://runseal.tech/sandbox-pricing-compared",
   "source": "https://github.com/zambodotdev/runseal",
   "package": "https://pypi.org/project/runsealtech/",
