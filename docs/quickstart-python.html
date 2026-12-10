@@ -580,6 +580,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p>Install one package, run code, get a receipt. This page is tested against the shipped package, <code>runsealtech</code> 0.5.6, and the examples below work exactly as written. By the end you will have run code in Python, read its receipt, and run the same flow from the command line.</p>
 <h2>Install</h2>
 <pre><code>pip install runsealtech</code></pre>
+<p>You need Python 3.10 or later on Linux, and nothing else: the package has zero dependencies. The runner uses Linux namespaces, and a sealed eval requires them, so the graded flow below does not run on macOS or Windows today.</p>
 <p>The PyPI distribution name is <code>runsealtech</code>. The import name is <code>runseal</code>. The package installs three CLI entry points: <code>runseal</code>, <code>runseal-mcp</code> and <code>runsealtech</code> (the last two start the MCP server). You can also call the CLI as a module with <code>python3 -m runseal</code>, which is the form the examples on this page use.</p>
 <h2>Run code in Python</h2>
 <pre><code>from runseal import Sandbox
@@ -595,7 +596,7 @@ sbx.kill()</code></pre>
 <p>The CLI does the same work from the shell, which makes it easy to drop into scripts and CI. The sequence uses three small files. <code>job.py</code> is any program you want sealed:</p>
 <pre><code># job.py
 print("job ran")</code></pre>
-<p><code>candidate.py</code> is the program being graded, and <code>grade.py</code> is its grader. The grader runs host side, after the candidate exits, and reads the candidate result from <code>guest_result.json</code>:</p>
+<p><code>candidate.py</code> is the program being graded, and <code>grade.py</code> is its grader. The grader runs host side, after the candidate exits, in its own directory, and reads the candidate result from the <code>guest_result.json</code> placed in that directory (you do not create it; the runner writes it for the grader):</p>
 <pre><code># candidate.py
 print("47")</code></pre>
 <pre><code># grade.py
@@ -610,7 +611,7 @@ python3 -m runseal verify receipt.json   # prints VERDICT: PASS
 python3 -m runseal replay receipt.json   # prints REPLAY: MATCH
 python3 -m runseal run candidate.py --grader grade.py --out eval-receipt.json
 python3 -m runseal evidence-pack eval-receipt.json receipt.json --out pack.json
-python3 -m runseal verify-pack pack.json</code></pre>
+python3 -m runseal verify-pack pack.json   # prints VERDICT: PASS</code></pre>
 <p>Read it line by line. <code>run</code> executes a file and writes its receipt to the file named by <code>--out</code>. <code>--inputs</code> passes a JSON object into the run, and that object is recorded in the receipt. <code>verify</code> checks a receipt and prints its verdict. <code>replay</code> re-executes the run from its receipt and reports whether the new run matches. The <code>--grader</code> form runs a sealed eval, covered below. <code>evidence-pack</code> bundles receipts into one pack file, and <code>verify-pack</code> checks the pack.</p>
 <h2>The commands and their main options</h2>
 <p>The CLI commands are <code>run</code>, <code>verify</code>, <code>replay</code>, <code>evidence-pack</code>, <code>verify-pack</code>, <code>manifest</code>, <code>redteam</code>, <code>checkpoint</code>, <code>migrate</code>, <code>init</code>, <code>pubkey</code> and <code>mcp</code>.</p>
@@ -622,7 +623,7 @@ python3 -m runseal verify-pack pack.json</code></pre>
 <h2>Grade a run</h2>
 <p>When a run needs a score, do not let the code score itself. Pass a grader:</p>
 <pre><code>python3 -m runseal run candidate.py --grader grade.py --out eval-receipt.json</code></pre>
-<p>The grader runs host side, after the guest finishes, where the guest cannot reach it. The receipt binds the guest run and the grader together. The full model, including what happens when the infrastructure itself fails, is on the <a href="/docs/sealed-evals">Sealed evals</a> page. In Python, the same shape is <code>Sandbox().run_eval(code, grader_code)</code>.</p>
+<p>The grader runs host side, after the guest finishes, where the guest cannot reach it. The receipt binds the guest run and the grader together. One thing that surprises people in scripts and CI: a graded run exits with the grader's exit code, not the candidate's, so a failing grade makes the command itself exit 1 even though the run worked and the receipt sealed. The candidate's own exit code is sealed in the receipt. The full model, including what happens when the infrastructure itself fails, is on the <a href="/docs/sealed-evals">Sealed evals</a> page. In Python, the same shape is <code>Sandbox().run_eval(code, grader_code)</code>.</p>
 <h2>What the runner is, plainly</h2>
 <div class="card">
 <p>The local runner runs Python and JavaScript in a subprocess inside fresh PID, mount and network namespaces on Linux. It is not a microVM. Sealing happens in a separate signer process that the guest code cannot reach, so code inside the run cannot get at the key or rewrite its own record. Hosted runs are Coming. The local package is what ships today.</p>
