@@ -291,7 +291,7 @@ a.plan-row:hover{background:rgba(255,255,255,.025)}
 .strip>div{padding:18px 20px;border-left:1px solid var(--line2)}
 .strip>div:first-child{border-left:0}
 .strip strong{display:block;font-family:var(--disp);font-size:1.3rem;letter-spacing:-.022em;color:var(--txt);line-height:1.2;font-variant-numeric:tabular-nums}
-.strip span{color:var(--mut);font-size:13.5px}
+.strip>div>span{color:var(--mut);font-size:13.5px}
 
 
 .pane-label{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:20px 0 8px}
@@ -432,7 +432,7 @@ header nav a:hover::after{transform:scaleX(1)}
 .lightzone .wall-row{border-top-color:rgba(9,54,36,.1)}
 .lightzone .wall-main strong{color:#0d1f16}
 .lightzone .wall-sub{color:#4c6656}
-.lightzone .wall-meta{color:#6d8577}
+.lightzone .wall-meta{color:#4c6656}
 .lightzone .wall-meta code{color:#4c6656}
 .lightzone .btn.ghost{background:transparent;color:#0d1f16;border-color:rgba(9,54,36,.32);box-shadow:none}
 .lightzone .btn.ghost:hover{border-color:#067a56;color:#067a56;background:rgba(62,242,178,.16)}
@@ -477,6 +477,11 @@ header nav a:hover::after{transform:scaleX(1)}
 .hero-light .hero-links a{color:#33503f}
 .hero-light .hero-links a::after{background:#067a56}
 .hero-light .hero-links a:hover{color:#0d1f16}
+.hero-light .small{color:#4c6656}
+.hero-light .flag-line{color:#33503f}
+.hero-light .flag-line a{color:#067a56}
+.hero-light .registry-live{color:#33503f}
+.hero-light .registry-live a{color:#067a56}
 @media(max-width:640px){.hero-light{padding:30px 18px 30px;border-radius:16px;margin:10px 0 8px}}
 
 
@@ -578,6 +583,10 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 .copy-btn.ok{color:#3ef2b2;border-color:rgba(62,242,178,.55)}
 @media (hover:none){.copy-btn{opacity:.85}}
 @media (max-width:640px){pre{font-size:12.5px}.btn-head{min-height:40px;display:inline-flex;align-items:center}.nav-burger{min-width:42px;min-height:42px}}
+
+/* Lane 2 bulletproof: footer tap targets at least 40px tall. */
+.foot-oss a{padding-top:10px;padding-bottom:10px}
+.foot-sub a{display:inline-block;padding:10px 3px}
 </style>
 <style id="sweep-fixes-3">
 
