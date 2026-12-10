@@ -118,6 +118,11 @@ PYEOF
 # sealed eval: the grader runs host side, after the guest finishes, and the guest cannot reach it or the network
 python3 -m runseal run candidate.py --grader grade.py --inputs '{"numbers": [1, 2, 3]}' --out eval-receipt.json
 
+# note: a grader can instead read guest_result.json, which the runner writes
+# into the grader's own directory; it carries the guest's stdout, stderr and
+# exit code, as the Python quickstart shows. Files the guest writes are also
+# presented to the grader under outputs/, as grade.py above does.
+
 # bundle receipts into one evidence pack and check the pack standalone
 python3 -m runseal evidence-pack eval-receipt.json receipt.json --out pack.json
 python3 -m runseal verify-pack pack.json   # prints VERDICT: PASS
