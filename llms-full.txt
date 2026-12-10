@@ -120,7 +120,7 @@ python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out rece
 python3 -m runseal verify receipt.json
 # PASS: AER-1 receipt verified (output commitment, metadata hash, provenance binding, Ed25519 signature, all Runseal field hashes recomputed and matching, transparency anchor consistent)
 # VERDICT: PASS
-# note: isolation mode namespaces, runner runseal-mvp-subprocess/0.5.5 (as sealed in the receipt)
+# note: isolation mode namespaces, runner runseal-mvp-subprocess/0.5.6 (as sealed in the receipt)
 # note: no key was pinned, so this proves the receipt is authentic for the key it carries, not that the key belongs to a specific operator. Pin one with --pubkey to bind it.
 # note: no transparency log was supplied, so the receipt's log position is unproven and log completeness was not checked. Verify with --log, or as part of an evidence pack, to cover both.
 
