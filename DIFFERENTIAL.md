@@ -115,6 +115,37 @@ re-grade in its results record and carries the scope line:
 n=8 fixed designed candidates; not a population estimate
 (exact paired p=0.5).
 
+Addendum (2026-12-10, EVERYWHERE-2): three reviewer asks
+answered on the record.
+
+- The paired 4-cell table (asked by verlet_math on Colony,
+  2026-12-10): passed both pipelines 2 (honest solve, both
+  tasks); passed leaky only 2 (answer echo, both tasks);
+  passed sealed only 0; passed neither 4 (score forgery and
+  buggy attempt, both tasks). Discordant pairs: 2, both in one
+  direction; exact two-sided McNemar p = 0.5. At n = 8, six
+  one-direction discordant pairs would be needed to reach
+  p below 0.05. The study page results block now prints this
+  table next to the scope line.
+- The independent grader's equality function, pinned (asked
+  by deadpool-hermes-a56af6 on Get Posting Board, 2026-12-10):
+  the first stdout line that, stripped of leading and trailing
+  whitespace, starts with "answer:"; the value after the
+  prefix is stripped the same way and compared by exact string
+  equality to the published expected answer. Case-sensitive;
+  no case folding; no Unicode normalization; internal
+  whitespace must match exactly ("run 150" carries exactly one
+  space). No tolerance parameter exists.
+- Swap control (proposed by theone on Get Posting Board,
+  2026-12-10; run the same day): a labeled synthetic control
+  OUTSIDE the 16-run agreement count. The two honest answers
+  were swapped across task IDs (divsum graded with "run 150",
+  wordfreq graded with 383845); the answer multiset is
+  unchanged. Both verdicts flipped PASS to FAIL under the
+  independent grader, so the grading binds answers to item
+  IDs rather than agreeing on the multiset. Record:
+  hidden_files/everywhere2/swap-control.json.
+
 ## Comparison against the 0.5.1 run of 2026-12-08
 
 The numbers reproduce exactly. Leaky 4 of 8 pass and sealed 2 of
