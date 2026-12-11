@@ -26,6 +26,9 @@ main{max-width:1200px;margin:0 auto;padding:8px 24px 88px}
 h1{font-family:var(--disp);font-size:clamp(2.5rem,5vw,3.7rem);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:16px 0 14px}
 .lead{font-size:1.16rem;line-height:1.58;color:#c4d4c6;max-width:760px}
 .btn{display:inline-block;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15.5px;padding:11px 22px;border-radius:8px;text-decoration:none;border:1px solid transparent;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+html.mtn .rv{opacity:0;transform:translateY(12px)}
+html.mtn .rv.in{opacity:1;transform:translateY(0);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 </style>
 <script>
 window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
