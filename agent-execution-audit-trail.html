@@ -622,7 +622,7 @@ $ python3 -m runseal verify-pack pack.json
 PASS: pack hash, merkle root, 2 receipt(s), chain segment and every
 coverage field recomputed and matching
 VERDICT: PASS</code></pre><p>The full audit method is in <a href="answers/how-to-audit-an-agent-benchmark">how to audit an agent benchmark</a>.</p><p><a class="btn" href="sandbox-pricing-compared">See the plans</a></p>
-<h2>What the pack check catches, on the current release</h2><p>Real output, December 11, 2026, runsealtech 0.5.7. The pack verdict now prints the merkle root it verified, on the verdict line itself. Below it, the same command run on the same pack with one receipt removed: it fails on the pack hash, the merkle root and the coverage, and names the missing pre-registered run.</p><pre><code>$ runseal verify-pack pack.json
+<h2>What the pack check catches</h2><p>Real output, December 11, 2026, runsealtech 0.5.7. The pack verdict now prints the merkle root it verified, on the verdict line itself. Below it, the same command run on the same pack with one receipt removed: it fails on the pack hash, the merkle root and the coverage, and names the missing pre-registered run.</p><pre><code>$ runseal verify-pack pack.json
 PASS: pack hash, merkle root, 2 receipt(s), chain segment and every coverage field recomputed and matching
 PASS: completeness: the receipts cover exactly the 2 pre-registered tasks in the run manifest, no gaps, no extras
 VERDICT: PASS merkle_root=6389d221bda04c48b63f306969094f707c69bdd2c0ca51b8dddabab01836b489

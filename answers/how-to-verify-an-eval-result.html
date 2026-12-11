@@ -614,7 +614,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p>A score in a PDF, a dashboard or a leaderboard row is a claim. The run that produced it happened on someone else's machine, under settings you cannot see, and the log you are shown is a file the seller can edit. If the grader sat in the same box as the agent, if the test answers were reachable, if the score was typed rather than computed, the report looks identical. Verification has to start from a record the reporter cannot quietly rewrite after the fact.</p>
 <h2>The three checks</h2>
 <p>First, verify the receipt itself. The verifier recomputes every hash in the record, checks the signature, and confirms the run sits in a hash chained transparency log where it was placed when it ran. Second, try to break it: change one character of the recorded output and verify again. A record that still passes after tampering is worth nothing, and this test takes ten seconds. Third, replay the run. The verifier re-executes the recorded code on the recorded inputs and compares the outputs, so a score that depended on luck, leftover state or an unrecorded file shows up as a divergence.</p>
-<pre><code>$ pip install runsealtech   # current release 0.5.7, zero dependencies (output below captured with 0.4.0 on December 8, 2026; the verdict lines are unchanged)
+<pre><code>$ pip install runsealtech   # current release 0.5.8, zero dependencies (output below captured with 0.4.0 on December 8, 2026; the verdict lines are unchanged)
 $ python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out receipt.json
 receipt written to receipt.json (exit code 0)
 score: 47/50 = 94.00%

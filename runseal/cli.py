@@ -14,28 +14,40 @@ to report. verify and verify-pack exit 0 on PASS and 1 on FAIL.
 """
 import argparse
 import base64
+import hashlib
 import json
 import sys
 
 from .evidence import build_evidence_pack, verify_evidence_pack
-from .receipt import TransparencyLog, public_key_hex
+from .receipt import TransparencyLog, first_chain_break, public_key_hex
 from .runner import InfraFailure, Sandbox
 from .verify import replay_receipt, verify_receipt
 from .migrate import format_findings, scan
 
 
-def _verdict_line(verdict, envelope):
+def _verdict_line(verdict, envelope, read_hash=None):
     """The verify verdict line, with the receipt's own output_hash on
     the same line when a receipt was actually parsed, so a reader can
     pin the exact copy that was checked (0.5.7). The output_hash is
     the receipt's top-level AER-1 output commitment, printed verbatim
     (the "sha256:" form the receipt itself carries). For files that
     did not parse into a receipt there is no hash, and the verdict
-    prints alone."""
+    prints alone.
+
+    0.5.8: when the caller supplies read_hash (the sha256 of the
+    exact file bytes the checker read, "sha256:" form), it rides on
+    the same line as read_sha256. The two hashes commit to different
+    things: output_hash binds the sealed payload, read_sha256 binds
+    the copy actually read, so reformatting the file (whitespace,
+    key order) leaves the verdict and output_hash standing while
+    read_sha256 changes."""
+    line = "VERDICT: %s" % verdict
     oh = envelope.get("output_hash") if isinstance(envelope, dict) else None
     if isinstance(oh, str) and oh:
-        return "VERDICT: %s output_hash=%s" % (verdict, oh)
-    return "VERDICT: %s" % verdict
+        line += " output_hash=%s" % oh
+    if isinstance(read_hash, str) and read_hash:
+        line += " read_sha256=%s" % read_hash
+    return line
 
 
 def _passthrough(exit_code):
@@ -420,6 +432,28 @@ def main(argv=None):
                 file=sys.stderr,
             )
             return 1
+        brk = first_chain_break(entries)
+        if brk is not None:
+            # Name the log, not the receipt: a pack built against a
+            # broken chain would fail every receipt in it, and the
+            # old message blamed the receipt for the log's break.
+            b_index, b_entry, b_why = brk
+            b_rid = b_entry.get("receipt_id") if isinstance(b_entry, dict) else None
+            print(
+                "FAIL: the transparency log chain is broken at index %d%s: %s. "
+                "The receipts are not at fault; the log is, and no pack can be "
+                "built against a broken chain. An append-only chain cannot be "
+                "repaired in place: editing that entry would invalidate every "
+                "anchor written after it. The receipts still verify on their "
+                "own (runseal verify <receipt file>); only packs and "
+                "log-checked verifies against this log refuse. Remedy: keep "
+                "this log unchanged as the record of the break, and start new "
+                "work under a fresh RUNSEAL_HOME, which begins a new log from "
+                "genesis."
+                % (b_index, (" (entry for receipt %s)" % b_rid) if b_rid else "", b_why),
+                file=sys.stderr,
+            )
+            return 1
         manifest = None
         if args.manifest:
             try:
@@ -678,12 +712,18 @@ def main(argv=None):
 
     if args.cmd == "verify":
         try:
-            with open(args.receipt) as f:
-                envelope = json.load(f)
+            with open(args.receipt, "rb") as f:
+                raw = f.read()
         except OSError as e:
             print("FAIL: cannot read %s (%s). Check the path and try again." % (args.receipt, e.strerror or e))
             print("VERDICT: FAIL")
             return 1
+        # The digest of the exact bytes read, printed on the verdict
+        # line as read_sha256 (0.5.8): it pins the copy checked, not
+        # just the payload the copy claims.
+        read_hash = "sha256:" + hashlib.sha256(raw).hexdigest()
+        try:
+            envelope = json.loads(raw)
         except Exception:
             print("FAIL: %s is not valid JSON, so it cannot be a receipt. Pass the receipt file written by runseal run." % args.receipt)
             print("VERDICT: FAIL")
@@ -700,7 +740,7 @@ def main(argv=None):
                 print(r)
             if ok:
                 print("PASS: AER-1 core verified (draft-zambo-aer1-26 Section 6, fully offline)")
-            print(_verdict_line("PASS" if ok else "FAIL", envelope))
+            print(_verdict_line("PASS" if ok else "FAIL", envelope, read_hash))
             return 0 if ok else 1
         entries = None
         checkpoints = None
@@ -710,7 +750,7 @@ def main(argv=None):
                 checkpoints = TransparencyLog(args.log).checkpoints()
             except Exception as e:
                 print("FAIL: could not read the transparency log (%s)" % e)
-                print(_verdict_line("FAIL", envelope))
+                print(_verdict_line("FAIL", envelope, read_hash))
                 return 1
         try:
             ok, reasons = verify_receipt(
@@ -718,7 +758,7 @@ def main(argv=None):
             )
         except Exception as e:
             print("FAIL: verifier raised on a malformed receipt (%s: %s)" % (type(e).__name__, e))
-            print(_verdict_line("FAIL", envelope))
+            print(_verdict_line("FAIL", envelope, read_hash))
             return 1
         for r in reasons:
             print(r)
@@ -746,9 +786,10 @@ def main(argv=None):
             oh = envelope.get("output_hash")
             if isinstance(oh, str) and oh:
                 authentic += " output_hash=%s" % oh
+            authentic += " read_sha256=%s" % read_hash
             print(authentic)
             return 0
-        print(_verdict_line("PASS" if ok else "FAIL", envelope))
+        print(_verdict_line("PASS" if ok else "FAIL", envelope, read_hash))
         if ok:
             # Say what this PASS does not prove, in the output itself,
             # so nobody has to read the docs to learn the boundary.

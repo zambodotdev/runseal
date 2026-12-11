@@ -611,7 +611,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="lead"><strong>In short:</strong> Provenance means a score can be traced, step by step, to the runs that produced it, with each run's code, inputs, environment and outputs recorded and sealed. Receipts are that provenance layer for evaluation results.</p>
 <p class="lead">An execution receipt is a portable record of one run: the code, the inputs, the environment, the outputs, sealed so any change to any field breaks verification. Think of it as the difference between a shopkeeper saying you paid, and holding the receipt. Two pages go deeper: <a href="verifiable-code-execution">prove an AI agent ran this code</a> covers how the record is checked, and the <a href="agent-execution-audit-trail">sandbox execution proof and tamper-evident audit trail</a> page covers how receipts chain into a record an auditor can walk.</p>
 </section><h2>Anatomy of a Runseal receipt</h2>
-<p class="small">A real receipt minted by runsealtech 0.3.0 on 2026-12-08, kept as the worked example; a receipt names the package version that produced it in its tool entry, and current receipts name runsealtech 0.5.7 there. The field layout is unchanged.</p>
+<p class="small">A real receipt minted by runsealtech 0.3.0 on 2026-12-08, kept as the worked example; a receipt names the package version that produced it in its tool entry, and current receipts name runsealtech 0.5.8 there. The field layout is unchanged.</p>
 <pre>{
   "id": "5b773cda-d18d-4310-a5cc-601a8a0092bf",
   "receipt_schema_version": "0.4",
@@ -626,7 +626,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
   "transparency": { "index": 0, "entry_hash": "a47738cd50e2..." },
   "verification_status": "verified"
 }</pre>
-<p>A Runseal receipt is an AER-1 receipt. AER-1 is the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), and Runseal is built on it. There is no separate envelope format to learn: the receipt commits to the canonical record of the run (code, inputs, environment, outputs, egress, metering) under one output hash, carries an Ed25519 signature over the canonical bytes, and anchors into a hash chained transparency log. The verifier is open source and runs offline: <code>runseal verify receipt.json</code>, or the AER-1 verifier on this site. Full conformance to AER-1 draft 26 shipped in runsealtech 0.3.0 and is in the current release, runsealtech 0.5.7, live on PyPI now.</p>
+<p>A Runseal receipt is an AER-1 receipt. AER-1 is the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), and Runseal is built on it. There is no separate envelope format to learn: the receipt commits to the canonical record of the run (code, inputs, environment, outputs, egress, metering) under one output hash, carries an Ed25519 signature over the canonical bytes, and anchors into a hash chained transparency log. The verifier is open source and runs offline: <code>runseal verify receipt.json</code>, or the AER-1 verifier on this site. Full conformance to AER-1 draft 26 shipped in runsealtech 0.3.0 and is in the current release, runsealtech 0.5.8, live on PyPI now.</p>
 <h2>Try it</h2><p>Paste any receipt into the verifier. Tamper with one character of the output and watch it fail. That failure is the product.</p>
 <p><a class="btn" href="verify">Open the verifier</a></p>
 <h2>Questions, answered first</h2>

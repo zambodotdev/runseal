@@ -3,3 +3,4 @@ include README.md
 include EGRESS-AND-SESSIONS.md
 include PRICING.md
 include ARCHITECTURE.md
+graft examples

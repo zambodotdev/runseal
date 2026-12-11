@@ -318,6 +318,37 @@ class TransparencyLog:
         return record
 
 
+def first_chain_break(entries):
+    """Walk a transparency log from genesis and return the first
+    entry whose hash link does not recompute, as (index, entry,
+    why); None when the chain is intact. Mirrors the genesis walk
+    in verify.verify_receipt, so a break named here is the same
+    break a log-checked verify would refuse on. `why` says which
+    link failed, in words a log owner can act on (0.5.8)."""
+    prev = sha256_hex(b"runseal-genesis")
+    for i, e in enumerate(entries):
+        if not isinstance(e, dict):
+            return i, e, "the entry is not a JSON object"
+        stmt = e.get("statement_sha256")
+        if not isinstance(stmt, str):
+            return i, e, "the entry's statement hash is missing or not a string"
+        try:
+            expect = sha256_hex(bytes.fromhex(prev) + bytes.fromhex(stmt))
+        except ValueError:
+            return i, e, "a hash on the entry is not valid hex"
+        if e.get("index") != i:
+            return i, e, "the entry's index field reads %r" % (e.get("index"),)
+        if e.get("prev_hash") != prev:
+            return i, e, "the entry's prev_hash does not match the previous entry's entry_hash"
+        if e.get("entry_hash") != expect:
+            return i, e, (
+                "the entry's entry_hash does not recompute from the "
+                "previous entry's hash and its statement hash"
+            )
+        prev = e["entry_hash"]
+    return None
+
+
 def checkpoint_body(index, entry_hash):
     return {"entry_hash": entry_hash, "index": index}
 
