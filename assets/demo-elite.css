@@ -151,6 +151,8 @@ html.mtn .rsd-verdict .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) 
 .rsd-strip .rsd-vs p{font-size:13.5px}
 .rsd-strip .rsd-vs b{color:var(--acc)}
 .rsd-strip .rsd-tier{margin-top:9px;font-size:13px;color:#c7d6cb}
+.rsd-strip .rsd-proof{margin-top:9px;font-size:13px;color:#c7d6cb}
+.rsd-strip .rsd-proof a{font-weight:600}
 .rsd-strip .rsd-plans{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px;align-items:center}
 .rsd-strip .btn{margin:0}
 .rsd-strip .allplans{font-size:13px;color:var(--acc);margin-left:2px}
@@ -184,4 +186,8 @@ html.mtn .rsd-verdict .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) 
 @media (max-width:640px){
   .rsd-mount[data-page="home"] .rsd-step-name{font-size:9.5px;letter-spacing:.03em;line-height:1.4;min-height:2.8em;text-wrap:balance}
   .rsd-mount[data-page="home"] .rsd-kbd{display:none}
+  /* Funnel pass 2026-12-11: the strip's All plans link measured
+     21px tall on phones, under the 40px tap floor its three plan
+     buttons clear at 49px. Home mount only, same scoping as above. */
+  .rsd-mount[data-page="home"] .rsd-plans .allplans{display:inline-flex;align-items:center;min-height:40px;padding:0 6px}
 }

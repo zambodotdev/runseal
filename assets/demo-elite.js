@@ -144,6 +144,7 @@
       '<div class="rsd-vs"><p><b>This demo:</b> a sample program, sealed in your browser. It is gone when you close the tab.</p>' +
       '<p><b>Paid Runseal:</b> your own agent code, sealed the same way on every run. Every run is stored in the registry, with a permanent link and a proof page you can hand to anyone, so they can check the work themselves.</p></div>' +
       '<p class="rsd-tier">Starter keeps your proof pages, the verified badge and your permanent links. Pro keeps everything forever, and is built for checking many runs at once. Eval is for teams whose test scores other people rely on.</p>' +
+      '<p class="rsd-proof">Do not take our word for it: a second grader, written without reading the original grader\'s code, re-graded all 16 runs in the study behind this demo and matched every verdict, 0 disagreements. Reviewers\' own trap tests were run and published, and this demo\'s one-letter change is pinned by a shipped test. <a href="differential-study">Read the study</a></p>' +
       '<div class="rsd-plans">' +
       '<a class="btn" href="' + PAYPAL.starter + '" target="_blank" rel="noopener">Starter, pay once $12</a>' +
       '<a class="btn" href="' + PAYPAL.pro + '" target="_blank" rel="noopener">Pro, pay once $49</a>' +
