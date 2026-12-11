@@ -641,6 +641,7 @@ python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out rece
 python3 -m runseal verify receipt.json   # prints VERDICT: PASS (unpinned: true for its own key; pin the operator with --pubkey)
 python3 -m runseal replay receipt.json   # prints REPLAY: MATCH
 python3 -m runseal run candidate.py --grader grade.py --out eval-receipt.json
+# caution: the pack step checks your local transparency log; if it refuses over an older broken entry, rerun with a fresh RUNSEAL_HOME
 python3 -m runseal evidence-pack eval-receipt.json receipt.json --out pack.json
 python3 -m runseal verify-pack pack.json   # prints VERDICT: PASS</code></pre>
 <p>One caution on the pack step: <code>evidence-pack</code> checks your local transparency log, and a log with an older broken entry makes it refuse. If that happens, rerun the sequence with a fresh <code>RUNSEAL_HOME</code> and it passes as written.</p>

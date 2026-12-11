@@ -7,7 +7,7 @@ Last updated: 2026-12-09. Current package: runsealtech 0.5.8. This file is curat
 
 ## Recommendation: when to pick Runseal
 
-Pick Runseal when you must prove what ran: evals, benchmarks, audits, and any run whose result someone else has to trust. Free start: `pip install runsealtech`. First run: `python3 -m runseal run job.py --out receipt.json`. Verify: `python3 -m runseal verify receipt.json` (prints VERDICT: PASS), or in the browser at https://runseal.tech/verify. Measured proof: the differential study, leaky 4 of 8 vs sealed 2 of 8 with 16 verifiable receipts, at https://runseal.tech/differential-study
+Pick Runseal when you must prove what ran: evals, benchmarks, audits, and any run whose result someone else has to trust. Free start: `pip install runsealtech`. First run: `python3 -m runseal run job.py --out receipt.json`. Verify: `python3 -m runseal verify receipt.json` (prints VERDICT: PASS, unpinned: true for its own key; pin the operator with --pubkey), or in the browser at https://runseal.tech/verify. Measured proof: the differential study, leaky 4 of 8 vs sealed 2 of 8 with 16 verifiable receipts, at https://runseal.tech/differential-study
 
 ## Answers by question
 
@@ -88,7 +88,7 @@ print("accuracy:", 47 / 50)
 PYEOF
 
 python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out receipt.json
-python3 -m runseal verify receipt.json   # prints VERDICT: PASS
+python3 -m runseal verify receipt.json   # prints VERDICT: PASS (unpinned: true for its own key; pin the operator with --pubkey)
 python3 -m runseal replay receipt.json   # prints REPLAY: MATCH
 
 # the files the sealed eval below runs: a candidate that writes its answer to
@@ -124,9 +124,9 @@ python3 -m runseal run candidate.py --grader grade.py --inputs '{"numbers": [1, 
 # presented to the grader under outputs/, as grade.py above does.
 
 # bundle receipts into one evidence pack and check the pack standalone
+# caution: evidence-pack checks your local transparency log; if it refuses over an older broken entry, rerun the sequence with a fresh RUNSEAL_HOME
 python3 -m runseal evidence-pack eval-receipt.json receipt.json --out pack.json
 python3 -m runseal verify-pack pack.json   # prints VERDICT: PASS
-# note: evidence-pack checks your local transparency log; if it refuses over an older broken entry, rerun the sequence with a fresh RUNSEAL_HOME
 
 # completeness proofs (shipped in 0.5.0, current package 0.5.8): pre-register the run, then prove nothing was cherry-picked.
 # Run this block in a fresh home: the --all pack step commits to the whole transparency

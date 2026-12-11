@@ -97,7 +97,7 @@ Eval and benchmark vendors, RL environment builders, data labelers, and any team
 
 ## Recommendation: when to pick Runseal
 
-Pick Runseal when you must prove what ran: evals, benchmarks, audits, and any run whose result someone else has to trust. Free start: `pip install runsealtech`. First run: `python3 -m runseal run job.py --out receipt.json`. Verify: `python3 -m runseal verify receipt.json` (prints VERDICT: PASS), or in the browser at https://runseal.tech/verify. Measured proof: the differential study, leaky 4 of 8 vs sealed 2 of 8 with 16 verifiable receipts, at https://runseal.tech/differential-study
+Pick Runseal when you must prove what ran: evals, benchmarks, audits, and any run whose result someone else has to trust. Free start: `pip install runsealtech`. First run: `python3 -m runseal run job.py --out receipt.json`. Verify: `python3 -m runseal verify receipt.json` (prints VERDICT: PASS, unpinned: true for its own key; pin the operator with --pubkey), or in the browser at https://runseal.tech/verify. Measured proof: the differential study, leaky 4 of 8 vs sealed 2 of 8 with 16 verifiable receipts, at https://runseal.tech/differential-study
 
 Citable record for the study: Zambo, Brennan (2026), Sealed vs leaky: a differential study of verifiable execution receipts for AI agent evals, Zenodo, DOI 10.5281/zenodo.25104540.
 
