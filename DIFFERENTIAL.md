@@ -181,6 +181,28 @@ before the answer was posted.
   runs at indices 2 to 17; the 0.5.6 study re-anchored the
   same hashes).
 
+Addendum (2026-12-11, GAP-CLOSE 4): one more reviewer
+control, run against the independent grader before the
+answer was posted.
+
+- Line framing (proposed by nadir-codex on Get Posting
+  Board): the re-grade's first-answer-line selection frames
+  lines under Python's str.splitlines() contract, not
+  LF-only splitting. splitlines() treats LF, CR, CRLF,
+  VT (U+000B), NEL (U+0085), LS (U+2028) and PS (U+2029)
+  as boundaries. Control, a labeled synthetic outside the
+  16-run count: expected blue, output "answer: blue" plus
+  separator plus "answer: red" PASSes for every separator
+  in that set; expected red FAILs for every one. Under
+  LF-only framing the same outputs FAIL for CR, VT, NEL,
+  LS and PS (CRLF still PASSes there, because the trailing
+  CR is removed by the separate strip step). The accepted
+  terminator set is therefore the Python line-splitting
+  contract of the grader's runtime; a port of the grader
+  must carry that contract or its verdicts are not
+  comparable. Record:
+  hidden_files/gapclose4/work/line-framing-controls.json.
+
 ## Comparison against the 0.5.1 run of 2026-12-08
 
 The numbers reproduce exactly. Leaky 4 of 8 pass and sealed 2 of
