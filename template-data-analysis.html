@@ -616,8 +616,12 @@ from runseal import Sandbox, verify_receipt
 
 rows = "region,sales\nnorth,120\nsouth,95\nnorth,80\n"
 sb = Sandbox.create()
-sb.run_code("open('sales.csv', 'w').write(" + repr(rows) + ")")
-analysis = sb.run_code("import csv; data = list(csv.DictReader(open('sales.csv'))); print(sum(int(r['sales']) for r in data if r['region'] == 'north'))")
+code = """
+import csv, io, json
+data = list(csv.DictReader(io.StringIO(json.load(open('inputs.json'))['sales_csv'])))
+print(sum(int(r['sales']) for r in data if r['region'] == 'north'))
+"""
+analysis = sb.run_code(code, inputs={"sales_csv": rows})
 print("north total:", analysis.stdout.strip())  # the number in the answer
 
 ok, _reason = verify_receipt(analysis.receipt)

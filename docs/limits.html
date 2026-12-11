@@ -635,7 +635,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p>Output collection is bounded. Files the guest writes are collected with their hashes and sizes, and content is carried when it is small enough. When content is too large to carry in full, it is truncated and the receipt flags the truncation. Truncation is never silent: a checker can always tell the difference between a complete output and a flagged one. The details are in <a href="/docs/files">files in a run</a>.</p>
 
 <h2>Time limits</h2>
-<p>Runs are also bounded in time: 60 seconds by default in runsealtech 0.5.8, maximum 3600 seconds, settable per sandbox or per run. At the limit the process is killed and the receipt records the outcome. See <a href="/docs/timeouts">timeouts</a>.</p>
+<p>Runs are also bounded in time: 60 seconds by default in runsealtech 0.5.9, maximum 3600 seconds, settable per sandbox or per run. At the limit the process is killed and the receipt records the outcome. See <a href="/docs/timeouts">timeouts</a>.</p>
 
 <h2>Local concurrency and per user state</h2>
 <p>On the local runner, concurrency is bounded by your own machine: you can run as much in parallel as your hardware handles, and each parallel run gets its own staging, its own working directory, and its own receipt. The signer and the transparency log are per user, stored under your home directory, so your keys and your log stay yours. How the signer is kept apart from guest code is covered in <a href="/docs/security">security</a>.</p>

@@ -10,7 +10,10 @@ answer it.
 A run manifest answers it. Before the eval runs, the operator
 commits to the exact task set: for each task index 0..N-1, the hash
 of the task's code and the hash of its inputs, plus the hash of
-the grader that will score every task. The manifest is itself
+the grader that will score every task (the manifest carries the
+grader code itself, hash committed like everything else in it, so
+a run under the manifest applies that grader by default). The
+manifest is itself
 hash committed (manifest_sha256) and, by default, anchored into
 the local transparency log at creation time, so the commitment
 provably predates the runs it covers: its log index is lower than
@@ -103,6 +106,14 @@ def build_manifest(tasks, grader_code=None, grader_language=None, label=None):
             {
                 "code_sha256": sha256_hex(grader_code),
                 "language": grader_language or "python",
+                # The code itself rides in the manifest (and is
+                # committed by manifest_sha256 and code_sha256), so
+                # a run under this manifest is graded by the
+                # pre-registered grader by default: there is no
+                # second file to remember at run time, and no way
+                # to seal an ungraded receipt against a manifest
+                # that pre-registers a grader.
+                "code": grader_code,
             }
             if grader_code is not None
             else None

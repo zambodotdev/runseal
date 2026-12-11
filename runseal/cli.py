@@ -197,7 +197,7 @@ def main(argv=None):
     p_verify.add_argument(
         "--core",
         action="store_true",
-        help="AER-1 core only: verify any AER-1 receipt under the draft's "
+        help="AER-1 core only: verify any AER-1 receipt under AER-1's "
         "Section 6 rules, without the Runseal layer (fully offline)",
     )
 
@@ -298,6 +298,7 @@ def main(argv=None):
             return 1
         manifest_id = None
         task_id = None
+        manifest_grader = None
         if args.manifest:
             try:
                 with open(args.manifest) as f:
@@ -318,6 +319,7 @@ def main(argv=None):
             entry = tasks[args.task]
             manifest_id = manifest_doc.get("manifest_id")
             task_id = entry.get("task_id")
+            manifest_grader = manifest_doc.get("grader")
             if entry.get("agent") and args.agent != entry["agent"]:
                 print(
                     "warning: pre-registered task %d belongs to agent %s but "
@@ -343,6 +345,7 @@ def main(argv=None):
                     file=sys.stderr,
                 )
         grader_code = None
+        grader_language = args.grader_language
         profile = args.profile
         if args.grader:
             try:
@@ -356,6 +359,42 @@ def main(argv=None):
                 )
                 return 1
             profile = "sealed-eval"
+            if manifest_grader and sha256_hex(grader_code) != manifest_grader.get("code_sha256"):
+                print(
+                    "warning: this grader does not match the grader the "
+                    "manifest pre-registered (grader hash differs). The run "
+                    "still seals, but it will not satisfy manifest coverage "
+                    "at pack time.",
+                    file=sys.stderr,
+                )
+        elif manifest_grader:
+            # The manifest pre-registers a grader: it applies by
+            # default. Sealing an ungraded receipt here would only
+            # surface at pack time as "receipt grader none", so the
+            # run is graded now or refused now, never silently
+            # ungraded.
+            embedded = manifest_grader.get("code")
+            if embedded is None:
+                print(
+                    "FAIL: pass --grader <file> (the manifest pre-registers "
+                    "one): this manifest was written before manifests "
+                    "carried the grader code, so the pre-registered grader "
+                    "must be supplied as a file. No run was sealed.",
+                    file=sys.stderr,
+                )
+                return 2
+            if sha256_hex(embedded) != manifest_grader.get("code_sha256"):
+                print(
+                    "FAIL: the grader code carried by the manifest does "
+                    "not hash to the manifest's pre-registered grader "
+                    "hash, so the manifest is inconsistent. No run was "
+                    "sealed.",
+                    file=sys.stderr,
+                )
+                return 1
+            grader_code = embedded
+            grader_language = grader_language or manifest_grader.get("language")
+            profile = "sealed-eval"
         sbx = Sandbox.create(timeout=args.timeout)
         try:
             ex = sbx.run_code(
@@ -364,7 +403,7 @@ def main(argv=None):
                 inputs=inputs,
                 profile=profile,
                 grader_code=grader_code,
-                grader_language=args.grader_language,
+                grader_language=grader_language,
                 manifest_id=manifest_id,
                 task_id=task_id,
                 agent=args.agent,

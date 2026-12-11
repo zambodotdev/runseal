@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-11.
 
-Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), so the run can be checked later by anyone, offline, free, with no account. The open source package is runsealtech on PyPI (version 0.5.8); the hosted service is Coming and has not launched.
+Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), so the run can be checked later by anyone, offline, free, with no account. The open source package is runsealtech on PyPI (version 0.5.9); the hosted service is Coming and has not launched.
 
 
 ## Answers by question
@@ -122,7 +122,7 @@ python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out rece
 python3 -m runseal verify receipt.json
 # PASS: AER-1 receipt verified (output commitment, metadata hash, provenance binding, Ed25519 signature, all Runseal field hashes recomputed and matching, transparency anchor consistent)
 # VERDICT: PASS
-# note: isolation mode namespaces, runner runseal-mvp-subprocess/0.5.8 (as sealed in the receipt)
+# note: isolation mode namespaces, runner runseal-mvp-subprocess/0.5.9 (as sealed in the receipt)
 # note: no key was pinned, so this proves the receipt is authentic for the key it carries, not that the key belongs to a specific operator. Pin one with --pubkey to bind it.
 # note: no transparency log was supplied, so the receipt's log position is unproven and log completeness was not checked. Verify with --log, or as part of an evidence pack, to cover both.
 
@@ -169,7 +169,7 @@ Console scripts installed by the package: `runseal`, `runseal-mcp`, `runsealtech
 
 ## MCP server
 
-`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` at the root of the GitHub repo (https://github.com/zambodotdev/runseal/blob/main/server.json): name `io.github.zambodotdev/runseal`, version 0.5.8, PyPI package `runsealtech`, website https://runseal.tech. On the website the MCP card is https://runseal.tech/mcp.json (also served at https://runseal.tech/.well-known/mcp.json), a rich card carrying install, pricing, checkout and contact. https://runseal.tech/server.json serves the MCP registry record itself (name, version, repository, website and the PyPI package) in the registry schema, so it does not repeat the pricing or checkout fields the card carries. The file at mcp/server.json in the repo is the client config reference.
+`runseal-mcp` serves two tools over stdio: `run_code` (run code, return output and a receipt) and `verify_receipt` (verify a receipt). The registry description is `server.json` at the root of the GitHub repo (https://github.com/zambodotdev/runseal/blob/main/server.json): name `io.github.zambodotdev/runseal`, version 0.5.9, PyPI package `runsealtech`, website https://runseal.tech. On the website the MCP card is https://runseal.tech/mcp.json (also served at https://runseal.tech/.well-known/mcp.json), a rich card carrying install, pricing, checkout and contact. https://runseal.tech/server.json serves the MCP registry record itself (name, version, repository, website and the PyPI package) in the registry schema, so it does not repeat the pricing or checkout fields the card carries. The file at mcp/server.json in the repo is the client config reference.
 
 CI: the Runseal Verify GitHub Action verifies receipts in a workflow: `uses: zambodotdev/runseal-action@v1` (https://github.com/zambodotdev/runseal-action).
 
