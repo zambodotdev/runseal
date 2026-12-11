@@ -1,4 +1,6 @@
-/* Runseal motion layer v2, shared by every page on runseal.tech.
+/* Runseal motion layer v3, shared by every page on runseal.tech.
+   v3 adds view transitions, the scroll thread, the h2 thread
+   rule, and link/row hover warmth.
    Companion to assets/motion.js. Rules here animate transform and
    opacity only: no layout shift, nothing is ever hidden waiting for
    JS, and every animation is inert under prefers-reduced-motion.
@@ -43,7 +45,7 @@
 
   /* Nav and inline links: colour eases instead of snapping. */
   header nav a, .mainnav a { transition: color .18s ease, background-color .18s ease; }
-  main a { transition: color .18s ease; }
+  main a { transition: color .18s ease, text-decoration-color .25s ease; }
 
   /* Rows, plan actions and form fields: the same ease, so a hover or a
      focus feels like the same hand made it anywhere on the estate. */
@@ -59,6 +61,42 @@
     50% { box-shadow: 0 0 0 1px var(--acc, #3ef2b2), 0 12px 36px rgba(0, 0, 0, .3); }
   }
   .plans .card.featured, .plans .card.popular { animation: mtn-glow 3.6s ease-in-out infinite; }
+
+  /* v3: cross-document view transitions (new page fades/rises). */
+  @view-transition { navigation: auto; }
+  @keyframes mtn-vt-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  ::view-transition-new(root) { animation: mtn-vt-in .32s cubic-bezier(.22, 1, .36, 1) both; }
+  /* v3: scroll thread (motion.js injects it; absent under
+     reduced motion or without JS). */
+  .mtn-progress {
+    position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 90;
+    background: linear-gradient(90deg, var(--acc, #3ef2b2), rgba(62, 242, 178, .35));
+    transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+  }
+  /* v3: content h2s carry the thread as a mint rule drawing in
+     with their block's reveal. Cards, notes and the demo excluded. */
+  main h2 { position: relative; }
+  main h2::after {
+    content: ""; display: block; width: 46px; height: 2px; margin-top: 10px;
+    background: linear-gradient(90deg, var(--acc, #3ef2b2), rgba(62, 242, 178, 0));
+  }
+  main .card h2::after, main .nb h2::after, main .rsd h2::after { content: none; }
+  html.mtn main .rv h2::after { transform: scaleX(0); transform-origin: 0 50%; }
+  html.mtn main .rv.in h2::after {
+    transform: scaleX(1);
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1) .18s;
+  }
+  /* v3: link underlines warm to full mint on hover; plan and
+     wall rows get the cards' quiet surface lift. */
+  @media (hover: hover) and (pointer: fine) {
+    main a:hover { text-decoration-color: var(--acc, #3ef2b2); }
+    a.plan-row:hover, div.plan-row:hover, .wall-row:hover {
+      background-color: rgba(255, 255, 255, .035);
+    }
+  }
 }
 
 /* Keyboard focus is state feedback, not decoration: always on. */

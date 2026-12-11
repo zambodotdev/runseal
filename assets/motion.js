@@ -3,7 +3,9 @@
    parallax pauses when the hero is off screen.
    v2: paired with assets/motion.css (page-in, card and button
    state motion, focus ring). The mtn class marks JS availability
-   for any future hook; no content depends on it to be visible. */
+   for any future hook; no content depends on it to be visible.
+   v3: the scroll thread (a top progress line) is driven here;
+   its styling lives in motion.css v3. */
 document.documentElement.classList.add("mtn");
 
 /* Mobile nav: the hamburger toggles the full menu panel. This is
@@ -103,6 +105,23 @@ document.documentElement.classList.add("mtn");
     }, { threshold: 0.35 });
     fx.forEach(function (el) { fio.observe(el); });
   }
+
+  /* Scroll thread driver: transform only, rAF throttled. */
+  var prog = document.createElement("div");
+  prog.className = "mtn-progress";
+  prog.setAttribute("aria-hidden", "true");
+  document.body.appendChild(prog);
+  var pTick = false;
+  function drawProg() {
+    pTick = false;
+    var max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = "scaleX(" + (max > 0 ? Math.min((scrollY || 0) / max, 1) : 0).toFixed(4) + ")";
+  }
+  addEventListener("scroll", function () {
+    if (!pTick) { pTick = true; requestAnimationFrame(drawProg); }
+  }, { passive: true });
+  addEventListener("resize", drawProg, { passive: true });
+  drawProg();
 
   /* Pricing: crossfade the plan grid while prices swap. */
   var toggle = document.getElementById("annual-toggle");
