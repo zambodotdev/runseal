@@ -1,10 +1,13 @@
 # inspect-runseal
 
-A Runseal sandbox provider for [Inspect AI](https://inspect.aisi.org.uk).
+A Runseal sandbox provider for [Inspect AI](https://inspect.aisi.org.uk):
+Inspect AI evals with a verifiable receipt for every run.
 Every command your eval's tools run executes as a sealed Runseal run and
 produces a verifiable AER-1 receipt: the command, the workspace state going
 in, and every file coming out, bound together and checkable offline by
 anyone, free.
+
+Docs: [eval framework adapters with a receipt for every run](https://runseal.tech/docs/framework-adapters).
 
 ## Why
 

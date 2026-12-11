@@ -1,10 +1,13 @@
 # langchain-runseal
 
 A Runseal sandbox backend for LangChain Deep Agents, and a sandbox
-provider for Deep Agents Code. Every command the agent runs executes as a
-sealed Runseal run and produces a verifiable AER-1 receipt: the command,
+provider for Deep Agents Code: a sandbox for LangChain agents with receipts.
+Every command the agent runs executes as a sealed Runseal run and
+produces a verifiable AER-1 receipt: the command,
 the workspace state going in, and every file coming out, bound together
 and checkable offline by anyone, free.
+
+Guide: [sandbox for LangChain agents with receipts](https://runseal.tech/sandbox-for-langchain).
 
 ## Why
 
