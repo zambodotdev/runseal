@@ -25,7 +25,7 @@
     "auth": "not available yet: the hosted API has not shipped, so there are no API keys today"
   },
   "verification": "https://runseal.tech/verify",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "contact": "rambozambo@muse.ai",
   "prices": {
     "Hobby": {

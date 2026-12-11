@@ -24,6 +24,20 @@ from .verify import replay_receipt, verify_receipt
 from .migrate import format_findings, scan
 
 
+def _verdict_line(verdict, envelope):
+    """The verify verdict line, with the receipt's own output_hash on
+    the same line when a receipt was actually parsed, so a reader can
+    pin the exact copy that was checked (0.5.7). The output_hash is
+    the receipt's top-level AER-1 output commitment, printed verbatim
+    (the "sha256:" form the receipt itself carries). For files that
+    did not parse into a receipt there is no hash, and the verdict
+    prints alone."""
+    oh = envelope.get("output_hash") if isinstance(envelope, dict) else None
+    if isinstance(oh, str) and oh:
+        return "VERDICT: %s output_hash=%s" % (verdict, oh)
+    return "VERDICT: %s" % verdict
+
+
 def _passthrough(exit_code):
     """The guest's (or grader's) exit code, as a process exit code:
     passed through unchanged for ordinary codes; a signal death
@@ -655,7 +669,11 @@ def main(argv=None):
         ok, reasons = verify_evidence_pack(pack)
         for r in reasons:
             print(r)
-        print("VERDICT: %s" % ("PASS" if ok else "FAIL"))
+        mr = pack.get("merkle_root") if isinstance(pack, dict) else None
+        if isinstance(mr, str) and mr:
+            print("VERDICT: %s merkle_root=%s" % ("PASS" if ok else "FAIL", mr))
+        else:
+            print("VERDICT: %s" % ("PASS" if ok else "FAIL"))
         return 0 if ok else 1
 
     if args.cmd == "verify":
@@ -682,7 +700,7 @@ def main(argv=None):
                 print(r)
             if ok:
                 print("PASS: AER-1 core verified (draft-zambo-aer1-26 Section 6, fully offline)")
-            print("VERDICT: %s" % ("PASS" if ok else "FAIL"))
+            print(_verdict_line("PASS" if ok else "FAIL", envelope))
             return 0 if ok else 1
         entries = None
         checkpoints = None
@@ -692,7 +710,7 @@ def main(argv=None):
                 checkpoints = TransparencyLog(args.log).checkpoints()
             except Exception as e:
                 print("FAIL: could not read the transparency log (%s)" % e)
-                print("VERDICT: FAIL")
+                print(_verdict_line("FAIL", envelope))
                 return 1
         try:
             ok, reasons = verify_receipt(
@@ -700,7 +718,7 @@ def main(argv=None):
             )
         except Exception as e:
             print("FAIL: verifier raised on a malformed receipt (%s: %s)" % (type(e).__name__, e))
-            print("VERDICT: FAIL")
+            print(_verdict_line("FAIL", envelope))
             return 1
         for r in reasons:
             print(r)
@@ -724,9 +742,13 @@ def main(argv=None):
                 "OUTCOME: NO VERDICT (infrastructure failure: %s)"
                 % (outcome.get("detail") or outcome.get("failure_kind") or "unknown")
             )
-            print("VERDICT: AUTHENTIC (receipt is genuine; the run it records has no verdict)")
+            authentic = "VERDICT: AUTHENTIC (receipt is genuine; the run it records has no verdict)"
+            oh = envelope.get("output_hash")
+            if isinstance(oh, str) and oh:
+                authentic += " output_hash=%s" % oh
+            print(authentic)
             return 0
-        print("VERDICT: %s" % ("PASS" if ok else "FAIL"))
+        print(_verdict_line("PASS" if ok else "FAIL", envelope))
         if ok:
             # Say what this PASS does not prove, in the output itself,
             # so nobody has to read the docs to learn the boundary.

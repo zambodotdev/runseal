@@ -1,6 +1,6 @@
 # Runseal Security Audit
 
-Audit scope note, updated 2026-12-09: this audit covered runsealtech 0.5.1 (the scope text below names the 0.5.0/0.5.1 builds it ran against). The current release is runsealtech 0.5.6; later fixes are listed in the changelog.
+Audit scope note, updated 2026-12-09: this audit covered runsealtech 0.5.1 (the scope text below names the 0.5.0/0.5.1 builds it ran against). The current release is runsealtech 0.5.7; later fixes are listed in the changelog.
 
 Date: 2026-12-08. Auditor: the Runseal security swarm (first-party,
 adversarial). Scope: the shipped `runsealtech` 0.5.0 package from

@@ -1,7 +1,7 @@
 {
   "name": "runseal",
   "description": "Runseal MCP server: run Python or JavaScript in the local Runseal sandbox and get a verifiable AER-1 receipt for every run, and verify receipts offline. Ships in the runsealtech Python package.",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "transport": "stdio",
   "command": "runseal-mcp",
   "args": [],
@@ -14,7 +14,7 @@
     "status": "planned with the hosted service, not live yet"
   },
   "about": "Runseal is the receipt-native AI agent sandbox. Every run returns a verifiable AER-1 receipt binding code, inputs, environment and outputs, checkable offline by anyone.",
-  "free": "Free package on PyPI: pip install runsealtech (version 0.5.6). Local runs, receipts and verification are free, with no account.",
+  "free": "Free package on PyPI: pip install runsealtech (version 0.5.7). Local runs, receipts and verification are free, with no account.",
   "pricing": {
     "Hobby": {
       "usd_per_month": 0

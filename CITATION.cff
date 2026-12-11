@@ -5,8 +5,8 @@ abstract: "A local runner for AI agent code that seals every run into a verifiab
 authors:
   - family-names: "Zambo"
     given-names: "Brennan"
-version: 0.5.6
-date-released: 2026-12-09
+version: 0.5.7
+date-released: 2026-12-11
 license: Apache-2.0
 url: "https://github.com/zambodotdev/runseal"
 repository-code: "https://github.com/zambodotdev/runseal"
