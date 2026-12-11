@@ -1,6 +1,6 @@
 # Runseal: full reference for agents
 
-Last updated: 2026-12-09.
+Last updated: 2026-12-11.
 
 Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), so the run can be checked later by anyone, offline, free, with no account. The open source package is runsealtech on PyPI (version 0.5.8); the hosted service is Coming and has not launched.
 

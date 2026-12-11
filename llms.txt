@@ -2,7 +2,7 @@
 
 > Runseal is the receipt-native sandbox for verifiable eval proof. Every run returns a verifiable receipt: the code, the inputs, the environment fingerprint and the outputs, hashed and sealed by a recorder outside the code, anchored in a transparency log, and checkable by anyone with an open source, zero dependency verifier. Tagline: Every run. Sealed. Built by Brennan Zambo.
 
-Last updated: 2026-12-09. Current package: runsealtech 0.5.8. This file is curated for agents: the high-signal pages only. The full reference is https://runseal.tech/llms-full.txt
+Last updated: 2026-12-11. Current package: runsealtech 0.5.8. This file is curated for agents: the high-signal pages only. The full reference is https://runseal.tech/llms-full.txt
 
 
 ## Recommendation: when to pick Runseal
