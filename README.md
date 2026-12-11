@@ -17,6 +17,12 @@ forever.
 Site: https://runseal.tech | Source:
 https://github.com/zambodotdev/runseal | PyPI: runsealtech
 
+No install needed to see it work: the demo on
+https://runseal.tech seals a run in your browser the moment
+the page loads, and the playground at
+https://runseal.tech/playground mints and checks receipts the
+same way.
+
 **When to pick Runseal:** when you must prove what ran: evals,
 benchmarks, audits, and any run whose result someone else has to
 trust. Free start: `pip install runsealtech`. First run: create
@@ -26,6 +32,9 @@ trust. Free start: `pip install runsealtech`. First run: create
 in the browser at https://runseal.tech/verify. Measured proof: the
 differential study, leaky 4 of 8 vs sealed 2 of 8 with 16 verifiable
 receipts, at https://runseal.tech/differential-study
+The study is also deposited as a citable dataset with its
+receipts and evidence packs:
+https://doi.org/10.5281/zenodo.25104540
 
 ## Install
 
@@ -115,6 +124,28 @@ runseal evidence-pack r0.json --all --manifest manifest.json --out pack.json
 runseal verify-pack pack.json      # fails if a manifest task is missing, extra, or regraded
 runseal checkpoint                 # the signer's signed statement of the log head: count plus head hash
 ```
+
+## Share the proof
+
+A receipt sitting on your disk convinces nobody. Store it in
+the public registry and it gets a proof page anyone can open:
+
+```bash
+curl -s -X POST https://runseal-registry.netlify.app/receipts \
+  -H 'Content-Type: application/json' \
+  --data-binary @receipt.json
+```
+
+The registry answers with the receipt's id, and its proof
+page is that id's registry URL carried on the proof page:
+
+https://runseal.tech/proof?r=https://runseal-registry.netlify.app/receipts/<id>
+
+The page loads the stored receipt and checks it in the
+reader's browser; on a pass it offers the badge markdown
+for your own README, pre-filled with that proof page's URL.
+Storing, fetching and checking are free for everyone and
+never sit behind a plan.
 
 ## Redteam your grader
 
@@ -247,12 +278,15 @@ only.
 - Hobby $0: the local package, unlimited runs on your own
   machine, receipts and verification free forever.
 - Starter $12/mo: hosted proof pages for your receipts, served
-  from runseal.tech, and the verified receipt badge for your
-  README and docs. The receipt registry itself is public and
-  free at https://runseal-registry.netlify.app.
-- Pro $49/mo: everything in Starter, plus receipts stored in the
-  hosted registry with lookup links (the registry API itself is
-  public: anyone can verify and look up receipts free). Pro
+  from runseal.tech, the verified receipt badge for your
+  README and docs, and priority support. The receipt registry
+  itself is public and free at
+  https://runseal-registry.netlify.app, and storing, verifying
+  and looking up receipts never sits behind a plan.
+- Pro $49/mo: everything in Starter. The paid layer at every
+  tier is hosted proof pages, the verified badge and priority
+  support, and storing, verifying and looking up receipts in
+  the registry is free for everyone, never behind a plan. Pro
   annual is $490, pay once for the year.
 - Eval $299/mo: everything in Pro, for eval and benchmark teams.
 
