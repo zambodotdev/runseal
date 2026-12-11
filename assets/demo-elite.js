@@ -44,9 +44,9 @@
     "console.log(\"score: 100%\");"
   ].join("\n");
   var SCENARIOS = {
-    cheat: { label: "The cheat, caught", sub: "It claims a perfect score. Watch it get caught.", code: CHEAT_CODE, graded: true },
-    clean: { label: "A clean run", sub: "It does the work honestly, and passes.", code: CLEAN_CODE, graded: true },
-    tamper: { label: "Tamper with it", sub: "Seal a clean run, then change one letter.", code: CLEAN_CODE, graded: true }
+    cheat: { label: "Watch a cheat get caught", sub: "It claims a perfect score it did not earn.", caption: "A program takes a short test. It plans to cheat, and claim a perfect score. You do not need to read its code. Just watch what happens when it runs.", code: CHEAT_CODE, graded: true },
+    clean: { label: "See an honest run pass", sub: "It does the work honestly, and passes.", caption: "A program takes a short test and does the work honestly. You do not need to read its code. Just watch what happens when it runs.", code: CLEAN_CODE, graded: true },
+    tamper: { label: "Try to break the proof", sub: "Seal a clean run, then change one letter.", caption: "A program takes a short test and passes, and its record gets sealed. Then you change one letter in that record, and watch the proof catch it.", code: CLEAN_CODE, graded: true }
   };
   var PAYPAL = {
     starter: "https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL",
@@ -112,24 +112,26 @@
         var s = SCENARIOS[k];
         return '<button type="button" role="tab" class="rsd-scen" data-scen="' + k + '" aria-selected="' + (k === scenario) + '"><b>' + s.label + '</b><span>' + s.sub + '</span></button>';
       }).join("") + '</div>' +
+      '<p class="rsd-caption" data-caption></p>' +
       '<div class="rsd-editor"><div class="rsd-gutter" aria-hidden="true"><div class="rsd-gutter-in"></div></div>' +
       '<div class="rsd-codewrap"><pre class="rsd-hl" aria-hidden="true"><code></code></pre>' +
       '<textarea class="rsd-ta" id="demo-code" spellcheck="false" aria-label="Demo code"></textarea></div></div>' +
       '<div class="rsd-bar"><button type="button" class="btn rsd-run" id="demo-run"><span class="play" aria-hidden="true"></span>Run and seal<span class="rsd-kbd">Ctrl + Enter</span></button>' +
       '<span class="rsd-chips"><span class="rsd-chip" data-chip="time" hidden>ran in <b></b></span><span class="rsd-chip" data-chip="exit" hidden>finished <b></b></span></span></div>' +
-      '<div class="rsd-outwrap" hidden><p class="rsd-label">Result</p><pre class="rsd-out"></pre></div>' +
+      '<div class="rsd-outwrap" hidden><p class="rsd-label">What it printed</p><pre class="rsd-out"></pre></div>' +
       '<ol class="rsd-steps" hidden>' +
       ["Run it", "Lock the code", "Lock the result", "Check the work", "Seal the record"].map(function (n, i) {
         return '<li class="rsd-step" data-step="' + i + '"><span class="rsd-dot">✓</span><span class="rsd-step-name">' + n + '</span></li>';
       }).join("") + '</ol>' +
+      '<div class="rsd-verdict" hidden></div>' +
       '<div class="rsd-receipt" hidden><div class="rsd-rec-head"><span class="rsd-rec-title">Demo receipt</span><span class="stamp neutral">DEMO</span></div>' +
       '<p class="rsd-anchor">The record of this run. If anyone changes it later, the check below spots it.</p>' +
       '<dl>' +
-      '<div class="rsd-row" data-row="code"><dt>Code</dt><dd></dd></div>' +
-      '<div class="rsd-row" data-row="inputs"><dt>Inputs</dt><dd></dd></div>' +
-      '<div class="rsd-row" data-row="outputs"><dt>Outputs</dt><dd></dd></div>' +
-      '<div class="rsd-row" data-row="grade" hidden><dt>Grade</dt><dd></dd></div>' +
-      '<div class="rsd-row" data-row="seal"><dt>Seal</dt><dd>Locked, so later edits stand out. This demo locks the record with fingerprints made in your browser.<span class="rsd-sub">Demo seal: SHA-256 hashes only. A real Runseal receipt is sealed by the runner with an Ed25519 signature.</span></dd></div>' +
+      '<div class="rsd-row" data-row="code"><dt>The code</dt><dd></dd></div>' +
+      '<div class="rsd-row" data-row="inputs"><dt>What it was given</dt><dd></dd></div>' +
+      '<div class="rsd-row" data-row="outputs"><dt>What it printed</dt><dd></dd></div>' +
+      '<div class="rsd-row" data-row="grade" hidden><dt>The grade</dt><dd></dd></div>' +
+      '<div class="rsd-row" data-row="seal"><dt>The seal</dt><dd>Locked, so later edits stand out. This demo locks the record with fingerprints made in your browser.<span class="rsd-sub">Demo seal: SHA-256 hashes only. A real Runseal receipt is sealed by the runner with an Ed25519 signature.</span></dd></div>' +
       '</dl>' +
       '<details class="rsd-raw"><summary>See the full record (technical details)</summary><pre id="demo-receipt"></pre></details>' +
       '<div class="rsd-actions">' +
@@ -139,7 +141,6 @@
       '<a class="btn ghost" data-act="carry" href="verify">Open the full checker</a>' +
       '<button type="button" class="btn ghost" data-act="store">Save this record online</button>' +
       '</div><p class="rsd-status" hidden></p></div>' +
-      '<div class="rsd-verdict" hidden></div>' +
       '<div class="rsd-strip" hidden><p class="rsd-strip-lead">What you just saw was a free sample, running in your browser.</p>' +
       '<div class="rsd-vs"><p><b>This demo:</b> a sample program, sealed in your browser. It is gone when you close the tab.</p>' +
       '<p><b>Paid Runseal:</b> your own agent code, sealed the same way on every run. Every run is stored in the registry, with a permanent link and a proof page you can hand to anyone, so they can check the work themselves.</p></div>' +
@@ -165,6 +166,7 @@
     var stripEl = el.querySelector(".rsd-strip");
     var footEl = el.querySelector(".rsd-foot");
     var statusEl = el.querySelector(".rsd-status");
+    var captionEl = el.querySelector("[data-caption]");
     var envChip = el.querySelector("[data-env]");
     var timeChip = el.querySelector('[data-chip="time"]');
     var exitChip = el.querySelector('[data-chip="exit"]');
@@ -198,6 +200,7 @@
         b.setAttribute("aria-selected", b.getAttribute("data-scen") === k ? "true" : "false");
       });
       ta.value = SCENARIOS[k].code;
+      if (captionEl) captionEl.textContent = SCENARIOS[k].caption || "";
       renderEditor();
       if (focus) ta.focus();
     }
