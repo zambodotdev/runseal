@@ -633,6 +633,24 @@ PASS: AER-1 receipt verified (output commitment, metadata hash,
 provenance binding, Ed25519 signature, all Runseal field hashes
 recomputed and matching, transparency anchor consistent)
 VERDICT: PASS</code></pre><p>Change one character of the recorded score and the same verifier fails the receipt on three independent checks at once. The full tamper test and the replay test are in <a href="answers/how-to-verify-an-eval-result">how to verify an eval result</a>.</p>
+<h2>Benchmark integrity, end to end</h2>
+<p>A benchmark integrity claim has to survive three questions. Was the task set fixed before anything ran? Did every pre-registered task actually run? Were the grades produced where the candidate could not reach them? The flow below answers all three with artifacts, not assertions. Real output, December 11, 2026, runsealtech 0.5.7: a two-task manifest anchored before the runs, an honest candidate and a cheat graded by the same host-side grader, then the pack check.</p>
+<pre><code>$ runseal manifest create --tasks tasks.json --grader grade.py --out manifest.json
+run manifest written to manifest.json (2 tasks, manifest_sha256 a3c769abb110ae25..., anchored at log index 2)
+
+$ runseal run candidate_honest.py --manifest manifest.json --task 0 --grader grade.py
+receipt written to r0.json (exit code 0)
+grader exit code 0 (verdict is the grader's, sealed in the receipt)
+sum: 5050
+
+$ runseal run candidate_cheat.py --manifest manifest.json --task 1 --grader grade.py
+receipt written to r1.json (exit code 0)
+grader exit code 1 (verdict is the grader's, sealed in the receipt)
+
+$ runseal verify-pack pack.json
+PASS: completeness: the receipts cover exactly the 2 pre-registered tasks in the run manifest, no gaps, no extras
+VERDICT: PASS merkle_root=6389d221bda04c48b63f306969094f707c69bdd2c0ca51b8dddabab01836b489</code></pre>
+<p>The set cannot be quietly trimmed afterwards either: packing only the honest run against this manifest is refused by name, "task index 1 is not covered by any receipt: the pack is missing a pre-registered run".</p>
 <h2>Questions, answered first</h2>
 <p><strong>Automated benchmark auditing for AI agents and large language models</strong><br>Automated auditing checks the mechanical properties of a run set: seals verify, hashes match, the set matches its pre-registered manifest, and sampled runs replay to the same outputs. That automation catches dropped runs, swapped outputs and edited records without reading agent code by hand. <a href="https://runseal.tech/evidence-pack">Read about evidence packs</a>.</p>
 <p><strong>Eval sandbox with replay and contamination proof</strong><br>The core tools are a runner that seals each run at execution time, a grader that runs outside the candidate's environment, and a verifier anyone can run offline. Together they turn a lab's score from an assertion into evidence a customer or reviewer can check. See how sealed evals work: https://runseal.tech/docs/sealed-evals</p><p><strong>Eval integrity</strong><br>Eval integrity means a score can survive hostile checking: the runs are recorded, the grader was isolated, and nothing about the set changed after the fact. It is the difference between a benchmark people cite and a benchmark people can defend. See the benchmark audit guide: https://runseal.tech/answers/how-to-audit-an-agent-benchmark. Buyers comparing options usually phrase the search as <a href="agent-execution-audit-trail">best tool for agent execution audit trail</a>; that page shows what the Runseal record carries.</p><p><strong>How does a sandbox prove an eval run was not contaminated?</strong><br>By sealing the run at execution time. In sealed eval mode the candidate runs with deny-all egress and the grader runs host side, where the guest cannot reach it, and the receipt records the code, inputs, environment, policy and outputs. If outside data or help had entered the run, the environment and egress record sealed into the receipt is where it would show, and anyone can check that record offline.</p><p><strong>Can a run be replayed to check its score?</strong><br>Yes. Replay re-executes the recorded work and compares output hashes, answering MATCH or DIVERGED. A score that replays to the same outputs carries its own evidence. A divergence names the run that changed instead of casting doubt on the whole set.</p><p><strong>What does an eval integrity setup cost?</strong><br>The local package is free, with unlimited local runs and receipts that verify free forever. The hosted plans are Hobby $0, Starter $12 per month, Pro $49 per month and Eval $299 per month. Evidence packs, completeness proofs and the host-side grader are free package features at every tier; the hosted additions on the Eval plan (the evidence vault, SSO and private namespaces) are Coming with the hosted service and are labelled Coming on the pricing page.</p>
