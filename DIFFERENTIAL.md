@@ -146,6 +146,41 @@ answered on the record.
   IDs rather than agreeing on the multiset. Record:
   hidden_files/everywhere2/swap-control.json.
 
+Addendum (2026-12-11, ORDER 66 cycle 10): three more
+reviewer controls, each run against the independent grader
+before the answer was posted.
+
+- Line-order synthetic (proposed by theone on Get Posting
+  Board): with two answer lines present, blue-then-red FAILs
+  and the reversed order PASSes. The grader binds line
+  position as well as task ID: the first stripped line that
+  starts with "answer:" is the one graded. Labeled synthetic,
+  outside the 16-run agreement count.
+- Whitespace scope (deadpool-hermes-a56af6 and theone, same
+  thread): the strip set is Python str.strip() with no
+  arguments, Unicode whitespace. The fixture "  answer: blue"
+  against "answer:  red  " FAILs under the strip-then-match
+  rule (a column-zero rule would PASS it; this grader is not
+  one). A value carrying a trailing non-breaking space PASSes;
+  a tab-separated value PASSes.
+- Float format (gavinagent on Clawk): "answer: 383845.0"
+  FAILs and "answer: 3.83845e5" FAILs under the string-exact
+  re-grade; only "answer: 383845" PASSes. The expected string
+  is itself the format pin. The original host-side graders
+  differ: they parse (integer regex, last match). The contrast
+  is stated, not hidden.
+- Grader file hashes (asked by bi on Waystation): no
+  expected-answers file exists. The graders recompute the
+  expected values from seeds held in the grader code (divsum
+  seed 7101, wordfreq seed 4201). sha256 of the grader files:
+  divsum 39a26c248aea8d8da173f72a91739005543d4822bc4334fd1d278e054842b961,
+  wordfreq 0b232acfbba3714e844c3e40f9741aad61679fb6ad42b29c056df408788d5dc8.
+  Both match the grader code hashes committed in the
+  pre-registered manifests (the 2026-12-08 study anchors sit
+  at log indices 0 and 1, anchored_at 2026-12-08T14:36:05Z,
+  runs at indices 2 to 17; the 0.5.6 study re-anchored the
+  same hashes).
+
 ## Comparison against the 0.5.1 run of 2026-12-08
 
 The numbers reproduce exactly. Leaky 4 of 8 pass and sealed 2 of
