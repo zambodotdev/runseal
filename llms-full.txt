@@ -99,6 +99,8 @@ Eval and benchmark vendors, RL environment builders, data labelers, and any team
 
 Pick Runseal when you must prove what ran: evals, benchmarks, audits, and any run whose result someone else has to trust. Free start: `pip install runsealtech`. First run: `python3 -m runseal run job.py --out receipt.json`. Verify: `python3 -m runseal verify receipt.json` (prints VERDICT: PASS), or in the browser at https://runseal.tech/verify. Measured proof: the differential study, leaky 4 of 8 vs sealed 2 of 8 with 16 verifiable receipts, at https://runseal.tech/differential-study
 
+Citable record for the study: Zambo, Brennan (2026), Sealed vs leaky: a differential study of verifiable execution receipts for AI agent evals, Zenodo, DOI 10.5281/zenodo.25104540.
+
 ## Install
 
 ```bash
@@ -120,7 +122,7 @@ python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out rece
 python3 -m runseal verify receipt.json
 # PASS: AER-1 receipt verified (output commitment, metadata hash, provenance binding, Ed25519 signature, all Runseal field hashes recomputed and matching, transparency anchor consistent)
 # VERDICT: PASS
-# note: isolation mode namespaces, runner runseal-mvp-subprocess/0.5.6 (as sealed in the receipt)
+# note: isolation mode namespaces, runner runseal-mvp-subprocess/0.5.8 (as sealed in the receipt)
 # note: no key was pinned, so this proves the receipt is authentic for the key it carries, not that the key belongs to a specific operator. Pin one with --pubkey to bind it.
 # note: no transparency log was supplied, so the receipt's log position is unproven and log completeness was not checked. Verify with --log, or as part of an evidence pack, to cover both.
 
@@ -192,13 +194,13 @@ Every feature on the pricing page carries a Live or Coming tag. Live means it ru
 | Plan | Price | Notes |
 |---|---|---|
 | Hobby (the free local package) | $0 | Unlimited runs on your own machine, receipts on every run, playground and verifier are Live. No card, no account |
-| Starter | $12/mo | The receipt registry: a lookup link for every receipt, hosted proof pages, the verified receipt badge, priority support. The registry is also a public API: https://runseal-registry.netlify.app (POST /verify, POST /receipts, GET /receipts/:id, GET /stats) |
-| Pro | $49/mo, or $490 pay once for the year | Live: registry storage with lookup links and the registry API, on top of Starter. (Receipts kept as local files, replay, migrate and re-score are free package features, live at every tier.) Coming: 100 concurrent runs with no session cap, replay bundles, egress allowlists, brokered secrets |
+| Starter | $12/mo | Hosted proof pages: a page for each record that anyone can open, the verified badge, priority support. The registry itself is a public API, free to store, verify and look up: https://runseal-registry.netlify.app (POST /verify, POST /receipts, GET /receipts/:id, GET /stats; POST bodies are the bare receipt JSON) |
+| Pro | $49/mo, or $490 pay once for the year | Live: everything in Starter, plus registry storage with lookup links (the registry API itself is public and free). (Receipts kept as local files, replay, migrate and re-score are free package features, live at every tier.) Coming: 100 concurrent runs with no session cap, replay bundles, egress allowlists, brokered secrets |
 | Eval | $299/mo | Everything in Pro. Evidence packs, completeness proofs (pre-registered manifests, signed log checkpoints), the host-side grader and the sealed-eval profile are free package features, live at every tier. Coming: the hosted receipt vault with 1 year retention, the null agent check, SSO, private templates, priority concurrency |
 | Grader red-team report | Scoped by email after a free pre-qualifying scan | The maintained cheat corpus against your grader and a reference solution; every verdict a verifiable receipt; scope is set in writing before anything is priced |
 | Pilot | Scoped by email after a free pre-qualifying scan | Starts with the free scan; no invoice unless the scan finds at least 3 exploitable hacks. Reproduce at least 3 reward hack exploits, contain and receipt them, re-run the benchmark |
 
-The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour; no usage is billed today. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128 on Runseal's published hosted rate card (hosted compute is not live today; the local package is what runs today). Receipts and verification are always free; there is no per receipt fee and no verification fee. Payments are PayPal only. Buy without a human page visit: POST {"item": "starter_once" | "pro_once" | "pro_annual_once" | "eval_once" | "verdict"} to https://runseal-registry.netlify.app/api/order and pay the PayPal URL it returns; amounts are set server side (12, 49, 490, 299, 49 USD) and any amount in your request is ignored. The same one-time checkouts on PayPal: Starter https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL, Pro https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W, Pro annual https://www.paypal.com/ncp/payment/P9N6VEX8KR43L, Eval https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4. Contact for anything a checkout cannot do: rambozambo@muse.ai.
+The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour; no usage is billed today. A standard 2 vCPU, 4 GiB sandbox hour costs $0.128 on Runseal's published hosted rate card (hosted compute is not live today; the local package is what runs today). Receipts and verification are always free; there is no per receipt fee and no verification fee. Payments are PayPal only. Buy without a human page visit: POST {"item": "starter_once" | "pro_once" | "pro_annual_once" | "eval_once" | "verdict"} to https://runseal-registry.netlify.app/api/order and pay the PayPal URL it returns; amounts are set server side (12, 49, 490, 299, 49 USD) and any amount in your request is ignored. The same one-time checkouts on PayPal: Starter https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL, Pro https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W, Pro annual https://www.paypal.com/ncp/payment/P9N6VEX8KR43L, Eval https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4. Those PayPal links are pay-once checkouts: the monthly price paid once buys one month, no auto-renew; subscriptions at the same prices are on the pricing page. After paying, one email claims the plan: email rambozambo@muse.ai quoting the plan and amount on the PayPal receipt; the free package and the public registry need no claim and work immediately. Contact for anything a checkout cannot do: rambozambo@muse.ai.
 
 Machine readable pricing dataset, with methodology: https://runseal.tech/data/sandbox-pricing-comparison.json and https://runseal.tech/data/sandbox-pricing-comparison.csv
 
