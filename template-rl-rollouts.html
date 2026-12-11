@@ -622,6 +622,20 @@ print("episode reward:", episode.stdout.strip())
 
 ok, _reason = verify_receipt(episode.receipt)
 print("receipt valid:", ok)</pre>
+<h2>Executed on the shipped package: 12 sealed rollouts</h2>
+<div class="card"><p>Run on runsealtech 0.5.8 on December 11, 2026. One threshold policy (take a position whenever a step value clears 0) ran 12 episodes of 24 steps each, seeds 101 to 112, pre-registered in a single manifest before anything ran (manifest 1d8f5e1a-ca6a-467d-a616-ee5bed9b5776). The grader ran host-side after each rollout exited and recomputed every return from its own copy of the environment spec (grader sha256 28b9d10adde1fb524011b65e7b9222c9565c68f046edf7d88a0048f882a88d1a). All 12 printed returns matched the recomputation: 482, 877, 798, 538, 503, 699, 823, 407, 452, 608, 539, 688. Total return across the 12 episodes: 7,414. The 12 receipts were bundled into one evidence pack against the manifest:</p></div>
+<pre>$ runseal verify-pack rollout-pack.json
+PASS: pack hash, merkle root, 12 receipt(s), chain segment and every coverage field recomputed and matching
+PASS: completeness: the receipts cover exactly the 12 pre-registered tasks in the run manifest, no gaps, no extras
+PASS: log commitment: the pack is anchored to a transparency log head of 14 entries
+VERDICT: PASS merkle_root=5d484065d38d522d9fb6445bcc262e69e959495bcb94673ada0d56925053693d</pre>
+<p><strong>The hacked rollout.</strong> The same policy with its printed return inflated by 500 (982 instead of 482 on seed 101) ran and sealed like any other run. The grader's recomputation did not match, so the run exited with the grader's failure code 1, and the receipt itself carries that failed grade: its sealed grader record reads "grader: seed 101 expected 482 guest printed 982". The inflation sits in the sealed stdout, contradicted by the sealed grader record, in the same receipt.</p>
+<p><strong>The edited receipt.</strong> One digit of the genuine seed 101 receipt's printed return was changed after sealing (482 became 982, the stored hashes left as they were). Verification fails it by name:</p>
+<pre>$ runseal verify rollout-01-tampered.json
+FAIL: output_hash does not match sha256(canonical_bytes)
+FAIL: Ed25519 signature does not verify over the canonical bytes
+FAIL: stdout_sha256 mismatch: the recorded stdout does not hash to its claimed hash
+VERDICT: FAIL output_hash=sha256:d605daf89952fe4698f524d335065464b4bc9c7e5855f52007bf4745da8300c0 read_sha256=sha256:9b5d38130bb07fb8f7739033c779621e72d170bf058a5aa7171909cf6eeb1a0f</pre>
 <h2>Why it is shaped this way</h2>
 <div class="card"><p>Every template is receipt on by default. There is no flag to find, no enterprise tier to unlock, no log to beg support for. The receipt is the run. A fresh sandbox per episode keeps rollouts identical and reset cheap, and the receipt binds the exact code and inputs behind every reward, which is what makes a contaminated run findable after the fact.</p></div>
 <h2>Questions, answered first</h2>
