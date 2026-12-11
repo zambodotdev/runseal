@@ -622,6 +622,16 @@ $ python3 -m runseal verify-pack pack.json
 PASS: pack hash, merkle root, 2 receipt(s), chain segment and every
 coverage field recomputed and matching
 VERDICT: PASS</code></pre><p>The full audit method is in <a href="answers/how-to-audit-an-agent-benchmark">how to audit an agent benchmark</a>.</p><p><a class="btn" href="sandbox-pricing-compared">See the plans</a></p>
+<h2>What the pack check catches, on the current release</h2><p>Real output, December 11, 2026, runsealtech 0.5.7. The pack verdict now prints the merkle root it verified, on the verdict line itself. Below it, the same command run on the same pack with one receipt removed: it fails on the pack hash, the merkle root and the coverage, and names the missing pre-registered run.</p><pre><code>$ runseal verify-pack pack.json
+PASS: pack hash, merkle root, 2 receipt(s), chain segment and every coverage field recomputed and matching
+PASS: completeness: the receipts cover exactly the 2 pre-registered tasks in the run manifest, no gaps, no extras
+VERDICT: PASS merkle_root=6389d221bda04c48b63f306969094f707c69bdd2c0ca51b8dddabab01836b489
+
+$ runseal verify-pack pack-missing.json
+FAIL: pack_sha256 mismatch: the pack contents do not hash to the claimed pack hash
+FAIL: merkle_root mismatch: recomputed 13e072eba4059c4e6c9f6ce56ca29146513ab0010303b5e80325dbb4baaec9a2
+FAIL: completeness: task index 1 is not covered by any receipt: the pack is missing a pre-registered run
+VERDICT: FAIL merkle_root=6389d221bda04c48b63f306969094f707c69bdd2c0ca51b8dddabab01836b489</code></pre>
 <h2>Questions, answered first</h2>
 <p><strong>Tamper-evident audit trail for AI agents</strong><br>Tamper evidence comes from sealing records at creation and chaining them: each receipt is hashed and sealed host side, and its anchor depends on the records before it. Edit any earlier record and the chain no longer verifies, which is what makes the trail safe to hand to an auditor. <a href="https://runseal.tech/glossary-execution-transparency-log">Read about the transparency log</a>.</p>
 <p><strong>AI agent execution audit log</strong><br>A plain audit log records what a system says happened; a sealed audit trail records it in a form that can be checked. Runseal receipts are the log entries: one per run, with code, inputs, environment and outputs, verifiable offline by whoever holds them. <a href="https://runseal.tech/docs/receipts">Read the receipts docs</a>.</p>
