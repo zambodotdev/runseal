@@ -645,10 +645,16 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h2>Look up a stored receipt</h2>
 <p>Paste a receipt id and open it as a proof page:</p>
 <form class="reg-lookup" id="reg-lookup">
-<input id="reg-id" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Receipt id, for example 00000000-0000-0000-0000-000000000000" aria-label="Receipt id">
+<input id="reg-id" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Receipt id, for example 7e9b3bd6-e143-4f5d-92c1-39914990742a" aria-label="Receipt id">
 <button class="btn" type="submit">Open the proof page</button>
 </form>
 <p class="reg-note" id="reg-lookup-note">The proof page loads the stored receipt from the registry and checks it in your browser.</p>
+<p class="reg-note">The id is the "id" field at the top of your receipt file. If a receipt was never saved here, it will not be found; saving one is free, below.</p>
+<h2>Save a receipt</h2>
+<p>Paste a receipt's full contents, exactly as saved in its file, and save it to the shelf. Saving is free. The registry keeps the exact bytes under the receipt's own id, and the first write wins: a different receipt offered under an id that already exists is refused, so what was saved is what is served back. To check the receipt, open its proof page: the check runs there, in your browser.</p>
+<p><textarea id="reg-store-input" rows="6" placeholder="Paste receipt JSON here" aria-label="Receipt JSON to save" style="width:100%;box-sizing:border-box;background:var(--code);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:13px"></textarea></p>
+<p><button class="btn" id="reg-store-btn" type="button">Save this receipt</button></p>
+<p class="reg-note" id="reg-store-note"></p>
 <h2>For machines</h2>
 <p>The registry API stays JSON, at <code>runseal-registry.netlify.app</code>: <code>GET /stats</code> returns the two counters above, <code>POST /receipts</code> stores a receipt, <code>GET /receipts/:id</code> serves one back byte for byte, and <code>POST /verify</code> runs a check. Agents get the same registry through the root document of that host.</p>
 <h2>What it costs</h2>
@@ -685,6 +691,45 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
       window.location.href = "proof?r=" + encodeURIComponent("https://runseal-registry.netlify.app/receipts/" + id);
     });
   }
+})();
+</script>
+<script>
+// Save a receipt from this page: the same POST /receipts the API
+// documents, with the raw pasted bytes as the body. The registry
+// answers with the receipt id; the proof page link is built from it.
+(function () {
+  var btn = document.getElementById("reg-store-btn");
+  if (!btn || !window.fetch) return;
+  btn.addEventListener("click", function () {
+    var note = document.getElementById("reg-store-note");
+    var raw = document.getElementById("reg-store-input").value.trim();
+    if (!raw) { note.textContent = "Paste a receipt into the box first."; return; }
+    try { JSON.parse(raw); } catch (e) { note.textContent = "That does not parse as one receipt file. Paste the whole file, exactly as saved."; return; }
+    btn.disabled = true;
+    var label = btn.textContent;
+    btn.textContent = "Saving...";
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
+    fetch("https://runseal-registry.netlify.app/receipts", { method: "POST", headers: { "Content-Type": "application/json" }, body: raw, signal: ctl ? ctl.signal : undefined }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; });
+    }).then(function (res) {
+      btn.disabled = false;
+      btn.textContent = label;
+      if (res.status === 409) { note.textContent = "A different receipt already sits under that id, and the first write wins, so nothing was changed."; return; }
+      if (res.status >= 200 && res.status < 300 && res.body && res.body.id) {
+        var url = "https://runseal-registry.netlify.app/receipts/" + res.body.id;
+        note.innerHTML = "Saved. Its id is " + res.body.id + ", and its proof page is <a href=\"proof?r=" + encodeURIComponent(url) + "\">here</a>.";
+        return;
+      }
+      note.textContent = "That could not be saved. Check that the box holds one whole receipt file, exactly as saved, and try again.";
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+      btn.disabled = false;
+      btn.textContent = label;
+      note.textContent = "That could not be saved. Check that the box holds one whole receipt file, exactly as saved, and try again.";
+    });
+  });
 })();
 </script>
 </body></html>

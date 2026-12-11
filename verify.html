@@ -659,20 +659,22 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main"><section class="hero hero-light"><span class="tag">The verifier</span>
 <h1>How do you verify an eval receipt offline with an open source verifier?</h1><p class="needline">Someone handed you a receipt and you want to know if it is real. Load it below and this page checks it right here in your browser. Nothing is uploaded and no account is needed.</p>
-<p><button class="btn ghost" id="load-sample">Load a real receipt minted by the local runner</button> &nbsp; <button class="btn ghost" id="tamper">Tamper with the output</button></p><p class="small">The sample receipt was minted by runsealtech 0.3.0 on 2026-12-08 and is kept as a worked example; current receipts name runsealtech 0.5.9. What changed in 0.5.9: <a href="docs/changelog">the changelog</a>.</p><p class="small">Prefer an API? The public receipt registry checks and stores receipts: <a href="registry">the registry page</a> (API at runseal-registry.netlify.app: POST /verify, POST /receipts, GET /receipts/:id, GET /stats). <span id="registry-live" hidden>Live count: <strong data-reg-stored></strong> receipts stored, <strong data-reg-verified></strong> verification checks.</span></p>
+<p class="small" style="margin:0 0 10px">Checking a receipt someone sent you: open the receipt file, copy its whole contents exactly as saved, and paste them into the box below, or <label for="verify-file" style="text-decoration:underline;cursor:pointer">pick the receipt file from this device</label><input id="verify-file" type="file" accept=".json,application/json" hidden>. Paste it exactly as saved: changing the receipt's contents breaks the seal, and the check fails.</p><p><button class="btn ghost" id="load-sample">Load a real receipt minted by the local runner</button> &nbsp; <button class="btn ghost" id="tamper">Tamper with the output</button></p><p class="small">The sample receipt was minted by runsealtech 0.3.0 on 2026-12-08 and is kept as a worked example; current receipts name runsealtech 0.5.9. What changed in 0.5.9: <a href="docs/changelog">the changelog</a>.</p><p class="small">Prefer an API? The public receipt registry checks and stores receipts: <a href="registry">the registry page</a> (API at runseal-registry.netlify.app: POST /verify, POST /receipts, GET /receipts/:id, GET /stats). <span id="registry-live" hidden>Live count: <strong data-reg-stored></strong> receipts stored, <strong data-reg-verified></strong> verification checks.</span></p>
 </section><label class="pane-label" for="verify-input">Receipt JSON</label>
 <textarea class="receipt" id="verify-input" placeholder="Paste receipt JSON here"></textarea>
 <label class="pane-label" for="verify-pin">Expected signer public key (optional pin)</label>
 <p class="small" style="margin:0 0 8px">Leave empty for an unpinned check: the seal is verified against the key inside the receipt, which proves the receipt is internally sound, not whose key sealed it. Paste the signer's public key hex to pin it. The check compares your pin to the key that actually verified the signature on this page, and a receipt sealed by any other key fails here. The CLI pins the same key the same way: <code>runseal verify --pubkey &lt;hex&gt;</code>.</p>
 <p style="margin:0 0 12px"><input id="verify-pin" type="text" autocomplete="off" spellcheck="false" placeholder="signer public key, hex" style="width:100%;box-sizing:border-box;background:var(--code);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:13px"></p>
 <p><button class="btn" id="verify-btn">Verify this receipt</button></p>
+<p class="small" id="sample-note" style="margin:10px 0 0">On a cold visit this page loads its worked example and checks it for you, so the verdict below is the worked example's, not your receipt's. Paste your own receipt above and press Verify this receipt to check yours.</p>
 <div id="verify-result"></div>
 <p class="lead"><strong>In short:</strong> Verification is deliberately boring: recompute the hashes of the code, inputs and outputs, check the Ed25519 seal, and recompute the transparency anchor from the receipt itself. The CLI also checks the anchor against the full log when you pass one with --log. The verifier is open source, has zero dependencies, and needs no account or network.</p>
 <p class="lead">This page is the AER-1 offline verifier. Runseal receipts are AER-1 receipts, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), and this verifier checks any AER-1 receipt, from Runseal or anyone else, entirely in your browser: no network, no account, no upload, the receipt never leaves this page. Full conformance to AER-1 draft 26 ships in runsealtech 0.5.9, live on PyPI now.</p>
 <p>The same check runs offline in the open source CLI: <code>runseal verify receipt.json</code> for the full Runseal check, or <code>runseal verify --core receipt.json</code> for the AER-1 core alone, with zero dependencies. The CLI goes further: it also checks the transparency log chain when you pass one with <code>--log</code>, starting from a signed checkpoint when the log has grown long.</p>
 <div class="card"><p><strong>Receipts and verification are free forever.</strong> No per receipt fee and no verification fee at any tier. Paid tiers pay for hosted proof pages, the verified badge and priority support, never the receipt itself: <a href="sandbox-pricing-compared">pricing (Starter $12/mo, Pro $49/mo, Eval $299/mo)</a>. Evidence packs are free in the package at every tier. Want this proven on your own benchmark? <a href="pilot">The pilot: 14 days, scoped after a free scan</a>.</p></div>
+<div class="card"><h3>The verdicts, in plain words</h3><p><strong>PASS</strong> means every check recomputed, and the seal verifies against the signer key you pinned in the field above. <strong>PASS (UNPINNED)</strong> means every check recomputed and the seal verifies for the key inside the receipt: the receipt is internally sound and sealed by the key it carries, and that alone does not prove whose key it is. <strong>FAIL</strong> means a required check was not satisfied; the verdict names the check that failed, and the card under it says what to do.</p></div>
 <div class="card" id="pass-explainer"><h3>What a PASS means, and what it does not</h3><p>A PASS means the receipt is internally intact under AER-1: the canonical bytes hash to the output commitment, the metadata and input hashes recompute, the committed payload matches the outer receipt, the code, inputs, environment, outputs and egress record inside a Runseal receipt hash to the values it claims, the contents of any returned output files hash to their sealed hashes, and, when the receipt carries an Ed25519 signature, the signature over the canonical bytes checks out against the key the receipt names. It proves the operator attests that this code and these inputs produced these outputs at this time. It does not prove the computation was correct; for deterministic work, <a href="deterministic-replay">replay</a> is the stronger check. The full honesty statement lives in the <a href="trust-center">trust center</a>.</p></div>
-<div class="card" id="fail-explainer" hidden><h3>What a FAIL means, and what to do</h3><p>A FAIL means a required check was not satisfied, and the verdict above names the check that failed. Some failures mean the receipt was changed after it was sealed: the code, the inputs, the output, or the fields that summarize them no longer match the seal, and a changed receipt is not a weaker proof, it is no proof at all, because the seal covers every byte and any change breaks it. Other failures are not about change: a receipt can fail because it was checked against the wrong signer pin, or because a required field is missing or malformed. Either way, read the named check first. If someone sent you this receipt as evidence, ask them for the original receipt file and run it through this page untouched. If you edited it yourself just now, that is the check doing its job: load the sample again and it passes exactly as minted.</p></div>
+<div class="card" id="fail-explainer" hidden><h3>What a FAIL means, and what to do</h3><p>A FAIL means a required check was not satisfied, and the verdict above names the check that failed. Some failures mean the receipt was changed after it was sealed: the code, the inputs, the output, or the fields that summarize them no longer match the seal, and a changed receipt is not a weaker proof, it is no proof at all, because the seal covers the receipt's contents and changing any of them breaks it. Other failures are not about change: a receipt can fail because it was checked against the wrong signer pin, or because a required field is missing or malformed. Either way, read the named check first. If someone sent you this receipt as evidence, ask them for the original receipt file and run it through this page untouched. If you edited it yourself just now, that is the check doing its job: load the sample again and it passes exactly as minted.</p></div>
 <p class="small">Receipts are free to verify forever, including for people who never pay. That is on purpose: a receipt that travels is an advertisement that checks out.</p> <p class="small">New to the idea? <a href="execution-receipts">What an execution receipt is, and what it proves</a>.</p>
 
 <h2>Questions, answered first</h2>
@@ -685,11 +687,11 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <li><a href="https://runseal.tech/docs/migrate">Migrate a code sandbox provider SDK</a></li>
 <li><a href="https://runseal.tech/docs/timeouts">Kill runaway Python: timeouts and limits</a></li>
 </ul>
-<div class="nextstep"><p><strong>Next step:</strong> <a href="docs/quickstart-python">Install the free package</a> and make receipts of your own.</p></div></main>
+<div class="nextstep"><p><strong>Next step:</strong> keep a checked receipt at a public address in the <a href="registry">free registry</a>, or <a href="docs/quickstart-python">install the free package</a> and make receipts of your own.</p></div></main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="./">Home</a> · <a href="templates">Templates</a> · <a href="framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 <script src="assets/aer1-verify.js"></script>
 <script>
-var RS_NEXT_STEP = '<p class="small" style="margin-top:10px">Next step: run your own code and mint a receipt with <code>pip install runsealtech</code>, or <a href="receipt-format">read the receipt format</a>. To keep a checked receipt at a public address, store it in the <a href="registry">free registry</a> and open it through the registry lookup. Hosted proof pages, the verified badge and priority support are the paid layer, starting with <a href="sandbox-pricing-compared">Starter at $12/mo</a>. Checking stays free, forever.</p>';
+var RS_NEXT_STEP = '<p class="small" style="margin-top:10px">Next step: to keep this checked receipt at a public address, store it in the <a href="registry">free registry</a> and open it through the registry lookup. To make receipts of your own, run your own code and mint one with <code>pip install runsealtech</code>, or <a href="receipt-format">read the receipt format</a>. Hosted proof pages, the verified badge and priority support are the paid layer, starting with <a href="sandbox-pricing-compared">Starter at $12/mo</a>. Checking stays free, forever.</p>';
 async function loadSample(){
   try {
     const res = await fetch("assets/sample-receipt.json");
@@ -700,6 +702,18 @@ async function loadSample(){
   }
 }
 document.getElementById("load-sample").addEventListener("click", loadSample);
+document.getElementById("verify-file").addEventListener("change", (ev) => {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById("verify-input").value = String(reader.result || "");
+    const note = document.getElementById("sample-note");
+    if (note) note.hidden = true;
+    if (document.getElementById("verify-input").value.trim()) document.getElementById("verify-btn").click();
+  };
+  reader.readAsText(f);
+});
 document.getElementById("tamper").addEventListener("click", () => {
   rsTrack("tamper_demo_run", {page: "verify"});
   const el = document.getElementById("verify-input");
@@ -736,6 +750,8 @@ document.getElementById("tamper").addEventListener("click", () => {
 // directly and do not fire this event, so the auto-check flows
 // are unaffected.
 document.getElementById("verify-input").addEventListener("input", () => {
+  const sn = document.getElementById("sample-note");
+  if (sn) sn.hidden = true;
   const box = document.getElementById("verify-result");
   if (box && box.innerHTML) {
     box.innerHTML = '<p class="verdict neutral">Unchecked: the receipt was edited. Run verify to check it.</p>';
@@ -910,11 +926,14 @@ document.getElementById("verify-btn").addEventListener("click", async () => {
     if (stored) {
       sessionStorage.removeItem("rs-verify-receipt");
       document.getElementById("verify-input").value = stored;
+      var sn0 = document.getElementById("sample-note");
+      if (sn0) sn0.hidden = true;
       document.getElementById("verify-btn").click();
       return;
     }
   } catch (e) {}
   var r = new URLSearchParams(window.location.search).get("r");
+  if (r) { var sn1 = document.getElementById("sample-note"); if (sn1) sn1.hidden = true; }
   if (!r) {
     // Cold arrival with nothing carried in: preload the worked
     // example and check it, so the first proof takes zero clicks.
