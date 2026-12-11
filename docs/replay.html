@@ -619,7 +619,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out receipt.json
 python3 -m runseal verify receipt.json   # prints VERDICT: PASS
 python3 -m runseal replay receipt.json   # prints REPLAY: MATCH</code></pre>
-<p>Verify first, then replay. Verify establishes that the record in front of you is the record as sealed. Replay establishes that executing that record again lands in the same place.</p>
+<p>Verify first, then replay. Verify establishes that the record in front of you is the record as sealed. Replay establishes that executing that record again lands in the same place. Together they are the working half of an <a href="/eval-integrity">eval sandbox with replay</a>: the seal fixes what ran, and the replay proves it still runs the same way.</p>
 <h2>The two answers</h2>
 <div class="card">
 <h3>REPLAY: MATCH</h3>
