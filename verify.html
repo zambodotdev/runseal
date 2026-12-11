@@ -637,6 +637,19 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Verify a receipt", "item": "https://runseal.tech/verify"}]}</script>
 <style id="wave2-neutral">.stamp.neutral{color:var(--txt);border-color:var(--line);background:rgba(255,255,255,.04)}.verdict.neutral{color:var(--txt)}#verify-result:has(> .stamp.neutral){border-color:var(--line)}</style>
+<style id="premium-pass-2">
+/* Premium pass 2, 2026-12-11: a plain language layer over the
+   check list. The verdict stays on top, then what was checked in
+   plain words, then the full technical list, unchanged. */
+.verify-plain{margin:0 0 6px}
+.verify-plain .vp-lead{font-size:15.5px;line-height:1.55;color:var(--txt);margin:0 0 8px}
+.verify-plain ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.verify-plain li{display:flex;gap:9px;align-items:baseline;font-size:14px;color:var(--body)}
+.verify-plain .vp-mark{font-weight:700;flex:none;color:var(--acc)}
+.verify-plain li.bad .vp-mark{color:var(--bad)}
+.verify-plain li.bad{color:var(--txt)}
+.verify-tech-label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:14px 0 2px}
+</style>
 <style id="elevation-need">.needline{border-left:3px solid #0a7a56;background:rgba(10,122,86,.08);padding:10px 14px;border-radius:0 10px 10px 0;font-size:16.5px;line-height:1.5;margin:18px 0 6px;max-width:760px}.nextstep{border:1px solid rgba(62,242,178,.35);background:#21303f;color:#d9e8dc;border-radius:14px;padding:16px 20px;margin:30px 0 10px;font-size:16px;line-height:1.55}.nextstep a{color:#3ef2b2}@media(max-width:420px){header{padding-left:16px;padding-right:16px}.nav-gh{display:none}.nav-cluster{gap:2px}.nav-pricing{padding:10px 2px}header .brand strong{font-size:14px;letter-spacing:.05em}header .brand img{width:30px;height:32px}}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -776,10 +789,10 @@ async function doVerify() {
     const passEl = document.getElementById("pass-explainer"); const failEl = document.getElementById("fail-explainer");
     if (passEl) passEl.hidden = true; if (failEl) failEl.hidden = true;
     if (bad.length) {
-      box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">VERDICT: FAIL. This browser demo receipt was changed after it was minted: the ' + bad.join(", ") + ' hash no longer recomputes.</p>' + RS_NEXT_STEP;
+      box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">In plain words: part of this sample record was changed after it was made, so it no longer checks out. The changed part is named below.</p><p class="verdict fail">VERDICT: FAIL. This browser demo receipt was changed after it was minted: the ' + bad.join(", ") + ' hash no longer recomputes.</p>' + RS_NEXT_STEP;
       rsTrack("verify_fail", {page: "verify", reason: "demo-tampered"});
     } else {
-      box.innerHTML = '<span class="stamp neutral">DEMO</span><p class="verdict neutral">VERDICT: DEMO RECEIPT (unchecked beyond four hashes). This object claims the browser demo shape. This page recomputed its code, inputs, stdout and stderr hashes and checked nothing else in it: no signature, no signer, no run record.</p>' + RS_NEXT_STEP;
+      box.innerHTML = '<span class="stamp neutral">DEMO</span><p class="verdict neutral">In plain words: this is a sample record from the demo. Its four parts were rechecked here and all four still match what was saved when it was made. A sample carries no signature, so this page checks nothing more than that.</p><p class="verdict neutral">VERDICT: DEMO RECEIPT (unchecked beyond four hashes). This object claims the browser demo shape. This page recomputed its code, inputs, stdout and stderr hashes and checked nothing else in it: no signature, no signer, no run record.</p>' + RS_NEXT_STEP;
       rsTrack("verify_demo", {page: "verify"});
     }
     return;
@@ -828,8 +841,52 @@ async function doVerify() {
   // the key the receipt carries, which a self-minted receipt also
   // satisfies, so unpinned renders neutral and says so on the stamp.
   if (stampOk && stampText === "PASS" && !pinOk) { stampText = "PASS (UNPINNED)"; stampClass = "neutral"; }
-  box.innerHTML = '<span class="stamp ' + stampClass + '">' + stampText + '</span>' + '<p class="verdict ' + stampClass + '">' + verdict + "</p><pre></pre>" + RS_NEXT_STEP;
+  box.innerHTML = '<span class="stamp ' + stampClass + '">' + stampText + '</span>' + '<p class="verdict ' + stampClass + '">' + verdict + '</p><div class="verify-plain"></div><p class="verify-tech-label">Full check list (technical details)</p><pre></pre>' + RS_NEXT_STEP;
   box.querySelector("pre").textContent = lines;
+  // Premium pass 2: the plain language layer. The same checks,
+  // grouped and restated in plain words, rendered as text nodes
+  // only. The technical list above the fold of the pre stays exact.
+  (function () {
+    var host = box.querySelector(".verify-plain");
+    if (!host) return;
+    var groups = [
+      { label: "The record itself: its id, date and what made it", test: function (n) { return /lowercase UUID|calendar-valid|not in the future|tool names|AER-1 core|AER-1 form|JSON object|provenance|receipt_schema_version|verification_status|hash_algorithm|legacy receipt/.test(n); } },
+      { label: "Its place in the public log", test: function (n) { return /transparency/.test(n); } },
+      { label: "The contents: nothing inside was swapped or edited", test: function (n) { return /canonical|output_hash|metadata_hash|input_hash/.test(n); } },
+      { label: "The seal: the signature over the record", test: function (n) { return /signature|signer|a signature is present/.test(n); } },
+      { label: "The run record: the code, what it was given, and what it printed", test: function (n) { return n.indexOf("runseal:") === 0 && /code_sha256|inputs_sha256|stdout_sha256|stderr_sha256|environment_sha256|egress_sha256|policy_sha256|browser_events_sha256|grader|Merkle/.test(n); } },
+      { label: "Any files the run returned", test: function (n) { return /output entry|outputs files|content decodes|content hashes|content size| sha256 is 64/.test(n); } },
+      { label: "Everything else in the record", test: function () { return true; } }
+    ];
+    var counts = { PASS: 0, FAIL: 0, SKIP: 0 };
+    res.checks.forEach(function (c) { if (counts[c.status] !== undefined) counts[c.status]++; });
+    var lead = document.createElement("p");
+    lead.className = "vp-lead";
+    var total = res.checks.length;
+    lead.textContent = "In plain words: this page rechecked the whole record, piece by piece. " + counts.PASS + " of " + total + " checks passed" +
+      (counts.FAIL ? ", " + counts.FAIL + " did not pass" : "") +
+      (counts.SKIP ? ", and " + counts.SKIP + (counts.SKIP === 1 ? " was" : " were") + " not needed for this kind of receipt" : "") + ".";
+    host.appendChild(lead);
+    var ul = document.createElement("ul");
+    var used = {};
+    groups.forEach(function (g) {
+      var mine = res.checks.filter(function (c, i) { return !used[i] && g.test(c.name); });
+      if (!mine.length) return;
+      mine.forEach(function (c) { used[res.checks.indexOf(c)] = true; });
+      var badN = mine.filter(function (c) { return c.status === "FAIL"; }).length;
+      var li = document.createElement("li");
+      if (badN) li.className = "bad";
+      var mark = document.createElement("span");
+      mark.className = "vp-mark";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = badN ? "✗" : "✓";
+      var txt = document.createElement("span");
+      txt.textContent = g.label + (badN ? ": " + badN + " of " + mine.length + " did not pass. The failing part is explained in plain words in the list below." : ": checked, all match.");
+      li.appendChild(mark); li.appendChild(txt);
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+  })();
   showExplainer(stampOk && (stampText === "PASS" || stampText === "PASS (UNPINNED)"));
   rsTrack(stampOk ? "verify_pass" : "verify_fail", {page: "verify"});
 }

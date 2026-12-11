@@ -803,7 +803,26 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
   .sticky-buy .sb-x{flex:none;width:44px;height:44px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--mut);font-size:20px;line-height:1;cursor:pointer;font-family:var(--font)}
 }
 </style>
-<style id="elevation-need">.needstrip{max-width:1150px;margin:4px auto 0;padding:20px 16px 2px}.need-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#0a7a56;margin:0 0 9px}.need-grid{display:grid;grid-template-columns:1fr;gap:6px}.need-row{margin:0;font-size:14.5px;line-height:1.42;color:var(--body);border-left:3px solid #0a7a56;background:rgba(10,122,86,.07);padding:7px 12px;border-radius:0 10px 10px 0}.need-row strong{color:var(--txt)}@media(min-width:900px){.need-grid{grid-template-columns:1fr 1fr;gap:8px 28px}}</style></head>
+<style id="elevation-need">.needstrip{max-width:1150px;margin:4px auto 0;padding:20px 16px 2px}.need-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#0a7a56;margin:0 0 9px}.need-grid{display:grid;grid-template-columns:1fr;gap:6px}.need-row{margin:0;font-size:14.5px;line-height:1.42;color:var(--body);border-left:3px solid #0a7a56;background:rgba(10,122,86,.07);padding:7px 12px;border-radius:0 10px 10px 0}.need-row strong{color:var(--txt)}@media(min-width:900px){.need-grid{grid-template-columns:1fr 1fr;gap:8px 28px}}</style>
+<style id="premium-pass-2">
+/* Premium pass 2, 2026-12-11: one clear primary action per plan
+   row (the pay once checkout is the solid button; the yearly rung
+   and the subscribe route are quiet text options, same hrefs), the
+   who needs strip given the same panel weight as the sections
+   around it, and the dead gap between plan name and price closed
+   on phones. Homepage only. */
+.plan-actions{flex-wrap:wrap;gap:8px 18px}
+.plan-actions .plan-pay{font-size:14.5px;padding:12px 18px}
+.plan-alt{color:var(--mut);font-size:13.5px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px;display:inline-flex;align-items:center;min-height:40px;white-space:nowrap}
+.plan-alt:hover{color:var(--acc);text-decoration-color:var(--acc)}
+.needstrip{border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 50%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);padding:24px 24px 16px;margin-top:28px}
+.need-kicker{color:var(--acc)}
+.need-row{background:rgba(62,242,178,.06);border-left-color:var(--acc);padding:9px 14px}
+@media(max-width:640px){
+  .plan-price{min-width:0}
+  .needstrip{padding:20px 16px 12px}
+}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
@@ -895,9 +914,9 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
 </div>
 <div class="plan-strip">
 <div class="plan-row"><span class="plan-name">Hobby</span><span class="plan-price">$0</span><span class="plan-scope">Receipts on every run. No card.</span><span class="plan-actions"><a class="plan-go" href="playground">Start free in the playground</a></span></div>
-<div class="plan-row"><span class="plan-name">Starter</span><span class="plan-price">$12/mo</span><span class="plan-scope">A page for each record that anyone can open, plus the verified badge.</span><span class="plan-actions"><a class="plan-go" href="https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL" target="_blank" rel="noopener">Pay once $12 (one month)</a><a class="plan-pay" data-tier="starter" href="sandbox-pricing-compared#plan-starter">Subscribe (plans page)</a></span></div>
-<div class="plan-row"><span class="plan-name">Pro</span><span class="plan-price">$49/mo</span><span class="plan-scope">Everything in Starter, plus every record kept in the registry with a link you can share.</span><span class="plan-actions"><a class="plan-go" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" target="_blank" rel="noopener">Pay once $49 (one month)</a><a class="plan-pay" href="https://www.paypal.com/ncp/payment/P9N6VEX8KR43L" target="_blank" rel="noopener">Pay once $490 (one year)</a><a class="plan-pay" data-tier="pro" href="sandbox-pricing-compared#plan-pro">Subscribe (plans page)</a></span></div>
-<div class="plan-row"><span class="plan-name">Eval</span><span class="plan-price">$299/mo</span><span class="plan-scope">Everything in Pro, for teams whose test scores other people rely on.</span><span class="plan-actions"><a class="plan-go" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" target="_blank" rel="noopener">Pay once $299 (one month)</a><a class="plan-pay" data-tier="eval" href="sandbox-pricing-compared#plan-eval">Subscribe (plans page)</a></span></div>
+<div class="plan-row"><span class="plan-name">Starter</span><span class="plan-price">$12/mo</span><span class="plan-scope">A page for each record that anyone can open, plus the verified badge.</span><span class="plan-actions"><a class="plan-pay" data-tier="starter" href="https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL" target="_blank" rel="noopener">Pay once $12 (one month)</a><a class="plan-alt" href="sandbox-pricing-compared#plan-starter">or subscribe monthly</a></span></div>
+<div class="plan-row"><span class="plan-name">Pro</span><span class="plan-price">$49/mo</span><span class="plan-scope">Everything in Starter, plus every record kept in the registry with a link you can share.</span><span class="plan-actions"><a class="plan-pay" data-tier="pro" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" target="_blank" rel="noopener">Pay once $49 (one month)</a><a class="plan-alt" href="https://www.paypal.com/ncp/payment/P9N6VEX8KR43L" target="_blank" rel="noopener">or $490 for a full year</a><a class="plan-alt" href="sandbox-pricing-compared#plan-pro">or subscribe monthly</a></span></div>
+<div class="plan-row"><span class="plan-name">Eval</span><span class="plan-price">$299/mo</span><span class="plan-scope">Everything in Pro, for teams whose test scores other people rely on.</span><span class="plan-actions"><a class="plan-pay" data-tier="eval" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" target="_blank" rel="noopener">Pay once $299 (one month)</a><a class="plan-alt" href="sandbox-pricing-compared#plan-eval">or subscribe monthly</a></span></div>
 
 </div>
 <p class="plans-proof">The proof behind these plans: reviewers' own trap tests, answer swaps, reordered lines, whitespace and NBSP changes, were all run and published, and a second grader, written without reading the original grader's code, re-graded all 16 runs and matched every verdict, 0 disagreements. <a href="differential-study">Read the differential study</a></p>
@@ -969,21 +988,16 @@ div.plan-row:hover{background:rgba(255,255,255,.025)}
   try { seen = !!sessionStorage.getItem("rs-splash"); } catch (e) {}
   var codeEl = document.querySelector(".install code");
   if (codeEl && !reduced) {
-    var fullCmd = codeEl.textContent;
+    // Premium pass 2: the full command ships in the HTML and stays
+    // complete from the first frame. The old typewriter cleared the
+    // text and retyped it, so a cold visitor read a half-typed
+    // command for about a second. The caret now sits after the
+    // complete command and removes itself.
     var caret = document.createElement("span");
     caret.className = "caret";
     caret.setAttribute("aria-hidden", "true");
-    codeEl.textContent = "";
     codeEl.appendChild(caret);
-    var ti = 0;
-    var typeStep = function () {
-      ti += 1;
-      codeEl.textContent = fullCmd.slice(0, ti);
-      codeEl.appendChild(caret);
-      if (ti < fullCmd.length) { setTimeout(typeStep, 26); }
-      else { setTimeout(function () { caret.remove(); }, 2600); }
-    };
-    setTimeout(typeStep, 380);
+    setTimeout(function () { caret.remove(); }, 2600);
   }
   if (reduced || seen) return;
   var mark = document.getElementById("brand-mark");

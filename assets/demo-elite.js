@@ -344,16 +344,28 @@
         if ((await sha256hex(parts[i][1])) !== parts[i][2]) bad.push(parts[i][0]);
       }
       verdictEl.hidden = false;
+      // Premium pass 2: a plain language check list comes first, one
+      // row per part of the record, in words a non technical reader
+      // uses. The technical verdict paragraph stays below it, word
+      // for word, for readers who want the field names.
+      var plainLabels = { code: "The code that ran", inputs: "What was given to the run", stdout: "The result it printed", stderr: "The error text" };
+      var checksHtml = '<ul class="rsd-checks">' + parts.map(function (p) {
+        var okOne = bad.indexOf(p[0]) === -1;
+        return '<li class="' + (okOne ? "ok" : "bad") + '"><span class="rsd-check-mark" aria-hidden="true">' + (okOne ? "✓" : "✗") + "</span><span>" +
+          plainLabels[p[0]] + (okOne ? " still matches what was sealed." : " no longer matches what was sealed.") + "</span></li>";
+      }).join("") + "</ul>";
       if (bad.length) {
         var plainNames = { code: "the code", inputs: "what was given to the run", stdout: "the result it printed", stderr: "the error text" };
         var names = bad.map(function (b) { return plainNames[b] + " (the " + b + " hash, " + b + "_sha256)"; }).join(", ");
         verdictEl.innerHTML = '<p style="margin:0"><span class="stamp fail">FAIL</span></p>' +
           '<p class="rsd-plain">What just happened: something in this record was changed after it was sealed. The check spotted it right away, because the changed part no longer matches the fingerprint saved when the record was sealed.</p>' +
+          checksHtml +
           '<p>VERDICT: FAIL. The part that no longer matches: ' + esc(names) + ".</p>";
         track("verify_fail", { page: page, reason: "demo-tampered" });
       } else {
         verdictEl.innerHTML = '<p style="margin:0"><span class="stamp neutral">DEMO</span></p>' +
           '<p class="rsd-plain">What just happened: the check compared every part of this record with the fingerprints saved when it was sealed. Everything still matches, so nothing in it was changed.</p>' +
+          checksHtml +
           '<p>VERDICT: DEMO RECEIPT. This page recomputed the code, inputs, output (stdout) and error (stderr) hashes: all four recompute. That is all a demo receipt claims: no signature, no signer. The <a href="verify">full checker</a> gives this receipt the same DEMO verdict; sealed Ed25519 receipts come from the open source runner.</p>';
         track("verify_pass", { page: page });
       }

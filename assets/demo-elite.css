@@ -140,6 +140,15 @@ html.mtn .rsd-receipt.fresh .stamp{animation:sealpress .55s cubic-bezier(.22,1,.
 .rsd-verdict p{margin:8px 0 0;font-size:13.5px}
 .rsd-verdict p:first-child{margin-top:0}
 .rsd-plain{font-size:15px!important;line-height:1.55;color:var(--txt)}
+/* Premium pass 2: the plain language check list inside the demo
+   verdict, one row per part of the record. Shared by both mounts;
+   presentation only, the verify procedure is unchanged. */
+.rsd-checks{list-style:none;margin:10px 0 2px;padding:0;display:grid;gap:6px}
+.rsd-checks li{display:flex;gap:9px;align-items:baseline;font-size:13.5px;color:var(--body)}
+.rsd-checks .rsd-check-mark{font-weight:700;flex:none}
+.rsd-checks li.ok .rsd-check-mark{color:var(--acc)}
+.rsd-checks li.bad{color:var(--txt)}
+.rsd-checks li.bad .rsd-check-mark{color:var(--bad)}
 .rsd-anchor{margin:10px 0 2px;font-size:13.5px;color:#a7bca9}
 html.mtn .rsd-verdict .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) both}
 /* plan strip */
