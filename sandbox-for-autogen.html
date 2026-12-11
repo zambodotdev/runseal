@@ -625,7 +625,15 @@ sb = Sandbox.create()
 result = sb.run_code("print(6 * 7)")
 print(result.stdout)      # 42
 print(result.receipt)   # the verifiable receipt for this run</pre>
-<p><a class="btn" href="playground">Run your first sealed run in the playground, no signup</a></p><h2>Questions, answered first</h2><p><strong>What sandbox should a AutoGen agent use to run code?</strong><br>One whose runs can be checked afterwards. AutoGen agents produce work other people rely on, so the sandbox should return a verifiable receipt per run, not just output. Runseal does, with Pro at $49/mo and a free verifier.</p><p><strong>Does Runseal replace AutoGen?</strong><br>No. Runseal replaces the sandbox underneath AutoGen. The framework, the prompts and the orchestration stay; the execution gains evidence.</p>
+<p><a class="btn" href="playground">Run your first sealed run in the playground, no signup</a></p>
+<h2>Proof, running: the second agent checks, not trusts</h2><p>Real output, December 11, 2026, runsealtech 0.5.7. One agent's run, sealed with its agent stamp; then the check any second agent, or any human reviewer, runs on that receipt afterwards, offline, with the verdict and the output hash printed on one line:</p><pre><code>$ runseal run coder.py --manifest manifest.json --task 1 --agent coder
+receipt written to a1.json (exit code 0)
+sum 1..100 = 5050
+
+$ runseal verify a1.json
+PASS: AER-1 receipt verified (output commitment, metadata hash, provenance binding, Ed25519 signature, all Runseal field hashes recomputed and matching, transparency anchor consistent)
+VERDICT: PASS output_hash=sha256:ce0992825c9201456600e98c951f448194febd35eb105de10f477ae0d0ced9e8</code></pre>
+<p>The verifier is the free package itself, run by whoever holds the receipt. The check needs neither the first agent nor Runseal in the room.</p><h2>Questions, answered first</h2><p><strong>What sandbox should a AutoGen agent use to run code?</strong><br>One whose runs can be checked afterwards. AutoGen agents produce work other people rely on, so the sandbox should return a verifiable receipt per run, not just output. Runseal does, with Pro at $49/mo and a free verifier.</p><p><strong>Does Runseal replace AutoGen?</strong><br>No. Runseal replaces the sandbox underneath AutoGen. The framework, the prompts and the orchestration stay; the execution gains evidence.</p>
 <p><strong>AutoGen code executor without Docker in Python</strong><br>In Python the executor is a class with an execute method; backing it with Runseal means the method runs the code as a sealed guest job and returns the output in the shape AutoGen expects. The receipt rides along for any step that later needs auditing. <a href="https://runseal.tech/docs/framework-adapters">Read the framework adapters docs</a>.</p><h2>Questions this page answers</h2><ul class="qs"><li>autogen sandbox</li><li>autogen code interpreter sandbox</li><li>how to run agent code safely with autogen</li><li>autogen run untrusted code</li><li>autogen sandbox example</li><li>autogen sandbox tutorial</li><li>best sandbox for autogen agents</li><li>autogen agent execution audit trail</li><li>which sandbox works with autogen</li></ul>
 <h2>Related</h2>
 <ul>

@@ -618,14 +618,24 @@ result = sb.run_code("print(6 * 7)")
 print(result.stdout)      # 42</pre>
 <p style="margin:14px 0 4px"><a class="btn" href="playground">Try the live demo</a> &nbsp; <a class="btn ghost" href="templates">All templates</a></p>
 </section><h2>The gap in the LangChain stack today</h2><p>LangChain agents call tools, and the moment a tool executes code, the framework needs a sandbox behind it. LangChain's own sandbox comparison weighs authority, credentials and egress across six vendors, and not one of them attests the execution.</p>
-<h2>How the integration works</h2><div class="card"><p>Wrap Sandbox.create as a LangChain tool today and the tool returns the run output and the receipt, so the receipt rides the agent's message history and can be attached to the final answer as evidence. The Deep Agents sandbox provider package itself is a published spec, not yet installable.</p></div>
+<h2>How the integration works</h2><div class="card"><p>Wrap Sandbox.create as a LangChain tool today and the tool returns the run output and the receipt, so the receipt rides the agent's message history and can be attached to the final answer as evidence. The Deep Agents sandbox backend package, langchain-runseal, is installable from the Runseal repository today, and every command it executes for an agent seals a receipt. It is not on PyPI yet, and this page says so plainly.</p></div>
 <h2>The shape of the call</h2><p>What works today, the local runner:</p><pre>from runseal import Sandbox
 
 sb = Sandbox.create()
 result = sb.run_code("print(6 * 7)")
 print(result.stdout)      # 42
 print(result.receipt)   # the verifiable receipt for this run</pre>
-<p><a class="btn" href="playground">Run your first sealed run in the playground, no signup</a></p><h2>Questions, answered first</h2><p><strong>What sandbox should a LangChain agent use to run code?</strong><br>One whose runs can be checked afterwards. LangChain agents produce work other people rely on, so the sandbox should return a verifiable receipt per run, not just output. Runseal does, with Pro at $49/mo and a free verifier.</p><p><strong>Does Runseal replace LangChain?</strong><br>No. Runseal replaces the sandbox underneath LangChain. The framework, the prompts and the orchestration stay; the execution gains evidence.</p>
+<p><a class="btn" href="playground">Run your first sealed run in the playground, no signup</a></p>
+<h2>Proof, running: one agent command, sealed</h2><p>Real output, December 11, 2026, captured with the langchain-runseal backend on runsealtech 0.5.7. A Deep Agents sandbox command executes as a sealed run, and the receipt it seals verifies offline with the standard verifier:</p><pre><code>$ sbx = RunsealSandbox()
+$ result = sbx.execute("echo hello &amp;&amp; echo $((6 * 7))")
+exit_code: 0
+output: hello
+42
+receipt id: 0a8bfc3a-2dd6-457b-bbe9-b626c76cd2e8
+
+$ runseal verify lc-receipt.json
+PASS: AER-1 receipt verified (output commitment, metadata hash, provenance binding, Ed25519 signature, all Runseal field hashes recomputed and matching, transparency anchor consistent)
+VERDICT: PASS output_hash=sha256:c09669f18ab00f1b674936f8924c51bb70c94fa0961388127823d0ba9d87f803</code></pre><h2>Questions, answered first</h2><p><strong>What sandbox should a LangChain agent use to run code?</strong><br>One whose runs can be checked afterwards. LangChain agents produce work other people rely on, so the sandbox should return a verifiable receipt per run, not just output. Runseal does, with Pro at $49/mo and a free verifier.</p><p><strong>Does Runseal replace LangChain?</strong><br>No. Runseal replaces the sandbox underneath LangChain. The framework, the prompts and the orchestration stay; the execution gains evidence.</p>
 <p><strong>LangGraph code execution tool sandbox</strong><br>Implement the tool as a client of a sandbox: the graph node passes code and inputs to the Runseal runner, which executes them in namespace isolation and returns output with a receipt. The graph keeps orchestration; the sandbox owns containment and evidence. <a href="https://runseal.tech/docs/framework-adapters">Read the framework adapters docs</a>.</p>
 <p><strong>LangGraph Python REPL, safe</strong><br>A raw Python REPL tool executes model code inside your application process, with your imports, your environment and your credentials. The safe version keeps the REPL experience for the model and moves execution behind a boundary the model cannot cross. <a href="https://runseal.tech/answers/how-to-run-llm-generated-code-safely">See how to run LLM generated code safely</a>.</p>
 <p><strong>Sandboxing tool execution for an LLM</strong><br>Tool execution is where an LLM stops describing actions and starts taking them, so it is where isolation budgets should be spent. Sandbox the tools that run code, write files or call networks, and record each execution so the agent's actions can be reviewed afterwards. <a href="https://runseal.tech/agent-execution-audit-trail">Read about the audit trail</a>.</p>

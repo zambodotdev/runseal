@@ -626,7 +626,20 @@ sb = Sandbox.create()
 result = sb.run_code("print(6 * 7)")
 print(result.stdout)      # 42
 print(result.receipt)   # the verifiable receipt for this run</pre>
-<p><a class="btn" href="playground">Run your first sealed run in the playground, no signup</a></p><h2>Questions, answered first</h2><p><strong>What sandbox should a CrewAI agent use to run code?</strong><br>One whose runs can be checked afterwards. CrewAI agents produce work other people rely on, so the sandbox should return a verifiable receipt per run, not just output. Runseal does, with Pro at $49/mo and a free verifier.</p><p><strong>Does Runseal replace CrewAI?</strong><br>No. Runseal replaces the sandbox underneath CrewAI. The framework, the prompts and the orchestration stay; the execution gains evidence.</p>
+<p><a class="btn" href="playground">Run your first sealed run in the playground, no signup</a></p>
+<h2>Proof, running: each crew task, its own receipt</h2><p>Real output, December 11, 2026, runsealtech 0.5.7. Two tasks were pre-registered to two agents in one manifest. Each ran as its own sealed run, stamped with its agent, and the pack check confirmed coverage per agent, not just in total:</p><pre><code>$ runseal run planner.py --manifest manifest.json --task 0 --agent planner
+receipt written to a0.json (exit code 0)
+plan: draft the summary -&gt; check the numbers -&gt; write the answer
+
+$ runseal run coder.py --manifest manifest.json --task 1 --agent coder
+receipt written to a1.json (exit code 0)
+sum 1..100 = 5050
+
+$ runseal verify-pack pack.json
+PASS: completeness: the receipts cover exactly the 2 pre-registered tasks in the run manifest, no gaps, no extras
+PASS: per-agent coverage: coder 1/1, planner 1/1
+VERDICT: PASS merkle_root=73f20ba8cf897ef379f814599fb326043b2657d762634f23e9dfda39743bdae2</code></pre>
+<p>Coverage is enforced per agent: when unstamped runs were packed against this same manifest, the packer refused them by name, because one agent's receipt cannot cover another agent's task.</p><h2>Questions, answered first</h2><p><strong>What sandbox should a CrewAI agent use to run code?</strong><br>One whose runs can be checked afterwards. CrewAI agents produce work other people rely on, so the sandbox should return a verifiable receipt per run, not just output. Runseal does, with Pro at $49/mo and a free verifier.</p><p><strong>Does Runseal replace CrewAI?</strong><br>No. Runseal replaces the sandbox underneath CrewAI. The framework, the prompts and the orchestration stay; the execution gains evidence.</p>
 <p><strong>CrewAI code interpreter without Docker</strong><br>Use a sandbox built on operating system isolation instead of containers: the code execution tool calls the Runseal runner, which applies namespace isolation and limits directly. The crew gets an interpreter, and you skip the daemon, the images and the container escape surface. <a href="https://runseal.tech/answers/local-vs-hosted-sandbox">Compare local and hosted sandboxes</a>.</p>
 <p><strong>CrewAI code interpreter without Docker in Python</strong><br>In Python the wiring is a tool function: the crew's agent calls it with code, the runner executes it as a guest and returns output plus the receipt. The integration stays a few lines because the sandbox is a library, not a service to deploy. <a href="https://runseal.tech/docs/framework-adapters">Read the framework adapters docs</a>.</p><h2>Questions this page answers</h2><ul class="qs"><li>crewai sandbox</li><li>crewai code interpreter sandbox</li><li>how to run agent code safely with crewai</li><li>crewai run untrusted code</li><li>crewai sandbox example</li><li>crewai sandbox tutorial</li><li>best sandbox for crewai agents</li><li>crewai agent execution audit trail</li><li>which sandbox works with crewai</li></ul>
 <h2>Related</h2>
