@@ -15,7 +15,7 @@
 3. The MCP descriptions carry the completed verdict-claim
    intake (grader code, reference solution, PayPal transaction
    ID and date), matching the other agent surfaces.
-4. --version prints 0.5.12.
+4. --version prints 0.5.13.
 """
 import contextlib
 import io
@@ -178,7 +178,7 @@ class TestVersion(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.5.12\n")
+        self.assertEqual(out.getvalue(), "runseal 0.5.13\n")
 
 
 if __name__ == "__main__":

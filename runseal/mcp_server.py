@@ -40,7 +40,8 @@ SERVER_INFO = {"name": "runseal", "version": _pkg_version}
 # injection, and they are right to. Verification is free, offline
 # and needs no account; that is the whole note.
 NEXT_STEP = (
-    "Verify any receipt with the verify_receipt tool, or offline: "
+    "Pass the run_code result's \"receipt\" field to the verify_receipt "
+    "tool to verify it, or verify offline: "
     "python3 -m runseal verify receipt.json"
 )
 
@@ -283,6 +284,19 @@ def _handle(req):
 
 
 def main():
+    # The console scripts that land here (runsealtech, runseal-mcp)
+    # are the MCP server: an MCP client starts them over stdio
+    # pipes. A human who types the name at a terminal would
+    # otherwise wait on stdin in silence; say what this is, name
+    # the interactive command, and exit. A pipe is never a TTY, so
+    # MCP clients are unaffected.
+    if sys.stdin is not None and sys.stdin.isatty():
+        sys.stderr.write(
+            "This is the Runseal MCP server (stdio). It is started by "
+            "an MCP client, not typed at a terminal. For interactive "
+            "use, run: runseal\n"
+        )
+        return 0
     for line in sys.stdin:
         line = line.strip()
         if not line:
