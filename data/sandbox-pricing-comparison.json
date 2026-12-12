@@ -1,7 +1,7 @@
 {
   "title": "AI agent sandbox pricing comparison",
   "publisher": "Runseal",
-  "date": "2026-12-09",
+  "date": "2026-12-12",
   "standard_shape": "2 vCPU / 4 GiB / 1 hour, fully busy",
   "methodology": "https://runseal.tech/sandbox-pricing-methodology",
   "license": "Cite freely with attribution to Runseal and the date above",
@@ -22,7 +22,8 @@
       "gib_usd_hr": 0.0162,
       "plan_floor": "Pro $150/mo",
       "isolation": "Firecracker",
-      "verifiable_receipt_per_run": false
+      "verifiable_receipt_per_run": false,
+      "note": "Add-ons on Pro, from E2B's pricing page (read 2026-12-12): SSO is a $300/mo per workspace add-on (included on Enterprise), and extra concurrency is $500/mo per 500 sandbox pack up to 1,100. A Pro workspace with SSO is $450/mo before usage. Enterprise starts at a $2,000/mo commit."
     },
     {
       "provider": "Daytona",
@@ -31,7 +32,8 @@
       "gib_usd_hr": 0.0162,
       "plan_floor": "Pay as you go, $200 credit",
       "isolation": "Container default, VM classes",
-      "verifiable_receipt_per_run": false
+      "verifiable_receipt_per_run": false,
+      "note": "Daytona's own status feed records that on 2026-11-28 an unauthorized party read sandbox backup metadata, including environment variables set at sandbox creation in plaintext, for sandboxes in about 600 organizations, and that on 2026-12-11 sandbox creation was degraded for about 49 minutes."
     },
     {
       "provider": "Modal Sandbox",
@@ -41,7 +43,7 @@
       "plan_floor": "Team $250/mo",
       "isolation": "gVisor",
       "verifiable_receipt_per_run": false,
-      "note": "Shape recomputed from Modal's published unit rates ($0.1419 per physical core hour, one core = 2 vCPU, so $0.071 per vCPU hour; $0.024 per GiB hour): 2 x 0.071 + 4 x 0.024 = $0.238, fully busy. Matches the Prized comparison checked 2026-11-25."
+      "note": "Shape recomputed from Modal's published unit rates ($0.1419 per physical core hour, one core = 2 vCPU, so $0.071 per vCPU hour; $0.024 per GiB hour): 2 x 0.071 + 4 x 0.024 = $0.238, fully busy. Matches the Prized comparison checked 2026-11-25. Modal's status feed records that on 2026-12-09 image pulls from DockerHub became significantly rate limited from 05:20 UTC, causing image pulls from that registry to fail, and that the rate limiting was addressed at about 10:41 UTC the same day, with the incident resolved at 10:53 UTC."
     },
     {
       "provider": "Vercel Sandbox",
