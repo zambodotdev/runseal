@@ -13,7 +13,7 @@ description: >-
   in a public registry.
 metadata:
   author: Brennan Zambo
-  version: "1.0.0"
+  version: "1.0.3"
 ---
 
 # Runseal: verifiable receipts for agent runs
@@ -37,7 +37,7 @@ pip install runsealtech
 Python 3.10 or later, Linux, no third-party dependencies. The CLI is
 `python3 -m runseal` (also installed as `runseal`).
 
-Skill version 1.0.0. Package version: runsealtech 0.5.11.
+Skill version 1.0.3. Package version: runsealtech 0.5.11.
 
 First contact, the shipped example (an honest candidate and a cheating
 candidate against one host-side grader):
