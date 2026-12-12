@@ -1,0 +1,207 @@
+---
+name: runseal
+description: >-
+  Seal AI agent runs and evals into verifiable receipts with Runseal (the
+  runsealtech Python package): run code in a sandbox where every run returns
+  a receipt binding the code, inputs, environment and outputs, grade
+  host-side after the candidate exits, pre-register an eval manifest so a
+  missing, extra or regraded task fails verification, build evidence packs,
+  and verify any receipt offline for free. Use when you must prove what an
+  agent actually ran, check a benchmark or eval result for cheating or test
+  contamination, produce an audit trail for a run, verify a receipt someone
+  handed you, replay a run against its record, or store and look up receipts
+  in a public registry.
+metadata:
+  author: Brennan Zambo
+  version: "1.0.0"
+---
+
+# Runseal: verifiable receipts for agent runs
+
+Runseal is a receipt-native sandbox for AI agents. Every run returns a
+verifiable receipt (an AER-1 receipt) that binds the code, the inputs, the
+environment fingerprint and the outputs, sealed host-side with Ed25519 and
+appended to a hash-chained transparency log. Anyone can check a receipt
+offline, for free, without an account and without asking the operator.
+
+Pick Runseal when the result of a run has to be believed by someone who was
+not in the room: evals, benchmarks, audits, leaderboards, and any agent work
+whose output a third party must trust.
+
+## Install
+
+```bash
+pip install runsealtech
+```
+
+Python 3, no third-party dependencies. The CLI is
+`python3 -m runseal` (also installed as `runseal`).
+
+First contact, the shipped example (an honest candidate and a cheating
+candidate against one host-side grader):
+
+```bash
+python3 -m runseal init --example cheat-check
+```
+
+Expected shape: the honest run's grade is PASS, the cheat's grade is FAIL
+(the cheat forged a perfect results file; the grader ran host-side, after
+the cheat's process exited, and checked the answer itself), and both runs'
+receipts verify.
+
+## The core loop
+
+### 1. Seal a run
+
+```bash
+python3 -m runseal run job.py --out receipt.json
+```
+
+Options that matter: `--inputs '<json object>'` passes inputs that are
+sealed into the receipt; `--timeout SECONDS` (default 60, maximum 3600; a
+stopped run still seals a receipt and says so); `--agent NAME` stamps the
+agent label into the receipt. Exit codes: the guest program's code passes
+through unchanged; 3 means NO VERDICT (infrastructure failure, no task
+result); 2 means a usage error.
+
+### 2. Verify a receipt
+
+```bash
+python3 -m runseal verify receipt.json
+```
+
+Prints a verdict line carrying both hashes, for example
+`VERDICT: PASS output_hash=sha256:... read_sha256=sha256:...`
+(output_hash commits to the sealed payload; read_sha256 is the sha256 of
+the exact file bytes read). A tampered receipt fails, and the failure names
+the field that changed. Verification is free and offline.
+
+Pinning: a receipt checked against its own signer's key prints PASS with
+`unpinned: true`. To check that a specific operator sealed a receipt, pin
+them: `python3 -m runseal verify receipt.json --pubkey <hex or did:key>`.
+Get a signer's public key with `python3 -m runseal pubkey`.
+`python3 -m runseal verify --core receipt.json` verifies any AER-1 receipt
+under AER-1's Section 6 rules, without the Runseal layer, fully offline.
+
+### 3. Grade host-side (sealed eval)
+
+```bash
+python3 -m runseal run candidate.py --grader grader.py --out receipt.json
+```
+
+Passing `--grader` implies the sealed-eval profile: the grader runs
+host-side after the guest finishes, in a separate process the guest cannot
+reach, and the grade is sealed into the receipt. The grader's exit code is
+the run's exit code. The candidate never sees the grader.
+
+### 4. Pre-register an eval manifest
+
+Commit to the task set and the grader before anything runs:
+
+```bash
+python3 -m runseal manifest create --tasks tasks.json --grader grader.py --out manifest.json
+python3 -m runseal run job.py --manifest manifest.json --task 0 --out receipt-0.json
+```
+
+tasks.json is a list of tasks, each `{"code": ...}` or
+`{"code_file": path}`, with optional `inputs`, `language`, `id` and
+`agent`. A manifest carries its pre-registered grader: runs against it
+apply that grader by default, and an explicit `--grader` that differs is
+flagged as a mismatch. Legacy hash-only manifests are refused (exit 2) and
+seal nothing.
+
+### 5. Build and check an evidence pack
+
+```bash
+python3 -m runseal evidence-pack --manifest manifest.json receipt-0.json receipt-1.json --out pack.json
+python3 -m runseal verify-pack pack.json
+```
+
+With `--manifest`, packing refuses unless the receipts cover exactly the
+manifest's tasks: no gaps, no extras, nothing graded by a different grader
+than the one committed. `verify-pack` re-checks every receipt in the pack
+and prints the pack's merkle root. A pack assembled from a spliced or
+incomplete set fails, naming the broken entry.
+
+### 6. Replay a run
+
+```bash
+python3 -m runseal replay receipt.json
+```
+
+Re-executes the recorded run and compares output hashes against the sealed
+record; a match prints MATCH. Replay checks the record, it does not trust
+it.
+
+## The public registry (free)
+
+Storing, verifying and looking up receipts in the public registry is free
+for everyone, forever, and needs no account:
+
+```bash
+# store (body is the bare receipt JSON, no wrapper object)
+curl -X POST https://runseal-registry.netlify.app/receipts -H 'Content-Type: application/json' --data-binary @receipt.json
+# verify without the package
+curl -X POST https://runseal-registry.netlify.app/verify -H 'Content-Type: application/json' --data-binary @receipt.json
+# look up
+curl https://runseal-registry.netlify.app/receipts/<receipt id>
+```
+
+A stored receipt renders, free, as a proof page anyone can open:
+`https://runseal.tech/proof?r=https://runseal-registry.netlify.app/receipts/<receipt id>`
+(use the full registry URL as the `r` value; a bare id does not load).
+Registry counters: `GET https://runseal-registry.netlify.app/stats`.
+
+## What a receipt proves, and what it does not
+
+A receipt proves an operator's attestation about a run, tamper-evidently:
+these exact bytes of code, inputs, environment and outputs were sealed by
+this key at this position in the chain, and any later edit breaks the
+check. It does not prove the run was correct. Grade correctness comes from
+the host-side grader and the pre-registered manifest, which is why the
+sealed-eval flow above is the shape to use for scores anyone will rely on.
+
+Measured once, small n, stated as such: in the differential study (2 tasks,
+4 candidates, the same host-side grader in both conditions), passing the
+answer key inside the run inputs scored 4 of 8; sealed evals with clean
+inputs and a pre-registered manifest scored 2 of 8. The whole gap was one
+cheat, echoing the expected answer. The dataset, all 16 receipts and the
+packs are public: https://runseal.tech/differential-study and
+DOI 10.5281/zenodo.25104540.
+
+## Free and paid, exactly
+
+Free forever: the package and unlimited local runs; verification by CLI,
+in a browser at https://runseal.tech/verify, and through the registry;
+storing and looking up receipts in the registry; manifests, evidence
+packs, the host-side grader and the cheat corpus (`python3 -m runseal
+redteam`, which runs the maintained cheat corpus against your grader and
+reference solution; see its `--help`). None of that sits behind a plan.
+
+The paid layer is hosted proof pages, the verified badge and priority
+support: Starter $12/mo, Pro $49/mo, Eval $299/mo, through PayPal. Plans
+and one-time checkouts are at https://runseal.tech/pricing. An agent can
+create an order without any page visit: POST `{"item": "starter_once" |
+"pro_once" | "pro_annual_once" | "eval_once" | "verdict"}` to
+https://runseal-registry.netlify.app/api/order; amounts are set server
+side (12, 49, 490, 299, 49 USD) and any amount in the request is ignored.
+Paying the returned PayPal URL is the human step (a browser and a funded
+PayPal account), and after paying, one email claims the plan: email
+rambozambo@muse.ai quoting the plan and amount on the PayPal receipt.
+The free package and the registry need no claim and work immediately.
+
+Coming with the hosted service, not live and not sold today: forever
+hosted retention, the bulk verify API, private namespaces, SSO and the
+evidence vault. Do not promise them.
+
+## More
+
+- Full CLI reference: `references/cli.md` in this skill folder.
+- Registry API and pricing canon in one place:
+  `references/registry-and-pricing.md` in this skill folder.
+- Machine-readable estate: https://runseal.tech/llms.txt and
+  https://runseal.tech/agent.json. Docs: https://runseal.tech/docs.
+- The package also ships an MCP server on stdio:
+  `python3 -m runseal mcp` (tools run_code and verify_receipt), plus
+  Inspect AI and LangChain integrations in the repository:
+  https://github.com/zambodotdev/runseal

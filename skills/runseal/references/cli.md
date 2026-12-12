@@ -1,0 +1,121 @@
+# Runseal CLI reference (runsealtech 0.5.10)
+
+Entry points: `python3 -m runseal` or `runseal`. Every subcommand accepts
+`--help`. This reference condenses the shipped `--help` output; where they
+differ, `--help` on the installed package wins.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `run` | Run a code file and write a receipt |
+| `verify` | Independently verify a receipt |
+| `replay` | Re-execute a receipt and compare output hashes |
+| `manifest` | Pre-register an eval run: commit to the task set and grader before anything runs |
+| `evidence-pack` | Bundle receipts plus their chain proof into one evidence pack |
+| `verify-pack` | Verify an evidence pack standalone |
+| `checkpoint` | Print the signer's signed checkpoint of the transparency log head |
+| `redteam` | Run the maintained cheat corpus against your grader and reference solution |
+| `migrate` | Scan a project for e2b, daytona, modal, runloop calls |
+| `init` | Scaffold an example project and run it |
+| `pubkey` | Print the local signer public key |
+| `mcp` | Run the Runseal MCP server on stdio |
+
+## run
+
+```
+runseal run [--language {python,javascript}] [--out OUT]
+            [--inputs INPUTS] [--profile {standard,sealed-eval}]
+            [--grader GRADER] [--grader-language {python,javascript}]
+            [--timeout TIMEOUT] [--manifest MANIFEST] [--task TASK]
+            [--agent AGENT] file
+```
+
+- `--inputs`: a JSON object of inputs, sealed into the receipt.
+- `--profile sealed-eval`: namespaces mandatory, egress deny-all, policy
+  hashed into the receipt.
+- `--grader`: a grader program file; runs host-side after the guest
+  finishes; implies sealed-eval.
+- `--timeout`: stop the run after this many seconds (default 60, maximum
+  3600); a stopped run still seals a receipt and says so.
+- `--manifest` / `--task`: the run manifest JSON this run belongs to, and
+  the task index in it that this run executes; the receipt is stamped
+  accordingly.
+- `--agent`: agent label stamped into the receipt (swarm runs: the
+  manifest may assign tasks per agent, and coverage is reported per
+  agent).
+- Exit codes: the guest program's code passes through unchanged (with
+  `--grader`, the grader's code); 3 means NO VERDICT (infrastructure
+  failure, no task result); 2 means a usage error.
+
+## verify
+
+```
+runseal verify [--log LOG] [--pubkey PUBKEY] [--core] receipt
+```
+
+- Prints `VERDICT: PASS output_hash=sha256:... read_sha256=sha256:...`
+  on success; output_hash commits to the sealed payload, read_sha256 is
+  the sha256 of the exact file bytes read. Failures name the field that
+  changed.
+- `--log`: a transparency log JSONL to check the chain against.
+- `--pubkey`: a pinned signer public key (hex or did:key). Without it, a
+  receipt sealed by its own signer verifies with `unpinned: true`.
+- `--core`: AER-1 core only; verify any AER-1 receipt under AER-1's
+  Section 6 rules, without the Runseal layer, fully offline.
+
+## manifest
+
+```
+runseal manifest create --tasks TASKS [--agent AGENT] [--grader GRADER]
+                        [--grader-language {python,javascript}]
+                        [--label LABEL] [--out OUT] [--no-anchor]
+runseal manifest show ...
+```
+
+- `--tasks`: a JSON file holding a list of tasks, each `{"code": ...}` or
+  `{"code_file": path}`, with optional `inputs`, `language`, `id` and
+  `agent` (the swarm member this task belongs to; coverage is then
+  reported per agent).
+- `--grader`: the grader program file every task will be scored by. The
+  manifest carries it; runs against the manifest apply it by default, and
+  an explicit different `--grader` is flagged as a mismatch.
+- `--no-anchor`: do not anchor the manifest into the local transparency
+  log (the hash commitment still stands, but nothing proves when it was
+  made).
+- Legacy hash-only manifests are refused with exit 2 and seal nothing.
+
+## evidence-pack and verify-pack
+
+```
+runseal evidence-pack [--log LOG] [--out OUT] [--manifest MANIFEST]
+                      [--all] [--range RANGE] receipts...
+runseal verify-pack pack
+```
+
+- `--manifest`: the pack must cover exactly the manifest's tasks, no gaps
+  and no extras, or packing refuses.
+- `--all`: require the receipts to cover the whole transparency log
+  (every index from 0 to the head), so the pack provably omits nothing
+  the log sealed.
+- `--range A:B`: state a log range for the pack; every receipt must sit
+  inside it; the pack states the range and verification enforces it.
+- `verify-pack` re-verifies every receipt in the pack and prints the
+  pack's merkle root.
+
+## init
+
+```
+runseal init --example {cheat-check} [--dir DIR] [--no-run]
+```
+
+cheat-check scaffolds an honest candidate and a cheating candidate
+against one host-side grader, and (unless `--no-run`) runs both: the
+honest grade is PASS, the cheat's grade is FAIL, and both receipts
+verify offline.
+
+## Environment
+
+Receipts and the transparency log live under the local Runseal home
+(the signer's key and log). Keep the log with the receipts: chain checks
+and `--all` packs read it.
