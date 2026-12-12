@@ -16,7 +16,7 @@ Docs: [eval framework adapters with a receipt for every run](https://runseal.tec
 A leaderboard number is only as good as the run record behind it, and
 the run record is exactly what gets disputed. Runseal's published
 [differential study](https://runseal.tech/differential-study) shows
-why the record matters: the same 8 candidates passed 4 of 8 in a
+why the record matters: 4 candidates over 2 tasks (8 runs per condition) passed 4 of 8 in a
 leaky pipeline and 2 of 8 in a sealed one, and the whole gap was one
 answer-echo cheat. Harbor gives you the harness. This environment
 gives every trial a record nobody has to take on faith: each command

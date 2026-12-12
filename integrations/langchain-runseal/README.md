@@ -13,8 +13,8 @@ Guide: [sandbox for LangChain agents with receipts](https://runseal.tech/sandbox
 
 An agent's tool calls are the part of the run nobody can check afterwards.
 In Runseal's published
-[differential study](https://runseal.tech/differential-study), the same 8
-candidates passed 4 of 8 in a leaky pipeline and 2 of 8 in a sealed one;
+[differential study](https://runseal.tech/differential-study), 4 candidates over 2 tasks (8 runs per condition) passed 4 of 8 in a
+leaky pipeline and 2 of 8 in a sealed one;
 the entire gap was an answer-echo cheat that the leaky pipeline passed and
 the sealed pipeline failed. Sealing does not make an agent honest, but it
 makes every command it ran provable after the fact, to a customer, an

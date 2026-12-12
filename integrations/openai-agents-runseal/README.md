@@ -2,6 +2,10 @@
 
 A Runseal sandbox provider for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/). Plug it into `SandboxRunConfig` and every command the SDK executes in the session runs sealed: a verifiable receipt (an AER-1 receipt, signed host-side with Ed25519) binds the exact command, the workspace snapshot it ran against, and its outputs, and the session's receipts collect into an evidence pack anyone can verify offline. No Runseal account, no API key, no network at verify time.
 
+## Why
+
+An agent session's commands are the part of the run nobody can check afterwards: the SDK reports the session's results and outputs, but nothing seals the actual commands that ran. In Runseal's published [differential study](https://runseal.tech/differential-study), the same 4 candidates over 2 tasks (8 runs per condition, 16 receipts, the same host-side grader in both conditions) scored 4 of 8 in a leaky pipeline and 2 of 8 in a sealed one; the entire gap was an answer-echo cheat that the leaky pipeline passed and the sealed pipeline failed. Sealing does not make an agent honest, but it makes each command executed through Runseal checkable after the fact, to a customer, an auditor, or whoever has to sign off on the work.
+
 ```bash
 pip install openai-agents-runseal
 ```

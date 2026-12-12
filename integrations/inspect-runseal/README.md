@@ -12,9 +12,8 @@ Docs: [eval framework adapters with a receipt for every run](https://runseal.tec
 ## Why
 
 A benchmark score is only as good as the run that produced it. In Runseal's
-published [differential study](https://runseal.tech/differential-study), the
-same 8 candidates passed 4 of 8 in a leaky pipeline and 2 of 8 in a sealed
-one. The entire gap was an answer-echo cheat: the leaky pipeline passed it,
+published [differential study](https://runseal.tech/differential-study), 4 candidates over 2 tasks (8 runs per condition) passed 4 of 8 in a
+leaky pipeline and 2 of 8 in a sealed one. The entire gap was an answer-echo cheat: the leaky pipeline passed it,
 the sealed pipeline failed it, because in a sealed run the candidate cannot
 reach the grader or the answer key. Inspect gives you the eval framework.
 This provider gives every tool call in the sample a receipt that proves
