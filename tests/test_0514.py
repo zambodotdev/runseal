@@ -91,7 +91,7 @@ class TestVersion(CliBase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.5.16\n")
+        self.assertEqual(out.getvalue(), "runseal 0.5.17\n")
 
 
 class TestRunNote(CliBase):
@@ -100,7 +100,10 @@ class TestRunNote(CliBase):
         # stdout is the guest's output, byte for byte.
         self.assertEqual(out, "job ran\n")
         self.assertIn("this receipt is the proof of the run", err)
-        self.assertIn(REGISTRY, err)
+        # 0.5.17 (R2): the note names the one-step store command,
+        # not the raw registry curl.
+        self.assertIn("runseal publish receipt.json", err)
+        self.assertNotIn("curl -X POST", err)
         self.assertIn(SCOPED_PAID, err)
         # Once per home: the second seal is silent.
         rc, out, err = self._run_cli(["run", "job.py", "--out", "receipt2.json"])

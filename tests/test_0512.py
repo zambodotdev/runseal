@@ -178,7 +178,7 @@ class TestVersion(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.5.16\n")
+        self.assertEqual(out.getvalue(), "runseal 0.5.17\n")
 
 
 if __name__ == "__main__":

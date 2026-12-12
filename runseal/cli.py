@@ -566,9 +566,7 @@ def main(argv=None):
             "note: this receipt is the proof of the run. Anyone can check it "
             "offline, free forever: runseal verify %s\n"
             "note: to give it a public address, store it in the free registry "
-            "(storing is free too): "
-            "curl -X POST https://runseal-registry.netlify.app/receipts "
-            "--data-binary @%s\n"
+            "(storing is free too): runseal publish %s\n"
             "note: a plan buys that proof layer on the runs you seal yourself: "
             "hosted proof pages and the verified badge for your own project, "
             "plus priority support (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
@@ -717,13 +715,11 @@ def main(argv=None):
             "note: this pack is the set you hand over: anyone can check it "
             "offline, free forever (runseal verify-pack %s). Its receipts can "
             "also be stored in the free registry, each with a proof page "
-            "anyone can open: "
-            "curl -X POST https://runseal-registry.netlify.app/receipts "
-            "--data-binary @<receipt file>\n"
+            "anyone can open: runseal publish %s\n"
             "note: a plan buys that proof layer on the runs you seal yourself: "
             "hosted proof pages and the verified badge for your own project, "
             "plus priority support (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
-            "https://runseal.tech/sandbox-pricing-compared" % args.out,
+            "https://runseal.tech/sandbox-pricing-compared" % (args.out, args.out),
         )
         return 0
 
@@ -1014,8 +1010,7 @@ def main(argv=None):
                 "note: verification is free and offline, and it stays free "
                 "forever. To let someone else check this receipt, store it "
                 "in the public registry (storing is free too): "
-                "curl -X POST https://runseal-registry.netlify.app/receipts "
-                "--data-binary @%s\n"
+                "runseal publish %s\n"
                 "note: hosted proof pages, the verified badge and priority "
                 "support are the paid layer (Starter $12/mo, Pro $49/mo, "
                 "Eval $299/mo): "
@@ -1187,6 +1182,23 @@ def main(argv=None):
             )
         else:
             print("REGRADE: %s" % ("NO_VERDICT" if word == "NO VERDICT" else word))
+        if rc == 0:
+            # MATCH or GRADED only: the note never rides a DIVERGED,
+            # FAIL or NO VERDICT outcome (the standing never-on-FAIL
+            # rule for the once-per-home notes).
+            _note_once(
+                "regrade",
+                "note: this re-grade rechecked the sealed outputs without "
+                "re-running the run, and re-grading and verification stay "
+                "free forever. To give the receipt a public address, store "
+                "it in the free registry (storing is free too): "
+                "runseal publish %s\n"
+                "note: a plan buys that proof layer on the runs you seal "
+                "yourself: hosted proof pages and the verified badge for "
+                "your own project, plus priority support (Starter $12/mo, "
+                "Pro $49/mo, Eval $299/mo): "
+                "https://runseal.tech/sandbox-pricing-compared" % args.target,
+            )
         return rc
 
     if args.cmd == "publish":

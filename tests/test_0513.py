@@ -101,7 +101,7 @@ class TestScriptedClientWalk(unittest.TestCase):
                 },
             ]
         )
-        self.assertEqual(responses[0]["result"]["serverInfo"]["version"], "0.5.16")
+        self.assertEqual(responses[0]["result"]["serverInfo"]["version"], "0.5.17")
         run_result = json.loads(responses[1]["result"]["content"][0]["text"])
         self.assertEqual(run_result["stdout"], "42\n")
         self.assertIn('"receipt" field', run_result["next_step"])
@@ -131,7 +131,7 @@ class TestVersion(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.5.16\n")
+        self.assertEqual(out.getvalue(), "runseal 0.5.17\n")
 
 
 if __name__ == "__main__":
