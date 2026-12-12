@@ -212,6 +212,9 @@ Runseal ships a zero-dependency MCP server on stdio:
 Tools: `run_code` (run Python or JavaScript, get a receipt) and
 `verify_receipt` (verify a receipt offline). Tool results carry the
 result and a short verify hint, never pricing or promotional text.
+The tool descriptions do list the plans and the agent buy route, so
+an agent can get the plans and a PayPal payment link without
+visiting a page; paying still happens at PayPal.
 
 ## What a receipt proves, and what it does not
 
