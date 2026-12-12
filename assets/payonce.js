@@ -4,48 +4,82 @@
  * Link (paypal.com/ncp/payment/...): one tap took the buyer off
  * the page to paypal.com. This module keeps the buyer here. It
  * intercepts clicks on the five canon payment-link URLs, opens an
- * on-page overlay, and renders PayPal Smart Buttons inside it
- * (client-side createOrder / capture through the JS SDK). The
- * stack is wallet-first, built from dedicated per-funding-source
- * Buttons instances in a fixed order: Apple Pay, Google Pay,
- * card, then PayPal, Pay Later and Venmo. Each instance renders
- * only when the SDK finds the buyer eligible for that source, so
- * an ineligible wallet simply leaves no button and the rest of
- * the stack is unchanged. The buyer pays without leaving the
- * page, and lands on the confirmation page with the item in the
- * URL.
+ * on-page overlay, and renders the payment stack inside it. The
+ * buyer pays without leaving the page, and lands on the
+ * confirmation page with the item in the URL.
  *
- * The link itself is never removed: it stays as the failure path.
- * With JavaScript off, the link works exactly as before. If the
- * SDK cannot load or render, the overlay offers the same link as
- * the classic checkout page. No click is ever dead.
+ * The stack is wallet-first, in Brennan's order: Apple Pay,
+ * Google Pay, card, PayPal, Pay Later, Venmo.
  *
- * Amounts are fixed in the table below, keyed by the link URL the
- * buyer actually clicked (on the pricing page the Pro pay-once
- * link swaps between the monthly and annual URLs with the billing
- * toggle, so the item always follows the price on the label).
- * The values match PAYMENTS.md and the registry orders endpoint's
- * server table exactly. Nothing in this file accepts an amount
- * from a caller, a page, or a URL parameter.
+ * Apple Pay and Google Pay are built on PayPal's dedicated
+ * wallet components (paypal.Applepay() / paypal.Googlepay()),
+ * the same mechanism assets/wallets.js runs on the pricing
+ * cards, because that is the only integration PayPal documents
+ * for either wallet and the one proven on this site: on
+ * 2026-12-08 the component stack rendered both wallet buttons
+ * on Brennan's iPhone on this domain and account. Eligibility
+ * is each component's own verdict (Applepay().config()
+ * isEligible; Googlepay().config() plus the Google Pay API's
+ * isReadyToPay), the buttons are the platforms' own (the native
+ * Apple Pay button; Google's createButton), and the money runs
+ * through the registry's server order endpoints (create and
+ * capture need the client secret, so they live server side;
+ * the client names an item and the server prices it). A wallet
+ * the component finds ineligible, or one whose order endpoint
+ * is not live, leaves no trace in the stack.
+ *
+ * The wallet sources are NOT built as Buttons funding-source
+ * instances. That was the wallet-first build of 2026-12-12, and
+ * in real browsers (desktop cloud, the device browser on
+ * Brennan's iPhone, the homepage overlay) the Apple Pay,
+ * Google Pay and Venmo Buttons instances rendered nothing at
+ * all, while the component stack on the same pricing page
+ * rendered both wallet buttons on the same device at the same
+ * hour. The SDK loads this module depends on did not even
+ * include the wallet components at the time. Diagnosis and
+ * evidence: ONE-TAP.md, "WALLET OVERLAY FIX 2026-12-12".
+ *
+ * Card, PayPal, Pay Later and Venmo are dedicated
+ * per-funding-source Buttons instances (PayPal's documented
+ * standalone-buttons pattern): each renders only when the SDK
+ * finds the buyer eligible for that source, and each runs the
+ * client-side createOrder / capture contract below. Venmo has
+ * no wallet component; where it is genuinely ineligible its
+ * slot disappears without a trace, as before.
+ *
+ * The link itself is never removed: it stays as the failure
+ * path. With JavaScript off, the link works exactly as before.
+ * If the SDK cannot load or render, the overlay offers the same
+ * link as the classic checkout page. No click is ever dead.
+ *
+ * Amounts are fixed in the table below, keyed by the link URL
+ * the buyer actually clicked (on the pricing page the Pro
+ * pay-once link swaps between the monthly and annual URLs with
+ * the billing toggle, so the item always follows the price on
+ * the label). The values match PAYMENTS.md and the registry
+ * orders endpoint's server table exactly. Nothing in this file
+ * accepts an amount from a caller, a page, or a URL parameter.
+ * The wallet flows send only the item key to the server, which
+ * prices it; the amounts in the table label their sheets.
  *
  * SDK source: pages load a capture-intent SDK under the
- * paypalOnce namespace for this module, with the buttons and
- * funding-eligibility components. The load deliberately carries
- * NO enable-funding parameter: on 2026-12-12 the live SDK
- * endpoint answered the enable-funding=applepay,googlepay,card
- * load with HTTP 400 and PayPal's own validation error
- * ("Invalid query value for enable-funding: googlepay"), so the
- * script threw before defining the namespace and no button ever
- * rendered on a real device, while the stubbed harness (which
- * never validates the query string) passed every check. The
- * same URL without enable-funding returns the full SDK, and
- * each per-source Buttons instance gates itself through
- * isEligible(), so the parameter bought nothing. One page (the
- * verdict page) already loads a capture-intent SDK as the
- * global paypal object; its script tag for this module carries
- * data-paypal-global="1" to opt into that instance. The
- * subscription SDK instance (vault / intent=subscription) is
- * never used here.
+ * paypalOnce namespace for this module, with the buttons,
+ * applepay, googlepay and funding-eligibility components. The
+ * load deliberately carries NO enable-funding parameter: on
+ * 2026-12-12 the live SDK endpoint answered the
+ * enable-funding=applepay,googlepay,card load with HTTP 400 and
+ * PayPal's own validation error ("Invalid query value for
+ * enable-funding: googlepay"), so the script threw before
+ * defining the namespace and no button ever rendered on a real
+ * device, while the stubbed harness (which never validates the
+ * query string) passed every check. The same URL without
+ * enable-funding returns the full SDK, and eligibility is each
+ * component's or instance's own verdict, so the parameter
+ * bought nothing. One page (the verdict page) already loads a
+ * capture-intent SDK as the global paypal object; its script
+ * tag for this module carries data-paypal-global="1" to opt
+ * into that instance. The subscription SDK instance (vault /
+ * intent=subscription) is never used here.
  *
  * Failure states are kept strictly separate. If the buttons
  * cannot load or none renders, the overlay says exactly that
@@ -53,6 +87,17 @@
  * checkout link to the primary action. The "did not go through"
  * line is reserved for a payment attempt that actually errored
  * after a button rendered.
+ *
+ * Diagnostics: with ?po_diag=1 in the page URL (or
+ * window.__poDiagMode set before the overlay opens), the panel
+ * gains a readout of every eligibility verdict this module
+ * receives (wallet component configs, the order-endpoint probe,
+ * and a legacy probe that constructs the old Buttons
+ * funding-source instances for the two wallets and Venmo in a
+ * separate box and records their isEligible() answers and
+ * render outcomes). The verdicts themselves are logged to
+ * window.__poDiagLog and the console on every open; the readout
+ * box and the legacy probes exist only with the flag.
  */
 (function () {
   "use strict";
@@ -85,6 +130,7 @@
     }
   };
   var SUCCESS_URL = "https://runseal.tech/checkout-success";
+  var REGISTRY_API = "https://runseal-registry.netlify.app";
 
   var allowGlobal = false;
   var selfTag = document.currentScript;
@@ -94,6 +140,25 @@
     if (window.paypalOnce && window.paypalOnce.Buttons) return window.paypalOnce;
     if (allowGlobal && window.paypal && window.paypal.Buttons) return window.paypal;
     return null;
+  }
+
+  function errMsg(e) {
+    return String((e && e.message) || e || "unknown").slice(0, 200);
+  }
+
+  // ---------- diagnostics (flag-gated; see the header) ----------
+  function diagEnabled() {
+    return /[?&]po_diag=1(&|#|$)/.test(window.location.search) || window.__poDiagMode === true;
+  }
+  var diagEl = null;
+  function poDiag(label, value) {
+    var line = label + " = " + value;
+    if (!window.__poDiagLog) window.__poDiagLog = [];
+    window.__poDiagLog.push(line);
+    if (typeof console !== "undefined" && console.log) {
+      try { console.log("[payonce-diag] " + line); } catch (e) {}
+    }
+    if (diagEl) diagEl.textContent = window.__poDiagLog.join("\n");
   }
 
   var CSS = [
@@ -108,6 +173,8 @@
     ".po-btns{min-height:52px}",
     ".po-slot:empty{display:none}",
     ".po-slot + .po-slot{margin-top:8px}",
+    ".po-applepay{-webkit-appearance:-apple-pay-button;apple-pay-button-type:buy;apple-pay-button-style:black;appearance:none;display:block;width:100%;height:48px;border:0;border-radius:10px;padding:0;margin:0;background:#000;color:#fff;font-size:16px;font-weight:600;cursor:pointer}",
+    ".po-gpay{min-height:48px}",
     ".po-wait{font-size:13.5px;color:var(--mut,#8FA8A0);margin:6px 0 0}",
     ".po-err{font-size:13.5px;line-height:1.55;margin:12px 0 0;color:var(--txt,#F4FAF6)}",
     ".po-loaderr{font-size:13.5px;line-height:1.55;margin:12px 0 0;color:var(--txt,#F4FAF6)}",
@@ -116,6 +183,7 @@
     ".po-fb a,.po-err a{color:var(--acc,#3EF2B2)}",
     ".po-notnow{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut,#8FA8A0);font-size:13.5px;cursor:pointer;padding:6px 10px}",
     ".po-notnow:hover{color:var(--txt,#F4FAF6)}",
+    ".po-diag{font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;background:rgba(0,0,0,.25);border:1px solid var(--line2,#26384A);border-radius:8px;padding:10px;margin:14px 0 0;color:var(--mut,#8FA8A0);max-height:240px;overflow:auto;text-align:left}",
     "body.po-lock{overflow:hidden}",
     "@media (prefers-reduced-motion: no-preference){.po-panel{animation:po-in .18s ease-out}}",
     "@keyframes po-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}"
@@ -123,17 +191,23 @@
 
   var scrim = null, titleEl = null, lineEl = null, btnsEl = null,
       waitEl = null, errEl = null, loadErrEl = null, fbLink = null,
-      errLink = null, classicLink = null,
+      errLink = null, classicLink = null, diagSlotsEl = null,
       closeBtn = null, notNowBtn = null, buttonsInsts = [],
-      lastFocus = null, waitTimer = null, watchTimer = null,
-      anyRenderedNow = false;
+      diagInsts = [], lastFocus = null, waitTimer = null,
+      watchTimer = null, anyRenderedNow = false, openSeq = 0;
 
   function closeAllButtons() {
-    for (var i = 0; i < buttonsInsts.length; i++) {
-      var b = buttonsInsts[i];
+    var i, b;
+    for (i = 0; i < buttonsInsts.length; i++) {
+      b = buttonsInsts[i];
       if (b && b.close) { try { b.close(); } catch (e) {} }
     }
     buttonsInsts = [];
+    for (i = 0; i < diagInsts.length; i++) {
+      b = diagInsts[i];
+      if (b && b.close) { try { b.close(); } catch (e) {} }
+    }
+    diagInsts = [];
   }
 
   function build() {
@@ -189,6 +263,24 @@
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
+    ensureDiag();
+  }
+
+  // The diagnostics readout lives inside the panel, below the
+  // Not now button, and exists only when the flag is on.
+  function ensureDiag() {
+    if (!diagEnabled() || diagEl || !scrim) return;
+    var panel = scrim.querySelector(".po-panel");
+    diagEl = document.createElement("pre");
+    diagEl.className = "po-diag";
+    diagEl.id = "po-diag";
+    panel.appendChild(diagEl);
+    diagSlotsEl = document.createElement("div");
+    diagSlotsEl.className = "po-diag-slots";
+    panel.appendChild(diagSlotsEl);
+    if (window.__poDiagLog && window.__poDiagLog.length) {
+      diagEl.textContent = window.__poDiagLog.join("\n");
+    }
   }
 
   // Payment-attempt error: shown only after a rendered button's
@@ -219,16 +311,75 @@
     if (loadErrEl) loadErrEl.hidden = true;
   }
 
-  // The wallet-first stack, in render order. Apple Pay and
-  // Google Pay lead because Brennan ordered the wallets and the
-  // card as the main buttons (2026-12-12); the PayPal sources
-  // follow. Every entry is a dedicated Buttons instance for one
-  // funding source, per PayPal's standalone-buttons pattern: the
-  // instance renders only when button.isEligible() says the SDK
-  // found the buyer eligible for that source, so a wallet that
-  // cannot run on this device or browser leaves no trace and the
-  // rest of the stack is exactly as before.
-  var STACK = ["APPLEPAY", "GOOGLEPAY", "CARD", "PAYPAL", "PAYLATER", "VENMO"];
+  // ---------- registry order endpoints (the wallet money path) ----------
+  // The wallet components confirm against orders created with
+  // the client secret, so creation and capture live server side
+  // (registry/netlify/netlify/functions/orders.mjs). The client
+  // names an item; the server prices it. The probe below is the
+  // same liveness contract wallets.js uses: an unknown item
+  // answers 400 on a configured endpoint, 503 on an
+  // unconfigured one, and only a 400 means orders can be
+  // created.
+  var liveOk = false, livePromise = null;
+  function endpointLive() {
+    if (liveOk) return Promise.resolve(true);
+    if (livePromise) return livePromise;
+    livePromise = fetch(REGISTRY_API + "/api/order", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ item: "__probe__" })
+    }).then(function (r) {
+      liveOk = (r.status === 400);
+      poDiag("endpoint.probe", "HTTP " + r.status + (liveOk ? " (live)" : " (not live)"));
+      if (!liveOk) livePromise = null;
+      return liveOk;
+    }).catch(function (err) {
+      livePromise = null;
+      poDiag("endpoint.probe", "fetch failed: " + errMsg(err));
+      return false;
+    });
+    return livePromise;
+  }
+
+  function serverCreateOrder(itemKey) {
+    return fetch(REGISTRY_API + "/api/order", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ item: itemKey })
+    }).then(function (r) {
+      if (!r.ok) throw new Error("order " + r.status);
+      return r.json();
+    }).then(function (d) {
+      return d && d.id ? d.id : null;
+    }).catch(function () { return null; });
+  }
+
+  function serverCaptureOrder(orderID) {
+    return fetch(REGISTRY_API + "/api/order/capture", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ orderID: orderID })
+    }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).catch(function () { return null; });
+  }
+
+  var gpayJsPromise = null;
+  function loadGooglePayJs() {
+    if (window.google && google.payments && google.payments.api) return Promise.resolve();
+    if (gpayJsPromise) return gpayJsPromise;
+    gpayJsPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = "https://pay.google.com/gp/p/js/pay.js";
+      s.onload = function () { resolve(); };
+      s.onerror = function () { gpayJsPromise = null; reject(new Error("pay.js failed to load")); };
+      document.head.appendChild(s);
+    });
+    return gpayJsPromise;
+  }
+
+  // ---------- the Buttons sources (card, PayPal, Pay Later, Venmo) ----------
+  var BUTTONS_STACK = ["CARD", "PAYPAL", "PAYLATER", "VENMO"];
 
   function fundingValue(S, name) {
     if (S.FUNDING && S.FUNDING[name]) return S.FUNDING[name];
@@ -241,6 +392,331 @@
     if (name === "PAYLATER") { st.color = "gold"; }
     return st;
   }
+
+  function buttonsConfig(item, instRef) {
+    return {
+      // Client-side createOrder / capture: the pattern this
+      // module has always run for the non-wallet sources.
+      createOrder: function (data, actions) {
+        return actions.order.create({
+          purchase_units: [{
+            description: item.desc,
+            custom_id: item.key,
+            amount: { currency_code: "USD", value: item.value }
+          }],
+          application_context: { shipping_preference: "NO_SHIPPING", user_action: "PAY_NOW" }
+        });
+      },
+      onApprove: function (data, actions) {
+        return actions.order.capture().then(function () {
+          window.location.href = SUCCESS_URL + "?item=" + item.key;
+        }).catch(function () { showError(); });
+      },
+      onCancel: function () { closeOverlay(); },
+      onError: function () { if (instRef.inst && instRef.inst.__poRendered) showError(); }
+    };
+  }
+
+  function renderButtonsSlot(S, name, slot, item, finish) {
+    var finished = false;
+    function fin(ok) {
+      if (finished) return;
+      finished = true;
+      if (!ok && slot.parentNode) slot.parentNode.removeChild(slot);
+      finish(ok);
+    }
+    var instRef = { inst: null };
+    var inst = null;
+    try {
+      var cfg = buttonsConfig(item, instRef);
+      cfg.fundingSource = fundingValue(S, name);
+      cfg.style = buttonStyle(name);
+      inst = S.Buttons(cfg);
+    } catch (err) {
+      fin(false);
+      return;
+    }
+    instRef.inst = inst;
+    buttonsInsts.push(inst);
+    var eligible = true;
+    if (typeof inst.isEligible === "function") {
+      try { eligible = !!inst.isEligible(); } catch (e) { eligible = true; }
+    }
+    poDiag("buttons." + name.toLowerCase() + ".isEligible", String(eligible));
+    if (!eligible) { fin(false); return; }
+    var p = null;
+    try { p = inst.render(slot); } catch (e) { fin(false); return; }
+    if (p && p.then) {
+      p.then(function () {
+        inst.__poRendered = true;
+        poDiag("buttons." + name.toLowerCase() + ".render", "resolved");
+        noteRendered();
+        fin(true);
+      }, function (err) {
+        poDiag("buttons." + name.toLowerCase() + ".render", "rejected: " + errMsg(err));
+        fin(false);
+      });
+    } else {
+      inst.__poRendered = true;
+      noteRendered();
+      fin(true);
+    }
+  }
+
+  // ---------- Apple Pay (the dedicated component, as on the cards) ----------
+  function renderAppleSlot(S, slot, item, alive, finish) {
+    var finished = false;
+    function fin(ok) {
+      if (finished) return;
+      finished = true;
+      if (!ok && slot.parentNode) slot.parentNode.removeChild(slot);
+      finish(ok);
+    }
+    if (!window.ApplePaySession) {
+      poDiag("applepay.platform", "ApplePaySession absent in this browser");
+      fin(false);
+      return;
+    }
+    if (typeof S.Applepay !== "function") {
+      poDiag("applepay.component", "absent on this SDK namespace (not in the load's components)");
+      fin(false);
+      return;
+    }
+    endpointLive().then(function (live) {
+      if (!alive()) { fin(false); return; }
+      if (!live) { fin(false); return; }
+      var component;
+      try { component = S.Applepay(); } catch (e) { fin(false); return; }
+      component.config().then(function (cfg) {
+        poDiag("applepay.config.isEligible", String(!!(cfg && cfg.isEligible)));
+        if (!alive()) { fin(false); return; }
+        if (!cfg || !cfg.isEligible) { fin(false); return; }
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "po-applepay";
+        btn.textContent = "\uF8FF Pay";
+        btn.setAttribute("aria-label", "Buy with Apple Pay");
+        btn.addEventListener("click", function () { applePayFlow(item, cfg, component); });
+        slot.appendChild(btn);
+        noteRendered();
+        fin(true);
+      }).catch(function (err) {
+        poDiag("applepay.config", "error: " + errMsg(err));
+        fin(false);
+      });
+    });
+  }
+
+  function applePayFlow(item, cfg, component) {
+    serverCreateOrder(item.key).then(function (orderId) {
+      if (!orderId) { showError(); return; }
+      var session;
+      try {
+        session = new ApplePaySession(3, {
+          countryCode: cfg.countryCode,
+          currencyCode: cfg.currencyCode,
+          merchantCapabilities: cfg.merchantCapabilities,
+          supportedNetworks: cfg.supportedNetworks,
+          total: { label: "Runseal", amount: item.value, type: "final" },
+          requiredBillingContactFields: ["postalAddress"]
+        });
+      } catch (e) { return; }
+      session.onvalidatemerchant = function (event) {
+        component.validateMerchant({
+          validationUrl: event.validationURL,
+          displayName: "Runseal"
+        }).then(function (payload) {
+          session.completeMerchantValidation(payload.merchantSession);
+        }).catch(function () {
+          try { session.abort(); } catch (e) {}
+        });
+      };
+      session.onpaymentauthorized = function (event) {
+        component.confirmOrder({
+          orderId: orderId,
+          token: event.payment.token,
+          billingContact: event.payment.billingContact,
+          shippingContact: event.payment.shippingContact
+        }).then(function () {
+          return serverCaptureOrder(orderId);
+        }).then(function (cap) {
+          if (cap && cap.status === "COMPLETED") {
+            try { session.completePayment(ApplePaySession.STATUS_SUCCESS); } catch (e) {}
+            window.location.href = SUCCESS_URL + "?item=" + item.key;
+          } else {
+            try { session.completePayment(ApplePaySession.STATUS_FAILURE); } catch (e) {}
+            showError();
+          }
+        }).catch(function () {
+          try { session.completePayment(ApplePaySession.STATUS_FAILURE); } catch (e) {}
+          showError();
+        });
+      };
+      session.oncancel = function () {};
+      session.begin();
+    });
+  }
+
+  // ---------- Google Pay (the dedicated component, as on the cards) ----------
+  function renderGoogleSlot(S, slot, item, alive, finish) {
+    var finished = false;
+    function fin(ok) {
+      if (finished) return;
+      finished = true;
+      if (!ok && slot.parentNode) slot.parentNode.removeChild(slot);
+      finish(ok);
+    }
+    if (typeof S.Googlepay !== "function") {
+      poDiag("googlepay.component", "absent on this SDK namespace (not in the load's components)");
+      fin(false);
+      return;
+    }
+    endpointLive().then(function (live) {
+      if (!alive()) { fin(false); return; }
+      if (!live) { fin(false); return; }
+      var component;
+      try { component = S.Googlepay(); } catch (e) { fin(false); return; }
+      component.config().then(function (cfg) {
+        poDiag("googlepay.config", "isEligible=" + String(cfg && cfg.isEligible) +
+          " allowedPaymentMethods=" + String(!!(cfg && cfg.allowedPaymentMethods)));
+        if (!alive()) { fin(false); return; }
+        if (!cfg || !cfg.allowedPaymentMethods) { fin(false); return; }
+        return loadGooglePayJs().then(function () {
+          var client = new google.payments.api.PaymentsClient({ environment: "PRODUCTION" });
+          return client.isReadyToPay({
+            apiVersion: 2,
+            apiVersionMinor: 0,
+            allowedPaymentMethods: cfg.allowedPaymentMethods
+          }).then(function (ready) {
+            poDiag("googlepay.isReadyToPay", String(!!(ready && ready.result)));
+            if (!alive()) { fin(false); return; }
+            if (!ready || !ready.result) { fin(false); return; }
+            var wrap = document.createElement("div");
+            wrap.className = "po-gpay";
+            var btn = client.createButton({
+              buttonColor: "black",
+              buttonType: "buy",
+              buttonSizeMode: "fill",
+              onClick: function () { googlePayFlow(item, cfg, component, client); }
+            });
+            wrap.appendChild(btn);
+            slot.appendChild(wrap);
+            noteRendered();
+            fin(true);
+          });
+        });
+      }).catch(function (err) {
+        poDiag("googlepay.config", "error: " + errMsg(err));
+        fin(false);
+      });
+    });
+  }
+
+  function googlePayFlow(item, cfg, component, client) {
+    serverCreateOrder(item.key).then(function (orderId) {
+      if (!orderId) { showError(); return null; }
+      var request = {
+        apiVersion: 2,
+        apiVersionMinor: 0,
+        allowedPaymentMethods: cfg.allowedPaymentMethods,
+        transactionInfo: {
+          countryCode: "US",
+          currencyCode: "USD",
+          totalPriceStatus: "FINAL",
+          totalPrice: item.value
+        }
+      };
+      if (cfg.merchantInfo) request.merchantInfo = cfg.merchantInfo;
+      var confirmed = false, errorShown = false;
+      return client.loadPaymentData(request).then(function (paymentData) {
+        return component.confirmOrder({
+          orderId: orderId,
+          paymentData: paymentData
+        }).then(function (confirm) {
+          if (confirm && confirm.status === "PAYER_ACTION_REQUIRED") {
+            // The funding source needs one more step inside
+            // PayPal; nothing was captured. Say so through the
+            // payment-error state, whose classic checkout link
+            // is the way through, exactly as wallets.js leaves
+            // its note on the card.
+            errorShown = true;
+            showError();
+            return null;
+          }
+          confirmed = true;
+          return serverCaptureOrder(orderId);
+        });
+      }).then(function (cap) {
+        if (cap && cap.status === "COMPLETED") {
+          window.location.href = SUCCESS_URL + "?item=" + item.key;
+        } else if (confirmed && !errorShown) {
+          showError();
+        }
+      });
+    }).catch(function () { /* buyer closed the sheet, or a handled failure above */ });
+  }
+
+  // ---------- diagnostics: the legacy Buttons wallet probe ----------
+  // Constructs the pre-fix construction (one Buttons instance
+  // per wallet funding source) in a separate box and records
+  // what the SDK answers: isEligible() per source and whether
+  // render() resolves, rejects, or resolves with nothing in the
+  // slot. Runs only in diag mode and never touches the real
+  // stack.
+  function diagLegacyProbes(S, item) {
+    if (!diagEnabled() || !diagSlotsEl) return;
+    ["APPLEPAY", "GOOGLEPAY", "VENMO"].forEach(function (name) {
+      var lower = name.toLowerCase();
+      var slot = document.createElement("div");
+      slot.className = "po-slot";
+      slot.setAttribute("data-po-diag-slot", lower);
+      diagSlotsEl.appendChild(slot);
+      var instRef = { inst: null };
+      var inst = null;
+      try {
+        var cfg = buttonsConfig(item, instRef);
+        cfg.fundingSource = fundingValue(S, name);
+        cfg.style = buttonStyle(name);
+        inst = S.Buttons(cfg);
+      } catch (err) {
+        poDiag("legacy.buttons." + lower + ".construct", "threw: " + errMsg(err));
+        return;
+      }
+      instRef.inst = inst;
+      diagInsts.push(inst);
+      var eligible = "(no isEligible)";
+      if (typeof inst.isEligible === "function") {
+        try { eligible = String(!!inst.isEligible()); } catch (e) { eligible = "threw: " + errMsg(e); }
+      }
+      poDiag("legacy.buttons." + lower + ".isEligible", eligible);
+      var p = null;
+      try { p = inst.render(slot); } catch (e) {
+        poDiag("legacy.buttons." + lower + ".render", "threw: " + errMsg(e));
+        return;
+      }
+      if (p && p.then) {
+        p.then(function () {
+          poDiag("legacy.buttons." + lower + ".render", "resolved, slot children=" + slot.childNodes.length);
+          setTimeout(function () {
+            poDiag("legacy.buttons." + lower + ".domAfterSettle", "descendants=" + slot.querySelectorAll("*").length);
+          }, 2500);
+        }, function (err) {
+          poDiag("legacy.buttons." + lower + ".render", "rejected: " + errMsg(err));
+        });
+      } else {
+        poDiag("legacy.buttons." + lower + ".render", "returned no promise, slot children=" + slot.childNodes.length);
+      }
+    });
+  }
+
+  // ---------- the stack ----------
+  // Slot order is Brennan's: Apple Pay, Google Pay (the wallet
+  // components), then card, PayPal, Pay Later, Venmo (Buttons
+  // instances). All six slots are created in that DOM order
+  // before any of them starts, so the rendered order never
+  // depends on which eligibility answer lands first; a slot
+  // that cannot render is removed without a trace.
+  var SLOT_NAMES = ["applepay", "googlepay", "card", "paypal", "paylater", "venmo"];
 
   function renderButtons(item) {
     var S = sdk();
@@ -255,97 +731,52 @@
       }, 150);
       return;
     }
-    var pending = 0, anyRendered = false, allSettled = false, started = 0;
-    function settle() {
-      // Only once every instance has been constructed AND every
-      // render has finished: pending returns to zero between
-      // instances while the loop is still constructing the rest,
-      // and settling there would call the outcome before the
-      // later sources were even tried.
-      if (allSettled || started < STACK.length || pending > 0) return;
+    var seq = openSeq;
+    function alive() { return seq === openSeq && scrim && !scrim.hidden; }
+    poDiag("sdk.components", "Buttons=" + (typeof S.Buttons) +
+      " Applepay=" + (typeof S.Applepay) + " Googlepay=" + (typeof S.Googlepay));
+    poDiag("platform.ApplePaySession", String(!!window.ApplePaySession));
+
+    var slots = {};
+    SLOT_NAMES.forEach(function (name) {
+      var slot = document.createElement("div");
+      slot.className = "po-slot";
+      slot.setAttribute("data-po-slot", name);
+      btnsEl.appendChild(slot);
+      slots[name] = slot;
+    });
+
+    var pending = SLOT_NAMES.length, anyRendered = false, allSettled = false;
+    function finish(ok) {
+      if (ok) anyRendered = true;
+      pending -= 1;
+      // Only once every slot has been started AND every render
+      // has finished: a fast slot finishing early must not call
+      // the outcome before the slower sources were even tried.
+      if (allSettled || pending > 0) return;
       allSettled = true;
       if (anyRendered) { noteRendered(); }
       else showLoadError();
     }
-    STACK.forEach(function (name) {
-      started += 1;
-      var slot = document.createElement("div");
-      slot.className = "po-slot";
-      slot.setAttribute("data-po-slot", name.toLowerCase());
-      btnsEl.appendChild(slot);
-      pending += 1;
-      var finished = false;
-      function finish(ok) {
-        if (finished) return;
-        finished = true;
-        if (!ok && slot.parentNode) slot.parentNode.removeChild(slot);
-        pending -= 1;
-        settle();
-      }
-      var inst = null;
-      try {
-        inst = S.Buttons({
-          fundingSource: fundingValue(S, name),
-          style: buttonStyle(name),
-          // The wallet funding sources run their sheet through
-          // the same order contract as every other source: the
-          // SDK calls createOrder when the buyer taps, presents
-          // the wallet sheet against that order, and calls
-          // onApprove once the buyer authorizes in the sheet.
-          // Same payload, same capture, same success route.
-          createOrder: function (data, actions) {
-            return actions.order.create({
-              purchase_units: [{
-                description: item.desc,
-                custom_id: item.key,
-                amount: { currency_code: "USD", value: item.value }
-              }],
-              application_context: { shipping_preference: "NO_SHIPPING", user_action: "PAY_NOW" }
-            });
-          },
-          onApprove: function (data, actions) {
-            return actions.order.capture().then(function () {
-              window.location.href = SUCCESS_URL + "?item=" + item.key;
-            }).catch(function () { showError(); });
-          },
-          onCancel: function () { closeOverlay(); },
-          onError: function () { if (inst && inst.__poRendered) showError(); }
-        });
-      } catch (err) {
-        finish(false);
-        return;
-      }
-      buttonsInsts.push(inst);
-      var eligible = true;
-      if (typeof inst.isEligible === "function") {
-        try { eligible = !!inst.isEligible(); } catch (e) { eligible = true; }
-      }
-      if (!eligible) { finish(false); return; }
-      var p = null;
-      try { p = inst.render(slot); } catch (e) { finish(false); return; }
-      if (p && p.then) {
-        p.then(function () {
-          inst.__poRendered = true;
-          anyRendered = true;
-          noteRendered();
-          finish(true);
-        }, function () { finish(false); });
-      } else {
-        inst.__poRendered = true;
-        anyRendered = true;
-        noteRendered();
-        finish(true);
-      }
+
+    renderAppleSlot(S, slots.applepay, item, alive, finish);
+    renderGoogleSlot(S, slots.googlepay, item, alive, finish);
+    BUTTONS_STACK.forEach(function (name) {
+      renderButtonsSlot(S, name, slots[name.toLowerCase()], item, finish);
     });
+    diagLegacyProbes(S, item);
   }
 
   function openOverlay(item, href) {
     if (!scrim) build();
+    ensureDiag();
+    openSeq += 1;
     closeAllButtons();
     clearInterval(waitTimer);
     if (watchTimer) { clearTimeout(watchTimer); watchTimer = null; }
     anyRenderedNow = false;
     btnsEl.innerHTML = "";
+    if (diagSlotsEl) diagSlotsEl.innerHTML = "";
     errEl.hidden = true;
     loadErrEl.hidden = true;
     waitEl.hidden = false;
@@ -358,6 +789,7 @@
     scrim.hidden = false;
     document.body.classList.add("po-lock");
     if (closeBtn) closeBtn.focus();
+    poDiag("overlay.open", item.key + " ua=" + navigator.userAgent.slice(0, 120));
     renderButtons(item);
     // Watchdog: if no button has rendered about six seconds
     // after the overlay opened (slow or hung SDK, renders that
@@ -371,6 +803,7 @@
 
   function closeOverlay() {
     if (!scrim) return;
+    openSeq += 1;
     clearInterval(waitTimer);
     if (watchTimer) { clearTimeout(watchTimer); watchTimer = null; }
     scrim.hidden = true;
