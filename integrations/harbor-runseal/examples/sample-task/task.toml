@@ -1,0 +1,16 @@
+schema_version = "1.4"
+
+[metadata]
+name = "runseal-sample-sum"
+description = "Sample task for the Runseal Harbor environment: add the numbers, write the answer."
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+build_timeout_sec = 600.0
+network_mode = "no-network"
+workdir = "/app"

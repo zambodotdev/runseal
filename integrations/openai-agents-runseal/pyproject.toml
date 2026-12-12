@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openai-agents-runseal"
+version = "0.1.0"
+description = "Runseal sandbox provider for the OpenAI Agents SDK: every session exec sealed with a verifiable AER-1 receipt"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Brennan Zambo", email = "brennanzambo@zambo.dev" },
+]
+keywords = ["openai", "agents", "sandbox", "runseal", "receipts", "provenance", "evals"]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "openai-agents>=0.27,<0.28",
+    "runsealtech>=0.5.10",
+]
+
+[project.urls]
+Homepage = "https://runseal.tech"
+Documentation = "https://runseal.tech/docs/framework-adapters"
+Source = "https://github.com/zambodotdev/runseal"
+
+[tool.setuptools.packages.find]
+include = ["openai_agents_runseal*"]
