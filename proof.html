@@ -713,7 +713,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
     if (ok) {
       loopHtml += '<p>Badge this receipt, as markdown:</p><pre id="proof-badge-md">[![Receipt verified](https://runseal.tech/assets/badge-receipt-verified.svg)](' + esc(proofUrl) + ')</pre><p><button type="button" class="btn preset" id="proof-copy-badge">Copy badge</button></p>';
     }
-    loopHtml += '<p>You checked a run. Seal your own: <code>pip install runsealtech</code>, or <a href="playground">try the playground</a> first. Hosted proof pages like this one and the badge are what the paid plans buy; receipts and checking stay free forever. <a href="sandbox-pricing-compared">See the plans</a>.</p></div>';
+    loopHtml += '<p>You checked a run. Seal your own: <code>pip install runsealtech</code>, or <a href="playground">try the playground</a> first. Receipts, checking and this proof page stay free forever; the paid plans buy hosted proof pages and the verified badge for your own project, plus priority support. <a href="sandbox-pricing-compared">See the plans</a>.</p></div>';
     panel.insertAdjacentHTML("beforeend", loopHtml);
     function wireCopy(id, text) {
       var b = document.getElementById(id);
