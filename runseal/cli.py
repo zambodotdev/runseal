@@ -16,8 +16,10 @@ import argparse
 import base64
 import hashlib
 import json
+import os
 import sys
 
+from ._version import __version__
 from .evidence import build_evidence_pack, verify_evidence_pack
 from .receipt import TransparencyLog, first_chain_break, public_key_hex
 from .runner import InfraFailure, Sandbox
@@ -50,6 +52,44 @@ def _verdict_line(verdict, envelope, read_hash=None):
     return line
 
 
+_NOTES_FILE = ".cli-notes.json"
+
+
+def _note_once(key, text):
+    """Print a one-time orientation note to stderr, keyed by a
+    marker file inside the runseal home. The note exists so the
+    success moments teach the rest of the product (what was just
+    proven, what is free, what the paid layer is) exactly once,
+    at the moment it is relevant, and never again. It goes to
+    stderr only: stdout contracts (verdict lines, JSON, guest
+    output) stay byte-stable for scripts. It never raises and
+    never blocks the command it rides on; a home that cannot be
+    written simply means no note. RUNSEAL_NO_NOTES=1 silences
+    every note (CI, wrappers, anyone who has heard it)."""
+    if os.environ.get("RUNSEAL_NO_NOTES"):
+        return
+    try:
+        from .signer import key_dir
+
+        home = key_dir()
+        os.makedirs(home, exist_ok=True)
+        path = os.path.join(home, _NOTES_FILE)
+        seen = {}
+        if os.path.exists(path):
+            with open(path) as f:
+                seen = json.load(f)
+        if not isinstance(seen, dict):
+            seen = {}
+        if seen.get(key):
+            return
+        print(text, file=sys.stderr)
+        seen[key] = True
+        with open(path, "w") as f:
+            json.dump(seen, f, sort_keys=True)
+    except Exception:
+        pass
+
+
 def _passthrough(exit_code):
     """The guest's (or grader's) exit code, as a process exit code:
     passed through unchanged for ordinary codes; a signal death
@@ -63,7 +103,14 @@ def _passthrough(exit_code):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="runseal", description="Runseal: the receipt native sandbox")
+    ap = argparse.ArgumentParser(
+        prog="runseal",
+        description="Runseal: the receipt native sandbox",
+        epilog="start here: runseal init --example cheat-check "
+        "(two sealed evals against one host-side grader: the honest run "
+        "passes, the cheat is refused, both receipts verify offline)",
+    )
+    ap.add_argument("--version", action="version", version="runseal %s" % __version__)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p_run = sub.add_parser(
@@ -230,7 +277,19 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     if args.cmd == "pubkey":
-        print(public_key_hex())
+        try:
+            print(public_key_hex())
+        except Exception as e:
+            # A signer that cannot start is an infrastructure fact,
+            # not a traceback: every other command reports it in one
+            # line, and pubkey now does the same. The exception text
+            # already names the signer log that says why.
+            print(
+                "FAIL: could not get the signer public key (%s: %s)"
+                % (type(e).__name__, e),
+                file=sys.stderr,
+            )
+            return 1
         return 0
 
     if args.cmd == "init":
@@ -256,6 +315,16 @@ def main(argv=None):
             print("NO VERDICT", file=sys.stderr)
             return 3
         print(format_demo(summary))
+        if summary["as_expected"]:
+            _note_once(
+                "init",
+                "note: what you just ran is the free core: the package, the "
+                "receipts and offline verification are free forever. The "
+                "demo is the small version of the measured study (16 "
+                "receipts, public data): https://doi.org/10.5281/zenodo.25104540\n"
+                "note: paid plans add hosted proof pages, the verified badge "
+                "and priority support: https://runseal.tech/sandbox-pricing-compared",
+            )
         return 0 if summary["as_expected"] else 1
 
     if args.cmd == "mcp":
@@ -858,6 +927,17 @@ def main(argv=None):
                     "its completeness is not proven. Consistency with the log "
                     "was checked; that a fuller log exists is not ruled out."
                 )
+            _note_once(
+                "verify",
+                "note: verification is free and offline, and it stays free "
+                "forever. To let someone else check this receipt, store it "
+                "in the public registry (storing is free too): "
+                "curl -X POST https://runseal-registry.netlify.app/receipts "
+                "--data-binary @%s\n"
+                "note: hosted proof pages, the verified badge and priority "
+                "support are the paid layer: "
+                "https://runseal.tech/sandbox-pricing-compared" % args.receipt,
+            )
         return 0 if ok else 1
 
     if args.cmd == "replay":

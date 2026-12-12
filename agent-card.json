@@ -29,7 +29,7 @@
     "auth": "not available yet: the hosted API has not shipped, so there are no API keys today"
   },
   "verification": "https://runseal.tech/verify",
-  "version": "0.5.9",
+  "version": "0.5.10",
   "contact": "rambozambo@muse.ai",
   "prices": {
     "Hobby": {
@@ -47,9 +47,12 @@
     },
     "currency": "USD",
     "payments": "PayPal only",
-    "verification": "free forever"
+    "verification": "free forever",
+    "paid_layer": "hosted proof pages, the verified badge and priority support, at every paid tier",
+    "free_forever": "the package, unlimited local runs, every run's receipt, offline verification, evidence packs, the host-side grader, and storing, verifying and looking up receipts in the public registry"
   },
   "checkout": "POST {\"item\": \"starter_once\" | \"pro_once\" | \"pro_annual_once\" | \"eval_once\" | \"verdict\"} to https://runseal-registry.netlify.app/api/order; amounts are set server side (starter_once 12, pro_once 49, pro_annual_once 490, eval_once 299, verdict 49 USD). Creating the order needs no account; paying the PayPal URL it returns needs a browser and a funded PayPal account. After paying, claim the plan by emailing rambozambo@muse.ai quoting the plan and amount on the PayPal receipt.",
+  "proof_page": "https://runseal.tech/proof?r=https://runseal-registry.netlify.app/receipts/<receipt id> renders a stored receipt and checks it in the browser, free",
   "features": [
     "verifiable AER-1 receipt on every run (Ed25519, offline verification, free)",
     "sealed evals: host-side grader the candidate cannot reach",

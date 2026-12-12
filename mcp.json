@@ -5,7 +5,7 @@
   "tagline": "Every run. Sealed.",
   "founder": "Brennan Zambo",
   "receipt_standard": "AER-1 (draft-zambo-aer1-26), an independent submission Internet-Draft created by Brennan Zambo. It is not an adopted IETF standard.",
-  "version": "0.5.9",
+  "version": "0.5.10",
   "transport": "stdio",
   "command": "runseal-mcp",
   "args": [],
@@ -18,7 +18,7 @@
     "status": "planned with the hosted service, not live yet"
   },
   "about": "Runseal is the receipt-native AI agent sandbox. Every run returns a verifiable AER-1 receipt binding code, inputs, environment and outputs, checkable offline by anyone.",
-  "free": "Free package on PyPI: pip install runsealtech (version 0.5.9). Local runs, receipts and verification are free, with no account.",
+  "free": "Free package on PyPI: pip install runsealtech (version 0.5.10). Local runs, receipts and verification are free, with no account.",
   "pricing": {
     "Hobby": {
       "usd_per_month": 0
@@ -35,7 +35,9 @@
     },
     "currency": "USD",
     "payments": "PayPal only",
-    "verification": "free forever"
+    "verification": "free forever",
+    "paid_layer": "hosted proof pages, the verified badge and priority support, at every paid tier",
+    "free_forever": "the package, unlimited local runs, every run's receipt, offline verification, evidence packs, the host-side grader, and storing, verifying and looking up receipts in the public registry"
   },
   "checkout": "POST {\"item\": \"starter_once\" | \"pro_once\" | \"pro_annual_once\" | \"eval_once\" | \"verdict\"} to https://runseal-registry.netlify.app/api/order; amounts are set server side (starter_once 12, pro_once 49, pro_annual_once 490, eval_once 299, verdict 49 USD). Creating the order needs no account; paying the PayPal URL it returns needs a browser and a funded PayPal account. After paying, claim the plan by emailing rambozambo@muse.ai quoting the plan and amount on the PayPal receipt.",
   "paypal_checkout_links": {
