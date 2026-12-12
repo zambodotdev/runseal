@@ -30,7 +30,7 @@ trust. Free start: `pip install runsealtech`. First run: create
 `python3 -m runseal run job.py --out receipt.json`. Verify:
 `python3 -m runseal verify receipt.json` (prints VERDICT: PASS), or
 in the browser at https://runseal.tech/verify. Measured proof: the
-differential study, leaky 4 of 8 vs sealed 2 of 8 with 16 verifiable
+differential study, leaky 4 of 8 vs sealed 2 of 8, 16 verifiable
 receipts, at https://runseal.tech/differential-study
 The study is also deposited as a citable dataset with its
 receipts and evidence packs:
