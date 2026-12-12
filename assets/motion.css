@@ -1,6 +1,8 @@
-/* Runseal motion layer v3, shared by every page on runseal.tech.
+/* Runseal motion layer v4, shared by every page on runseal.tech.
    v3 adds view transitions, the scroll thread, the h2 thread
-   rule, and link/row hover warmth.
+   rule, and link/row hover warmth. v4 is the ambient life layer:
+   the thread's lit head, header settle, hero breathing, pointer
+   sheen, plan-row lift, count landings, footer thread glow.
    Companion to assets/motion.js. Rules here animate transform and
    opacity only: no layout shift, nothing is ever hidden waiting for
    JS, and every animation is inert under prefers-reduced-motion.
@@ -26,7 +28,7 @@
     .card:hover {
       transform: translateY(-3px);
       border-color: var(--acc-line, rgba(62, 242, 178, .38));
-      box-shadow: 0 14px 34px rgba(0, 0, 0, .28);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .28), 0 6px 22px rgba(62, 242, 178, .07);
     }
   }
 
@@ -49,7 +51,10 @@
 
   /* Rows, plan actions and form fields: the same ease, so a hover or a
      focus feels like the same hand made it anywhere on the estate. */
-  a.plan-row, div.plan-row, .wall-row { transition: background-color .18s ease; }
+  a.plan-row, div.plan-row, .wall-row {
+    transition: background-color .18s ease, transform .25s cubic-bezier(.22, 1, .36, 1),
+                box-shadow .25s ease;
+  }
   .plan-pay { transition: transform .16s cubic-bezier(.22, 1, .36, 1), box-shadow .2s ease, background-color .2s ease; }
   .install-copy, .copy-btn { transition: color .16s ease, border-color .16s ease, background-color .16s ease, opacity .16s ease; }
   .foot-star { transition: background-color .18s ease, color .18s ease; }
@@ -76,6 +81,12 @@
     background: linear-gradient(90deg, var(--acc, #3ef2b2), rgba(62, 242, 178, .35));
     transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
   }
+  /* v4: a lit head at the thread's leading edge; the pseudo
+     scales with the bar, so the glow tracks where it ends. */
+  .mtn-progress::after {
+    content: ""; position: absolute; top: 0; right: 0; height: 100%; width: 90px;
+    background: linear-gradient(90deg, rgba(62, 242, 178, 0), rgba(62, 242, 178, .45));
+  }
   /* v3: content h2s carry the thread as a mint rule drawing in
      with their block's reveal. Cards, notes and the demo excluded. */
   main h2 { position: relative; }
@@ -96,7 +107,44 @@
     a.plan-row:hover, div.plan-row:hover, .wall-row:hover {
       background-color: rgba(255, 255, 255, .035);
     }
+    a.plan-row:hover, div.plan-row:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .22);
+    }
   }
+
+  /* v4 life layer. Header settle: scrolled, the sticky header
+     sits down on a mint hairline with depth (motion.js toggles
+     mtn-scrolled on the root element). */
+  header { transition: box-shadow .35s ease, border-color .35s ease; }
+  html.mtn-scrolled header {
+    border-bottom-color: rgba(62, 242, 178, .22);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .3);
+  }
+  /* Hero breathing: the ambient glow layer every hero carries
+     drifts slowly, so the page feels inhabited, not printed.
+     Opacity only; the parallax transform is untouched. */
+  @keyframes mtn-breathe { from { opacity: .84; } to { opacity: 1; } }
+  .hero::before { animation: mtn-breathe 9s ease-in-out infinite alternate; }
+  /* Pointer sheen: motion.js tracks the pointer over the
+     primary actions and sets --mx/--my plus this class.
+     Background layer only; fills and behaviour untouched. */
+  .btn.mtn-sheen, .btn-head.mtn-sheen, .plan-pay.mtn-sheen {
+    background-image: radial-gradient(130px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 72%);
+  }
+  /* Count landings: a counted number reaching its real value
+     (motion.js adds the class on the final frame) lands with
+     one soft pulse instead of stopping dead. */
+  @keyframes mtn-countpulse {
+    0% { text-shadow: 0 0 0 rgba(62, 242, 178, 0); }
+    35% { text-shadow: 0 0 22px rgba(62, 242, 178, .5); }
+    100% { text-shadow: 0 0 0 rgba(62, 242, 178, 0); }
+  }
+  .mtn-counted { animation: mtn-countpulse 1.1s ease-out 1; }
+  /* The thread at the foot of every page: a faint mint glow
+     under the footer's own hairline. */
+  footer { box-shadow: inset 0 1px 0 rgba(62, 242, 178, .12); }
 }
 
 /* Keyboard focus is state feedback, not decoration: always on. */

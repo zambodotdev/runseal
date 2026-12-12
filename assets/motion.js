@@ -5,7 +5,11 @@
    state motion, focus ring). The mtn class marks JS availability
    for any future hook; no content depends on it to be visible.
    v3: the scroll thread (a top progress line) is driven here;
-   its styling lives in motion.css v3. */
+   its styling lives in motion.css v3.
+   v4: the life layer drivers: the header settle class, the
+   count-landing pulse, the registry counters counting up when
+   the live numbers land, and the pointer sheen on the primary
+   actions. Styling lives in motion.css v4. */
 document.documentElement.classList.add("mtn");
 
 /* Mobile nav: the hamburger toggles the full menu panel. This is
@@ -71,9 +75,7 @@ document.documentElement.classList.add("mtn");
      percent). Static HTML carries the final values, so readers
      without JS see the real numbers; this only animates the
      approach, once, when the element first becomes visible. */
-  function animateCount(el) {
-    var target = parseInt(el.getAttribute("data-count-to"), 10);
-    if (isNaN(target)) return;
+  function countTo(el, target) {
     var t0 = null, dur = 900;
     function step(ts) {
       if (!t0) t0 = ts;
@@ -81,9 +83,15 @@ document.documentElement.classList.add("mtn");
       var eased = 1 - Math.pow(1 - p, 3);
       el.textContent = Math.round(target * eased).toLocaleString("en-US");
       if (p < 1) requestAnimationFrame(step);
+      else el.classList.add("mtn-counted");
     }
     el.textContent = "0";
     requestAnimationFrame(step);
+  }
+  function animateCount(el) {
+    var target = parseInt(el.getAttribute("data-count-to"), 10);
+    if (isNaN(target)) return;
+    countTo(el, target);
   }
   function animateBar(el) {
     var target = parseFloat(el.getAttribute("data-bar-to"));
@@ -116,6 +124,7 @@ document.documentElement.classList.add("mtn");
     pTick = false;
     var max = document.documentElement.scrollHeight - innerHeight;
     prog.style.transform = "scaleX(" + (max > 0 ? Math.min((scrollY || 0) / max, 1) : 0).toFixed(4) + ")";
+    document.documentElement.classList.toggle("mtn-scrolled", (scrollY || 0) > 10);
   }
   addEventListener("scroll", function () {
     if (!pTick) { pTick = true; requestAnimationFrame(drawProg); }
@@ -155,5 +164,55 @@ document.documentElement.classList.add("mtn");
         hero.style.setProperty("--py", (p * 0.06).toFixed(1) + "px");
       });
     }, { passive: true });
+  }
+
+  /* Registry counters: the page's own script fetches the live
+     counts and writes them in whole; when they land, count up
+     to exactly those values. If the fetch fails the block
+     stays hidden and nothing here runs. */
+  var regBox = document.getElementById("registry-live");
+  if (regBox && "MutationObserver" in window) {
+    var regDone = false;
+    var regObs = new MutationObserver(function () {
+      if (regDone || regBox.hidden) return;
+      var s = regBox.querySelector("[data-reg-stored]");
+      var v = regBox.querySelector("[data-reg-verified]");
+      if (!s || !v) return;
+      var sv = parseInt(s.textContent.replace(/[^0-9]/g, ""), 10) || 0;
+      var vv = parseInt(v.textContent.replace(/[^0-9]/g, ""), 10) || 0;
+      if (!sv && !vv) return;
+      regDone = true;
+      regObs.disconnect();
+      countTo(s, sv);
+      countTo(v, vv);
+    });
+    regObs.observe(regBox, { attributes: true, childList: true, subtree: true, characterData: true });
+  }
+
+  /* Pointer sheen: on fine pointers, the primary actions carry
+     a soft light that follows the hand (vars consumed by
+     motion.css v4). rAF throttled; the class leaves with the
+     pointer. */
+  if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var sheenEl = null, sheenTick = false, sheenEv = null;
+    document.addEventListener("pointermove", function (e) {
+      sheenEv = e;
+      if (!sheenTick) { sheenTick = true; requestAnimationFrame(applySheen); }
+    }, { passive: true });
+    function applySheen() {
+      sheenTick = false;
+      var e = sheenEv;
+      if (!e || !e.target || !e.target.closest) return;
+      var t = e.target.closest(".btn, .btn-head, .plan-pay");
+      if (sheenEl && sheenEl !== t) { sheenEl.classList.remove("mtn-sheen"); sheenEl = null; }
+      if (t) {
+        var r = t.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          t.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+          t.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+        }
+        if (sheenEl !== t) { t.classList.add("mtn-sheen"); sheenEl = t; }
+      }
+    }
   }
 })();
