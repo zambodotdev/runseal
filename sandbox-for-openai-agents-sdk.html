@@ -608,7 +608,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main"><section class="hero hero-light"><span class="tag">Framework</span><h1>How do you add a local code execution tool to the OpenAI Agents SDK?</h1>
 <p class="lead"><strong>In short:</strong> Give the agent a function tool that executes code through a local sandbox rather than a shell. Runseal's runner isolates the code in namespaces with no network by default, and each tool call returns the output with a verifiable receipt attached.</p>
-<p class="lead">An OpenAI Agents SDK agent that runs code needs a sandbox whose output can be checked later. The Runseal client for the Agents SDK is a package spec, a BaseSandboxClient shaped client under construction, not yet installable. What works today is the local runner: pip install runsealtech (the import name stays runseal), and every run returns a verifiable receipt binding code, inputs, environment and outputs, checkable free by anyone, at $0.128 per standard shape hour.</p>
+<p class="lead">An OpenAI Agents SDK agent that runs code needs a sandbox whose output can be checked later. The Runseal provider for the Agents SDK is installable: pip install openai-agents-runseal. It implements the SDK's BaseSandboxClient contract, so the client is a configuration line in SandboxRunConfig, and every command the SDK executes in the session is a sealed run returning a verifiable receipt, checkable free by anyone. Underneath it is the local runner, runsealtech, isolating each run in namespaces with no network.</p>
 <pre># works today, on your machine
 pip install runsealtech
 from runseal import Sandbox
@@ -618,16 +618,21 @@ result = sb.run_code("print(6 * 7)")
 print(result.stdout)      # 42</pre>
 <p style="margin:14px 0 4px"><a class="btn" href="playground">Try the live demo</a> &nbsp; <a class="btn ghost" href="templates">All templates</a></p>
 </section><h2>The gap in the OpenAI Agents SDK stack today</h2><p>The Agents SDK made sandbox choice a configuration line with its hosted sandbox clients in April 2026, listing seven providers. Every one of them returns compute. None returns proof.</p>
-<h2>How the integration works</h2><div class="card"><p>Status: package spec, shipping in the launch sequence. Runseal targets that client interface shape: when the client ships, you swap the hosted client, keep the agent, and the sandbox session starts returning receipts the SDK's own tracing cannot produce.</p></div>
-<h2>The shape of the call</h2><p>Status: package spec. This is the BaseSandboxClient shaped client under construction, not yet installable:</p><pre># package: runseal-openai-agents (spec)
+<h2>How the integration works</h2><div class="card"><p>Status: shipped. openai-agents-runseal 0.1.0 is live on PyPI. Swap the hosted client for RunsealSandboxClient in SandboxRunConfig, keep the agent, and every sandbox exec in the run returns a verifiable receipt. Unsupported features (PTY sessions, exposed ports, per-user execution, manifest mounts) are rejected with explicit errors.</p></div>
+<h2>The shape of the call</h2><p>Install it and pass the client at run time:</p><pre># pip install openai-agents-runseal
 from agents import Runner
-from agents.sandbox import SandboxRunConfig
-from runseal_openai import RunsealSandboxClient
+from agents.run_config import RunConfig, SandboxRunConfig
+from agents.sandbox import SandboxAgent
+from openai_agents_runseal import RunsealSandboxClient
 
-config = SandboxRunConfig(client=RunsealSandboxClient())
-result = Runner.run_sync(agent, "run the eval task", run_config=config)
-# every sandbox session inside the run returns Runseal receipts</pre>
-<p>What works today is the local runner, the same receipt loop with no framework package in between:</p><pre># pip install runsealtech (the import name stays runseal)
+result = await Runner.run(
+    SandboxAgent(name="worker", instructions="..."),
+    "run the eval task",
+    run_config=RunConfig(sandbox=SandboxRunConfig(client=RunsealSandboxClient())),
+)
+# every exec in the session is a sealed run; the session's receipts
+# collect into a session evidence pack when the session stops</pre>
+<p>The provider runs on the local runner, the same receipt loop with no hosted service in between:</p><pre># pip install runsealtech (the import name stays runseal)
 from runseal import Sandbox
 
 sb = Sandbox.create()

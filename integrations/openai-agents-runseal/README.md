@@ -64,6 +64,7 @@ Unsupported features are rejected with explicit errors, never silently routed to
 
 - The execution engine is Runseal's shipped local runner: a zero-dependency Python subprocess sandbox using PID, mount and network namespaces. It is not a container and not a microVM, and the receipts' environment section says exactly what ran.
 - Each exec snapshots the whole workspace, so very large workspaces make each command slower and can hit the runner's per-file output caps; a file whose content exceeds the cap keeps its previous host copy rather than a truncated one.
+- Absolute sandbox paths are rewritten to the staged tree by the wrapper program the receipts commit: on the command line, and inside script files at staging time (the guest root is read-only). The guest's /etc is scrubbed, so /etc/alternatives symlinks (awk is the common case) do not resolve inside a run; scripts should call real binaries or shell builtins.
 - Resuming a session restores the workspace from the SDK snapshot flow; receipts from before the resume stay in the same session receipts directory, and new execs keep sealing.
 
 ## Configuration

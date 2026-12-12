@@ -141,6 +141,13 @@ Passed as environment kwargs (`--ek key=value` or the config's
 - The workspace is snapshotted per command, so very large
   workspaces pay a snapshot cost per command, and output files
   above the runner's caps are recorded by hash, not copied back.
+- Absolute layout paths are rewritten to the staged tree by the
+  wrapper program the receipts commit: on the command line, and
+  inside script files at staging time (the guest root is read-only
+  and has no /tests or /logs of its own). The guest's /etc is
+  scrubbed, so /etc/alternatives symlinks (awk is the common case)
+  do not resolve inside a run; scripts should call real binaries
+  or shell builtins.
 
 ## Pricing
 

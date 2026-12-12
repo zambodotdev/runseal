@@ -39,6 +39,13 @@ Limitations, stated plainly:
 - There is one execution user. The user Harbor asks for is
   recorded in each receipt's inputs; it is not enforced as a
   separate account inside the guest.
+- Absolute layout paths are rewritten to the staged tree by the
+  wrapper program the receipts commit: on the command line, and
+  inside script files at staging time (the guest root is read-only
+  and has no /tests or /logs of its own). The guest's /etc is
+  scrubbed, so /etc/alternatives symlinks (awk is the common case)
+  do not resolve inside a run; scripts should call real binaries or
+  shell builtins.
 - The workspace filesystem is staged per run, so very large
   workspaces pay a snapshot cost on every command, and output
   files above the runner's caps are recorded by hash, not copied
