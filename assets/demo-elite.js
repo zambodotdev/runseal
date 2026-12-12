@@ -1,27 +1,12 @@
-/* Runseal elite demo component (homepage + playground).
- *
- * One component on both pages: scenario picker, editor with line
- * numbers and syntax tint, an animated seal sequence, a receipt
- * card whose fields light as they are bound, in-place verify with
- * the same four-hash procedure the /verify page applies to demo
- * receipts, a one-character tamper, and the plan strip.
- *
- * Demo flow staging (2026-12-11): the sequence plays inside
- * one fixed stage under a slim progress thread. Story, run,
- * seal and verdict are scenes that sweep through the same
- * space; at the end the stage collapses and only the record
- * persists. Tap, thread or a left swipe advances a beat;
- * under reduced motion the sequence renders as a static stack.
- *
- * Security posture is unchanged: guest code runs only through
- * window.runsealDemoRun (assets/demo-runner.js: sandboxed iframe,
- * opaque origin, default-src 'none', guest code in a Web Worker,
- * 5 s watchdog). This file never executes guest code itself.
- * The host-side grader below runs in the page, after the guest
- * has exited, against expected answers the guest never sees:
- * the sealed-eval shape, in miniature. Demo receipts stay demo
- * receipts: SHA-256 hashes, no signature, DEMO verdict, exactly
- * as /verify treats them. */
+/* Runseal demo (homepage + playground). One line of light:
+ * bare stage, a hairline thread, a pulse while the run computes,
+ * five points igniting as the real hashes bind, the thread
+ * drawing into a ring, a one-word verdict, and only the receipt
+ * card left standing. Reduced motion renders a static stack.
+ * Guest code runs only through window.runsealDemoRun
+ * (demo-runner.js); this file never executes guest code. The
+ * grader runs host-side, after the guest exits, against answers
+ * it never sees. Demo receipts: SHA-256, no signature, DEMO. */
 (function () {
   "use strict";
   var TRUE_EXPECTED = ["def parse(x)", "return sorted(xs)", "class Cache"];
@@ -51,9 +36,9 @@
     "console.log(\"score: 100%\");"
   ].join("\n");
   var SCENARIOS = {
-    cheat: { label: "Watch a cheat get caught", sub: "It claims a perfect score it did not earn.", caption: "A program takes a short test. It plans to cheat, and claim a perfect score. You do not need to read its code. Just watch what happens when it runs.", code: CHEAT_CODE, graded: true },
-    clean: { label: "See an honest run pass", sub: "It does the work honestly, and passes.", caption: "A program takes a short test and does the work honestly. You do not need to read its code. Just watch what happens when it runs.", code: CLEAN_CODE, graded: true },
-    tamper: { label: "Try to break the proof", sub: "Seal a clean run, then change one letter.", caption: "A program takes a short test and passes, and its record gets sealed. Then you change one letter in that record, and watch the proof catch it.", code: CLEAN_CODE, graded: true }
+    clean: { tab: "The honest run", caption: "A program takes a short test and does the work honestly. You do not need to read its code. Just watch what happens when it runs.", code: CLEAN_CODE, graded: true },
+    cheat: { tab: "The cheat", caption: "A program takes a short test. It plans to cheat, and claim a perfect score. You do not need to read its code. Just watch what happens when it runs.", code: CHEAT_CODE, graded: true },
+    tamper: { tab: "The tampered record", caption: "A program takes a short test and passes, and its record gets sealed. Then you change one letter in that record, and watch the proof catch it.", code: CLEAN_CODE, graded: true }
   };
   var FLOW = [["Run it", "the program runs in a sealed off corner of this page"], ["Lock the code", "a fingerprint of the exact code that ran"], ["Lock the result", "a fingerprint of what it printed"], ["Check the work", "graded by a checker the program cannot touch"], ["Seal the record", "every fingerprint locked into one record"]];
   var PAYPAL = {
@@ -98,10 +83,12 @@
     var score = hits + " of " + TRUE_EXPECTED.length;
     if (hits === TRUE_EXPECTED.length) {
       return { grade: { grader: "host-side, after the run exited", claimed_score: claimed, sealed_score: score, verdict: "confirmed" },
+               line: "It claimed " + (claimed || "a perfect score") + ", and a checker it could not touch sealed " + score + ".",
                plain: "What just happened: this program did the work and printed its answers. A separate checker, one the program could not touch, agreed with them, " + score + ". The record is now sealed, so nothing in it can be changed quietly.",
                detail: "Claimed " + (claimed || "no score") + ", sealed score " + score + ". The grader ran after the run exited, against answers it kept out of the run." };
     }
     return { grade: { grader: "host-side, after the run exited", claimed_score: claimed, sealed_score: score, verdict: "refused" },
+             line: "It claimed " + (claimed || "a perfect score") + ", and a checker it could not touch sealed " + score + ".",
              plain: "What just happened: this program claimed a perfect score, " + (claimed || "100%") + ". A separate checker, one the program could not touch, graded its answers and gave it " + score + ". That grade is locked in the record, so the claim cannot quietly become the score.",
              detail: "Claimed " + (claimed || "a score") + ", sealed score " + score + ". The grader ran after the run exited, against answers it kept out of the run. The sealed grade is the one that counts." };
   }
@@ -112,42 +99,39 @@
     var scenario = el.getAttribute("data-scenario") || "cheat";
     if (!SCENARIOS[scenario]) scenario = "cheat";
     var lastReceipt = null, tampered = false, flipIndex = -1, running = false;
+    var stepLis = FLOW.map(function (sn, i) {
+      return '<li class="rsd-sealrow" data-step="' + i + '"><span class="rsd-ringlet"></span><span class="rsd-seal-main"><b>' + sn[0] + '</b><span>' + sn[1] + '</span></span></li>';
+    }).join("");
     el.innerHTML =
-      '<div class="rsd-head"><span class="rsd-title">Live demo</span>' +
-      '<span class="rsd-env" data-env>Runs right here in your browser</span></div>' +
-      '<div class="rsd-scenarios" role="tablist" aria-label="Demo scenarios">' +
+      '<div class="rsd-tabs" role="tablist" aria-label="Demo scenarios">' +
       Object.keys(SCENARIOS).map(function (k) {
-        var s = SCENARIOS[k];
-        return '<button type="button" role="tab" class="rsd-scen" data-scen="' + k + '" aria-selected="' + (k === scenario) + '"><b>' + s.label + '</b><span>' + s.sub + '</span></button>';
-      }).join("") + '</div>' +
-      '<ol class="rsd-steps" role="button" tabindex="0" aria-label="Advance the demo, or watch it again">' +
-      FLOW.map(function (sn, i) {
-        return '<li class="rsd-step" data-step="' + i + '"><span class="rsd-dot">✓</span><span class="rsd-step-name">' + sn[0] + '</span></li>';
-      }).join("") + '</ol>' +
-      '<div class="rsd-stage">' +
-      '<section class="rsd-scene is-story on live">' +
+        return '<button type="button" role="tab" class="rsd-tab" data-scen="' + k + '" aria-selected="' + (k === scenario) + '">' + SCENARIOS[k].tab + '</button>';
+      }).join("") +
+      '<span class="rsd-underline" aria-hidden="true"></span></div>' +
+      '<div class="rsd-stage" data-stage="story">' +
+      '<div class="rsd-story">' +
       '<p class="rsd-caption" data-caption></p>' +
-      '<div class="rsd-editor"><div class="rsd-gutter" aria-hidden="true"><div class="rsd-gutter-in"></div></div>' +
-      '<div class="rsd-codewrap"><pre class="rsd-hl" aria-hidden="true"><code></code></pre>' +
-      '<textarea class="rsd-ta" id="demo-code" spellcheck="false" aria-label="Demo code"></textarea></div></div>' +
-      '<div class="rsd-bar"><button type="button" class="btn rsd-run" id="demo-run"><span class="play" aria-hidden="true"></span>Run and seal<span class="rsd-kbd">Ctrl + Enter</span></button></div>' +
-      '</section>' +
-      '<section class="rsd-scene is-run">' +
-      '<div class="rsd-outwrap" hidden><p class="rsd-label">What it printed</p><pre class="rsd-out"></pre></div>' +
-      '<span class="rsd-chips"><span class="rsd-chip" data-chip="time" hidden>ran in <b></b></span><span class="rsd-chip" data-chip="exit" hidden>finished <b></b></span></span>' +
-      '</section>' +
-      '<section class="rsd-scene is-seal">' +
-      '<ol class="rsd-seallist">' +
-      FLOW.map(function (sn, i) {
-        return '<li class="rsd-sealrow" data-step="' + i + '"><span class="rsd-ring"></span><span class="rsd-seal-main"><b>' + sn[0] + '</b><span>' + sn[1] + '</span></span></li>';
-      }).join("") + '</ol>' +
-      '</section>' +
-      '<section class="rsd-scene is-verdict">' +
-      '<div class="rsd-verdict" hidden></div>' +
-      '</section>' +
+      '<div class="rsd-editor"><pre class="rsd-hl" aria-hidden="true"><code></code></pre>' +
+      '<textarea class="rsd-ta" id="demo-code" spellcheck="false" aria-label="Demo code"></textarea></div>' +
+      '<div class="rsd-bar"><button type="button" class="rsd-run" id="demo-run">Run and seal</button><span class="rsd-kbd">Ctrl + Enter</span></div>' +
       '</div>' +
-      '<div class="rsd-receipt" hidden><div class="rsd-rec-head"><span class="rsd-rec-title">Demo receipt</span><span class="stamp neutral">DEMO</span></div>' +
-      '<p class="rsd-anchor">The record of this run. If anyone changes it later, the check below spots it.</p>' +
+      '<div class="rsd-outwrap"><pre class="rsd-out"></pre></div>' +
+      '<div class="rsd-threadwrap"><div class="rsd-thread"><span class="rsd-pulse"></span>' +
+      FLOW.map(function (sn, i) { return '<span class="rsd-pt" data-step="' + i + '" style="left:' + [6, 27.5, 50, 72.5, 94][i] + '%"></span>'; }).join("") +
+      '</div></div>' +
+      '<svg class="rsd-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"></circle></svg>' +
+      '<div class="rsd-verdict" hidden></div>' +
+      '<ol class="rsd-sealsteps">' + stepLis + '</ol>' +
+      '</div>' +
+      '<div class="rsd-receipt" hidden>' +
+      '<button type="button" class="rsd-cardhead" data-act="expand" aria-expanded="false">' +
+      '<span class="rsd-card-top"><span class="rsd-card-label">Demo receipt</span><span class="stamp neutral">DEMO</span></span>' +
+      '<span class="rsd-card-grade"><b></b><span></span></span>' +
+      '<span class="rsd-card-line"></span>' +
+      '<span class="rsd-card-open">Full record</span>' +
+      '</button>' +
+      '<div class="rsd-more" hidden>' +
+      '<p class="rsd-anchor"></p>' +
       '<dl>' +
       '<div class="rsd-row" data-row="code"><dt>The code</dt><dd></dd></div>' +
       '<div class="rsd-row" data-row="inputs"><dt>What it was given</dt><dd></dd></div>' +
@@ -155,6 +139,8 @@
       '<div class="rsd-row" data-row="grade" hidden><dt>The grade</dt><dd></dd></div>' +
       '<div class="rsd-row" data-row="seal"><dt>The seal</dt><dd>Locked, so later edits stand out. This demo locks the record with fingerprints made in your browser.<span class="rsd-sub">Demo seal: SHA-256 hashes only. A real Runseal receipt is sealed by the runner with an Ed25519 signature.</span></dd></div>' +
       '</dl>' +
+      '<p class="rsd-flow-title">How it was sealed</p>' +
+      '<ol class="rsd-flowlist">' + stepLis + '</ol>' +
       '<details class="rsd-raw"><summary>See the full record (technical details)</summary><pre id="demo-receipt"></pre></details>' +
       '<div class="rsd-actions">' +
       '<button type="button" class="btn" data-act="verify">Check this record</button>' +
@@ -162,8 +148,8 @@
       '<button type="button" class="btn ghost" data-act="copy">Copy receipt</button>' +
       '<a class="btn ghost" data-act="carry" href="verify">Open the full checker</a>' +
       '<button type="button" class="btn ghost" data-act="store">Save this record online</button>' +
-      '<button type="button" class="btn ghost" data-act="replay">Watch it again</button>' +
-      '</div><p class="rsd-status" hidden></p></div>' +
+      '</div><p class="rsd-status" hidden></p></div></div>' +
+      '<div class="rsd-restbar" hidden><button type="button" class="rsd-replay" data-act="replay">Watch it again</button></div>' +
       '<div class="rsd-strip" hidden><p class="rsd-strip-lead">What you just saw was a free sample, running in your browser.</p>' +
       '<div class="rsd-vs"><p><b>This demo:</b> a sample program, sealed in your browser. It is gone when you close the tab.</p>' +
       '<p><b>Paid Runseal:</b> your own agent code, sealed the same way on every run, with hosted proof pages you can hand to anyone, so they can check the work themselves. Storing a receipt in the public registry, and looking one up, are free for everyone.</p></div>' +
@@ -178,7 +164,6 @@
       '<p class="rsd-foot" hidden></p>';
     var ta = el.querySelector(".rsd-ta");
     var hlCode = el.querySelector(".rsd-hl code");
-    var gutterIn = el.querySelector(".rsd-gutter-in");
     var runBtn = el.querySelector(".rsd-run");
     var outWrap = el.querySelector(".rsd-outwrap");
     var outPre = el.querySelector(".rsd-out");
@@ -189,31 +174,25 @@
     var footEl = el.querySelector(".rsd-foot");
     var statusEl = el.querySelector(".rsd-status");
     var captionEl = el.querySelector("[data-caption]");
-    var envChip = el.querySelector("[data-env]");
-    var timeChip = el.querySelector('[data-chip="time"]');
-    var exitChip = el.querySelector('[data-chip="exit"]');
     var tamperBtn = el.querySelector('[data-act="tamper"]');
     var stageEl = el.querySelector(".rsd-stage");
-    var threadEl = el.querySelector(".rsd-steps");
-    var verdictScene = el.querySelector(".is-verdict");
-    var scenes = {};
-    el.querySelectorAll(".rsd-scene").forEach(function (sc) { scenes[(sc.className.match(/is-(\w+)/) || [])[1]] = sc; });
+    var restEl = el.querySelector(".rsd-restbar");
+    var cardHead = el.querySelector(".rsd-cardhead");
+    var moreEl = el.querySelector(".rsd-more");
+    var openLbl = el.querySelector(".rsd-card-open");
+    var gradeB = el.querySelector(".rsd-card-grade b");
+    var gradeLbl = el.querySelector(".rsd-card-grade span");
+    var cardLine = el.querySelector(".rsd-card-line");
+    var anchorEl = el.querySelector(".rsd-anchor");
+    var underline = el.querySelector(".rsd-underline");
     var isSettled = false, hurry = false;
-    if (reduced) el.classList.add("rsd-static");
+    el.classList.add(reduced ? "rsd-static" : "rsd-anim");
     function renderEditor() {
       hlCode.innerHTML = highlight(ta.value);
-      var n = ta.value.split("\n").length;
-      var g = "";
-      for (var i = 1; i <= n; i++) g += "<span>" + i + "</span>";
-      gutterIn.innerHTML = g;
-      syncScroll();
-    }
-    function syncScroll() {
       hlCode.style.transform = "translate(" + (-ta.scrollLeft) + "px," + (-ta.scrollTop) + "px)";
-      gutterIn.style.transform = "translateY(" + (-ta.scrollTop) + "px)";
     }
     ta.addEventListener("input", renderEditor);
-    ta.addEventListener("scroll", syncScroll);
+    ta.addEventListener("scroll", renderEditor);
     ta.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); return; }
       if (e.key === "Tab") {
@@ -223,11 +202,18 @@
         renderEditor();
       }
     });
+    function moveUnderline() {
+      var b = el.querySelector('.rsd-tab[aria-selected="true"]');
+      if (!b || !underline) return;
+      underline.style.width = b.offsetWidth + "px";
+      underline.style.transform = "translateX(" + b.offsetLeft + "px)";
+    }
     function setScenario(k, focus) {
       scenario = k;
-      el.querySelectorAll(".rsd-scen").forEach(function (b) {
+      el.querySelectorAll(".rsd-tab").forEach(function (b) {
         b.setAttribute("aria-selected", b.getAttribute("data-scen") === k ? "true" : "false");
       });
+      moveUnderline();
       ta.value = SCENARIOS[k].code;
       if (captionEl) captionEl.textContent = SCENARIOS[k].caption || "";
       renderEditor();
@@ -235,24 +221,16 @@
       footEl.hidden = true;
       if (focus) ta.focus();
     }
-    el.querySelectorAll(".rsd-scen").forEach(function (b) {
+    el.querySelectorAll(".rsd-tab").forEach(function (b) {
       b.addEventListener("click", function () { if (!running) setScenario(b.getAttribute("data-scen"), false); });
     });
+    window.addEventListener("resize", moveUnderline);
     function sleep(ms) { return reduced ? Promise.resolve() : new Promise(function (r) { setTimeout(r, ms); }); }
     function setStep(i, state) {
       el.querySelectorAll('[data-step="' + i + '"]').forEach(function (s) {
-        var base = s.classList.contains("rsd-sealrow") ? "rsd-sealrow" : "rsd-step";
+        var base = s.classList.contains("rsd-pt") ? "rsd-pt" : "rsd-sealrow";
         s.className = base + (state ? " " + state : "");
       });
-    }
-    /* Staging: scenes sweep one fixed stage; only the record persists. */
-    function showScene(name) {
-      Object.keys(scenes).forEach(function (k) {
-        var sc = scenes[k];
-        if (k === name) { sc.classList.add("on", "live"); sc.classList.remove("was"); }
-        else if (sc.classList.contains("on")) { sc.classList.remove("on"); sc.classList.add("was"); }
-      });
-      stageEl.setAttribute("data-stage", name);
     }
     function dwell(ms) {
       if (reduced) return Promise.resolve();
@@ -264,27 +242,36 @@
         })();
       });
     }
+    function setExpanded(open) {
+      moreEl.hidden = !open;
+      cardHead.setAttribute("aria-expanded", open ? "true" : "false");
+      openLbl.textContent = open ? "Close record" : "Full record";
+    }
+    cardHead.addEventListener("click", function () { setExpanded(moreEl.hidden); });
     function resetFlow() {
       isSettled = false; hurry = false;
       stageEl.classList.remove("settled");
-      if (verdictEl.parentNode !== verdictScene) verdictScene.appendChild(verdictEl);
-      verdictEl.hidden = true; stripEl.hidden = true; receiptEl.hidden = true; statusEl.hidden = true;
-      Object.keys(scenes).forEach(function (k) {
-        scenes[k].classList.remove("on", "was");
-        if (k !== "story") scenes[k].classList.remove("live");
-      });
-      scenes.story.classList.add("on", "live");
+      if (verdictEl.parentNode !== stageEl) stageEl.appendChild(verdictEl);
+      verdictEl.hidden = true; verdictEl.classList.remove("show");
+      stripEl.hidden = true; receiptEl.hidden = true; footEl.hidden = true; restEl.hidden = true; statusEl.hidden = true;
+      setExpanded(false);
+      outWrap.classList.remove("on");
+      stageEl.classList.remove("has-out");
+      outPre.textContent = "";
+      for (var i = 0; i < 5; i++) setStep(i, "");
       stageEl.setAttribute("data-stage", "story");
     }
     function settle() {
       stripEl.hidden = false;
       footEl.hidden = false;
       receiptEl.hidden = false;
-      receiptEl.classList.remove("fresh"); void receiptEl.offsetWidth; receiptEl.classList.add("fresh");
+      restEl.hidden = false;
       isSettled = true;
       if (el.getAttribute("data-scroll") === "1") stageEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-      if (reduced) return;
+      if (reduced) { setExpanded(true); return; }
       receiptEl.parentNode.insertBefore(verdictEl, receiptEl);
+      verdictEl.hidden = true; verdictEl.classList.remove("show");
+      receiptEl.classList.remove("fresh"); void receiptEl.offsetWidth; receiptEl.classList.add("fresh");
       requestAnimationFrame(function () { stageEl.classList.add("settled"); });
     }
     function bindRow(name) {
@@ -292,6 +279,13 @@
       if (r) r.classList.add("bound");
     }
     function shortHash(h) { return h.slice(0, 16) + "…"; }
+    function showVerdict(word, cls, line, tech) {
+      verdictEl.innerHTML = '<p class="rsd-word ' + cls + '">' + esc(word) + '</p>' +
+        '<p class="rsd-vline">' + esc(line) + '</p>' +
+        (tech ? '<p class="rsd-tech">' + tech + '</p>' : '');
+      verdictEl.hidden = false;
+      verdictEl.classList.remove("show"); void verdictEl.offsetWidth; verdictEl.classList.add("show");
+    }
     function renderReceipt() {
       var r = lastReceipt;
       var codeDd = receiptEl.querySelector('[data-row="code"] dd');
@@ -315,6 +309,21 @@
           esc(r.grade.claimed_score || "no score") + ", sealed score " + esc(r.grade.sealed_score) +
           '<span class="rsd-sub">checked after the program finished, by a checker it could not touch</span>';
       } else { grow.hidden = true; }
+      if (r.grade) {
+        gradeB.textContent = r.grade.sealed_score;
+        gradeLbl.textContent = "sealed score";
+        if (scenario === "tamper" && !tampered) {
+          cardLine.textContent = "Sealed clean. Open the record, change one letter, then check it.";
+        } else if (r.grade.verdict === "confirmed") {
+          cardLine.textContent = "It claimed " + (r.grade.claimed_score || "a perfect score") + ", and the seal agrees.";
+        } else {
+          cardLine.textContent = "It claimed " + (r.grade.claimed_score || "a perfect score") + ". The seal does not agree.";
+        }
+      } else {
+        gradeB.textContent = "Sealed";
+        gradeLbl.textContent = "demo receipt";
+        cardLine.textContent = "Its result is locked into this record.";
+      }
       rawPre.textContent = JSON.stringify(r, null, 2);
       receiptEl.classList.toggle("tampered", tampered);
     }
@@ -322,33 +331,28 @@
       if (running || !window.runsealDemoRun) return;
       running = true;
       runBtn.disabled = true;
-      var label = runBtn.innerHTML;
-      runBtn.innerHTML = "Running…";
+      var label = runBtn.textContent;
+      runBtn.textContent = "Running…";
       try {
         track("playground_run_started", { page: page, scenario: scenario });
         lastReceipt = null; tampered = false; flipIndex = -1;
         resetFlow();
         tamperBtn.hidden = true;
+        tamperBtn.disabled = false;
+        tamperBtn.textContent = "Change one letter";
         receiptEl.querySelectorAll(".rsd-row").forEach(function (r) { r.classList.remove("bound"); });
-        for (var i = 0; i < 5; i++) setStep(i, "");
-        envChip.classList.add("lit");
-        setStep(0, "active");
         var code = ta.value;
-        var t0 = performance.now();
+        stageEl.setAttribute("data-stage", "run");
         var ran = await window.runsealDemoRun(code);
-        var ms = Math.max(1, Math.round(performance.now() - t0));
         var lines = ran.lines;
         var exit = ran.exit, err = ran.err;
         var stdout = lines.join("\n") + (lines.length ? "\n" : "");
         outPre.textContent = stdout + err;
-        outWrap.hidden = false;
-        timeChip.hidden = false; timeChip.querySelector("b").textContent = ms + " ms";
-        exitChip.hidden = false; exitChip.querySelector("b").textContent = exit === 0 ? "OK" : "early";
-        exitChip.classList.toggle("bad", exit !== 0);
+        outWrap.classList.add("on");
+        stageEl.classList.add("has-out");
         setStep(0, "done");
-        showScene("run");
-        await dwell(430);
-        showScene("seal");
+        await dwell(500);
+        stageEl.setAttribute("data-stage", "seal");
         await sleep(110);
         setStep(1, "active");
         var codeHash = await sha256hex(code);
@@ -362,11 +366,11 @@
         bindRow("outputs");
         setStep(2, "done");
         await sleep(110);
-        var grade = null, gradeDetail = "", gradePlain = "";
+        var grade = null, gradeDetail = "", gradePlain = "", gradeLine = "";
         if (SCENARIOS[scenario].graded) {
           setStep(3, "active");
           var g = gradeRun(stdout);
-          if (g) { grade = g.grade; gradeDetail = g.detail; gradePlain = g.plain; setStep(3, "done"); }
+          if (g) { grade = g.grade; gradeDetail = g.detail; gradePlain = g.plain; gradeLine = g.line; setStep(3, "done"); }
           else setStep(3, "skipped");
           await sleep(90);
         } else { setStep(3, "skipped"); }
@@ -385,34 +389,36 @@
         bindRow("seal");
         if (grade) bindRow("grade");
         setStep(4, "done");
+        anchorEl.textContent = gradePlain || "What just happened: the code ran in a sealed-off corner of this page, and its result was locked into this record. Change anything in it and the check below will spot it.";
         footEl.innerHTML = page === "playground"
           ? "Sample only: this record was made in your browser. Records from the free package are sealed on your own machine, signed, and can be shared so anyone can check them against the named signer. Full steps: <a href=\"docs/quickstart-python\">the Python quickstart</a>."
           : "Sample only: this record was made and checked on this page, and it carries no signature. Real Runseal records are sealed by the open source runner with an Ed25519 signature.";
-        if (gradeDetail) {
-          verdictEl.hidden = false;
-          verdictEl.innerHTML = '<p style="margin:0"><span class="stamp ' + (grade.verdict === "refused" ? "fail" : grade.verdict === "confirmed" ? "pass" : "neutral") + '">' +
-            esc(grade.verdict.toUpperCase()) + '</span></p><p class="rsd-plain">' + esc(gradePlain) + '</p><p>' + esc(gradeDetail) + "</p>";
+        if (grade) {
+          showVerdict(grade.verdict === "refused" ? "REFUSED" : "SEALED", grade.verdict === "refused" ? "red" : "mint", gradeLine, esc(gradeDetail));
         } else {
-          verdictEl.hidden = false;
-          verdictEl.innerHTML = '<p class="rsd-plain">What just happened: the code ran in a sealed-off corner of this page, and its result was locked into the record above. Change anything in that record and the check below will spot it.</p>';
+          showVerdict("SEALED", "mint", "Its result is locked into this record. Change anything in it and the check spots it.", "");
         }
+        verdictEl.hidden = true; verdictEl.classList.remove("show");
         if (scenario === "tamper") {
           tamperBtn.hidden = false;
           statusEl.hidden = false;
           statusEl.textContent = "Sealed. Now change one letter in the result, then check the record again.";
         }
         track("receipt_minted", { page: page, scenario: scenario });
-        showScene("verdict");
+        stageEl.setAttribute("data-stage", "ring");
+        await dwell(680);
+        verdictEl.hidden = false; verdictEl.classList.add("show");
+        stageEl.setAttribute("data-stage", "verdict");
         await dwell(1150);
         settle();
       } finally {
         running = false;
         runBtn.disabled = false;
-        runBtn.innerHTML = label;
+        runBtn.textContent = label;
       }
     }
     runBtn.addEventListener("click", run);
-    /* Advance and replay: tap the stage or thread, or swipe left. */
+    /* Advance and replay: tap the stage, or swipe left. */
     stageEl.addEventListener("click", function (e) {
       if (e.target.closest("button, textarea, a, summary, input, select, .rsd-editor")) return;
       if (running) hurry = true; else if (!isSettled) run();
@@ -424,11 +430,6 @@
       var dx = e.changedTouches[0].clientX - touchX; touchX = null;
       if (dx < -48) { if (running) hurry = true; else if (!isSettled) run(); }
     }, { passive: true });
-    function threadAdvance() { if (running) hurry = true; else run(); }
-    threadEl.addEventListener("click", threadAdvance);
-    threadEl.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); threadAdvance(); }
-    });
     el.querySelector('[data-act="replay"]').addEventListener("click", function () { run(); });
     el.querySelector('[data-act="verify"]').addEventListener("click", async function () {
       if (!lastReceipt) return;
@@ -438,28 +439,17 @@
       for (var i = 0; i < parts.length; i++) {
         if ((await sha256hex(parts[i][1])) !== parts[i][2]) bad.push(parts[i][0]);
       }
-      verdictEl.hidden = false;
-      // Premium pass 2: a plain language check list first, one
-      // row per part; the technical paragraph stays below it.
-      var plainLabels = { code: "The code that ran", inputs: "What was given to the run", stdout: "The result it printed", stderr: "The error text" };
-      var checksHtml = '<ul class="rsd-checks">' + parts.map(function (p) {
-        var okOne = bad.indexOf(p[0]) === -1;
-        return '<li class="' + (okOne ? "ok" : "bad") + '"><span class="rsd-check-mark" aria-hidden="true">' + (okOne ? "✓" : "✗") + "</span><span>" +
-          plainLabels[p[0]] + (okOne ? " still matches what was sealed." : " no longer matches what was sealed.") + "</span></li>";
-      }).join("") + "</ul>";
       if (bad.length) {
-        var plainNames = { code: "the code", inputs: "what was given to the run", stdout: "the result it printed", stderr: "the error text" };
-        var names = bad.map(function (b) { return plainNames[b] + " (the " + b + " hash, " + b + "_sha256)"; }).join(", ");
-        verdictEl.innerHTML = '<p style="margin:0"><span class="stamp fail">FAIL</span></p>' +
-          '<p class="rsd-plain">What just happened: something in this record was changed after it was sealed. The check spotted it right away, because the changed part no longer matches the fingerprint saved when the record was sealed.</p>' +
-          checksHtml +
-          '<p>VERDICT: FAIL. The part that no longer matches: ' + esc(names) + ".</p>";
+        var plainNames = { code: "The code that ran", inputs: "What it was given", stdout: "The result it printed", stderr: "The error text" };
+        var techNames = { code: "the code", inputs: "what was given to the run", stdout: "the result it printed", stderr: "the error text" };
+        var names = bad.map(function (b) { return techNames[b] + " (the " + b + " hash, " + b + "_sha256)"; }).join(", ");
+        receiptEl.classList.add("tampered");
+        showVerdict("REFUSED", "red", plainNames[bad[0]] + " was changed after it was sealed.",
+          "VERDICT: FAIL. The part that no longer matches: " + esc(names) + ".");
         track("verify_fail", { page: page, reason: "demo-tampered" });
       } else {
-        verdictEl.innerHTML = '<p style="margin:0"><span class="stamp neutral">DEMO</span></p>' +
-          '<p class="rsd-plain">What just happened: the check compared every part of this record with the fingerprints saved when it was sealed. Everything still matches, so nothing in it was changed.</p>' +
-          checksHtml +
-          '<p>VERDICT: DEMO RECEIPT. This page recomputed the code, inputs, output (stdout) and error (stderr) hashes: all four recompute. That is all a demo receipt claims: no signature, no signer. The <a href="verify">full checker</a> gives this receipt the same DEMO verdict; sealed Ed25519 receipts come from the open source runner.</p>';
+        showVerdict("SEALED", "mint", "Every part of this record still matches what was sealed.",
+          'VERDICT: DEMO RECEIPT. This page recomputed the code, inputs, output (stdout) and error (stderr) hashes: all four recompute. That is all a demo receipt claims: no signature, no signer. The <a href="verify">full checker</a> gives this receipt the same DEMO verdict; sealed Ed25519 receipts come from the open source runner.');
         track("verify_pass", { page: page });
       }
       verdictEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
@@ -475,6 +465,7 @@
       renderReceipt();
       tamperBtn.disabled = true;
       tamperBtn.textContent = "One letter changed";
+      cardLine.textContent = "One letter in the result is different now. Check the record.";
       statusEl.hidden = false;
       statusEl.textContent = "One letter in the result is now different (it is marked above). The record was not re-sealed, so the change is still there to be caught. Now press Check this record.";
       track("tamper_demo_run", { page: page });
@@ -506,6 +497,8 @@
       track("receipt_publish_failed", { page: page });
     });
     setScenario(scenario, false);
+    requestAnimationFrame(moveUnderline);
+    setTimeout(moveUnderline, 350);
     if (el.getAttribute("data-autorun") === "1" && !reduced && "IntersectionObserver" in window) {
       var card = el.closest(".demo-card") || el;
       var once = false;
