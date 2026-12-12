@@ -36,7 +36,9 @@ CLAIM_SENTENCE = (
     "Creating an order is not a purchase. After paying at the "
     "PayPal URL it returns, claim by emailing rambozambo@muse.ai: "
     "for a plan, quote the plan and amount on the PayPal receipt; "
-    "for the verdict run, quote verdict and the $49 amount."
+    "for the verdict run, quote verdict and the $49 amount and "
+    "include your grader code, your reference solution, the "
+    "PayPal transaction ID and the date on the PayPal receipt."
 )
 VERDICT_ITEM = "The verdict item is the cheat-corpus verdict run, $49 once, not a plan."
 
@@ -89,7 +91,7 @@ class TestVersion(CliBase):
     def test_version_flag(self):
         code, out, err = self._run_cli_exit(["--version"])
         self.assertEqual(code, 0)
-        self.assertEqual(out, "runseal 0.5.11\n")
+        self.assertEqual(out, "runseal 0.5.12\n")
 
 
 class TestNotePrices(CliBase):

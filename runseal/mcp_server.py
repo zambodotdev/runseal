@@ -66,7 +66,10 @@ TOOLS = [
             "After paying at the PayPal URL it returns, claim by "
             "emailing rambozambo@muse.ai: for a plan, quote the "
             "plan and amount on the PayPal receipt; for the "
-            "verdict run, quote verdict and the $49 amount."
+            "verdict run, quote verdict and the $49 amount and "
+            "include your grader code, your reference solution, "
+            "the PayPal transaction ID and the date on the "
+            "PayPal receipt."
         ),
         "inputSchema": {
             "type": "object",
@@ -105,7 +108,10 @@ TOOLS = [
             "purchase. After paying at the PayPal URL it returns, "
             "claim by emailing rambozambo@muse.ai: for a plan, "
             "quote the plan and amount on the PayPal receipt; "
-            "for the verdict run, quote verdict and the $49 amount."
+            "for the verdict run, quote verdict and the $49 amount "
+            "and include your grader code, your reference "
+            "solution, the PayPal transaction ID and the date on "
+            "the PayPal receipt."
         ),
         "inputSchema": {
             "type": "object",

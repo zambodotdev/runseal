@@ -28,6 +28,7 @@ trust you extend to an ssh-agent. What the guest inside a run cannot
 do is reach any of it. Production moves the key into a KMS or HSM
 behind the hosted recorder; see ARCHITECTURE.md.
 """
+import hashlib
 import json
 import os
 import secrets
@@ -35,6 +36,7 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 
@@ -77,8 +79,29 @@ def key_dir():
     return d
 
 
+# AF_UNIX sun_path holds at most 108 bytes including the NUL, so a
+# socket path longer than 107 bytes cannot bind: a RUNSEAL_HOME
+# under a deep path (roughly 100+ characters) killed the daemon
+# with a raw "AF_UNIX path too long" (deep-audit robustness note).
+# The fix, as recorded there: a shorter socket location under the
+# system temp dir, keyed by a hash of the home path. The token
+# still lives in the home directory and still gates every request,
+# and the socket file itself is mode 0600, so the trust model (the
+# ssh-agent model in the module docstring) is unchanged.
+_MAX_SOCKET_PATH_BYTES = 107
+
+
 def _socket_path(home=None):
-    return os.path.join(home or key_dir(), "signer.sock")
+    home = home or key_dir()
+    path = os.path.join(home, "signer.sock")
+    if len(os.fsencode(path)) <= _MAX_SOCKET_PATH_BYTES:
+        return path
+    digest = hashlib.sha256(
+        os.fsencode(os.path.realpath(home))
+    ).hexdigest()[:16]
+    return os.path.join(
+        tempfile.gettempdir(), "runseal-signer-%s.sock" % digest
+    )
 
 
 def _token_path(home=None):

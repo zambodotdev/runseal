@@ -175,6 +175,15 @@ def _decodeint(s):
 
 def _decodepoint(s):
     y = sum(2 ** i * _bit(s, i) for i in range(0, b - 1))
+    if y >= q:
+        # Non-canonical encoding: y is a field element, so only
+        # 0 <= y < q is a canonical representative. Encodings with
+        # y >= q are aliases of a smaller y under the mod q
+        # arithmetic below and were silently accepted before
+        # 0.5.12 (measured: y = q and y = q + 1 both decoded, and
+        # checkvalid returned True under the alias in the discovery
+        # controls). RFC 8032 decoding rejects them; so do we.
+        raise ValueError("non-canonical point encoding: y >= q")
     x = _xrecover(y)
     if x & 1 != _bit(s, b - 1):
         x = q - x
