@@ -62,6 +62,8 @@ Receipts and packs are written under the client's receipts directory, one folder
 
 The live session object exposes the same data: `session._inner.receipts` and `session._inner.latest_receipt_id` (the provider session behind the SDK's `SandboxSession` wrapper).
 
+`runseal publish <session-folder>/session-evidence-pack.json` stores every receipt of the session in the public registry (free forever) and prints a proof page URL for each. The paid layer is hosted proof pages and the verified badge for your own project, plus priority support (see Pricing).
+
 ## How it works
 
 The provider implements the SDK's provider contract (`BaseSandboxClient` / `BaseSandboxSession`) the way OpenAI's "Build a sandbox provider" guide prescribes. The client owns the staged workspace and the receipts directory as live configuration; serialized session state carries only the SDK's own fields (session id, manifest, snapshot), so a stored state can resume only through a live client your application constructs.

@@ -114,6 +114,8 @@ pip install runsealtech
 runseal verify <receipts-dir>/<receipt-id>.json
 ```
 
+Share the proof: `runseal publish <receipts-dir>/<receipt-id>.json` stores the receipt in the public registry (free forever) and prints its proof page URL, a page anyone can open to check the run. The paid layer is hosted proof pages and the verified badge for your own project, plus priority support (see Pricing).
+
 ## Limitations, stated plainly
 
 - Files are addressed under the sandbox working directory; paths outside

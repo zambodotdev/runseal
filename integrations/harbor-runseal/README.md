@@ -86,6 +86,8 @@ runseal verify-pack verifier-evidence-pack.json
 runseal verify <receipt-id>.json
 ```
 
+`runseal publish trial-evidence-pack.json` stores every receipt in the pack in the public registry (free forever) and prints a proof page URL for each, so anyone can open the trial's record without the files. The paid layer is hosted proof pages and the verified badge for your own project, plus priority support (see Pricing).
+
 ## How it works
 
 The environment is a staged workspace on the host that mirrors the

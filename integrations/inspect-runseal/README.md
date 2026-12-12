@@ -118,6 +118,16 @@ pip install runsealtech
 runseal verify receipts/<receipt-id>.json
 ```
 
+## Share the proof
+
+Store a receipt in the public registry and it gets a proof page anyone can open:
+
+```
+runseal publish receipts/<receipt-id>.json
+```
+
+Storing, verifying and looking up receipts in the registry is free forever. The paid layer is hosted proof pages and the verified badge for your own project, plus priority support (see Pricing).
+
 For whole-benchmark evidence, Runseal also pre-registers the run set in a
 signed manifest and packs the receipts into an evidence pack whose
 verification fails if a task is missing, extra, or regraded. See the
