@@ -59,7 +59,7 @@
     "completeness proofs: pre-registered manifests and evidence packs",
     "cheat corpus redteam: 12 known cheats against your grader",
     "framework adapters: promptfoo, Inspect AI, DeepEval, lm-eval-harness",
-    "Inspect AI sandbox provider and LangChain Deep Agents backend packages",
+    "Inspect AI, LangChain Deep Agents, Harbor and OpenAI Agents SDK integration packages",
     "GitHub Action: Runseal Verify (zambodotdev/runseal-action@v1)",
     "multi agent runs with per-agent coverage (--agent)",
     "MCP server on stdio (run_code, verify_receipt)",
