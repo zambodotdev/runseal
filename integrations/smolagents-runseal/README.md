@@ -1,0 +1,80 @@
+# smolagents-runseal
+
+A Runseal Python executor for [smolagents](https://github.com/huggingface/smolagents): a smolagents code executor with a verifiable receipt for every run. `RunsealPythonExecutor` implements smolagents' `PythonExecutor` protocol, so it drops into a `CodeAgent` where the local or remote executors go: every code action the agent executes is a sealed Runseal run, and the executor keeps the receipt for each one.
+
+## Why
+
+A smolagents CodeAgent that executes model-written code normally leaves the conversation as its only record: the code block the model says it ran, and the output the framework pasted back. This executor changes what execution produces. Each code action runs in the Runseal guest (PID, mount and network namespaces, egress deny-all), a host-side signer the guest cannot reach seals the run into a verifiable AER-1 receipt, and the executor collects the receipts in run order. The receipt proves which code produced the output the agent acted on, and anyone can check it later, free, with no account.
+
+Runseal's published [differential study](https://runseal.tech/differential-study) shows why the record matters: the same 8 candidates passed 4 of 8 in a leaky pipeline and 2 of 8 in a sealed one, and the whole gap was one answer-echo cheat.
+
+## Install
+
+```bash
+pip install smolagents-runseal
+```
+
+From source instead:
+
+```bash
+pip install git+https://github.com/zambodotdev/runseal#subdirectory=integrations/smolagents-runseal
+```
+
+## Use
+
+```python
+from smolagents import CodeAgent
+from smolagents_runseal import RunsealPythonExecutor
+
+executor = RunsealPythonExecutor(receipts_dir="receipts")
+agent = CodeAgent(
+    tools=[...],
+    model=my_model,
+    executor=executor,
+)
+
+answer = agent.run("Add 20 and 22 for me.")
+
+# After any run:
+for receipt_id, verified in executor.verify_all():
+    print(receipt_id, verified)
+```
+
+Each code action is one run and one receipt. The executor returns a standard smolagents `CodeOutput`: `output` is the value of the action's last expression (or the value passed to `final_answer(...)`, with `is_final_answer` set), and `logs` is everything the action printed. A failing action still seals a receipt and then raises smolagents' `InterpreterError`, so the agent reports it the usual way. With `receipts_dir` set, each receipt is also written there as JSON. Verify any receipt offline, with no account:
+
+```bash
+pip install runsealtech
+runseal verify receipts/<receipt-id>.json
+```
+
+## How it works
+
+The executor calls `runsealtech`'s `Sandbox.run_code` once per code action. The run's program is a fixed harness, and the action itself travels in the run's inputs, together with the tool definitions and the carried variables, so the receipt shows exactly which action produced the output. `send_tools` and `send_variables` execute nothing: tool definitions are rebuilt from source with smolagents' own `get_tools_definition_code` (the route smolagents' remote executors take) and folded into each sealed run, and variables are carried in as data. The `final_answer` tool is defined by the harness itself: calling it ends the action inside the guest, and the executor returns the answer with `is_final_answer` set.
+
+Because a Runseal run is stateless, the harness writes the action's variables back after each step and the executor carries the JSON safe ones into the next run. An action whose program fails still produces an authentic receipt: the receipt attests the record, and the record states the failure.
+
+## Limitations, stated plainly
+
+- Python only. smolagents code actions are Python, and this executor runs Python actions only.
+- The local runner is a subprocess sandbox with namespaces (PID, mount and network namespaces, egress deny-all), NOT Firecracker and not a microVM. The receipt says exactly which isolation was applied.
+- The guest has the CPython standard library only. It never sees the host's packages or the host interpreter's environment: an import the guest cannot provide, including `smolagents` itself, fails inside the sealed run and surfaces as an error. Nothing ever falls back to executing on the host.
+- Imports follow the local executor's rule: an action may import only the authorized imports (smolagents' base modules plus anything passed as `additional_authorized_imports`). An unauthorized import is refused before anything runs, and no receipt is minted for a run that did not happen.
+- Only JSON safe values cross the run boundary. Variables of other types are refused at `send_variables` time, and of the variables an action sets, only the JSON safe ones persist to the next step: functions, classes and modules live for one action only.
+- Tools run inside the guest, rebuilt from their source. A tool that needs host objects, network access or third party packages will fail inside the run, plainly. Managed agents are not supported by this executor and are refused at `send_tools` time.
+- Actions run independently, one sealed run each; they do not share a filesystem or a live process the way a persistent kernel session would. Work that needs a shared staged workspace belongs in the runsealtech package itself.
+
+## The Runseal family
+
+- **runsealtech** (core): the receipt-native sandbox itself. Every run returns a verifiable AER-1 receipt, checkable offline by anyone, free, with no account. Every package below is a thin adapter over it.
+- **inspect-runseal**: a Runseal sandbox provider for Inspect AI, so eval tool commands run sealed and return a verifiable receipt for every run.
+- **langchain-runseal**: a Runseal sandbox backend for LangChain Deep Agents and a sandbox provider for Deep Agents Code, with a verifiable receipt for every command.
+- **harbor-runseal**: a Runseal environment provider for Harbor, so every command a trial executes, agent, setup and verifier alike, runs sealed with a verifiable receipt.
+- **openai-agents-runseal**: a Runseal sandbox provider for the OpenAI Agents SDK, so every session exec runs sealed and returns a verifiable receipt.
+- **crewai-runseal**: a CrewAI tool that runs code through Runseal, returning the output together with a verifiable receipt and its verdict on every call.
+- **autogen-runseal**: an AutoGen code executor backed by Runseal, so every code block an AutoGen agent executes is a sealed run with a verifiable receipt.
+
+## Pricing
+
+The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. Hosted proof pages, the verified badge and priority support are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo.
+
+Runseal is built by Brennan Zambo. Source: https://github.com/zambodotdev/runseal

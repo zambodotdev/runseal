@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smolagents-runseal"
+version = "0.1.0"
+description = "A smolagents Python executor backed by Runseal: every code action a CodeAgent executes is a sealed run and produces a verifiable AER-1 receipt."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Brennan Zambo", email = "brennanzambo@zambo.dev" },
+]
+dependencies = [
+    "smolagents>=1.26,<1.27",
+    "runsealtech>=0.5.12",
+]
+
+[project.urls]
+Homepage = "https://runseal.tech"
+Source = "https://github.com/zambodotdev/runseal"
+
+[tool.setuptools]
+packages = ["smolagents_runseal"]
