@@ -22,7 +22,11 @@ auditor, or a benchmark maintainer.
 
 ## Install
 
-Install from this repo until the package is published to PyPI:
+```
+pip install langchain-runseal
+```
+
+From source instead:
 
 ```
 pip install git+https://github.com/zambodotdev/runseal#subdirectory=integrations/langchain-runseal

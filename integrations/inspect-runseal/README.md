@@ -22,7 +22,11 @@ what actually ran.
 
 ## Install
 
-Install from this repo until the package is published to PyPI:
+```
+pip install inspect-runseal
+```
+
+From source instead:
 
 ```
 pip install git+https://github.com/zambodotdev/runseal#subdirectory=integrations/inspect-runseal
