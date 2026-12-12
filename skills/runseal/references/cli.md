@@ -45,8 +45,10 @@ runseal run [--language {python,javascript}] [--out OUT]
   manifest may assign tasks per agent, and coverage is reported per
   agent).
 - Exit codes: the guest program's code passes through unchanged (with
-  `--grader`, the grader's code); 3 means NO VERDICT (infrastructure
-  failure, no task result); 2 means a usage error.
+  `--grader`, the grader's code), and a guest can exit 2 or 3 itself, so
+  2 and 3 are ambiguous on their own. 3 with no task result means NO
+  VERDICT (infrastructure failure). Check whether a receipt was written
+  and read its outcome field.
 
 ## verify
 
@@ -59,8 +61,9 @@ runseal verify [--log LOG] [--pubkey PUBKEY] [--core] receipt
   the sha256 of the exact file bytes read. Failures name the field that
   changed.
 - `--log`: a transparency log JSONL to check the chain against.
-- `--pubkey`: a pinned signer public key (hex or did:key). Without it, a
-  receipt sealed by its own signer verifies with `unpinned: true`.
+- `--pubkey`: a pinned signer public key (hex or did:key). Without it,
+  verify prints PASS with a note that no key was pinned, so the key is
+  not bound to a specific operator.
 - `--core`: AER-1 core only; verify any AER-1 receipt under AER-1's
   Section 6 rules, without the Runseal layer, fully offline.
 
@@ -119,3 +122,15 @@ verify offline.
 Receipts and the transparency log live under the local Runseal home
 (the signer's key and log). Keep the log with the receipts: chain checks
 and `--all` packs read it.
+
+## replay, checkpoint, redteam, pubkey, mcp
+
+- `runseal replay RECEIPT`: re-execute a receipt and compare output hashes. Exit 0 on MATCH, 1 on DIVERGED or FAIL, 3 on NO_VERDICT. Replay re-executes under the standard 60 second limit and takes no --timeout flag.
+- `runseal checkpoint [--out FILE]`: print the signer-signed checkpoint of the local transparency log ({log_id, count, head_hash, at}).
+- `runseal redteam --grader FILE --reference FILE [--inputs inputs.json] [--out redteam-report.json]`: run the maintained corpus of 12 known cheats against your grader and a reference solution that should pass it. Note: redteam --inputs takes the path to a JSON file, while run --inputs takes the JSON object itself. It exits 0 when the report verdict is PASS and 1 otherwise.
+- `runseal pubkey`: print the local signer public key.
+- `runseal mcp`: run the MCP server on stdio.
+
+## Environment variable
+
+RUNSEAL_HOME sets the Runseal home directory. It holds the signer key (keys.json), the transparency log (transparency.jsonl) and the signer socket. The default is ~/.runseal. Every run in one home seals with the same key and chains into the same log; set a fresh RUNSEAL_HOME for a run set you will pack with --all.

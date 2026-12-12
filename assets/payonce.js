@@ -87,6 +87,8 @@
     ".po-err{font-size:13.5px;line-height:1.55;margin:12px 0 0;color:var(--txt,#F4FAF6)}",
     ".po-fb{font-size:13px;color:var(--mut,#8FA8A0);margin:16px 0 0;border-top:1px solid var(--line2,#26384A);padding-top:13px}",
     ".po-fb a,.po-err a{color:var(--acc,#3EF2B2)}",
+    ".po-notnow{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut,#8FA8A0);font-size:13.5px;cursor:pointer;padding:6px 10px}",
+    ".po-notnow:hover{color:var(--txt,#F4FAF6)}",
     "body.po-lock{overflow:hidden}",
     "@media (prefers-reduced-motion: no-preference){.po-panel{animation:po-in .18s ease-out}}",
     "@keyframes po-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}"
@@ -94,8 +96,8 @@
 
   var scrim = null, titleEl = null, lineEl = null, btnsEl = null,
       waitEl = null, errEl = null, fbLink = null, errLink = null,
-      closeBtn = null, buttonsInst = null, lastFocus = null,
-      waitTimer = null;
+      closeBtn = null, notNowBtn = null, buttonsInst = null,
+      lastFocus = null, waitTimer = null;
 
   function build() {
     var st = document.createElement("style");
@@ -116,6 +118,7 @@
       '<p class="po-wait">Loading the secure PayPal buttons.</p>' +
       '<p class="po-err" hidden>That payment did not go through, and nothing was charged. You can try again here, or use the <a class="po-alt" target="_blank" rel="noopener">classic PayPal checkout page</a>.</p>' +
       '<p class="po-fb">Buttons not appearing? Open the <a class="po-alt" target="_blank" rel="noopener">classic PayPal checkout page</a> instead.</p>' +
+      '<button type="button" class="po-notnow">Not now</button>' +
       "</div>";
     document.body.appendChild(scrim);
     titleEl = scrim.querySelector(".po-title");
@@ -127,9 +130,24 @@
     errLink = scrim.querySelector(".po-err .po-alt");
     closeBtn = scrim.querySelector(".po-x");
     closeBtn.addEventListener("click", closeOverlay);
+    notNowBtn = scrim.querySelector(".po-notnow");
+    notNowBtn.addEventListener("click", closeOverlay);
     scrim.addEventListener("click", function (e) { if (e.target === scrim) closeOverlay(); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && scrim && !scrim.hidden) closeOverlay();
+      if (!scrim || scrim.hidden) return;
+      if (e.key === "Escape") { closeOverlay(); return; }
+      if (e.key !== "Tab") return;
+      var panel = scrim.querySelector(".po-panel");
+      var f = panel.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])');
+      var vis = [];
+      for (var i = 0; i < f.length; i++) {
+        var elx = f[i];
+        if (elx.offsetParent !== null || elx === document.activeElement) vis.push(elx);
+      }
+      if (!vis.length) return;
+      var first = vis[0], last = vis[vis.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
   }
 

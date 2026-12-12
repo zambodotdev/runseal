@@ -107,7 +107,7 @@ runseal verify-pack pack.json      # VERDICT: PASS
 
 A hand-picked pack proves only its contents. For completeness,
 pre-register the run before anything executes, then pack against
-the signed head of the log. The tasks file is a JSON list of tasks; each task is an object with `code` (source text) or `code_file` (a path), plus optional `id`, `language` and `agent` fields:
+the signed head of the log. The tasks file is a JSON list of tasks; each task is an object with `code` (source text) or `code_file` (a path), plus optional `inputs`, `id`, `language` and `agent` fields:
 
 ```json
 [{"code_file": "task.py"}]
@@ -144,8 +144,9 @@ https://runseal.tech/proof?r=https://runseal-registry.netlify.app/receipts/<id>
 The page loads the stored receipt and checks it in the
 reader's browser; on a pass it offers the badge markdown
 for your own README, pre-filled with that proof page's URL.
-Storing, fetching and checking are free for everyone and
-never sit behind a plan.
+Storing, fetching and checking receipts in the registry are free
+for everyone. Hosted proof pages are part of the paid layer
+(Starter and up), with the verified badge and priority support.
 
 ## Redteam your grader
 
@@ -212,9 +213,11 @@ Runseal ships a zero-dependency MCP server on stdio:
 Tools: `run_code` (run Python or JavaScript, get a receipt) and
 `verify_receipt` (verify a receipt offline). Tool results carry the
 result and a short verify hint, never pricing or promotional text.
-The tool descriptions do list the plans and the agent buy route, so
-an agent can get the plans and a PayPal payment link without
-visiting a page; paying still happens at PayPal.
+The tool descriptions do list the plans and the agent buy route
+(POST an item to https://runseal-registry.netlify.app/api/order),
+so an agent can get the plans and the order endpoint without
+visiting a page; the PayPal payment link comes back in the order
+response, and paying still happens at PayPal.
 
 ## What a receipt proves, and what it does not
 

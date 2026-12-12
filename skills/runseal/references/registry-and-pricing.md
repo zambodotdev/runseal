@@ -6,18 +6,29 @@ Base: https://runseal-registry.netlify.app
 
 | Route | What it does |
 |---|---|
-| `POST /receipts` | Store a receipt. Body is the bare receipt JSON, no wrapper object. First write wins: storing different bytes under an existing id returns 409; re-storing identical bytes is idempotent. |
-| `POST /verify` | Run the full verification procedure on a receipt JSON and return the checks. |
+| `POST /receipts` | Store a receipt. Body is the bare receipt JSON, no wrapper object. First write wins: storing different bytes under an existing id returns 409; re-storing identical bytes is idempotent. On a 409 the first receipt stays stored and nothing is overwritten; retrying with changed bytes keeps returning 409. To see what is stored under that id, GET /receipts/<id>. |
+| `POST /verify` | Run the full verification procedure (30 checks) on a receipt JSON. Returns verdict, the checks array (each check has a name and an ok flag), and receipt_id. |
 | `GET /receipts/<id>` | Return the stored receipt JSON. |
-| `GET /stats` | Registry counters (stored, verified). |
+| `GET /stats` | Registry counters. Returns receipts_stored and receipts_verified. |
 | `POST /api/order` | Create an order for a paid item (below). Amounts are set server side; any amount in the request is ignored. |
 
+A receipt that fails the registry checks is not stored: POST /receipts returns HTTP 400 with stored set to false, a reason, and the verification result, whose checks name the check that failed. Fix the receipt, do not resend the same body.
+
 Storing, verifying and looking up receipts in the registry is free for
-everyone, forever, with no account. A stored receipt renders, free, as a
-proof page anyone can open:
+everyone, forever, with no account. The receipt id is the value of the
+receipt's top level id field. Store the receipt first (POST /receipts),
+then use that same id for lookup and for the proof page URL.
+POST /verify also returns it as receipt_id. POST /verify checks a
+receipt but does not store it: a receipt can be looked up, and its
+proof page will load, only after it has been stored with
+POST /receipts. GET /receipts/<id> for an id that was never stored
+returns HTTP 404 with found set to false; that means not stored, not
+a broken registry. A stored receipt renders as a proof page anyone
+can open:
 `https://runseal.tech/proof?r=https://runseal-registry.netlify.app/receipts/<receipt id>`
 The `r` value must be the full registry URL; a bare receipt id does not
-load.
+load. Hosted proof pages are part of the paid layer (Starter and up),
+with the verified badge and priority support.
 
 Browser verification of any receipt (no install):
 https://runseal.tech/verify
@@ -43,7 +54,10 @@ fixed-price cheat-corpus verdict run). Creating an order needs no
 account. The order returns a PayPal URL; paying it needs a browser and a
 funded PayPal account, so paying is the human step. After paying, one
 email claims the plan: email rambozambo@muse.ai quoting the plan and
-amount on the PayPal receipt. Subscriptions at the same monthly prices
+amount on the PayPal receipt. Creating an order charges nothing: the
+order is created, not paid, and nothing is owed until the PayPal
+checkout it returns is completed by a human. Report an order as
+created, never as purchased. Subscriptions at the same monthly prices
 are on https://runseal.tech/pricing.
 
 ## Coming, not live and not sold today

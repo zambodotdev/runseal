@@ -149,7 +149,7 @@
       '<a class="btn ghost" data-act="carry" href="verify">Open the full checker</a>' +
       '<button type="button" class="btn ghost" data-act="store">Save this record online</button>' +
       '</div><p class="rsd-status" hidden></p></div></div>' +
-      '<div class="rsd-restbar" hidden><button type="button" class="rsd-replay" data-act="replay">Watch it again</button></div>' +
+      '<div class="rsd-restbar" hidden><button type="button" class="rsd-replay" data-act="replay">Watch it again</button><button type="button" class="rsd-replay" data-act="edit">Edit the code and run it yourself</button></div>' +
       '<div class="rsd-strip" hidden><p class="rsd-strip-lead">What you just saw was a free sample, running in your browser.</p>' +
       '<div class="rsd-vs"><p><b>This demo:</b> a sample program, sealed in your browser. It is gone when you close the tab.</p>' +
       '<p><b>Paid Runseal:</b> your own agent code, sealed the same way on every run, with hosted proof pages you can hand to anyone, so they can check the work themselves. Storing a receipt in the public registry, and looking one up, are free for everyone.</p></div>' +
@@ -378,28 +378,28 @@
         outWrap.classList.add("on");
         stageEl.classList.add("has-out");
         setStep(0, "done");
-        await dwell(500);
+        await dwell(300);
         stageEl.setAttribute("data-stage", "seal");
-        await sleep(110);
+        await sleep(60);
         setStep(1, "active");
         var codeHash = await sha256hex(code);
         var inputsHash = await sha256hex(canonical({}));
         bindRow("code"); bindRow("inputs");
         setStep(1, "done");
-        await sleep(110);
+        await sleep(60);
         setStep(2, "active");
         var stdoutHash = await sha256hex(stdout);
         var stderrHash = await sha256hex(err);
         bindRow("outputs");
         setStep(2, "done");
-        await sleep(110);
+        await sleep(60);
         var grade = null, gradeDetail = "", gradePlain = "", gradeLine = "";
         if (SCENARIOS[scenario].graded) {
           setStep(3, "active");
           var g = gradeRun(stdout);
           if (g) { grade = g.grade; gradeDetail = g.detail; gradePlain = g.plain; gradeLine = g.line; setStep(3, "done"); }
           else setStep(3, "skipped");
-          await sleep(90);
+          await sleep(50);
         } else { setStep(3, "skipped"); }
         setStep(4, "active");
         var receipt = {
@@ -433,10 +433,10 @@
         }
         track("receipt_minted", { page: page, scenario: scenario });
         stageEl.setAttribute("data-stage", "ring");
-        await dwell(680);
+        await dwell(240);
         verdictEl.hidden = false; verdictEl.classList.add("show");
         stageEl.setAttribute("data-stage", "verdict");
-        await dwell(1150);
+        await dwell(150);
         settle();
       } finally {
         running = false;
@@ -458,6 +458,7 @@
       if (dx < -48) { if (running) hurry = true; else if (!isSettled) run(); }
     }, { passive: true });
     el.querySelector('[data-act="replay"]').addEventListener("click", function () { run(); });
+    el.querySelector('[data-act="edit"]').addEventListener("click", function () { resetFlow(); if (ta) ta.focus(); });
     el.querySelector('[data-act="verify"]').addEventListener("click", async function () {
       if (!lastReceipt) return;
       var r = lastReceipt;

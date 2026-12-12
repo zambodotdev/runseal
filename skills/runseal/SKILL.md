@@ -34,8 +34,10 @@ whose output a third party must trust.
 pip install runsealtech
 ```
 
-Python 3, no third-party dependencies. The CLI is
+Python 3.10 or later, Linux, no third-party dependencies. The CLI is
 `python3 -m runseal` (also installed as `runseal`).
+
+Skill version 1.0.0. Package version: runsealtech 0.5.10.
 
 First contact, the shipped example (an honest candidate and a cheating
 candidate against one host-side grader):
@@ -60,9 +62,12 @@ python3 -m runseal run job.py --out receipt.json
 Options that matter: `--inputs '<json object>'` passes inputs that are
 sealed into the receipt; `--timeout SECONDS` (default 60, maximum 3600; a
 stopped run still seals a receipt and says so); `--agent NAME` stamps the
-agent label into the receipt. Exit codes: the guest program's code passes
-through unchanged; 3 means NO VERDICT (infrastructure failure, no task
-result); 2 means a usage error.
+agent label into the receipt. Exit codes: the guest program's code passes through unchanged, and a
+guest can exit 2 or 3 itself, so 2 and 3 are ambiguous on their own.
+3 with no task result means NO VERDICT (infrastructure failure).
+Check whether a receipt was written and read its outcome field: a NO
+VERDICT run says NO VERDICT on stderr, and its receipt, when one
+exists, carries outcome kind no_verdict.
 
 ### 2. Verify a receipt
 
@@ -76,8 +81,9 @@ Prints a verdict line carrying both hashes, for example
 the exact file bytes read). A tampered receipt fails, and the failure names
 the field that changed. Verification is free and offline.
 
-Pinning: a receipt checked against its own signer's key prints PASS with
-`unpinned: true`. To check that a specific operator sealed a receipt, pin
+Pinning: with no key pinned, verify prints PASS and a note that the
+receipt is authentic for the key it carries, not that the key belongs
+to a specific operator. To check that a specific operator sealed a receipt, pin
 them: `python3 -m runseal verify receipt.json --pubkey <hex or did:key>`.
 Get a signer's public key with `python3 -m runseal pubkey`.
 `python3 -m runseal verify --core receipt.json` verifies any AER-1 receipt
@@ -93,6 +99,12 @@ Passing `--grader` implies the sealed-eval profile: the grader runs
 host-side after the guest finishes, in a separate process the guest cannot
 reach, and the grade is sealed into the receipt. The grader's exit code is
 the run's exit code. The candidate never sees the grader.
+
+The grader runs in its own directory. It can read guest_result.json
+there, which carries the guest's stdout, stderr and exit code, and it
+can read files the guest wrote under outputs/ in that directory. The
+grader's exit code is the run's exit code: 0 passes, anything else
+fails.
 
 ### 4. Pre-register an eval manifest
 
@@ -147,8 +159,33 @@ curl -X POST https://runseal-registry.netlify.app/verify -H 'Content-Type: appli
 curl https://runseal-registry.netlify.app/receipts/<receipt id>
 ```
 
-A stored receipt renders, free, as a proof page anyone can open:
+The receipt id is the value of the receipt's top level id field.
+Store the receipt first (POST /receipts), then use that same id for
+lookup and for the proof page URL. POST /verify also returns it as
+receipt_id.
+
+Storing is first write wins. Re-storing identical bytes returns the
+stored record. Storing different bytes under an id that already
+exists returns 409: the first receipt stays stored, nothing is
+overwritten, and retrying with changed bytes will keep returning
+409. To see what is stored under that id, GET /receipts/<id>.
+
+A receipt that fails the registry checks is not stored:
+POST /receipts returns HTTP 400 with stored set to false, a reason,
+and the verification result, whose checks name the check that failed.
+Fix the receipt, do not resend the same body.
+
+POST /verify checks a receipt but does not store it. A receipt can
+be looked up, and its proof page will load, only after it has been
+stored with POST /receipts. GET /receipts/<id> for an id that was
+never stored returns HTTP 404 with found set to false; that means
+not stored, not a broken registry.
+
+A stored receipt renders as a proof page anyone can open:
 `https://runseal.tech/proof?r=https://runseal-registry.netlify.app/receipts/<receipt id>`
+Storing, verifying and looking up receipts in the registry is free.
+Hosted proof pages are part of the paid layer (Starter and up), with
+the verified badge and priority support.
 (use the full registry URL as the `r` value; a bare id does not load).
 Registry counters: `GET https://runseal-registry.netlify.app/stats`.
 
@@ -180,7 +217,8 @@ reference solution; see its `--help`). None of that sits behind a plan.
 
 The paid layer is hosted proof pages, the verified badge and priority
 support: Starter $12/mo, Pro $49/mo, Eval $299/mo, through PayPal. Plans
-and one-time checkouts are at https://runseal.tech/pricing. An agent can
+and one-time checkouts are at https://runseal.tech/pricing. The full
+pricing comparison is at https://runseal.tech/sandbox-pricing-compared. An agent can
 create an order without any page visit: POST `{"item": "starter_once" |
 "pro_once" | "pro_annual_once" | "eval_once" | "verdict"}` to
 https://runseal-registry.netlify.app/api/order; amounts are set server
@@ -196,7 +234,9 @@ evidence vault. Do not promise them.
 
 ## More
 
-- Full CLI reference: `references/cli.md` in this skill folder.
+- CLI reference: `references/cli.md` in this skill folder (run, verify,
+manifest, evidence-pack, verify-pack, init in detail; for replay,
+checkpoint, redteam, pubkey and mcp, run the subcommand with --help).
 - Registry API and pricing canon in one place:
   `references/registry-and-pricing.md` in this skill folder.
 - Machine-readable estate: https://runseal.tech/llms.txt and

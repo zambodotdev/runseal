@@ -217,6 +217,8 @@ table tr.us>td:first-child{color:var(--acc);font-weight:650;box-shadow:inset 3px
 .live-dot{width:8px;height:8px;border-radius:50%;background:#067a56;flex:none;animation:livepulse 2.2s ease-in-out infinite}
 @keyframes livepulse{0%,100%{box-shadow:0 0 0 0 rgba(6,122,86,.35)}50%{box-shadow:0 0 0 6px rgba(6,122,86,0)}}
 @media(max-width:520px){
+  .install-row{flex-wrap:wrap;row-gap:8px}
+  .install code{min-width:0}
   .receipt-bar{font-size:11px;padding:8px 12px;margin:20px 0 18px}
   .rb-file{display:none}
   .receipt-bar .rb-step:nth-child(2)::before{content:"";margin:0}
@@ -867,7 +869,8 @@ div.plan-row .plan-price{margin:0}
   .plan-price{min-width:0}
   .needstrip{padding:20px 16px 12px}
 }
-</style></head>
+</style><noscript><style>.hero h1,.hero .lead,.rb-step,.rc-row{opacity:1!important;animation:none!important;transition:none!important}</style></noscript>
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
@@ -885,10 +888,11 @@ div.plan-row .plan-price{margin:0}
 <div class="install-row"><span class="prompt" aria-hidden="true">$</span><code>pip install runsealtech</code><button class="install-copy" id="install-copy" type="button" aria-label="Copy the install command">COPY</button></div>
 </div>
 <p class="small">Runs on Linux today. No account, no card.</p>
-<p class="registry-live" id="registry-live" hidden><span class="live-dot" aria-hidden="true"></span><span>Live public registry: <strong data-reg-stored></strong> receipts saved, <strong data-reg-verified></strong> checks run. <a href="registry">Read the registry</a></span></p>
+<p class="registry-live" id="registry-live" hidden><span class="live-dot" aria-hidden="true"></span><span>Live public registry: <strong data-reg-stored></strong> receipts saved, <strong data-reg-verified></strong> receipts verified. <a href="registry">Read the registry</a></span></p>
 <div class="hero-ctas"><a class="btn cta-demo" href="#demo">Run the demo</a><a class="btn ghost" href="#plans">See plans</a><span class="hero-links"><a href="verify">Verify a receipt</a></span></div>
 <div class="demo-card" id="demo">
 <div class="rsd rsd-mount" data-page="home" data-scenario="cheat" data-plans="#plans" data-autorun="1"></div>
+<noscript><p class="small" style="padding:14px 18px">The demo needs JavaScript turned on. The same run and seal works offline in the free package: pip install runsealtech.</p></noscript>
 </div>
 </div>
 </section>
@@ -941,7 +945,7 @@ div.plan-row .plan-price{margin:0}
 <div class="card"><h3>Redteam corpus</h3><p>A ready-made set of 12 known ways programs cheat on tests, run against your checker as sealed runs, so a weak checker is caught before a candidate finds the hole.</p></div>
 <div class="card"><h3>Replay</h3><p>Run the job again from its receipt and compare every result. The verdict is MATCH or DIVERGED, with no softer word. <a href="/docs/replay">Replay, explained</a>.</p></div>
 <div class="card"><h3>Framework adapters</h3><p>Adapters for promptfoo, Inspect, DeepEval and lm-eval-harness ship in the package, with separate integration packages for Inspect and LangChain Deep Agents. <a href="/docs/framework-adapters">The adapters</a>.</p></div>
-<div class="card"><h3>MCP server and CI</h3><p>A zero-dependency MCP server on stdio, with run_code and verify_receipt tools for any MCP client. The Runseal Verify GitHub Action checks receipts in CI, the CLI passes the guest exit code through unchanged, and a compatibility import plus the migrate scanner move existing sandbox code over. <a href="/docs/mcp">The MCP server</a>. <a href="/docs/migrate">Migration</a>.</p></div>
+<div class="card"><h3>MCP server and CI</h3><p>An MCP server that runs on your own machine, with run_code and verify_receipt tools for any MCP client. A GitHub Action checks receipts in your automated tests, the command line tool passes the run's exit code through unchanged, and a migrate scanner helps move existing sandbox code over. <a href="/docs/mcp">The MCP server</a>. <a href="/docs/migrate">Migration</a>.</p></div>
 </div>
 </section>
 
@@ -954,14 +958,14 @@ div.plan-row .plan-price{margin:0}
 <div class="beat-head">
 <p class="beat-kicker"><span class="beat-num">03</span> / PLANS</p>
 <h2>Plans</h2>
-<p><strong>Other sandboxes sell computing power. Runseal sells proof, and the computing power comes with it: a verifiable receipt on every run.</strong></p>
+<p><strong>Other sandboxes sell computing power. Runseal sells proof: a verifiable receipt on every run. The runs happen on your own machine with the free package.</strong></p>
 <p>Every plan includes the free package and a verifiable receipt on every run. Paid plans buy the proof layer: a page for each record that anyone can open, a badge that shows it checked out, and help first in line. Bundles of records and the receipt registry are free at every tier.</p>
 </div>
 <div class="plan-strip">
 <div class="plan-row"><span class="plan-name">Hobby</span><span class="plan-price">$0</span><span class="plan-scope">Receipts on every run. No card.</span><span class="plan-actions"><a class="plan-go" href="playground">Start free in the playground</a></span></div>
 <div class="plan-row"><span class="plan-name">Starter</span><span class="plan-price">$12/mo</span><span class="plan-scope">A page for each record that anyone can open, plus the verified badge.</span><span class="plan-actions"><a class="plan-pay" data-tier="starter" href="https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL" target="_blank" rel="noopener">Pay once $12 (one month)</a><a class="plan-alt" href="sandbox-pricing-compared#plan-starter">or subscribe monthly</a></span></div>
-<div class="plan-row"><span class="plan-name">Pro</span><span class="plan-price">$49/mo</span><span class="plan-scope">Everything in Starter, for teams whose customers ask what their agents did.</span><span class="plan-actions"><a class="plan-pay" data-tier="pro" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" target="_blank" rel="noopener">Pay once $49 (one month)</a><a class="plan-alt" href="https://www.paypal.com/ncp/payment/P9N6VEX8KR43L" target="_blank" rel="noopener">or $490 for a full year</a><a class="plan-alt" href="sandbox-pricing-compared#plan-pro">or subscribe monthly</a></span></div>
-<div class="plan-row"><span class="plan-name">Eval</span><span class="plan-price">$299/mo</span><span class="plan-scope">Everything in Pro, for teams whose test scores other people rely on.</span><span class="plan-actions"><a class="plan-pay" data-tier="eval" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" target="_blank" rel="noopener">Pay once $299 (one month)</a><a class="plan-alt" href="sandbox-pricing-compared#plan-eval">or subscribe monthly</a></span></div>
+<div class="plan-row"><span class="plan-name">Pro</span><span class="plan-price">$49/mo</span><span class="plan-scope">The same proof layer as Starter: hosted proof pages, the verified badge and priority support, for teams whose customers ask what their agents did.</span><span class="plan-actions"><a class="plan-pay" data-tier="pro" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" target="_blank" rel="noopener">Pay once $49 (one month)</a><a class="plan-alt" href="https://www.paypal.com/ncp/payment/P9N6VEX8KR43L" target="_blank" rel="noopener">or $490 for a full year</a><a class="plan-alt" href="sandbox-pricing-compared#plan-pro">or subscribe monthly</a></span></div>
+<div class="plan-row"><span class="plan-name">Eval</span><span class="plan-price">$299/mo</span><span class="plan-scope">The same proof layer as Starter: hosted proof pages, the verified badge and priority support, for teams whose test scores other people rely on.</span><span class="plan-actions"><a class="plan-pay" data-tier="eval" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" target="_blank" rel="noopener">Pay once $299 (one month)</a><a class="plan-alt" href="sandbox-pricing-compared#plan-eval">or subscribe monthly</a></span></div>
 
 </div>
 <p class="plans-proof">The proof behind these plans: reviewers' own trap tests, answer swaps, reordered lines, spacing and invisible character changes, were all run and published, and a second grader, written without reading the original grader's code, re-graded all 16 runs and matched every verdict, 0 disagreements. <a href="differential-study">Read the differential study</a></p>

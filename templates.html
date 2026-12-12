@@ -623,9 +623,9 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <div class="card"><h2 style="margin-top:0">Data analysis agent</h2><p>The classic code interpreter pattern, with the numbers in the answer backed by a receipt. <a href="template-data-analysis" class="stretch">Open the data analysis template</a></p></div><h2>Launch templates: benchmarks and frameworks</h2>
 <div class="card"><h3><a class="stretch" href="template-swe-bench">SWE-bench style eval with grader isolation</a></h3><p>The Berkeley RDI fix as a template: grader outside the sandbox, null agent check included.</p></div>
 <div class="card"><h3><a class="stretch" href="template-terminal-bench">Terminal-Bench style run with trajectory export</a></h3><p>Wrapper games land in the trajectory as flags instead of passing silently.</p></div>
-<div class="card"><h3><a class="stretch" href="template-openai-agents">OpenAI Agents SDK provider package</a></h3><p>The external package route OpenAI documents, in code shape.</p></div>
+<div class="card"><h3><a class="stretch" href="template-openai-agents">OpenAI Agents SDK provider package</a></h3><p>The external package route OpenAI documents, in code shape. Status: spec today, the runner route works now.</p></div>
 <div class="card"><h3><a class="stretch" href="template-langchain-deep-agents">LangChain Deep Agents provider</a></h3><p>The self serve entry point route: dcode --sandbox runseal.</p></div>
-<div class="card"><h3><a class="stretch" href="template-crewai">CrewAI custom tool package</a></h3><p>Exec, python and receipt tools as our own package, since in tree is closed.</p></div>
+<div class="card"><h3><a class="stretch" href="template-crewai">CrewAI custom tool package</a></h3><p>Exec, python and receipt tools as our own package. Status: spec today, the runner route works now. CrewAI does not accept new tool packages into its own tree, so this route is a package of our own.</p></div>
 <div class="card"><h3><a class="stretch" href="template-mcp">MCP server configuration</a></h3><p>run_code and verify_receipt as tools any client can call.</p></div>
 <h2>Sandboxes by framework</h2>
 <p>The same templates, organized by the framework you already run. Each page carries the integration shape and its honest status.</p>

@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Receipt registry | Runseal</title>
-<meta name="description" content="The Runseal receipt registry: the public shelf for verifiable receipts. Store a receipt, fetch it back by id, and see the live counts of stored receipts and verification checks.">
+<meta name="description" content="The Runseal receipt registry: the public shelf for verifiable receipts. Store a receipt, fetch it back by id, and see the live counts of stored and verified receipts.">
 <link rel="canonical" href="https://runseal.tech/registry">
 <meta property="og:type" content="website"><meta property="og:title" content="Receipt registry">
-<meta property="og:description" content="The Runseal receipt registry: the public shelf for verifiable receipts. Store a receipt, fetch it back by id, and see the live counts of stored receipts and verification checks.">
+<meta property="og:description" content="The Runseal receipt registry: the public shelf for verifiable receipts. Store a receipt, fetch it back by id, and see the live counts of stored and verified receipts.">
 <meta property="og:image" content="https://runseal.tech/assets/og-registry.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/registry">
 <meta name="twitter:card" content="summary_large_image">
@@ -579,7 +579,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Receipt registry", "item": "https://runseal.tech/registry"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Receipt registry | Runseal", "description": "The Runseal receipt registry: the public shelf for verifiable receipts. Store a receipt, fetch it back by id, and see the live counts of stored receipts and verification checks.", "url": "https://runseal.tech/registry", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "Runseal", "url": "https://runseal.tech/", "logo": "https://runseal.tech/assets/logo.svg", "founder": {"@type": "Person", "name": "Brennan Zambo"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Receipt registry | Runseal", "description": "The Runseal receipt registry: the public shelf for verifiable receipts. Store a receipt, fetch it back by id, and see the live counts of stored and verified receipts.", "url": "https://runseal.tech/registry", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "Runseal", "url": "https://runseal.tech/", "logo": "https://runseal.tech/assets/logo.svg", "founder": {"@type": "Person", "name": "Brennan Zambo"}}}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
@@ -628,22 +628,23 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <span class="tag">The registry</span>
 <h1>The receipt registry</h1>
 <p>In plain words: the registry is the public shelf for Runseal receipts. Anyone can save a receipt to it, fetch it back later by its id, and run a verification check against it. Saving and checking are free, and the registry itself is public and free at every tier.</p>
-<p><strong>In short:</strong> a stored receipt is a receipt someone saved here. A verification check is one run of the verifier against one receipt, stored or not. Checks outnumber stored receipts because the same receipt gets checked again and again, which is the point of a receipt anyone can check.</p>
+<p><strong>In short:</strong> a stored receipt is a receipt someone saved here. A verified receipt is a receipt that passed the registry's own check at least once. Each receipt counts once in the verified total, however many times it is checked.</p>
 <div id="registry-live" hidden>
 <div class="reg-cards">
 <div class="reg-card"><div class="reg-num" data-reg-stored>0</div><div class="reg-lab">Receipts stored</div></div>
-<div class="reg-card"><div class="reg-num" data-reg-verified>0</div><div class="reg-lab">Verification checks</div></div>
+<div class="reg-card"><div class="reg-num" data-reg-verified>0</div><div class="reg-lab">Receipts verified</div></div>
 </div>
-<p class="reg-live"><span class="live-dot" aria-hidden="true"></span><span>Live from the registry, counted as receipts are stored and checks are run.</span></p>
+<p class="reg-live"><span class="live-dot" aria-hidden="true"></span><span>Live from the registry, updated as receipts are stored and verified.</span></p>
 </div>
 </section><h2>What stored means</h2>
 <p>A receipt is stored when someone saves it to the registry. The registry keeps the exact bytes under the receipt's own id, and the first write wins: a different receipt offered under an id that already exists is refused, so what was saved is what is served back. A stored receipt gets an address anyone can open, here as a <a href="proof">proof page</a> or as the raw receipt JSON.</p>
 <h2>What a verification check means</h2>
-<p>A check is one run of the verifier against one receipt: the hashes are recomputed from the receipt's own content, the Ed25519 seal is checked, and a verdict comes back. A check can run against any receipt, one stored in this registry or one pasted in fresh, and the same receipt can be checked many times by many people. That is why the check count runs ahead of the stored count: the gap between the two numbers is receipts being re-checked, not receipts that do not exist.</p>
+<p>A check is one run of the verifier against one receipt: the hashes are recomputed from the receipt's own content, the Ed25519 seal is checked, and a verdict comes back. A check can run against any receipt, one stored in this registry or one pasted in fresh, and the same receipt can be checked many times by many people. The verified count above is the number of different receipts that have passed the registry's check, so it grows by one the first time a receipt passes, and re-checks of the same receipt do not move it.</p>
 <h2>Check a receipt now</h2>
-<p>The in-browser verifier checks any receipt on this page's companion, with nothing uploaded: <a href="verify">runseal.tech/verify</a>. The registry runs the same checks on its side when a receipt is stored or fetched. What a receipt binds, field by field, is written out in the <a href="receipt-format">receipt format</a>.</p>
+<p>The in-browser verifier checks any receipt on this page's companion, with nothing uploaded: <a href="verify">runseal.tech/verify</a>. The registry runs the same checks on its side whenever a receipt is stored or checked through the registry API. What a receipt binds, field by field, is written out in the <a href="receipt-format">receipt format</a>.</p>
 <h2>Look up a stored receipt</h2>
 <p>Paste a receipt id and open it as a proof page:</p>
+<noscript><p class="small">Saving a receipt and looking one up on this page need JavaScript turned on. The registry itself needs none: the endpoints above answer any HTTP client.</p></noscript>
 <form class="reg-lookup" id="reg-lookup">
 <input id="reg-id" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Receipt id, for example 7e9b3bd6-e143-4f5d-92c1-39914990742a" aria-label="Receipt id">
 <button class="btn" type="submit">Open the proof page</button>
@@ -736,7 +737,7 @@ function wireRegCopy(id, text) {
         var md = "[![Receipt verified](https://runseal.tech/assets/badge-receipt-verified.svg)](" + proof + ")";
         note.textContent = "Saved. The registry checked this receipt before storing it.";
         if (kit) {
-          kit.innerHTML = "<p>Its proof page: <a href=\"proof?r=" + encodeURIComponent(url) + "\">" + proof + "</a> <button type=\"button\" class=\"btn preset\" id=\"reg-copy-link\">Copy link</button></p><p>Badge this receipt, as markdown:</p><pre id=\"reg-badge-md\"></pre><p><button type=\"button\" class=\"btn preset\" id=\"reg-copy-badge\">Copy badge</button></p><p class=\"small\">Checking and storing a receipt here is free, and so are this proof page and its badge. What a plan buys is that proof layer on the runs you seal yourself: hosted proof pages and the verified badge for your own project, plus priority support.</p>";
+          kit.innerHTML = "<p>Its proof page: <a href=\"proof?r=" + encodeURIComponent(url) + "\">" + proof + "</a> <button type=\"button\" class=\"btn preset\" id=\"reg-copy-link\">Copy link</button></p><p>Badge this receipt, as markdown:</p><pre id=\"reg-badge-md\"></pre><p><button type=\"button\" class=\"btn preset\" id=\"reg-copy-badge\">Copy badge</button></p><p class=\"small\">Checking and storing a receipt here is free. A plan buys hosted proof pages and the verified badge for your own project, plus priority support.</p>";
           document.getElementById("reg-badge-md").textContent = md;
           wireRegCopy("reg-copy-link", proof);
           wireRegCopy("reg-copy-badge", md);

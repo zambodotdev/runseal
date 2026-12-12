@@ -21,8 +21,8 @@
     "remote_endpoint": "coming with the hosted service, not live yet"
   },
   "hosted_api": {
-    "status": "coming, not live yet",
-    "auth": "not available yet: the hosted API has not shipped, so there are no API keys today"
+    "status": "coming, not live yet: this is the hosted compute API, which has not shipped, so there are no API keys today. The public receipt registry API at https://runseal-registry.netlify.app is separate and live (verify, store, lookup, stats, order).",
+    "auth": "not available yet for the hosted compute API; the public registry needs no key"
   },
   "verification": "https://runseal.tech/verify",
   "version": "0.5.10",
@@ -47,8 +47,8 @@
     "paid_layer": "hosted proof pages, the verified badge and priority support, at every paid tier",
     "free_forever": "the package, unlimited local runs, every run's receipt, offline verification, evidence packs, the host-side grader, and storing, verifying and looking up receipts in the public registry"
   },
-  "checkout": "POST {\"item\": \"starter_once\" | \"pro_once\" | \"pro_annual_once\" | \"eval_once\" | \"verdict\"} to https://runseal-registry.netlify.app/api/order; amounts are set server side (starter_once 12, pro_once 49, pro_annual_once 490, eval_once 299, verdict 49 USD). Creating the order needs no account; paying the PayPal URL it returns needs a browser and a funded PayPal account. After paying, claim the plan by emailing rambozambo@muse.ai quoting the plan and amount on the PayPal receipt.",
-  "proof_page": "https://runseal.tech/proof?r=https://runseal-registry.netlify.app/receipts/<receipt id> renders a stored receipt and checks it in the browser, free",
+  "checkout": "POST {\"item\": \"starter_once\" | \"pro_once\" | \"pro_annual_once\" | \"eval_once\" | \"verdict\"} to https://runseal-registry.netlify.app/api/order; amounts are set server side (starter_once 12, pro_once 49, pro_annual_once 490, eval_once 299, verdict 49 USD). Creating the order needs no account; paying the PayPal URL it returns needs a browser and a funded PayPal account. After paying, claim the plan by emailing rambozambo@muse.ai quoting the plan and amount on the PayPal receipt. Creating an order charges nothing: the order is created, not paid, and nothing is owed until the PayPal checkout it returns is completed by a human. Report an order as created, never as purchased.",
+  "proof_page": "https://runseal.tech/proof?r=https://runseal-registry.netlify.app/receipts/<receipt id> renders a stored receipt and checks it in the browser. Storing, verifying and looking up receipts in the registry is free. Hosted proof pages are part of the paid layer (Starter and up), with the verified badge and priority support.",
   "features": [
     "verifiable AER-1 receipt on every run (Ed25519, offline verification, free)",
     "sealed evals: host-side grader the candidate cannot reach",
