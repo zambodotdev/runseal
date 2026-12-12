@@ -1,15 +1,9 @@
 /* Runseal elite demo component (homepage + playground).
    Presentation only; guest code runs only through
    assets/demo-runner.js (sandboxed iframe + worker).
-   Demo rebuild 2026-12-11: one flowing stage instead of a stack
-   of bordered panels. Segmented scenario track, a plain-words
-   story caption, code as borderless evidence, the printed
-   result as a quiet transcript, a seal thread that fills, and
-   the verdict as a glowing moment under the thread. Only the
-   receipt (the artifact) and the plan strip (the offer) keep a
-   card. Phone staging is its own design, not a shrunk desktop:
-   arm's-length type, vertical rhythm, full-width actions, and
-   a slower stamp press so the moment registers. */
+   Demo flow 2026-12-11: the sequence plays inside one fixed
+   stage under a slim progress thread; at the end the stage
+   collapses and only the record persists. */
 .rsd{--rsd-line:rgba(255,255,255,.08);--rsd-line2:rgba(255,255,255,.05);
   color:var(--body);font-family:var(--font);text-align:left}
 .rsd [hidden]{display:none!important}
@@ -36,10 +30,47 @@
 .rsd-scen span{display:block;font-size:12px;color:#8ba583;margin-top:2px}
 .rsd-scen[aria-selected="true"] b{color:var(--acc-ink)}
 .rsd-scen[aria-selected="true"] span{color:rgba(3,33,23,.72)}
-/* the story, in plain words, before any code */
-.rsd-caption{margin:18px 18px 0;font-size:15.5px;line-height:1.55;color:#c7d6cb;max-width:62ch}
+/* progress thread: slim, persistent, fills as the record
+   locks; the thread itself is the advance / replay control. */
+.rsd-steps{display:flex;align-items:flex-start;gap:0;list-style:none;
+  margin:15px 16px 0;padding:2px 4px 0;cursor:pointer;border-radius:10px}
+.rsd-steps:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rsd-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;
+  text-align:center;position:relative;min-width:0}
+.rsd-step::before{content:"";position:absolute;top:9px;left:-50%;width:100%;height:3px;
+  border-radius:2px;background:rgba(255,255,255,.07)}
+.rsd-step:first-child::before{display:none}
+.rsd-step.done::before{background:linear-gradient(90deg,rgba(62,242,178,.35),var(--acc))}
+.rsd-dot,.rsd-ring{border-radius:50%;display:flex;align-items:center;
+  justify-content:center;line-height:1;color:transparent;flex:none}
+.rsd-dot{width:20px;height:20px;border:2.5px solid #54655a;
+  background:var(--code);position:relative;z-index:1;font-size:11px}
+.rsd-step.active .rsd-dot,.rsd-sealrow.active .rsd-ring{border-color:var(--acc);
+  box-shadow:0 0 0 5px rgba(62,242,178,.15)}
+html.mtn .rsd-step.active .rsd-dot{animation:rsdpulse 1s ease-in-out infinite}
+@keyframes rsdpulse{0%,100%{box-shadow:0 0 0 4px rgba(62,242,178,.18)}50%{box-shadow:0 0 0 8px rgba(62,242,178,.05)}}
+.rsd-step.done .rsd-dot,.rsd-sealrow.done .rsd-ring{border-color:var(--acc);background:var(--acc);color:#032117}
+html.mtn .rsd-step.done .rsd-dot{animation:rsdpop .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes rsdpop{0%{transform:scale(.55)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
+.rsd-step.skipped .rsd-dot{border-style:dashed}
+.rsd-step-name{font-size:11.5px;color:#8ba583}
+.rsd-step.active .rsd-step-name{color:var(--txt)}
+.rsd-step.done .rsd-step-name{color:#c7d6cb}
+/* the stage: one fixed footprint, reserved before play. */
+.rsd-stage{position:relative;height:384px;margin:12px 16px 0;overflow:hidden}
+html.mtn .rsd-stage{transition:height .5s cubic-bezier(.22,1,.36,1)}
+.rsd-stage.settled{height:0;margin-top:0}
+.rsd-scene{position:absolute;inset:0;padding:8px 2px 0;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateX(36px);pointer-events:none}
+.rsd-scene.was{transform:translateX(-36px)}
+.rsd-scene.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+html.mtn .rsd-scene{transition:opacity .32s ease,transform .38s cubic-bezier(.22,1,.36,1),visibility 0s linear .38s}
+html.mtn .rsd-scene.on{transition-delay:0s,0s,0s}
+.rsd-scene.is-run,.rsd-scene.is-seal,.rsd-scene.is-verdict{justify-content:center}
+/* the story, in plain words */
+.rsd-caption{margin:0;font-size:15.5px;line-height:1.55;color:#c7d6cb;max-width:62ch}
 /* editor: evidence on the stage, no box */
-.rsd-editor{display:flex;margin:10px 16px 0;background:transparent;
+.rsd-editor{display:flex;margin:10px 0 0;background:transparent;
   border:0;border-radius:var(--r-md);overflow:hidden}
 .rsd-gutter{flex:none;width:40px;padding:14px 0;background:transparent;
   border:0;overflow:hidden}
@@ -64,51 +95,43 @@
 .tk-n{color:#7ee0ff}
 .tk-k{color:#3ef2b2}
 .tk-f{color:#c4b5fd}
-/* run bar */
-.rsd-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 16px 0}
+.rsd-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 2px 0}
 .rsd-run{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;font-size:15px}
 .rsd-run .play{width:0;height:0;border-left:9px solid currentColor;
   border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
 .rsd-kbd{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;opacity:.75;
   border:1px solid rgba(3,33,23,.35);border-radius:5px;padding:2px 6px}
-.rsd-chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.rsd-chips{display:flex;gap:8px;flex-wrap:wrap}
+.rsd-scene .rsd-chips{margin-top:14px}
 .rsd-chip{font-family:var(--mono);font-size:11.5px;color:#a7bca9;
   border:1px solid var(--rsd-line);border-radius:999px;padding:4px 11px;white-space:nowrap}
 .rsd-chip b{color:var(--txt);font-weight:600}
 .rsd-chip.bad b{color:var(--bad)}
 /* what it printed: a quiet transcript, not a panel */
-.rsd-outwrap{padding:16px 18px 0}
+.rsd-outwrap{padding:0 2px}
 .rsd-label{font-size:13px;font-weight:600;color:#a7bca9;margin:0 0 7px}
 .rsd-out{margin:0;padding:3px 0 3px 15px;background:transparent;border:0;
   border-left:2px solid var(--acc-line);border-radius:0;
   color:#eef7f1;font-family:var(--mono);font-size:13px;
   line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
-/* seal thread: one line that fills as the record locks */
-.rsd-steps{display:flex;align-items:flex-start;gap:0;padding:22px 18px 2px;list-style:none;margin:0}
-.rsd-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;
-  text-align:center;position:relative;min-width:0}
-.rsd-step::before{content:"";position:absolute;top:9px;left:-50%;width:100%;height:3px;
-  border-radius:2px;background:rgba(255,255,255,.07)}
-.rsd-step:first-child::before{display:none}
-.rsd-step.done::before{background:linear-gradient(90deg,rgba(62,242,178,.35),var(--acc))}
-.rsd-dot{width:20px;height:20px;border-radius:50%;border:2.5px solid #54655a;
-  background:var(--code);position:relative;z-index:1;flex:none;
-  display:flex;align-items:center;justify-content:center;
-  font-size:11px;line-height:1;color:transparent}
-.rsd-step.active .rsd-dot{border-color:var(--acc);color:transparent;
-  box-shadow:0 0 0 5px rgba(62,242,178,.15)}
-html.mtn .rsd-step.active .rsd-dot{animation:rsdpulse 1s ease-in-out infinite}
-@keyframes rsdpulse{0%,100%{box-shadow:0 0 0 4px rgba(62,242,178,.18)}50%{box-shadow:0 0 0 8px rgba(62,242,178,.05)}}
-.rsd-step.done .rsd-dot{border-color:var(--acc);background:var(--acc);color:#032117}
-html.mtn .rsd-step.done .rsd-dot{animation:rsdpop .38s cubic-bezier(.22,1,.36,1) both}
-@keyframes rsdpop{0%{transform:scale(.55)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
-.rsd-step.skipped .rsd-dot{border-style:dashed}
-.rsd-step-name{font-size:12px;color:#8ba583}
-.rsd-step.active .rsd-step-name{color:var(--txt)}
-.rsd-step.done .rsd-step-name{color:#c7d6cb}
-/* verdict: the moment, under the thread. No box: an outcome
-   glow and the story at headline size. */
-.rsd-verdict{margin:18px 16px 0;padding:22px 22px 20px;border:0;
+/* the seal scene: five rows igniting in sequence; the
+   thread above mirrors the same steps. */
+.rsd-seallist{list-style:none;margin:0;padding:0 2px;display:grid;gap:16px}
+.rsd-sealrow{display:flex;align-items:center;gap:14px;opacity:.42}
+.rsd-ring{width:26px;height:26px;border:2.5px solid #54655a;font-size:13px}
+.rsd-sealrow.active{opacity:1}
+html.mtn .rsd-sealrow.active .rsd-ring{animation:rsdpulse 1s ease-in-out infinite}
+.rsd-sealrow.done{opacity:1}
+.rsd-sealrow.done .rsd-ring::after{content:"✓"}
+html.mtn .rsd-sealrow.done .rsd-ring{animation:rsdpop .38s cubic-bezier(.22,1,.36,1) both}
+.rsd-sealrow.skipped{opacity:.5}
+.rsd-sealrow.skipped .rsd-ring{border-style:dashed}
+.rsd-seal-main{display:flex;flex-direction:column;gap:1px;min-width:0}
+.rsd-seal-main b{font-family:var(--disp);font-weight:600;font-size:15.5px;color:var(--txt)}
+.rsd-seal-main span{font-size:12.5px;color:#8ba583}
+.rsd-sealrow.done .rsd-seal-main span{color:#a7bca9}
+/* verdict: the moment, in its scene; compact in the record. */
+.rsd-verdict{margin:0;padding:22px 22px 20px;border:0;
   border-radius:var(--r-lg);background:transparent}
 .rsd-verdict:has(.stamp.pass){background:radial-gradient(130% 150% at 50% 0%,rgba(62,242,178,.13),rgba(62,242,178,0) 62%)}
 .rsd-verdict:has(.stamp.neutral){background:radial-gradient(130% 150% at 50% 0%,rgba(255,255,255,.055),rgba(255,255,255,0) 62%)}
@@ -118,8 +141,9 @@ html.mtn .rsd-step.done .rsd-dot{animation:rsdpop .38s cubic-bezier(.22,1,.36,1)
 .rsd-verdict .stamp{font-size:14px;padding:8px 15px}
 .rsd-plain{font-family:var(--disp);font-weight:600;font-size:20px!important;
   line-height:1.42!important;letter-spacing:-.01em;color:var(--txt)}
-/* Premium pass 2: plain language check list in the verdict,
-   one row per part of the record; presentation only. */
+/* at settle the verdict stands in the record, above the receipt */
+.rsd-stage ~ .rsd-verdict{margin:16px 16px 0}
+/* Premium pass 2: plain language check list in the verdict. */
 .rsd-checks{list-style:none;margin:12px 0 2px;padding:0;display:grid;gap:7px}
 .rsd-checks li{display:flex;gap:9px;align-items:baseline;font-size:14px;color:var(--body)}
 .rsd-checks .rsd-check-mark{font-weight:700;flex:none}
@@ -127,8 +151,9 @@ html.mtn .rsd-step.done .rsd-dot{animation:rsdpop .38s cubic-bezier(.22,1,.36,1)
 .rsd-checks li.bad{color:var(--txt)}
 .rsd-checks li.bad .rsd-check-mark{color:var(--bad)}
 html.mtn .rsd-verdict .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) both}
-/* receipt card: the one artifact. Plain words lead,
-   fingerprints sit small and quiet underneath. */
+/* receipt card: the one artifact, and what persists when
+   the stage sweeps away. Plain words lead, fingerprints
+   sit small and quiet underneath. */
 .rsd-receipt{margin:16px 16px 0;border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg);
   background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 42%),#0c141d;
   box-shadow:0 18px 40px rgba(3,10,18,.35),inset 0 1px 0 rgba(255,255,255,.06);
@@ -153,7 +178,6 @@ html.mtn .rsd-receipt.fresh .stamp{animation:sealpress .55s cubic-bezier(.22,1,.
 .rsd-row[data-row="grade"] dd{font-size:15.5px;color:var(--txt)}
 .rsd-row.bound dt{color:var(--acc)}
 .rsd-row.bound{background:linear-gradient(90deg,rgba(62,242,178,.07),transparent 70%)}
-.rsd-row.badrow dt{color:var(--bad)}
 .rsd-row .grade-refused{font-family:var(--disp);font-size:17px;font-weight:700;color:var(--bad)}
 .rsd-row .grade-confirmed{font-family:var(--disp);font-size:17px;font-weight:700;color:var(--acc)}
 .rsd-row mark{background:rgba(255,122,114,.3);color:#ffb4ae;border-radius:3px;padding:0 2px}
@@ -193,28 +217,32 @@ html.mtn .rsd-receipt.fresh .stamp{animation:sealpress .55s cubic-bezier(.22,1,.
 .rsd-strip .allplans{font-size:13px;color:var(--acc);margin-left:2px}
 .rsd-foot{padding:2px 18px 18px;font-size:12.5px;color:#8ba583;margin:0}
 .rsd-foot a{color:var(--acc)}
+/* Reduced motion: nothing stages. The stage opens into a
+   static stack; every scene with content shows in full. */
+.rsd.rsd-static .rsd-stage,.rsd.rsd-static .rsd-stage.settled{height:auto;overflow:visible;opacity:1}
+.rsd.rsd-static .rsd-stage.settled{margin-top:12px}
+.rsd.rsd-static .rsd-scene{position:static;opacity:1;visibility:visible;
+  transform:none;pointer-events:auto;display:none;padding:0}
+.rsd.rsd-static .rsd-scene.live{display:block}
+.rsd.rsd-static .rsd-scene + .rsd-scene{margin-top:20px}
 /* Phone staging, first-class: segments stack as full thumb
-   rows, type steps up for arm's length, thread rings grow, the
-   verdict goes headline size, actions stack primary-first and
-   full width, and the stamp press runs slower (.7s vs .55s)
-   so the moment registers. Desktop keeps the snappier press. */
+   rows, type steps up, actions go full width, stamp slower. */
 @media(max-width:640px){
   .rsd-codewrap{height:206px}
   .rsd-scenarios{flex-direction:column;border-radius:18px;padding:6px;gap:5px}
   .rsd-scen{border-radius:13px;padding:12px 14px;min-height:52px}
   .rsd-scen b{font-size:15.5px}
   .rsd-scen span{font-size:12.5px}
-  .rsd-caption{font-size:15.5px;margin:16px 16px 0}
   .rsd-head{padding:13px 16px 2px}
-  .rsd-editor{margin:8px 14px 0}
-  .rsd-bar{padding:16px 14px 0}
-  .rsd-outwrap{padding:16px 16px 0}
-  .rsd-steps{padding:22px 14px 2px}
+  .rsd-steps{margin:13px 12px 0}
+  .rsd-stage{height:420px;margin:10px 12px 0}
+  .rsd-editor{margin:8px 0 0}
+  .rsd-bar{padding:16px 0 0}
   .rsd-dot{width:22px;height:22px;font-size:12px}
   .rsd-step::before{top:10px}
   .rsd-step-name{font-size:11px;line-height:1.35}
-  .rsd-verdict{margin:16px 12px 0;padding:24px 18px 20px}
   .rsd-plain{font-size:21px!important}
+  .rsd-stage ~ .rsd-verdict{margin:14px 12px 0}
   .rsd-receipt{margin:14px 12px 0;padding:16px 16px 18px}
   .rsd-row{flex-direction:column;gap:3px;padding:10px 2px}
   .rsd-row dt{width:auto}
@@ -225,29 +253,24 @@ html.mtn .rsd-receipt.fresh .stamp{animation:sealpress .55s cubic-bezier(.22,1,.
   .rsd-strip .rsd-plans{flex-direction:column;align-items:stretch}
   .rsd-strip .rsd-plans .btn{display:flex;align-items:center;justify-content:center;min-height:50px}
   .rsd-strip .allplans{align-self:center}
-  .rsd-chips{margin-left:0}
+  .rsd-seal-main b{font-size:15px}
   html.mtn .rsd-receipt.fresh .stamp,html.mtn .rsd-verdict .stamp{animation-duration:.7s}
 }
 @media (prefers-reduced-motion: reduce){
   .rsd *,html.mtn .rsd *{animation:none!important;transition:none!important}
 }
-/* Estate overrides: the shared stylesheet styles #demo-code and
-   bare textarea/pre elements for the old demo; the editor overlay
-   needs its own exact metrics or the tint drifts off the text. */
+/* Estate overrides: the editor overlay needs its own exact
+   metrics or the tint drifts off the text. */
 .rsd .rsd-ta#demo-code{min-height:0;font-size:12.5px;line-height:1.55;tab-size:2}
 .rsd .stamp.neutral{color:var(--txt);border-color:var(--line);background:rgba(255,255,255,.04)}
 .rsd .stamp{margin:0}
 .rsd-sub{display:block;color:#8ba583;font-size:11.5px;margin-top:3px;letter-spacing:0;text-transform:none}
 
-/* Home mount only (data-page="home" never matches the
-   playground): uniform two-line step names on small screens,
-   the keyboard hint hidden on touch, the strip's All plans
-   link at the 40px tap floor (funnel pass). */
+/* Home mount only: uniform two-line step names on small
+   screens, keyboard hint hidden on touch, the strip's All
+   plans link at the 40px tap floor (funnel pass). */
 @media (max-width:640px){
   .rsd-mount[data-page="home"] .rsd-step-name{font-size:11px;line-height:1.35;min-height:2.7em;text-wrap:balance}
   .rsd-mount[data-page="home"] .rsd-kbd{display:none}
-  /* Funnel pass 2026-12-11: the strip's All plans link measured
-     21px tall on phones, under the 40px tap floor its three plan
-     buttons clear at 49px. Home mount only, same scoping as above. */
   .rsd-mount[data-page="home"] .rsd-plans .allplans{display:inline-flex;align-items:center;min-height:40px;padding:0 6px}
 }
