@@ -895,9 +895,9 @@ div.plan-row .plan-price{margin:0}
 
 <section aria-label="Differential study result">
 <div class="strip">
-<div><strong><span data-count-to="4">4</span> of 8</strong><span>runs passed when the program could reach the answers</span></div>
-<div><strong><span data-count-to="2">2</span> of 8</strong><span>runs passed when it could not reach them</span></div>
-<div><strong><span data-count-to="16">16</span> of 16</strong><span>verifiable receipts check out</span></div>
+<div><strong><span>4</span> of 8</strong><span>runs passed when the program could reach the answers</span></div>
+<div><strong><span>2</span> of 8</strong><span>runs passed when it could not reach them</span></div>
+<div><strong><span>16</span> of 16</strong><span>verifiable receipts check out</span></div>
 </div>
 <p>Measured in the <a href="https://runseal.tech/differential-study">differential study</a>: leaky 4 of 8 vs sealed 2 of 8, 16 verifiable receipts. The whole gap was one cheat: a program that echoed the answer key hidden in what it was given. It passed with the key, and failed without it. Two tasks, four candidates, one leak: the answer in the inputs.</p>
 </section>
@@ -1136,20 +1136,15 @@ div.plan-row .plan-price{margin:0}
     if (!j || typeof j.receipts_stored !== "number" || typeof j.receipts_verified !== "number") return;
     var s = box.querySelector("[data-reg-stored]"), v = box.querySelector("[data-reg-verified]");
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function fill(el, target) {
-      if (!el) return;
-      if (reduced) { el.textContent = target.toLocaleString("en-US"); return; }
-      var t0 = null;
-      function step(ts) {
-        if (!t0) t0 = ts;
-        var p = Math.min((ts - t0) / 900, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US");
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-    fill(s, j.receipts_stored);
-    fill(v, j.receipts_verified);
+    // Exact values only, written once, in the same frame, by this
+    // script alone: this line shows the registry's real counts or
+    // it stays hidden. A count-up here once raced a second writer
+    // in the motion layer and the pair could settle on animation
+    // fragments (a phone screenshot caught 12 for a count of 220),
+    // so these two counters never animate their digits again. The
+    // landing pulse is a text shadow only; it cannot change a digit.
+    if (s) { s.textContent = j.receipts_stored.toLocaleString("en-US"); if (!reduced) s.classList.add("mtn-counted"); }
+    if (v) { v.textContent = j.receipts_verified.toLocaleString("en-US"); if (!reduced) v.classList.add("mtn-counted"); }
     box.hidden = false;
   }).catch(function () {});
 })();

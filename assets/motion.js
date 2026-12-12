@@ -7,8 +7,7 @@
    v3: the scroll thread (a top progress line) is driven here;
    its styling lives in motion.css v3.
    v4: the life layer drivers: the header settle class, the
-   count-landing pulse, the registry counters counting up when
-   the live numbers land, and the pointer sheen on the primary
+   count-landing pulse, and the pointer sheen on the primary
    actions. Styling lives in motion.css v4. */
 document.documentElement.classList.add("mtn");
 
@@ -70,29 +69,14 @@ document.documentElement.classList.add("mtn");
     els.forEach(function (el) { el.classList.add("in"); });
   }
 
-  /* Count-up numbers and drawn bars: elements opt in with
-     data-count-to (final integer) and data-bar-to (final width
-     percent). Static HTML carries the final values, so readers
-     without JS see the real numbers; this only animates the
-     approach, once, when the element first becomes visible. */
-  function countTo(el, target) {
-    var t0 = null, dur = 900;
-    function step(ts) {
-      if (!t0) t0 = ts;
-      var p = Math.min((ts - t0) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased).toLocaleString("en-US");
-      if (p < 1) requestAnimationFrame(step);
-      else el.classList.add("mtn-counted");
-    }
-    el.textContent = "0";
-    requestAnimationFrame(step);
-  }
-  function animateCount(el) {
-    var target = parseInt(el.getAttribute("data-count-to"), 10);
-    if (isNaN(target)) return;
-    countTo(el, target);
-  }
+  /* Drawn bars: elements opt in with data-bar-to (final width
+     percent) and draw once when they first become visible.
+     Numbers are never animated anywhere on this estate. A
+     count-up's frames showed wrong counts on the hero registry
+     line (the two-writer race, 2026-12-12), so the countTo
+     machinery was removed outright, not merely unwired: printed
+     numbers are written once, exactly, by their owning script,
+     or they stand as the static text the HTML ships. */
   function animateBar(el) {
     var target = parseFloat(el.getAttribute("data-bar-to"));
     if (isNaN(target)) return;
@@ -101,14 +85,13 @@ document.documentElement.classList.add("mtn");
       requestAnimationFrame(function () { el.style.width = target + "%"; });
     });
   }
-  var fx = document.querySelectorAll("[data-count-to], [data-bar-to]");
+  var fx = document.querySelectorAll("[data-bar-to]");
   if (fx.length && "IntersectionObserver" in window) {
     var fio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         fio.unobserve(e.target);
-        if (e.target.hasAttribute("data-count-to")) animateCount(e.target);
-        if (e.target.hasAttribute("data-bar-to")) animateBar(e.target);
+        animateBar(e.target);
       });
     }, { threshold: 0.35 });
     fx.forEach(function (el) { fio.observe(el); });
@@ -166,28 +149,14 @@ document.documentElement.classList.add("mtn");
     }, { passive: true });
   }
 
-  /* Registry counters: the page's own script fetches the live
-     counts and writes them in whole; when they land, count up
-     to exactly those values. If the fetch fails the block
-     stays hidden and nothing here runs. */
-  var regBox = document.getElementById("registry-live");
-  if (regBox && "MutationObserver" in window) {
-    var regDone = false;
-    var regObs = new MutationObserver(function () {
-      if (regDone || regBox.hidden) return;
-      var s = regBox.querySelector("[data-reg-stored]");
-      var v = regBox.querySelector("[data-reg-verified]");
-      if (!s || !v) return;
-      var sv = parseInt(s.textContent.replace(/[^0-9]/g, ""), 10) || 0;
-      var vv = parseInt(v.textContent.replace(/[^0-9]/g, ""), 10) || 0;
-      if (!sv && !vv) return;
-      regDone = true;
-      regObs.disconnect();
-      countTo(s, sv);
-      countTo(v, vv);
-    });
-    regObs.observe(regBox, { attributes: true, childList: true, subtree: true, characterData: true });
-  }
+  /* Registry counters are deliberately NOT touched here. Each
+     page's own script fetches the live counts and writes them in
+     whole, exactly, in one frame: that script is the single
+     writer. A MutationObserver in this file once re-animated the
+     hero counters toward whatever mid-animation text it parsed,
+     and the pair could settle on fragments of the true counts.
+     Never add a second writer to [data-reg-stored] or
+     [data-reg-verified]. */
 
   /* Pointer sheen: on fine pointers, the primary actions carry
      a soft light that follows the hand (vars consumed by
