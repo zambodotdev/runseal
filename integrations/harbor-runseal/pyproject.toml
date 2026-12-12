@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "harbor-runseal"
-version = "0.1.0"
+version = "0.1.1"
 description = "Runseal environment provider for Harbor: every trial command runs as a sealed Runseal run, and the verifier phase is graded under a pre-registered manifest with an offline-verifiable evidence pack."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -33,7 +33,7 @@ classifiers = [
 ]
 dependencies = [
     "harbor>=0.28",
-    "runsealtech>=0.5.10",
+    "runsealtech>=0.5.11",
 ]
 
 [project.urls]
