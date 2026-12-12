@@ -242,10 +242,37 @@
         })();
       });
     }
+    var expandSeq = 0;
     function setExpanded(open) {
-      moreEl.hidden = !open;
+      var seq = ++expandSeq;
       cardHead.setAttribute("aria-expanded", open ? "true" : "false");
       openLbl.textContent = open ? "Close record" : "Full record";
+      if (reduced || !el.classList.contains("rsd-anim")) { moreEl.hidden = !open; return; }
+      if (open && !moreEl.hidden) return;
+      if (!open && moreEl.hidden) return;
+      function clearAnim() {
+        moreEl.classList.remove("rsd-animating");
+        moreEl.style.height = ""; moreEl.style.opacity = ""; moreEl.style.transition = "";
+      }
+      if (open) {
+        moreEl.hidden = false;
+        var target = moreEl.scrollHeight;
+        moreEl.classList.add("rsd-animating");
+        moreEl.style.height = "0px"; moreEl.style.opacity = "0";
+        requestAnimationFrame(function () {
+          moreEl.style.transition = "height .38s cubic-bezier(.22,1,.36,1), opacity .3s ease";
+          moreEl.style.height = target + "px"; moreEl.style.opacity = "1";
+          setTimeout(function () { if (seq === expandSeq) clearAnim(); }, 420);
+        });
+      } else {
+        moreEl.classList.add("rsd-animating");
+        moreEl.style.height = moreEl.getBoundingClientRect().height + "px"; moreEl.style.opacity = "1";
+        requestAnimationFrame(function () {
+          moreEl.style.transition = "height .32s cubic-bezier(.22,1,.36,1), opacity .25s ease";
+          moreEl.style.height = "0px"; moreEl.style.opacity = "0";
+          setTimeout(function () { if (seq === expandSeq) { moreEl.hidden = true; clearAnim(); } }, 350);
+        });
+      }
     }
     cardHead.addEventListener("click", function () { setExpanded(moreEl.hidden); });
     function resetFlow() {
@@ -499,6 +526,8 @@
     setScenario(scenario, false);
     requestAnimationFrame(moveUnderline);
     setTimeout(moveUnderline, 350);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveUnderline);
+    window.addEventListener("load", moveUnderline);
     if (el.getAttribute("data-autorun") === "1" && !reduced && "IntersectionObserver" in window) {
       var card = el.closest(".demo-card") || el;
       var once = false;
