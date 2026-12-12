@@ -607,7 +607,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <main id="main"><section class="hero hero-light">
 <span class="tag">Answers</span>
 <h1>How do you verify an AI coding agent actually ran the tests?</h1>
-<p class="lead"><strong>In short:</strong> You cannot prove it from the agent's summary, because the summary is written by the same system you are checking. You prove it from a record made outside the agent: the test command, its real output and exit code, sealed at run time and verifiable by anyone.</p>
+<p class="lead"><strong>In short:</strong> You cannot prove it from the agent's summary, because the summary is written by the same system you are checking. You prove it from a record made outside the agent: the test command, its real output and exit code, sealed at run time and verifiable by anyone. In plain words: it is how you know the run really happened the way it is described, instead of taking the AI's word for it.</p>
 <p>You prove what an AI agent ran by keeping a tamper evident record that binds the exact code, inputs, environment, outputs, network activity, and metering under one hash, sealed by the runner and anchored in a transparency log. Anyone with that record can verify it offline and replay the run to check it.</p>
 </section><h2>Why logs are not proof</h2>
 <p>A log is a claim by the same system that did the work. The operator can edit it, the agent can sometimes write to it, and a reader has no way to tell a complete log from a trimmed one. Logs are fine for debugging. They fail the moment someone with money or reputation on the line asks the obvious question: how do I know this is what actually ran, and not what you say ran?</p>
