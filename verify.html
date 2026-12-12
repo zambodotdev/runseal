@@ -663,7 +663,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </section><label class="pane-label" for="verify-input">Receipt JSON</label>
 <textarea class="receipt" id="verify-input" placeholder="Paste receipt JSON here"></textarea>
 <label class="pane-label" for="verify-pin">Expected signer public key (optional pin)</label>
-<p class="small" style="margin:0 0 8px">Leave empty for an unpinned check: the seal is verified against the key inside the receipt, which proves the receipt is internally sound, not whose key sealed it. Paste the signer's public key hex to pin it. The check compares your pin to the key that actually verified the signature on this page, and a receipt sealed by any other key fails here. The CLI pins the same key the same way: <code>runseal verify --pubkey &lt;hex&gt;</code>.</p>
+<p class="small" style="margin:0 0 8px">Leave empty to check the receipt on its own, without asking who sealed it (an unpinned check): the seal is verified against the key inside the receipt, which proves the receipt is internally sound, not whose key sealed it. Paste the signer's public key hex to pin it, that is, to also check who sealed it. The check compares your pin to the key that actually verified the signature on this page, and a receipt sealed by any other key fails here. The CLI pins the same key the same way: <code>runseal verify --pubkey &lt;hex&gt;</code>.</p>
 <p style="margin:0 0 12px"><input id="verify-pin" type="text" autocomplete="off" spellcheck="false" placeholder="signer public key, hex" style="width:100%;box-sizing:border-box;background:var(--code);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:13px"></p>
 <p><button class="btn" id="verify-btn">Verify this receipt</button></p>
 <p class="small" id="sample-note" style="margin:10px 0 0">On a cold visit this page loads its worked example and checks it for you, so the verdict below is the worked example's, not your receipt's. Paste your own receipt above and press Verify this receipt to check yours.</p>
@@ -692,13 +692,15 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <script src="assets/aer1-verify.js"></script>
 <script>
 var RS_NEXT_STEP = '<p class="small" style="margin-top:10px">Next step: to keep this checked receipt at a public address, store it in the <a href="registry">free registry</a> and open it through the registry lookup. To make receipts of your own, run your own code and mint one with <code>pip install runsealtech</code>, or <a href="receipt-format">read the receipt format</a>. Hosted proof pages, the verified badge and priority support are the paid layer, starting with <a href="sandbox-pricing-compared">Starter at $12/mo</a>. Checking stays free, forever.</p>';
+var RS_NEXT_STEP_FAIL = '<p class="small" style="margin-top:10px">Next step: this receipt failed the check, so it is not proof of anything. Do not store it or pass it on as proof. If someone sent it to you, ask them for the receipt file exactly as it was saved when the run finished, and check that file here. Checking stays free, forever.</p>';
+var RS_NEXT_STEP_NONE = '<p class="small" style="margin-top:10px">Next step: paste a receipt above and press Verify this receipt, or load the sample. Checking stays free, forever.</p>';
 async function loadSample(){
   try {
     const res = await fetch("assets/sample-receipt.json");
     const j = await res.json();
     document.getElementById("verify-input").value = JSON.stringify(j, null, 2);
   } catch(e) {
-    document.getElementById("verify-result").innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">Could not load the sample receipt in this context. Paste any receipt JSON instead.</p>' + RS_NEXT_STEP; showExplainer(false);
+    document.getElementById("verify-result").innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">Could not load the sample receipt in this context. Paste any receipt JSON instead.</p>' + RS_NEXT_STEP_NONE; showExplainer(false);
   }
 }
 document.getElementById("load-sample").addEventListener("click", loadSample);
@@ -741,7 +743,7 @@ document.getElementById("tamper").addEventListener("click", () => {
   } else {
     // Nothing in the box could be tampered (empty or unparseable
     // with no replaceable text). Say so instead of doing nothing.
-    box.innerHTML = '<p class="verdict neutral">Nothing to tamper with yet. Load the sample receipt first, then tamper with it.</p>' + RS_NEXT_STEP;
+    box.innerHTML = '<p class="verdict neutral">Nothing to tamper with yet. Load the sample receipt first, then tamper with it.</p>' + RS_NEXT_STEP_NONE;
   }
 });
 // A verdict describes the exact bytes in the box. Any edit by hand
@@ -789,7 +791,7 @@ function plainForFail(c) {
 async function doVerify() {
   const box = document.getElementById("verify-result");
   let j; try { j = JSON.parse(document.getElementById("verify-input").value); }
-  catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">FAIL: not valid JSON. Paste a receipt, or load the sample above.</p>' + RS_NEXT_STEP; showExplainer(false); rsTrack("verify_fail", {page: "verify", reason: "json"}); return; }
+  catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">FAIL: not valid JSON. Paste a receipt, or load the sample above.</p>' + RS_NEXT_STEP_FAIL; showExplainer(false); rsTrack("verify_fail", {page: "verify", reason: "json"}); return; }
   if (j && j.demo === true && typeof j.code === "string" && j.code_sha256 && !j.canonical_bytes) {
     // A browser demo receipt carried over from the homepage or the
     // playground. It is not a sealed AER-1 receipt and must not be
@@ -804,7 +806,7 @@ async function doVerify() {
     const passEl = document.getElementById("pass-explainer"); const failEl = document.getElementById("fail-explainer");
     if (passEl) passEl.hidden = true; if (failEl) failEl.hidden = true;
     if (bad.length) {
-      box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">In plain words: part of this sample record was changed after it was made, so it no longer checks out. The changed part is named below.</p><p class="verdict fail">VERDICT: FAIL. This browser demo receipt was changed after it was minted: the ' + bad.join(", ") + ' hash no longer recomputes.</p>' + RS_NEXT_STEP;
+      box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">In plain words: part of this sample record was changed after it was made, so it no longer checks out. The changed part is named below.</p><p class="verdict fail">VERDICT: FAIL. This browser demo receipt was changed after it was minted: the ' + bad.join(", ") + ' hash no longer recomputes.</p>' + RS_NEXT_STEP_FAIL;
       rsTrack("verify_fail", {page: "verify", reason: "demo-tampered"});
     } else {
       box.innerHTML = '<span class="stamp neutral">DEMO</span><p class="verdict neutral">In plain words: this is a sample record from the demo. Its four parts were rechecked here and all four still match what was saved when it was made. A sample carries no signature, so this page checks nothing more than that.</p><p class="verdict neutral">VERDICT: DEMO RECEIPT (unchecked beyond four hashes). This object claims the browser demo shape. This page recomputed its code, inputs, stdout and stderr hashes and checked nothing else in it: no signature, no signer, no run record.</p>' + RS_NEXT_STEP;
@@ -814,7 +816,7 @@ async function doVerify() {
   }
   let res;
   try { res = await RunsealVerify.verifyAer1(j); }
-  catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">VERDICT: FAIL. This receipt could not be checked: the verifier itself failed on its structure, so no verdict is issued for it.</p>' + RS_NEXT_STEP; showExplainer(false); rsTrack("verify_fail", {page: "verify", reason: "verifier-throw"}); return; }
+  catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">VERDICT: FAIL. This receipt could not be checked: the verifier itself failed on its structure, so no verdict is issued for it.</p>' + RS_NEXT_STEP_FAIL; showExplainer(false); rsTrack("verify_fail", {page: "verify", reason: "verifier-throw"}); return; }
   // Optional signer pin: compare the visitor's pin only to the key
   // whose Ed25519 signature actually verified in RunsealVerify. The
   // signer record inside the payload is a claim, never the pin target.
@@ -856,7 +858,7 @@ async function doVerify() {
   // the key the receipt carries, which a self-minted receipt also
   // satisfies, so unpinned renders neutral and says so on the stamp.
   if (stampOk && stampText === "PASS" && !pinOk) { stampText = "PASS (UNPINNED)"; stampClass = "neutral"; }
-  box.innerHTML = '<span class="stamp ' + stampClass + '">' + stampText + '</span>' + '<p class="verdict ' + stampClass + '">' + verdict + '</p><div class="verify-plain"></div><p class="verify-tech-label">Full check list (technical details)</p><pre></pre>' + RS_NEXT_STEP;
+  box.innerHTML = '<span class="stamp ' + stampClass + '">' + stampText + '</span>' + '<p class="verdict ' + stampClass + '">' + verdict + '</p><div class="verify-plain"></div><p class="verify-tech-label">Full check list (technical details)</p><pre></pre>' + (stampClass === "fail" ? RS_NEXT_STEP_FAIL : RS_NEXT_STEP);
   box.querySelector("pre").textContent = lines;
   // Premium pass 2: the plain language layer. The same checks,
   // grouped and restated in plain words, rendered as text nodes
