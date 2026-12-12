@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crewai-runseal"
+version = "0.1.0"
+description = "A CrewAI tool that runs code through Runseal: every execution is a sealed run and the tool returns the output plus a verifiable AER-1 receipt and its verdict."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Brennan Zambo", email = "brennanzambo@zambo.dev" },
+]
+dependencies = [
+    "crewai>=1.15,<2.0",
+    "runsealtech>=0.5.11",
+]
+
+[project.urls]
+Homepage = "https://runseal.tech"
+Source = "https://github.com/zambodotdev/runseal"
+
+[tool.setuptools]
+packages = ["crewai_runseal"]
