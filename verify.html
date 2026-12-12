@@ -637,6 +637,11 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Verify a receipt", "item": "https://runseal.tech/verify"}]}</script>
 <style id="wave2-neutral">.stamp.neutral{color:var(--txt);border-color:var(--line);background:rgba(255,255,255,.04)}.verdict.neutral{color:var(--txt)}#verify-result:has(> .stamp.neutral){border-color:var(--line)}</style>
+<style id="inevitability-pass">.verify-store{margin-top:16px;border-top:1px solid var(--line2);padding-top:14px}.verify-store pre{white-space:pre-wrap;overflow-wrap:anywhere}
+/* Once a verdict renders, the result carries its own next step
+   (RS_NEXT_STEP); the static closing box repeats the same free
+   acts, so it stands down. No-JS readers keep it. */
+#verify-result:not(:empty) ~ .nextstep{display:none}</style>
 <style id="premium-pass-2">
 /* Premium pass 2, 2026-12-11: a plain language layer over the
    check list. The verdict stays on top, then what was checked in
@@ -691,6 +696,16 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="./">Home</a> · <a href="templates">Templates</a> · <a href="framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
 <script src="assets/aer1-verify.js"></script>
 <script>
+function wireStoreCopy(id, text) {
+  var b = document.getElementById(id);
+  if (!b) return;
+  var label = b.textContent;
+  b.addEventListener("click", function () {
+    var done = function (good) { b.textContent = good ? "COPIED" : "NOT COPIED"; setTimeout(function () { b.textContent = label; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); }
+    else { done(false); }
+  });
+}
 var RS_NEXT_STEP = '<p class="small" style="margin-top:10px">Next step: to keep this checked receipt at a public address, store it in the <a href="registry">free registry</a> and open it through the registry lookup. To make receipts of your own, run your own code and mint one with <code>pip install runsealtech</code>, or <a href="receipt-format">read the receipt format</a>. Hosted proof pages, the verified badge and priority support are the paid layer, starting with <a href="sandbox-pricing-compared">Starter at $12/mo</a>. Checking stays free, forever.</p>';
 var RS_NEXT_STEP_FAIL = '<p class="small" style="margin-top:10px">Next step: this receipt failed the check, so it is not proof of anything. Do not store it or pass it on as proof. If someone sent it to you, ask them for the receipt file exactly as it was saved when the run finished, and check that file here. Checking stays free, forever.</p>';
 var RS_NEXT_STEP_NONE = '<p class="small" style="margin-top:10px">Next step: paste a receipt above and press Verify this receipt, or load the sample. Checking stays free, forever.</p>';
@@ -858,6 +873,7 @@ async function doVerify() {
   // the key the receipt carries, which a self-minted receipt also
   // satisfies, so unpinned renders neutral and says so on the stamp.
   if (stampOk && stampText === "PASS" && !pinOk) { stampText = "PASS (UNPINNED)"; stampClass = "neutral"; }
+  var storeOk = stampOk && (stampText === "PASS" || stampText === "PASS (UNPINNED)" || stampText === "SEALED, NO VERDICT");
   box.innerHTML = '<span class="stamp ' + stampClass + '">' + stampText + '</span>' + '<p class="verdict ' + stampClass + '">' + verdict + '</p><div class="verify-plain"></div><p class="verify-tech-label">Full check list (technical details)</p><pre></pre>' + (stampClass === "fail" ? RS_NEXT_STEP_FAIL : RS_NEXT_STEP);
   box.querySelector("pre").textContent = lines;
   // Premium pass 2: the plain language layer. The same checks,
@@ -904,6 +920,54 @@ async function doVerify() {
     });
     host.appendChild(ul);
   })();
+  // Inevitability pass: the checked receipt's next act is the
+  // handoff. Store it in the free registry from here, one tap, and
+  // the proof page and badge come back in place, instead of a second
+  // paste on the registry page. Offered only on a passing verdict;
+  // the registry runs its own check before storing and can refuse.
+  if (storeOk) {
+    var storeDiv = document.createElement("div");
+    storeDiv.className = "verify-store";
+    storeDiv.innerHTML = '<p><strong>Keep this receipt at a public address:</strong> store it in the free registry, and it gets a proof page anyone can open.</p><p><button type="button" class="btn" id="verify-store-btn">Store this receipt in the free registry</button></p><p class="small" id="verify-store-note"></p><p class="small">Checking and storing a receipt here is free, and so are this proof page and its badge. What a plan buys is that proof layer on the runs you seal yourself: hosted proof pages and the verified badge for your own project, plus priority support.</p>';
+    box.appendChild(storeDiv);
+    var storeBtn = document.getElementById("verify-store-btn");
+    var storeNote = document.getElementById("verify-store-note");
+    storeBtn.addEventListener("click", function () {
+      var raw = document.getElementById("verify-input").value.trim();
+      if (!raw) { storeNote.textContent = "There is no receipt in the box to store."; return; }
+      storeBtn.disabled = true;
+      var btnLabel = storeBtn.textContent;
+      storeBtn.textContent = "Storing...";
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
+      fetch("https://runseal-registry.netlify.app/receipts", { method: "POST", headers: { "Content-Type": "application/json" }, body: raw, signal: ctl ? ctl.signal : undefined }).then(function (r) {
+        if (timer) clearTimeout(timer);
+        return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; });
+      }).then(function (res) {
+        storeBtn.disabled = false;
+        storeBtn.textContent = btnLabel;
+        if (res.status === 409) { storeNote.textContent = "A different receipt already sits under that id, and the first write wins, so nothing was changed."; return; }
+        if (res.status === 400) { storeNote.textContent = "The registry refused what is in the box: it runs its own check before storing, and this did not pass it. Check the receipt again above, then store it."; return; }
+        if (res.status >= 200 && res.status < 300 && res.body && res.body.id) {
+          var regUrl = "https://runseal-registry.netlify.app/receipts/" + res.body.id;
+          var proofUrl = window.location.origin + "/proof?r=" + encodeURIComponent(regUrl);
+          var md = "[![Receipt verified](https://runseal.tech/assets/badge-receipt-verified.svg)](" + proofUrl + ")";
+          storeDiv.innerHTML = '<p><strong>Stored.</strong> Its proof page: <a href="' + proofUrl + '">' + proofUrl + '</a> <button type="button" class="btn preset" id="verify-store-copy-link">Copy link</button></p><p>Badge this receipt, as markdown:</p><pre id="verify-store-badge-md"></pre><p><button type="button" class="btn preset" id="verify-store-copy-badge">Copy badge</button></p><p class="small">Checking and storing a receipt here is free, and so are this proof page and its badge. What a plan buys is that proof layer on the runs you seal yourself: hosted proof pages and the verified badge for your own project, plus priority support.</p>';
+          document.getElementById("verify-store-badge-md").textContent = md;
+          wireStoreCopy("verify-store-copy-link", proofUrl);
+          wireStoreCopy("verify-store-copy-badge", md);
+          if (window.rsTrack) rsTrack("verify_stored", { page: "verify" });
+          return;
+        }
+        storeNote.textContent = "That could not be stored. Check the connection and try again; storing stays free.";
+      }).catch(function () {
+        if (timer) clearTimeout(timer);
+        storeBtn.disabled = false;
+        storeBtn.textContent = btnLabel;
+        storeNote.textContent = "That could not be stored. Check the connection and try again; storing stays free.";
+      });
+    });
+  }
   showExplainer(stampOk && (stampText === "PASS" || stampText === "PASS (UNPINNED)"));
   rsTrack(stampOk ? "verify_pass" : "verify_fail", {page: "verify"});
 }
