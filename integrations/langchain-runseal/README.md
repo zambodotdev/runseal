@@ -106,7 +106,7 @@ runseal verify <receipts-dir>/<receipt-id>.json
 
 ## Pricing
 
-The package, the receipts and verification are free. Hosted proof pages, the registry and the verified badge are Starter at $12/mo; Pro is $49/mo and Eval is $299/mo. Plans: https://runseal.tech/sandbox-pricing-compared
+The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. Hosted proof pages, the verified badge and priority support are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo. Plans: https://runseal.tech/sandbox-pricing-compared
 
 ## License
 
