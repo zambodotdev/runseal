@@ -6,9 +6,14 @@
  * intercepts clicks on the five canon payment-link URLs, opens an
  * on-page overlay, and renders PayPal Smart Buttons inside it
  * (client-side createOrder / capture through the JS SDK). The
- * buyer picks PayPal, Venmo, Pay Later, Apple Pay, Google Pay or
- * a card in the button stack, pays without leaving the page, and
- * lands on the confirmation page with the item in the URL.
+ * stack is wallet-first, built from dedicated per-funding-source
+ * Buttons instances in a fixed order: Apple Pay, Google Pay,
+ * card, then PayPal, Pay Later and Venmo. Each instance renders
+ * only when the SDK finds the buyer eligible for that source, so
+ * an ineligible wallet simply leaves no button and the rest of
+ * the stack is unchanged. The buyer pays without leaving the
+ * page, and lands on the confirmation page with the item in the
+ * URL.
  *
  * The link itself is never removed: it stays as the failure path.
  * With JavaScript off, the link works exactly as before. If the
@@ -24,12 +29,15 @@
  * from a caller, a page, or a URL parameter.
  *
  * SDK source: pages load a capture-intent SDK under the
- * paypalOnce namespace for this module. One page (the verdict
- * page) already loads a capture-intent SDK as the global paypal
- * object; its script tag for this module carries
- * data-paypal-global="1" to opt into that instance. The
- * subscription SDK instance (vault / intent=subscription) is
- * never used here.
+ * paypalOnce namespace for this module, with the buttons and
+ * funding-eligibility components and
+ * enable-funding=applepay,googlepay,card on the load, which is
+ * what the standalone per-source Buttons pattern requires. One
+ * page (the verdict page) already loads a capture-intent SDK as
+ * the global paypal object; its script tag for this module
+ * carries data-paypal-global="1" to opt into that instance, and
+ * its load carries the same funding enablement. The subscription
+ * SDK instance (vault / intent=subscription) is never used here.
  */
 (function () {
   "use strict";
@@ -83,6 +91,8 @@
     ".po-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--mut,#8FA8A0);font-size:24px;line-height:1;cursor:pointer}",
     ".po-x:hover{color:var(--txt,#F4FAF6);background:rgba(255,255,255,.06)}",
     ".po-btns{min-height:52px}",
+    ".po-slot:empty{display:none}",
+    ".po-slot + .po-slot{margin-top:8px}",
     ".po-wait{font-size:13.5px;color:var(--mut,#8FA8A0);margin:6px 0 0}",
     ".po-err{font-size:13.5px;line-height:1.55;margin:12px 0 0;color:var(--txt,#F4FAF6)}",
     ".po-fb{font-size:13px;color:var(--mut,#8FA8A0);margin:16px 0 0;border-top:1px solid var(--line2,#26384A);padding-top:13px}",
@@ -96,8 +106,16 @@
 
   var scrim = null, titleEl = null, lineEl = null, btnsEl = null,
       waitEl = null, errEl = null, fbLink = null, errLink = null,
-      closeBtn = null, notNowBtn = null, buttonsInst = null,
+      closeBtn = null, notNowBtn = null, buttonsInsts = [],
       lastFocus = null, waitTimer = null;
+
+  function closeAllButtons() {
+    for (var i = 0; i < buttonsInsts.length; i++) {
+      var b = buttonsInsts[i];
+      if (b && b.close) { try { b.close(); } catch (e) {} }
+    }
+    buttonsInsts = [];
+  }
 
   function build() {
     var st = document.createElement("style");
@@ -156,6 +174,29 @@
     if (errEl) errEl.hidden = false;
   }
 
+  // The wallet-first stack, in render order. Apple Pay and
+  // Google Pay lead because Brennan ordered the wallets and the
+  // card as the main buttons (2026-12-12); the PayPal sources
+  // follow. Every entry is a dedicated Buttons instance for one
+  // funding source, per PayPal's standalone-buttons pattern: the
+  // instance renders only when button.isEligible() says the SDK
+  // found the buyer eligible for that source, so a wallet that
+  // cannot run on this device or browser leaves no trace and the
+  // rest of the stack is exactly as before.
+  var STACK = ["APPLEPAY", "GOOGLEPAY", "CARD", "PAYPAL", "PAYLATER", "VENMO"];
+
+  function fundingValue(S, name) {
+    if (S.FUNDING && S.FUNDING[name]) return S.FUNDING[name];
+    return name.toLowerCase();
+  }
+
+  function buttonStyle(name) {
+    var st = { shape: "rect", height: 48 };
+    if (name === "PAYPAL") { st.color = "gold"; st.label = "paypal"; }
+    if (name === "PAYLATER") { st.color = "gold"; }
+    return st;
+  }
+
   function renderButtons(item) {
     var S = sdk();
     if (!S) {
@@ -169,44 +210,87 @@
       }, 150);
       return;
     }
-    try {
-      buttonsInst = S.Buttons({
-        style: { layout: "vertical", color: "gold", shape: "rect", label: "paypal" },
-        createOrder: function (data, actions) {
-          return actions.order.create({
-            purchase_units: [{
-              description: item.desc,
-              custom_id: item.key,
-              amount: { currency_code: "USD", value: item.value }
-            }],
-            application_context: { shipping_preference: "NO_SHIPPING", user_action: "PAY_NOW" }
-          });
-        },
-        onApprove: function (data, actions) {
-          return actions.order.capture().then(function () {
-            window.location.href = SUCCESS_URL + "?item=" + item.key;
-          });
-        },
-        onCancel: function () { closeOverlay(); },
-        onError: function () { showError(); }
-      });
-      var p = buttonsInst.render(btnsEl);
-      if (p && p.then) {
-        p.then(function () { if (waitEl) waitEl.hidden = true; }, function () { showError(); });
-      } else if (waitEl) {
-        waitEl.hidden = true;
-      }
-    } catch (err) {
-      showError();
+    var pending = 0, anyRendered = false, allSettled = false;
+    function settle() {
+      if (allSettled || pending > 0) return;
+      allSettled = true;
+      if (anyRendered) { if (waitEl) waitEl.hidden = true; }
+      else showError();
     }
+    STACK.forEach(function (name) {
+      var slot = document.createElement("div");
+      slot.className = "po-slot";
+      slot.setAttribute("data-po-slot", name.toLowerCase());
+      btnsEl.appendChild(slot);
+      pending += 1;
+      var finished = false;
+      function finish(ok) {
+        if (finished) return;
+        finished = true;
+        if (!ok && slot.parentNode) slot.parentNode.removeChild(slot);
+        pending -= 1;
+        settle();
+      }
+      var inst = null;
+      try {
+        inst = S.Buttons({
+          fundingSource: fundingValue(S, name),
+          style: buttonStyle(name),
+          // The wallet funding sources run their sheet through
+          // the same order contract as every other source: the
+          // SDK calls createOrder when the buyer taps, presents
+          // the wallet sheet against that order, and calls
+          // onApprove once the buyer authorizes in the sheet.
+          // Same payload, same capture, same success route.
+          createOrder: function (data, actions) {
+            return actions.order.create({
+              purchase_units: [{
+                description: item.desc,
+                custom_id: item.key,
+                amount: { currency_code: "USD", value: item.value }
+              }],
+              application_context: { shipping_preference: "NO_SHIPPING", user_action: "PAY_NOW" }
+            });
+          },
+          onApprove: function (data, actions) {
+            return actions.order.capture().then(function () {
+              window.location.href = SUCCESS_URL + "?item=" + item.key;
+            });
+          },
+          onCancel: function () { closeOverlay(); },
+          onError: function () { if (inst && inst.__poRendered) showError(); }
+        });
+      } catch (err) {
+        finish(false);
+        return;
+      }
+      buttonsInsts.push(inst);
+      var eligible = true;
+      if (typeof inst.isEligible === "function") {
+        try { eligible = !!inst.isEligible(); } catch (e) { eligible = true; }
+      }
+      if (!eligible) { finish(false); return; }
+      var p = null;
+      try { p = inst.render(slot); } catch (e) { finish(false); return; }
+      if (p && p.then) {
+        p.then(function () {
+          inst.__poRendered = true;
+          anyRendered = true;
+          if (waitEl) waitEl.hidden = true;
+          finish(true);
+        }, function () { finish(false); });
+      } else {
+        inst.__poRendered = true;
+        anyRendered = true;
+        if (waitEl) waitEl.hidden = true;
+        finish(true);
+      }
+    });
   }
 
   function openOverlay(item, href) {
     if (!scrim) build();
-    if (buttonsInst && buttonsInst.close) {
-      try { buttonsInst.close(); } catch (e) {}
-      buttonsInst = null;
-    }
+    closeAllButtons();
     clearInterval(waitTimer);
     btnsEl.innerHTML = "";
     errEl.hidden = true;
@@ -227,10 +311,7 @@
     clearInterval(waitTimer);
     scrim.hidden = true;
     document.body.classList.remove("po-lock");
-    if (buttonsInst && buttonsInst.close) {
-      try { buttonsInst.close(); } catch (e) {}
-      buttonsInst = null;
-    }
+    closeAllButtons();
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
   }
 
