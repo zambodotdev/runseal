@@ -83,7 +83,7 @@ class TestVersionAndHelp(CliBase):
     def test_version_flag(self):
         code, out, err = self._run_cli_exit(["--version"])
         self.assertEqual(code, 0)
-        self.assertEqual(out, "runseal 0.5.13\n")
+        self.assertEqual(out, "runseal 0.5.14\n")
 
     def test_help_names_the_first_command(self):
         code, out, err = self._run_cli_exit(["--help"])
@@ -173,7 +173,9 @@ class TestMilestoneNotes(CliBase):
         self._run_cli(["init", "--example", "cheat-check", "--dir", "demo"])
         with open(os.path.join(self.home, ".cli-notes.json")) as f:
             seen = json.load(f)
-        self.assertEqual(seen, {"init": True, "verify": True})
+        # 0.5.14: _make_receipt's `run` also records its milestone;
+        # the marker now carries all three.
+        self.assertEqual(seen, {"init": True, "run": True, "verify": True})
 
 
 if __name__ == "__main__":

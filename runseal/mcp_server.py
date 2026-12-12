@@ -35,14 +35,19 @@ from ._version import __version__ as _pkg_version
 
 SERVER_INFO = {"name": "runseal", "version": _pkg_version}
 
-# A verify hint only. Tool results carry no pricing and no sales
-# copy: agents treat promotional text in tool output as an ad or an
-# injection, and they are right to. Verification is free, offline
-# and needs no account; that is the whole note.
+# Functional next steps only. Tool results carry no pricing and
+# no sales copy: agents treat promotional text in tool output as
+# an ad or an injection, and they are right to. Verification is
+# free, offline and needs no account, and so is storing the
+# receipt in the public registry for its proof page; those two
+# steps are the whole note.
 NEXT_STEP = (
     "Pass the run_code result's \"receipt\" field to the verify_receipt "
     "tool to verify it, or verify offline: "
-    "python3 -m runseal verify receipt.json"
+    "python3 -m runseal verify receipt.json. "
+    "To give the receipt a public proof page anyone can open, POST the "
+    "receipt JSON to https://runseal-registry.netlify.app/receipts "
+    "(storing and checking are free)."
 )
 
 TOOLS = [

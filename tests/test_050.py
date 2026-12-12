@@ -516,7 +516,9 @@ class TestMcpHonesty(unittest.TestCase):
         self.assertNotIn("pricing", mcp_server.NEXT_STEP.lower())
         self.assertNotIn("pilot", mcp_server.NEXT_STEP.lower())
         self.assertNotIn("$", mcp_server.NEXT_STEP)
-        self.assertLess(len(mcp_server.NEXT_STEP), 160)
+        # 0.5.14: the hint also names the free registry store step;
+        # the guard is now against promo bloat, not the old length.
+        self.assertLess(len(mcp_server.NEXT_STEP), 400)
         text = mcp_server._tool_run_code({"code": "print(1)"})
         result = json.loads(text)
         self.assertEqual(result["next_step"], mcp_server.NEXT_STEP)

@@ -75,7 +75,9 @@ class TestNextStepWording(unittest.TestCase):
         self.assertNotIn("pricing", mcp_server.NEXT_STEP.lower())
         self.assertNotIn("pilot", mcp_server.NEXT_STEP.lower())
         self.assertNotIn("$", mcp_server.NEXT_STEP)
-        self.assertLess(len(mcp_server.NEXT_STEP), 160)
+        # 0.5.14: the hint also names the free registry store step;
+        # the guard is now against promo bloat, not the old length.
+        self.assertLess(len(mcp_server.NEXT_STEP), 400)
 
 
 class TestScriptedClientWalk(unittest.TestCase):
@@ -99,7 +101,7 @@ class TestScriptedClientWalk(unittest.TestCase):
                 },
             ]
         )
-        self.assertEqual(responses[0]["result"]["serverInfo"]["version"], "0.5.13")
+        self.assertEqual(responses[0]["result"]["serverInfo"]["version"], "0.5.14")
         run_result = json.loads(responses[1]["result"]["content"][0]["text"])
         self.assertEqual(run_result["stdout"], "42\n")
         self.assertIn('"receipt" field', run_result["next_step"])
@@ -129,7 +131,7 @@ class TestVersion(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.5.13\n")
+        self.assertEqual(out.getvalue(), "runseal 0.5.14\n")
 
 
 if __name__ == "__main__":

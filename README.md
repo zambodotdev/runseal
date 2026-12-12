@@ -36,6 +36,10 @@ The study is also deposited as a citable dataset with its
 receipts and evidence packs:
 https://doi.org/10.5281/zenodo.25104540
 
+## Free and paid
+
+Free forever: the package, unlimited local runs, every receipt, offline verification, evidence packs, and storing and looking up receipts in the public registry (a stored receipt gets a proof page anyone can open). Paid plans buy that proof layer on the runs you seal yourself: hosted proof pages and the verified badge for your own project, plus priority support (Starter $12/mo, Pro $49/mo, Eval $299/mo): https://runseal.tech/sandbox-pricing-compared
+
 ## Install
 
 ```bash

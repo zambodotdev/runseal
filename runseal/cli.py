@@ -509,6 +509,19 @@ def main(argv=None):
             )
             return 3
         print("receipt written to %s (exit code %s)" % (args.out, ex.exit_code), file=sys.stderr)
+        _note_once(
+            "run",
+            "note: this receipt is the proof of the run. Anyone can check it "
+            "offline, free forever: runseal verify %s\n"
+            "note: to give it a public address, store it in the free registry "
+            "(storing is free too): "
+            "curl -X POST https://runseal-registry.netlify.app/receipts "
+            "--data-binary @%s\n"
+            "note: a plan buys that proof layer on the runs you seal yourself: "
+            "hosted proof pages and the verified badge for your own project, "
+            "plus priority support (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
+            "https://runseal.tech/sandbox-pricing-compared" % (args.out, args.out),
+        )
         if ex.grader is not None:
             print(
                 "grader exit code %s (verdict is the grader's, sealed in the receipt)"
@@ -646,6 +659,19 @@ def main(argv=None):
             "evidence pack written to %s (%d receipts, merkle root %s)"
             % (args.out, pack["receipt_count"], pack["merkle_root"][:16] + "..."),
             file=sys.stderr,
+        )
+        _note_once(
+            "evidence-pack",
+            "note: this pack is the set you hand over: anyone can check it "
+            "offline, free forever (runseal verify-pack %s). Its receipts can "
+            "also be stored in the free registry, each with a proof page "
+            "anyone can open: "
+            "curl -X POST https://runseal-registry.netlify.app/receipts "
+            "--data-binary @<receipt file>\n"
+            "note: a plan buys that proof layer on the runs you seal yourself: "
+            "hosted proof pages and the verified badge for your own project, "
+            "plus priority support (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
+            "https://runseal.tech/sandbox-pricing-compared" % args.out,
         )
         return 0
 
