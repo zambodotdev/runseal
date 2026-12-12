@@ -613,7 +613,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 .reg-lookup{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
 .reg-lookup input{flex:1 1 320px;background:var(--code);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--txt);font-family:var(--mono);font-size:14px;padding:12px 14px}
 .reg-lookup input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.reg-note{font-size:14px;color:var(--mut)}
+.reg-note{font-size:14px;color:var(--mut)}#reg-store-kit pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:640px){.reg-cards{grid-template-columns:1fr}.reg-num{font-size:38px}}
 </style>
 <style id="elevation-hdr">@media(max-width:420px){header{padding-left:16px;padding-right:16px}.nav-gh{display:none}.nav-cluster{gap:2px}.nav-pricing{padding:10px 2px}header .brand strong{font-size:14px;letter-spacing:.05em}header .brand img{width:30px;height:32px}}</style></head>
@@ -655,10 +655,11 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p><textarea id="reg-store-input" rows="6" placeholder="Paste receipt JSON here" aria-label="Receipt JSON to save" style="width:100%;box-sizing:border-box;background:var(--code);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:13px"></textarea></p>
 <p><button class="btn" id="reg-store-btn" type="button">Save this receipt</button></p>
 <p class="reg-note" id="reg-store-note"></p>
+<div id="reg-store-kit"></div>
 <h2>For machines</h2>
 <p>The registry API stays JSON, at <code>runseal-registry.netlify.app</code>: <code>GET /stats</code> returns the two counters above, <code>POST /receipts</code> stores a receipt, <code>GET /receipts/:id</code> serves one back byte for byte, and <code>POST /verify</code> runs a check. Agents get the same registry through the root document of that host.</p>
 <h2>What it costs</h2>
-<p>The registry is free: storing, fetching and checking never sit behind a plan. Paid plans buy the proof layer around the runs, hosted proof pages, the verified badge and priority support: <a href="sandbox-pricing-compared">see the plans</a> (Starter $12/mo, Pro $49/mo, Pro annual $490 pay once, Eval $299/mo).</p>
+<p>The registry is free: storing, fetching and checking never sit behind a plan. Paid plans buy the proof layer around the runs you seal yourself: hosted proof pages and the verified badge for your own project, plus priority support: <a href="sandbox-pricing-compared">see the plans</a> (Starter $12/mo, Pro $49/mo, Pro annual $490 pay once, Eval $299/mo).</p>
 </section>
 </main>
 <footer><div class="foot-top"><span>Runseal. Every run. Sealed.</span><span class="foot-oss"><a class="foot-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://pypi.org/project/runsealtech/" target="_blank" rel="noopener">PyPI</a><a href="/llms.txt">llms.txt</a><a class="foot-star" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a></span></div><div class="foot-sub"><span><a href="/">Home</a> · <a href="/templates">Templates</a> · <a href="/framework-integrations">Integrations</a></span><span class="foot-by">Built by Brennan Zambo</span></div></footer>
@@ -697,11 +698,23 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 // Save a receipt from this page: the same POST /receipts the API
 // documents, with the raw pasted bytes as the body. The registry
 // answers with the receipt id; the proof page link is built from it.
+function wireRegCopy(id, text) {
+  var b = document.getElementById(id);
+  if (!b) return;
+  var label = b.textContent;
+  b.addEventListener("click", function () {
+    var done = function (good) { b.textContent = good ? "COPIED" : "NOT COPIED"; setTimeout(function () { b.textContent = label; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); }
+    else { done(false); }
+  });
+}
 (function () {
   var btn = document.getElementById("reg-store-btn");
   if (!btn || !window.fetch) return;
   btn.addEventListener("click", function () {
     var note = document.getElementById("reg-store-note");
+    var kit = document.getElementById("reg-store-kit");
+    if (kit) kit.innerHTML = "";
     var raw = document.getElementById("reg-store-input").value.trim();
     if (!raw) { note.textContent = "Paste a receipt into the box first."; return; }
     try { JSON.parse(raw); } catch (e) { note.textContent = "That does not parse as one receipt file. Paste the whole file, exactly as saved."; return; }
@@ -719,7 +732,17 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
       if (res.status === 409) { note.textContent = "A different receipt already sits under that id, and the first write wins, so nothing was changed."; return; }
       if (res.status >= 200 && res.status < 300 && res.body && res.body.id) {
         var url = "https://runseal-registry.netlify.app/receipts/" + res.body.id;
-        note.innerHTML = "Saved. Its id is " + res.body.id + ", and its proof page is <a href=\"proof?r=" + encodeURIComponent(url) + "\">here</a>.";
+        var proof = "https://runseal.tech/proof?r=" + encodeURIComponent(url);
+        var md = "[![Receipt verified](https://runseal.tech/assets/badge-receipt-verified.svg)](" + proof + ")";
+        note.textContent = "Saved. The registry checked this receipt before storing it.";
+        if (kit) {
+          kit.innerHTML = "<p>Its proof page: <a href=\"proof?r=" + encodeURIComponent(url) + "\">" + proof + "</a> <button type=\"button\" class=\"btn preset\" id=\"reg-copy-link\">Copy link</button></p><p>Badge this receipt, as markdown:</p><pre id=\"reg-badge-md\"></pre><p><button type=\"button\" class=\"btn preset\" id=\"reg-copy-badge\">Copy badge</button></p><p class=\"small\">Checking and storing a receipt here is free, and so are this proof page and its badge. What a plan buys is that proof layer on the runs you seal yourself: hosted proof pages and the verified badge for your own project, plus priority support.</p>";
+          document.getElementById("reg-badge-md").textContent = md;
+          wireRegCopy("reg-copy-link", proof);
+          wireRegCopy("reg-copy-badge", md);
+        } else {
+          note.innerHTML = "Saved. Its id is " + res.body.id + ", and its proof page is <a href=\"proof?r=" + encodeURIComponent(url) + "\">here</a>.";
+        }
         return;
       }
       note.textContent = "That could not be saved. Check that the box holds one whole receipt file, exactly as saved, and try again.";
