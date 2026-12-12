@@ -281,6 +281,18 @@ envelope shape. That was a build error; 0.3.0 corrected the format
 to AER-1, and the current verifier rejects the retired shape with
 a plain explanation.
 
+## The Runseal family
+
+One core, one receipt format, a package for each stack:
+
+- [runsealtech](https://pypi.org/project/runsealtech/): the core sandbox, CLI and MCP server. Every run seals a verifiable receipt (this package).
+- [inspect-runseal](https://pypi.org/project/inspect-runseal/): the sealed sandbox provider for Inspect AI evals.
+- [langchain-runseal](https://pypi.org/project/langchain-runseal/): the sealed sandbox backend for LangChain Deep Agents.
+- [harbor-runseal](https://pypi.org/project/harbor-runseal/): the sealed environment for Harbor trials and verifier runs.
+- [openai-agents-runseal](https://pypi.org/project/openai-agents-runseal/): the sealed sandbox client for the OpenAI Agents SDK.
+
+Install only the package your stack uses. The receipts verify the same way everywhere.
+
 ## Pricing
 
 The local package, receipts and verification are free, forever.
