@@ -219,14 +219,17 @@ The paid layer is hosted proof pages, the verified badge and priority
 support: Starter $12/mo, Pro $49/mo, Eval $299/mo, through PayPal. Plans
 and one-time checkouts are at https://runseal.tech/pricing. The full
 pricing comparison is at https://runseal.tech/sandbox-pricing-compared. An agent can
-create an order without any page visit: POST `{"item": "starter_once" |
-"pro_once" | "pro_annual_once" | "eval_once" | "verdict"}` to
-https://runseal-registry.netlify.app/api/order; amounts are set server
-side (12, 49, 490, 299, 49 USD) and any amount in the request is ignored.
-Paying the returned PayPal URL is the human step (a browser and a funded
-PayPal account), and after paying, one email claims the plan: email
-rambozambo@muse.ai quoting the plan and amount on the PayPal receipt.
-The free package and the registry need no claim and work immediately.
+create an order without any page visit: POST `{"item": "starter_once"}`
+to https://runseal-registry.netlify.app/api/order (the other items are
+"pro_once", "pro_annual_once", "eval_once" and "verdict"); amounts are
+set server side (12, 49, 490, 299, 49 USD) and any amount in the request
+is ignored. Creating an order is not a purchase. Paying the returned
+PayPal URL is the human step (a browser and a funded PayPal account), and
+after paying, one email claims it: email rambozambo@muse.ai; for a plan,
+quote the plan and amount on the PayPal receipt; for the verdict run,
+quote verdict and the $49 amount and include your grader code, your
+reference solution, the PayPal transaction ID and the date on the PayPal
+receipt. The free package and the registry need no claim and work immediately.
 
 Coming with the hosted service, not live and not sold today: forever
 hosted retention, the bulk verify API, private namespaces, SSO and the

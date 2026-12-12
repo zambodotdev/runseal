@@ -737,7 +737,7 @@ function wireRegCopy(id, text) {
         var md = "[![Receipt verified](https://runseal.tech/assets/badge-receipt-verified.svg)](" + proof + ")";
         note.textContent = "Saved. The registry checked this receipt before storing it.";
         if (kit) {
-          kit.innerHTML = "<p>Its proof page: <a href=\"proof?r=" + encodeURIComponent(url) + "\">" + proof + "</a> <button type=\"button\" class=\"btn preset\" id=\"reg-copy-link\">Copy link</button></p><p>Badge this receipt, as markdown:</p><pre id=\"reg-badge-md\"></pre><p><button type=\"button\" class=\"btn preset\" id=\"reg-copy-badge\">Copy badge</button></p><p class=\"small\">Checking and storing a receipt here is free. A plan buys hosted proof pages and the verified badge for your own project, plus priority support.</p>";
+          kit.innerHTML = "<p>Its proof page: <a href=\"proof?r=" + encodeURIComponent(url) + "\">" + proof + "</a> <button type=\"button\" class=\"btn preset\" id=\"reg-copy-link\">Copy link</button></p><p>Badge this receipt, as markdown:</p><pre id=\"reg-badge-md\"></pre><p><button type=\"button\" class=\"btn preset\" id=\"reg-copy-badge\">Copy badge</button></p><p class=\"small\">Checking and storing a receipt here is free. A plan buys hosted proof pages and the verified badge for your own project, plus priority support. <a href=\"sandbox-pricing-compared\">See the plans</a>.</p>";
           document.getElementById("reg-badge-md").textContent = md;
           wireRegCopy("reg-copy-link", proof);
           wireRegCopy("reg-copy-badge", md);
