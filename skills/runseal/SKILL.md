@@ -13,7 +13,7 @@ description: >-
   in a public registry.
 metadata:
   author: Brennan Zambo
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # Runseal: verifiable receipts for agent runs
@@ -37,7 +37,7 @@ pip install runsealtech
 Python 3.10 or later, Linux, no third-party dependencies. The CLI is
 `python3 -m runseal` (also installed as `runseal`).
 
-Skill version 1.0.4. Package version: runsealtech 0.5.11.
+Skill version 1.0.5. Package version: runsealtech 0.5.12.
 
 First contact, the shipped example (an honest candidate and a cheating
 candidate against one host-side grader):
@@ -112,12 +112,18 @@ Commit to the task set and the grader before anything runs:
 
 ```bash
 python3 -m runseal manifest create --tasks tasks.json --grader grader.py --out manifest.json
-python3 -m runseal run job.py --manifest manifest.json --task 0 --out receipt-0.json
+python3 -m runseal run task0.py --manifest manifest.json --task 0 --out receipt-0.json
 ```
 
-tasks.json is a list of tasks, each `{"code": ...}` or
-`{"code_file": path}`, with optional `inputs`, `language`, `id` and
-`agent`. A manifest carries its pre-registered grader: runs against it
+tasks.json is a list of tasks, each `{"code_file": path}` or
+`{"code": ...}`, with optional `inputs`, `language`, `id` and
+`agent`. Prefer `code_file`, and run that same file: coverage is
+checked byte for byte, so the code that runs must be exactly the
+code registered, character for character, including the final
+newline. A run whose bytes differ from the registered code (a
+trailing newline is enough) still seals, but it warns that it does
+not match the registered task, and the pack step will refuse it.
+A manifest carries its pre-registered grader: runs against it
 apply that grader by default, and an explicit `--grader` that differs is
 flagged as a mismatch. Legacy hash-only manifests are refused (exit 2) and
 seal nothing.
