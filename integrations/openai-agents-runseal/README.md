@@ -1,6 +1,6 @@
 # openai-agents-runseal
 
-A Runseal sandbox provider for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/). Plug it into `SandboxRunConfig` and every command the SDK executes in the session runs sealed: an Ed25519-signed AER-1 receipt binds the exact command, the workspace snapshot it ran against, and its outputs, and the session's receipts collect into an evidence pack anyone can verify offline. No Runseal account, no API key, no network at verify time.
+A Runseal sandbox provider for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/). Plug it into `SandboxRunConfig` and every command the SDK executes in the session runs sealed: a verifiable receipt (an AER-1 receipt, signed host-side with Ed25519) binds the exact command, the workspace snapshot it ran against, and its outputs, and the session's receipts collect into an evidence pack anyone can verify offline. No Runseal account, no API key, no network at verify time.
 
 ```bash
 pip install openai-agents-runseal
@@ -30,6 +30,20 @@ async def main():
 
 
 asyncio.run(main())
+```
+
+The receipts that session produces are written under the client's
+receipts directory (next section): verify any one of them with
+`runseal verify <receipt file>`, or the whole session at once with
+`runseal verify-pack <session-evidence-pack.json>`.
+
+A complete runnable example that needs no model and no API key ships
+in `examples/run_sealed_session.py`: it creates a session, execs
+through the SDK's session API, then verifies every receipt and the
+session evidence pack and prints each verdict:
+
+```
+python examples/run_sealed_session.py
 ```
 
 ## What a session produces
@@ -76,9 +90,21 @@ Unsupported features are rejected with explicit errors, never silently routed to
 
 `RunsealSandboxClientOptions(timeout=...)` overrides the timeout for sessions created with those options through `SandboxRunConfig(options=...)`. The options type registers as `"runseal"` with the SDK's options and session-state registries, so serialized run state round-trips through the SDK's own parsing.
 
+## The Runseal family
+
+One core, one receipt format, a package for each stack:
+
+- [runsealtech](https://pypi.org/project/runsealtech/): the core sandbox, CLI and MCP server. Every run seals a verifiable receipt.
+- [inspect-runseal](https://pypi.org/project/inspect-runseal/): the sealed sandbox provider for Inspect AI evals.
+- [langchain-runseal](https://pypi.org/project/langchain-runseal/): the sealed sandbox backend for LangChain Deep Agents.
+- [harbor-runseal](https://pypi.org/project/harbor-runseal/): the sealed environment for Harbor trials and verifier runs.
+- [openai-agents-runseal](https://pypi.org/project/openai-agents-runseal/): the sealed sandbox client for the OpenAI Agents SDK (this package).
+
+Install only the package your stack uses. The receipts verify the same way everywhere.
+
 ## Pricing
 
-The local runner and receipt verification are free. Runseal's paid tiers (Starter $12/mo, Pro $49/mo, Eval $299/mo) buy hosted proof pages, a verified badge, and priority support at [runseal.tech](https://runseal.tech). The receipt registry is free for everyone.
+The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. Hosted proof pages, the verified badge and priority support are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo. Plans: https://runseal.tech/pricing
 
 ## License
 

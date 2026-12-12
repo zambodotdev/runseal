@@ -63,6 +63,13 @@ Run it the usual way:
 inspect eval kernel_task.py --model openai/gpt-5
 ```
 
+No API key handy? Inspect's built-in mock model runs the same path end to
+end, and every run still seals its receipt:
+
+```
+inspect eval kernel_task.py --model mockllm/model
+```
+
 ## Configuration
 
 Pass a `RunsealSandboxConfig`, or a JSON file with the same fields:
@@ -128,6 +135,18 @@ verification fails if a task is missing, extra, or regraded. See the
 - The local runner is a namespace process sandbox, not a microVM. The
   receipt says exactly which isolation was applied, and a run whose
   namespaces are unavailable says that too.
+
+## The Runseal family
+
+One core, one receipt format, a package for each stack:
+
+- [runsealtech](https://pypi.org/project/runsealtech/): the core sandbox, CLI and MCP server. Every run seals a verifiable receipt.
+- [inspect-runseal](https://pypi.org/project/inspect-runseal/): the sealed sandbox provider for Inspect AI evals (this package).
+- [langchain-runseal](https://pypi.org/project/langchain-runseal/): the sealed sandbox backend for LangChain Deep Agents.
+- [harbor-runseal](https://pypi.org/project/harbor-runseal/): the sealed environment for Harbor trials and verifier runs.
+- [openai-agents-runseal](https://pypi.org/project/openai-agents-runseal/): the sealed sandbox client for the OpenAI Agents SDK.
+
+Install only the package your stack uses. The receipts verify the same way everywhere.
 
 ## Pricing
 

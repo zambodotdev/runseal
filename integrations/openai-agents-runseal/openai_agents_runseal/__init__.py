@@ -13,9 +13,10 @@
     )
 
 Every command the SDK executes in the session is one sealed Runseal
-run with an Ed25519-signed AER-1 receipt; when the session stops,
-its receipts are collected into an offline-verifiable evidence pack
-under the client's receipts directory.
+run with a verifiable receipt (an AER-1 receipt, signed host-side
+with Ed25519); when the session stops, its receipts are collected
+into an offline-verifiable evidence pack under the client's
+receipts directory.
 """
 from .provider import (
     RunsealSandboxClient,
@@ -30,4 +31,4 @@ __all__ = [
     "RunsealSandboxSession",
     "RunsealSandboxSessionState",
 ]
-__version__ = "0.1.1"
+__version__ = "0.1.3"

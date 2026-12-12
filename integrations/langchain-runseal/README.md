@@ -32,6 +32,22 @@ From source instead:
 pip install git+https://github.com/zambodotdev/runseal#subdirectory=integrations/langchain-runseal
 ```
 
+## Direct use, no model needed
+
+The sandbox is useful on its own, in three lines:
+
+```python
+from langchain_runseal import RunsealSandbox
+
+sandbox = RunsealSandbox()
+result = sandbox.execute("echo hello && echo $((6 * 7))")
+print(result.output)               # hello, then 42
+print(sandbox.receipts[0]["id"])   # the sealed run's receipt id
+```
+
+Every `execute` is a sealed run; `sandbox.receipts` holds the receipt of
+each one, checkable offline with `runseal verify`.
+
 ## Deep Agents backend
 
 `RunsealSandbox` is a `deepagents` `BaseSandbox`: pass it anywhere Deep
@@ -107,6 +123,18 @@ runseal verify <receipts-dir>/<receipt-id>.json
 - The local runner is a namespace process sandbox, not a microVM. The
   receipt says exactly which isolation was applied, and a run whose
   namespaces are unavailable says that too.
+
+## The Runseal family
+
+One core, one receipt format, a package for each stack:
+
+- [runsealtech](https://pypi.org/project/runsealtech/): the core sandbox, CLI and MCP server. Every run seals a verifiable receipt.
+- [inspect-runseal](https://pypi.org/project/inspect-runseal/): the sealed sandbox provider for Inspect AI evals.
+- [langchain-runseal](https://pypi.org/project/langchain-runseal/): the sealed sandbox backend for LangChain Deep Agents (this package).
+- [harbor-runseal](https://pypi.org/project/harbor-runseal/): the sealed environment for Harbor trials and verifier runs.
+- [openai-agents-runseal](https://pypi.org/project/openai-agents-runseal/): the sealed sandbox client for the OpenAI Agents SDK.
+
+Install only the package your stack uses. The receipts verify the same way everywhere.
 
 ## Pricing
 

@@ -3,9 +3,9 @@
 Implements the SDK's provider contract (BaseSandboxClient /
 BaseSandboxSession, per OpenAI's "Build a sandbox provider" guide)
 on top of Runseal: every command the SDK executes in the session is
-one sealed Runseal run, and every run leaves an Ed25519-signed
-AER-1 receipt binding the exact command, the workspace snapshot it
-ran against, and its outputs. File reads and writes through the
+one sealed Runseal run, and every run leaves a verifiable receipt
+(an AER-1 receipt, signed host-side with Ed25519) binding the exact
+command, the workspace snapshot it ran against, and its outputs. File reads and writes through the
 SDK's session API operate on the staged workspace and are bound
 into the next exec's receipt. When the session stops, all of its
 receipts are collected into an evidence pack that verifies offline
