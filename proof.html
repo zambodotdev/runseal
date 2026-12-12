@@ -729,7 +729,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
     if (ok) wireCopy("proof-copy-badge", "[![Receipt verified](https://runseal.tech/assets/badge-receipt-verified.svg)](" + proofUrl + ")");
     if (window.rsTrack) rsTrack("proof_loop_shown", {page: "proof"});
   }).catch(function (e) {
-    panel.innerHTML = '<p><span class="stamp fail">FAIL</span></p><p class="verdict fail">Could not load a receipt from that address (' + esc(e.message) + '). Check the URL, or paste the receipt into <a href="verify">the verifier</a> instead.</p>';
+    panel.innerHTML = '<p><span class="stamp neutral">NOT CHECKED</span></p><p class="verdict neutral">This page could not load a receipt from that address (' + esc(e.message) + '), so nothing was checked and there is no verdict on the receipt itself. Check the URL, or paste the receipt into <a href="verify">the verifier</a> instead.</p>';
   });
 })();
 </script>
