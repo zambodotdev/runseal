@@ -143,8 +143,8 @@
       '</div><p class="rsd-status" hidden></p></div>' +
       '<div class="rsd-strip" hidden><p class="rsd-strip-lead">What you just saw was a free sample, running in your browser.</p>' +
       '<div class="rsd-vs"><p><b>This demo:</b> a sample program, sealed in your browser. It is gone when you close the tab.</p>' +
-      '<p><b>Paid Runseal:</b> your own agent code, sealed the same way on every run. Every run is stored in the registry, with a permanent link and a proof page you can hand to anyone, so they can check the work themselves.</p></div>' +
-      '<p class="rsd-tier">Starter keeps your proof pages, the verified badge and your permanent links. Pro keeps everything forever, and is built for checking many runs at once. Eval is for teams whose test scores other people rely on.</p>' +
+      '<p><b>Paid Runseal:</b> your own agent code, sealed the same way on every run, with hosted proof pages you can hand to anyone, so they can check the work themselves. Storing a receipt in the public registry, and looking one up, are free for everyone.</p></div>' +
+      '<p class="rsd-tier">Starter adds hosted proof pages, the verified badge and priority support. Pro is everything in Starter, built for teams checking many runs at once. Eval is for teams whose test scores other people rely on.</p>' +
       '<p class="rsd-proof">Do not take our word for it: a second grader, written without reading the original grader\'s code, re-graded all 16 runs in the study behind this demo and matched every verdict, 0 disagreements. Reviewers\' own trap tests were run and published, and this demo\'s one-letter change is pinned by a shipped test. <a href="differential-study">Read the study</a></p>' +
       '<div class="rsd-plans">' +
       '<a class="btn" href="' + PAYPAL.starter + '" target="_blank" rel="noopener">Starter, pay once $12</a>' +
@@ -412,7 +412,7 @@
     el.querySelector('[data-act="store"]').addEventListener("click", function () {
       if (!lastReceipt) return;
       statusEl.hidden = false;
-      statusEl.innerHTML = 'This sample record cannot be saved online: it has no signature, and the registry only keeps records that pass its checks. Saving records online, each with a link anyone can open, starts with <a href="sandbox-pricing-compared#plan-starter">Starter</a>.';
+      statusEl.innerHTML = 'This sample record cannot be saved online: it has no signature, and the registry only keeps records that pass its checks. Saving records online is free: the public registry stores any receipt that passes its checks, and anyone can look one up at no cost.';
       track("receipt_publish_failed", { page: page });
     });
     setScenario(scenario, false);
