@@ -1,0 +1,134 @@
+"""0.5.11: the embedding release.
+
+The surfaces agents and workflows meet Runseal through now
+carry the whole purchase:
+
+1. The MCP tool descriptions state the complete buy route.
+   run_code's order item list gains "verdict" in its qualified
+   form (the cheat-corpus verdict run, $49 once, not a plan),
+   and both descriptions state that creating an order is not
+   a purchase and give the claim step in its split form: a
+   plan buyer quotes the plan and amount on the PayPal
+   receipt; the verdict buyer quotes verdict and the $49
+   amount.
+2. The two once-per-home CLI notes gain the price line
+   "(Starter $12/mo, Pro $49/mo, Eval $299/mo)" beside the
+   paid layer. Marker semantics, stderr-only delivery and the
+   RUNSEAL_NO_NOTES opt-out are unchanged from 0.5.10.
+3. --version prints 0.5.11.
+"""
+import contextlib
+import io
+import os
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from runseal import signer  # noqa: E402
+from runseal.cli import main as cli_main  # noqa: E402
+from runseal.mcp_server import TOOLS  # noqa: E402
+
+PRICE_LINE = "(Starter $12/mo, Pro $49/mo, Eval $299/mo)"
+CLAIM_SENTENCE = (
+    "Creating an order is not a purchase. After paying at the "
+    "PayPal URL it returns, claim by emailing rambozambo@muse.ai: "
+    "for a plan, quote the plan and amount on the PayPal receipt; "
+    "for the verdict run, quote verdict and the $49 amount."
+)
+VERDICT_ITEM = "The verdict item is the cheat-corpus verdict run, $49 once, not a plan."
+
+
+class CliBase(unittest.TestCase):
+    def setUp(self):
+        self._prev_home = os.environ.get("RUNSEAL_HOME")
+        self._prev_cwd = os.getcwd()
+        self._prev_no_notes = os.environ.pop("RUNSEAL_NO_NOTES", None)
+        self.home = tempfile.mkdtemp(prefix="runseal-0511-home-")
+        self.work = tempfile.mkdtemp(prefix="runseal-0511-work-")
+        os.environ["RUNSEAL_HOME"] = self.home
+        os.chdir(self.work)
+
+    def tearDown(self):
+        os.chdir(self._prev_cwd)
+        try:
+            signer.shutdown_signer(self.home)
+        except Exception:
+            pass
+        if self._prev_home is None:
+            os.environ.pop("RUNSEAL_HOME", None)
+        else:
+            os.environ["RUNSEAL_HOME"] = self._prev_home
+        if self._prev_no_notes is not None:
+            os.environ["RUNSEAL_NO_NOTES"] = self._prev_no_notes
+
+    def _run_cli(self, argv):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = cli_main(argv)
+        return rc, out.getvalue(), err.getvalue()
+
+    def _run_cli_exit(self, argv):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            with self.assertRaises(SystemExit) as cm:
+                cli_main(argv)
+        return cm.exception.code, out.getvalue(), err.getvalue()
+
+    def _make_receipt(self):
+        with open("job.py", "w") as f:
+            f.write('print("job ran")\n')
+        rc, out, err = self._run_cli(["run", "job.py", "--out", "receipt.json"])
+        self.assertEqual(rc, 0, err)
+        self.assertTrue(os.path.exists("receipt.json"))
+
+
+class TestVersion(CliBase):
+    def test_version_flag(self):
+        code, out, err = self._run_cli_exit(["--version"])
+        self.assertEqual(code, 0)
+        self.assertEqual(out, "runseal 0.5.11\n")
+
+
+class TestNotePrices(CliBase):
+    def test_verify_note_carries_the_price_line(self):
+        self._make_receipt()
+        rc, out, err = self._run_cli(["verify", "receipt.json"])
+        self.assertEqual(rc, 0)
+        self.assertIn("VERDICT: PASS", out)
+        self.assertIn(PRICE_LINE, err)
+        # Once per home: the repeat verify is silent.
+        rc, out, err = self._run_cli(["verify", "receipt.json"])
+        self.assertEqual(rc, 0)
+        self.assertNotIn(PRICE_LINE, err)
+
+    def test_init_note_carries_the_price_line(self):
+        rc, out, err = self._run_cli(["init", "--example", "cheat-check", "--dir", "demo"])
+        self.assertEqual(rc, 0, err)
+        self.assertIn(PRICE_LINE, err)
+        self.assertIn("sandbox-pricing-compared", err)
+
+
+class TestMcpDescriptions(unittest.TestCase):
+    def _desc(self, name):
+        for tool in TOOLS:
+            if tool["name"] == name:
+                return tool["description"]
+        self.fail("no tool named %s" % name)
+
+    def test_both_descriptions_list_every_item_and_qualify_verdict(self):
+        for name in ("run_code", "verify_receipt"):
+            desc = self._desc(name)
+            self.assertIn(VERDICT_ITEM, desc)
+            for item in ("starter_once", "pro_once", "pro_annual_once", "eval_once", "verdict"):
+                self.assertIn('"%s"' % item, desc)
+
+    def test_both_descriptions_carry_the_claim_step(self):
+        for name in ("run_code", "verify_receipt"):
+            self.assertIn(CLAIM_SENTENCE, self._desc(name))
+
+
+if __name__ == "__main__":
+    unittest.main()

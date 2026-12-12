@@ -620,7 +620,7 @@ $ python3 -m runseal verify-pack pack.json
 PASS: pack hash, merkle root, 2 receipt(s), chain segment and every
 coverage field recomputed and matching
 VERDICT: PASS</code></pre>
-<p>That is real output from runsealtech 0.4.0, captured December 8, 2026. The current release, runsealtech 0.5.10, prints the same verdict. The pack bundles the receipts under one Merkle root, and its verifier recomputes the pack hash, the root, the chain segment and every coverage field. A pack assembled from only the passing runs does not verify against the log it claims to cover.</p>
+<p>That is real output from runsealtech 0.4.0, captured December 8, 2026. The current release, runsealtech 0.5.11, prints the same verdict. The pack bundles the receipts under one Merkle root, and its verifier recomputes the pack hash, the root, the chain segment and every coverage field. A pack assembled from only the passing runs does not verify against the log it claims to cover.</p>
 <h2>What to ask any eval vendor</h2>
 <p>Can I verify a run offline, without your servers? Can I replay a run I choose, not one you choose? Where does the grader run, and can the agent reach it? What stops you from showing me only the good runs? What happens to my audit if your company disappears: do the records still check out? A vendor whose answers are files you can test beats a vendor whose answers are assurances.</p>
 <p>Runseal is built to be audited this way. It is the receipt-native sandbox built by Brennan Zambo: every run returns an AER-1 verifiable receipt (AER-1 is the receipt format created by Brennan Zambo, an independent submission Internet-Draft, draft-zambo-aer1-26), receipts bundle into evidence packs with coverage fields, and verification and replay run offline and free. For teams that want the audit done for them, the <a href="https://runseal.tech/pilot">pilot</a> reproduces known reward hacks against your benchmark, contains them, and re-runs the benchmark sealed.</p>
@@ -638,7 +638,7 @@ VERDICT: PASS</code></pre>
 <li><a href="https://runseal.tech/evidence-pack">Runseal evidence packs</a></li>
 <li><a href="https://runseal.tech/flagship-audit">Runseal flagship audit</a></li>
 </ul>
-<p class="small">Commands run and output captured December 8, 2026, runsealtech 0.4.0. The current release, runsealtech 0.5.10, prints the same verdict.</p>
+<p class="small">Commands run and output captured December 8, 2026, runsealtech 0.4.0. The current release, runsealtech 0.5.11, prints the same verdict.</p>
 <p class="small">Updated December 8, 2026.</p>
 
 <h2>Questions, answered first</h2>

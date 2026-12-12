@@ -3,16 +3,16 @@
 **Every run. Sealed.**
 
 Runseal: verifiable eval proof. Run candidate code and an outside
-grader locally; get a verifiable receipt per run; bundle runs into
+grader locally; get a verifiable receipt for every run; bundle runs into
 evidence packs anyone can check offline.
 
 Runseal is a local runner for AI agent code (Python and JavaScript).
 Every run is sealed into an AER-1 receipt: the code, the inputs, the
 environment and the outputs, hashed and signed with Ed25519 by a
 host-side signer the guest cannot reach, and anchored in a hash
-chained transparency log. The grader runs host-side, after the
-candidate's process is gone. Verification is offline and free
-forever.
+chained transparency log. That seal is cryptographic proof of execution.
+The grader runs host-side, after the candidate's process is gone.
+Verification is offline and free forever.
 
 Site: https://runseal.tech | Source:
 https://github.com/zambodotdev/runseal | PyPI: runsealtech
@@ -94,6 +94,8 @@ runseal replay receipt.json        # REPLAY: MATCH
 
 For `run` with no grader, the CLI exits with the guest program's own exit code,
 passed through unchanged. With `--grader`, the CLI exits with the grader's exit code, because the grader's verdict is the result of a sealed eval; the guest's code stays in the receipt. `verify` exits 0 on PASS and 1 on FAIL.
+
+For SWE-bench style evals, the template at https://runseal.tech/template-swe-bench runs the candidate's patch in one sandbox and the grader in its own, so the score comes back under a verifiable receipt from a grader the candidate never shared a sandbox with.
 
 ## Evidence packs and completeness
 
@@ -231,7 +233,8 @@ A receipt does not prove the computation was correct, that the
 grader was any good, or that the operator is honest about anything
 outside the recorded run. A hand-picked evidence pack does not
 prove nothing was omitted; completeness comes from the
-pre-registered manifest and the `--all` pack above.
+pre-registered manifest and the `--all` pack above,
+so a score cannot be cherry-picked after the fact.
 
 If the sandbox itself fails, the run is NO VERDICT, never a score
 of zero and never a pass: the receipt's outcome says so, the

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "runsealtech"
-version = "0.5.10"
-description = "Runseal: the receipt-native sandbox for AI agents. Every run returns a verifiable AER-1 receipt."
+version = "0.5.11"
+description = "Runseal: the receipt-native sandbox for AI agents. A verifiable receipt for every run."
 authors = [{ name = "Brennan Zambo", email = "brennanzambo@zambo.dev" }]
 readme = "README.md"
 license = { text = "Apache-2.0" }

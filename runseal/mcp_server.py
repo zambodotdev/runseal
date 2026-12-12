@@ -56,9 +56,17 @@ TOOLS = [
             "$12/mo, Pro $49/mo (Pro annual $490, pay once), Eval $299/mo. "
             "To buy without a page visit, POST to "
             "https://runseal-registry.netlify.app/api/order with "
-            "{\"item\": \"starter_once\" | \"pro_once\" | "
-            "\"pro_annual_once\" | \"eval_once\"}; amounts are set "
-            "server-side and it returns a PayPal payment URL."
+            "{\"item\": \"starter_once\"} (the other items are "
+            "\"pro_once\", \"pro_annual_once\", \"eval_once\" and "
+            "\"verdict\"); amounts are set server-side and it "
+            "returns a PayPal "
+            "payment URL. The verdict item is the cheat-corpus "
+            "verdict run, $49 once, not a plan. Creating an order "
+            "is not a purchase. "
+            "After paying at the PayPal URL it returns, claim by "
+            "emailing rambozambo@muse.ai: for a plan, quote the "
+            "plan and amount on the PayPal receipt; for the "
+            "verdict run, quote verdict and the $49 amount."
         ),
         "inputSchema": {
             "type": "object",
@@ -88,7 +96,16 @@ TOOLS = [
             "Hobby $0) and at https://runseal.tech/verify. Paid plans at "
             "https://runseal.tech: Starter $12/mo, Pro $49/mo (Pro "
             "annual $490, pay once), Eval $299/mo; buy by POST to "
-            "https://runseal-registry.netlify.app/api/order."
+            "https://runseal-registry.netlify.app/api/order with "
+            "{\"item\": \"starter_once\"} (the other items are "
+            "\"pro_once\", \"pro_annual_once\", \"eval_once\" and "
+            "\"verdict\"). The verdict item is the cheat-corpus "
+            "verdict run, "
+            "$49 once, not a plan. Creating an order is not a "
+            "purchase. After paying at the PayPal URL it returns, "
+            "claim by emailing rambozambo@muse.ai: for a plan, "
+            "quote the plan and amount on the PayPal receipt; "
+            "for the verdict run, quote verdict and the $49 amount."
         ),
         "inputSchema": {
             "type": "object",

@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog: runsealtech releases in plain words</title>
-<meta name="description" content="Every runsealtech release from 0.1.0 to 0.5.10, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
+<meta name="description" content="Every runsealtech release from 0.1.0 to 0.5.11, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
 <link rel="canonical" href="https://runseal.tech/docs/changelog">
 <meta property="og:type" content="website"><meta property="og:title" content="Changelog: runsealtech releases in plain words">
-<meta property="og:description" content="Every runsealtech release from 0.1.0 to 0.5.10, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
+<meta property="og:description" content="Every runsealtech release from 0.1.0 to 0.5.11, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
 <meta property="og:image" content="https://runseal.tech/assets/og-docs-changelog.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/docs/changelog">
 <meta name="twitter:card" content="summary_large_image">
@@ -579,7 +579,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://runseal.tech/docs/"}, {"@type": "ListItem", "position": 3, "name": "Changelog", "item": "https://runseal.tech/docs/changelog"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Changelog: runsealtech releases in plain words", "description": "Every runsealtech release from 0.1.0 to 0.5.10, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.", "dateModified": "2026-12-11", "datePublished": "2026-12-07", "image": "https://runseal.tech/assets/og-docs-changelog.png", "author": {"@type": "Organization", "name": "Runseal", "url": "https://runseal.tech/", "logo": "https://runseal.tech/assets/logo.svg"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Changelog: runsealtech releases in plain words", "description": "Every runsealtech release from 0.1.0 to 0.5.11, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.", "dateModified": "2026-12-11", "datePublished": "2026-12-07", "image": "https://runseal.tech/assets/og-docs-changelog.png", "author": {"@type": "Organization", "name": "Runseal", "url": "https://runseal.tech/", "logo": "https://runseal.tech/assets/logo.svg"}}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
@@ -609,7 +609,12 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h1>Changelog: runsealtech releases in plain words</h1>
 <p>Every release of the <code>runsealtech</code> package, newest first, described by what changed for the people who use it. No internal ticket numbers, no inflated claims: if a release fixed a defect, this page says what the defect was.</p>
 
-</section><h2>0.5.10</h2>
+</section><h2>0.5.11</h2>
+<div class="card">
+<p>0.5.11 is the embedding release. The MCP server's tool descriptions now carry the complete buy route: the item list includes the cheat-corpus verdict run ($49 once, not a plan), the descriptions state that creating an order is not a purchase, and they give the claim step, by email, for a plan buyer and for the verdict buyer, so an agent working through the server can price a purchase, route it, and tell its human how to claim it without visiting a page. The two one-time CLI notes (after the cheat check demo and after a first verify PASS) now state the prices beside the paid layer: Starter $12/mo, Pro $49/mo, Eval $299/mo. The package summary and description say in plain words what the product already did: a verifiable receipt for every run, the seal as cryptographic proof of execution, a SWE-bench style sealed-grader template, and completeness that means a score cannot be cherry-picked after the fact. Receipt format, exit codes and the signer protocol are untouched, and every earlier receipt verifies exactly as before.</p>
+</div>
+
+<h2>0.5.10</h2>
 <div class="card">
 <p>0.5.10 is the install experience release, from a timed first five minutes audit of 0.5.9 run as a stranger. The PyPI page now renders the current README: the one that links the live demo, cites the differential study's public dataset (DOI 10.5281/zenodo.25104540), and states the pricing canon exactly (the paid layer is hosted proof pages, the verified badge and priority support; storing, verifying and looking up receipts in the registry is free for everyone). The artifacts now carry their author, Brennan Zambo, in their own metadata, and the package summary is one clean line. In the CLI: runseal --version prints the version instead of an argparse error; the top level help names the first command to run; runseal pubkey reports a signer that cannot start in one line instead of a Python traceback; and at the two success moments, the cheat check demo and a first verify PASS, a short note on stderr says what was just proven, that verification stays free and offline forever, where the study lives, and what the paid layer is. Each note fires once per Runseal home, never repeats, and RUNSEAL_NO_NOTES=1 silences both. Stdout is byte for byte unchanged everywhere, so scripts and verdict parsing are untouched. Nine new tests pin the new behavior; the suite is 177 strong. Receipt format, exit codes and the signer protocol are untouched, and every earlier receipt verifies exactly as before.</p>
 </div>

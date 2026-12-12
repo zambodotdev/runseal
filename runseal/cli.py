@@ -323,7 +323,8 @@ def main(argv=None):
                 "demo is the small version of the measured study (16 "
                 "receipts, public data): https://doi.org/10.5281/zenodo.25104540\n"
                 "note: paid plans add hosted proof pages, the verified badge "
-                "and priority support: https://runseal.tech/sandbox-pricing-compared",
+                "and priority support (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
+                "https://runseal.tech/sandbox-pricing-compared",
             )
         return 0 if summary["as_expected"] else 1
 
@@ -935,7 +936,8 @@ def main(argv=None):
                 "curl -X POST https://runseal-registry.netlify.app/receipts "
                 "--data-binary @%s\n"
                 "note: hosted proof pages, the verified badge and priority "
-                "support are the paid layer: "
+                "support are the paid layer (Starter $12/mo, Pro $49/mo, "
+                "Eval $299/mo): "
                 "https://runseal.tech/sandbox-pricing-compared" % args.receipt,
             )
         return 0 if ok else 1
