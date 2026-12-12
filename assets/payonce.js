@@ -30,14 +30,29 @@
  *
  * SDK source: pages load a capture-intent SDK under the
  * paypalOnce namespace for this module, with the buttons and
- * funding-eligibility components and
- * enable-funding=applepay,googlepay,card on the load, which is
- * what the standalone per-source Buttons pattern requires. One
- * page (the verdict page) already loads a capture-intent SDK as
- * the global paypal object; its script tag for this module
- * carries data-paypal-global="1" to opt into that instance, and
- * its load carries the same funding enablement. The subscription
- * SDK instance (vault / intent=subscription) is never used here.
+ * funding-eligibility components. The load deliberately carries
+ * NO enable-funding parameter: on 2026-12-12 the live SDK
+ * endpoint answered the enable-funding=applepay,googlepay,card
+ * load with HTTP 400 and PayPal's own validation error
+ * ("Invalid query value for enable-funding: googlepay"), so the
+ * script threw before defining the namespace and no button ever
+ * rendered on a real device, while the stubbed harness (which
+ * never validates the query string) passed every check. The
+ * same URL without enable-funding returns the full SDK, and
+ * each per-source Buttons instance gates itself through
+ * isEligible(), so the parameter bought nothing. One page (the
+ * verdict page) already loads a capture-intent SDK as the
+ * global paypal object; its script tag for this module carries
+ * data-paypal-global="1" to opt into that instance. The
+ * subscription SDK instance (vault / intent=subscription) is
+ * never used here.
+ *
+ * Failure states are kept strictly separate. If the buttons
+ * cannot load or none renders, the overlay says exactly that
+ * (nothing was charged or attempted) and promotes the classic
+ * checkout link to the primary action. The "did not go through"
+ * line is reserved for a payment attempt that actually errored
+ * after a button rendered.
  */
 (function () {
   "use strict";
@@ -95,6 +110,8 @@
     ".po-slot + .po-slot{margin-top:8px}",
     ".po-wait{font-size:13.5px;color:var(--mut,#8FA8A0);margin:6px 0 0}",
     ".po-err{font-size:13.5px;line-height:1.55;margin:12px 0 0;color:var(--txt,#F4FAF6)}",
+    ".po-loaderr{font-size:13.5px;line-height:1.55;margin:12px 0 0;color:var(--txt,#F4FAF6)}",
+    ".po-classic{display:block;text-align:center;background:var(--acc,#3EF2B2);color:#0B1520;font-weight:600;font-size:15px;line-height:1.3;padding:13px 16px;border-radius:10px;text-decoration:none;margin-top:12px}",
     ".po-fb{font-size:13px;color:var(--mut,#8FA8A0);margin:16px 0 0;border-top:1px solid var(--line2,#26384A);padding-top:13px}",
     ".po-fb a,.po-err a{color:var(--acc,#3EF2B2)}",
     ".po-notnow{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut,#8FA8A0);font-size:13.5px;cursor:pointer;padding:6px 10px}",
@@ -105,9 +122,11 @@
   ].join("\n");
 
   var scrim = null, titleEl = null, lineEl = null, btnsEl = null,
-      waitEl = null, errEl = null, fbLink = null, errLink = null,
+      waitEl = null, errEl = null, loadErrEl = null, fbLink = null,
+      errLink = null, classicLink = null,
       closeBtn = null, notNowBtn = null, buttonsInsts = [],
-      lastFocus = null, waitTimer = null;
+      lastFocus = null, waitTimer = null, watchTimer = null,
+      anyRenderedNow = false;
 
   function closeAllButtons() {
     for (var i = 0; i < buttonsInsts.length; i++) {
@@ -135,6 +154,7 @@
       '<div class="po-btns"></div>' +
       '<p class="po-wait">Loading the secure PayPal buttons.</p>' +
       '<p class="po-err" hidden>That payment did not go through, and nothing was charged. You can try again here, or use the <a class="po-alt" target="_blank" rel="noopener">classic PayPal checkout page</a>.</p>' +
+      '<p class="po-loaderr" hidden>The payment buttons could not load here. Nothing was charged or attempted.<a class="po-classic" target="_blank" rel="noopener">Open the classic PayPal checkout page</a></p>' +
       '<p class="po-fb">Buttons not appearing? Open the <a class="po-alt" target="_blank" rel="noopener">classic PayPal checkout page</a> instead.</p>' +
       '<button type="button" class="po-notnow">Not now</button>' +
       "</div>";
@@ -144,8 +164,10 @@
     btnsEl = scrim.querySelector(".po-btns");
     waitEl = scrim.querySelector(".po-wait");
     errEl = scrim.querySelector(".po-err");
+    loadErrEl = scrim.querySelector(".po-loaderr");
     fbLink = scrim.querySelector(".po-fb .po-alt");
     errLink = scrim.querySelector(".po-err .po-alt");
+    classicLink = scrim.querySelector(".po-loaderr .po-classic");
     closeBtn = scrim.querySelector(".po-x");
     closeBtn.addEventListener("click", closeOverlay);
     notNowBtn = scrim.querySelector(".po-notnow");
@@ -169,9 +191,32 @@
     });
   }
 
+  // Payment-attempt error: shown only after a rendered button's
+  // attempt actually errored. Never used for a load failure.
   function showError() {
     if (waitEl) waitEl.hidden = true;
+    if (loadErrEl) loadErrEl.hidden = true;
     if (errEl) errEl.hidden = false;
+  }
+
+  // Load failure: the SDK never arrived, or no funding source
+  // rendered. Nothing was charged or attempted in this state,
+  // and the copy says exactly that; the classic checkout link
+  // becomes the primary action.
+  function showLoadError() {
+    if (anyRenderedNow) return;
+    if (waitEl) waitEl.hidden = true;
+    if (errEl) errEl.hidden = true;
+    if (loadErrEl) loadErrEl.hidden = false;
+  }
+
+  // A button rendered: the wait is over, any load-failure state
+  // is withdrawn, and the watchdog stands down.
+  function noteRendered() {
+    anyRenderedNow = true;
+    if (watchTimer) { clearTimeout(watchTimer); watchTimer = null; }
+    if (waitEl) waitEl.hidden = true;
+    if (loadErrEl) loadErrEl.hidden = true;
   }
 
   // The wallet-first stack, in render order. Apple Pay and
@@ -206,18 +251,24 @@
         tries += 1;
         var s2 = sdk();
         if (s2) { clearInterval(waitTimer); renderButtons(item); }
-        else if (tries >= 40) { clearInterval(waitTimer); showError(); }
+        else if (tries >= 40) { clearInterval(waitTimer); showLoadError(); }
       }, 150);
       return;
     }
-    var pending = 0, anyRendered = false, allSettled = false;
+    var pending = 0, anyRendered = false, allSettled = false, started = 0;
     function settle() {
-      if (allSettled || pending > 0) return;
+      // Only once every instance has been constructed AND every
+      // render has finished: pending returns to zero between
+      // instances while the loop is still constructing the rest,
+      // and settling there would call the outcome before the
+      // later sources were even tried.
+      if (allSettled || started < STACK.length || pending > 0) return;
       allSettled = true;
-      if (anyRendered) { if (waitEl) waitEl.hidden = true; }
-      else showError();
+      if (anyRendered) { noteRendered(); }
+      else showLoadError();
     }
     STACK.forEach(function (name) {
+      started += 1;
       var slot = document.createElement("div");
       slot.className = "po-slot";
       slot.setAttribute("data-po-slot", name.toLowerCase());
@@ -255,7 +306,7 @@
           onApprove: function (data, actions) {
             return actions.order.capture().then(function () {
               window.location.href = SUCCESS_URL + "?item=" + item.key;
-            });
+            }).catch(function () { showError(); });
           },
           onCancel: function () { closeOverlay(); },
           onError: function () { if (inst && inst.__poRendered) showError(); }
@@ -276,13 +327,13 @@
         p.then(function () {
           inst.__poRendered = true;
           anyRendered = true;
-          if (waitEl) waitEl.hidden = true;
+          noteRendered();
           finish(true);
         }, function () { finish(false); });
       } else {
         inst.__poRendered = true;
         anyRendered = true;
-        if (waitEl) waitEl.hidden = true;
+        noteRendered();
         finish(true);
       }
     });
@@ -292,23 +343,36 @@
     if (!scrim) build();
     closeAllButtons();
     clearInterval(waitTimer);
+    if (watchTimer) { clearTimeout(watchTimer); watchTimer = null; }
+    anyRenderedNow = false;
     btnsEl.innerHTML = "";
     errEl.hidden = true;
+    loadErrEl.hidden = true;
     waitEl.hidden = false;
     titleEl.textContent = item.name;
     lineEl.textContent = item.line;
     fbLink.href = href;
     errLink.href = href;
+    classicLink.href = href;
     lastFocus = document.activeElement;
     scrim.hidden = false;
     document.body.classList.add("po-lock");
     if (closeBtn) closeBtn.focus();
     renderButtons(item);
+    // Watchdog: if no button has rendered about six seconds
+    // after the overlay opened (slow or hung SDK, renders that
+    // never settle), stop waiting and promote the classic
+    // checkout to the primary action.
+    watchTimer = setTimeout(function () {
+      watchTimer = null;
+      if (!scrim.hidden) showLoadError();
+    }, 6000);
   }
 
   function closeOverlay() {
     if (!scrim) return;
     clearInterval(waitTimer);
+    if (watchTimer) { clearTimeout(watchTimer); watchTimer = null; }
     scrim.hidden = true;
     document.body.classList.remove("po-lock");
     closeAllButtons();
