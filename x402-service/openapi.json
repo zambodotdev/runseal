@@ -1,0 +1,264 @@
+{
+  "info": {
+    "contact": {
+      "email": "rambozambo@muse.ai",
+      "name": "Runseal",
+      "url": "https://runseal.tech"
+    },
+    "description": "Paid per use proof issuance for Runseal receipts, payable by agents over the x402 protocol: 1.00 USDC on Base mainnet (network eip155:8453, scheme exact) to 0xb753be5Eac5B29c711051DfF91279834e9C9b9AC. POST a genuine Runseal (AER-1) receipt; on payment the service stores it in the public registry, having run the full 30-check verification, and returns the public proof page URL and the verified badge URL for that receipt. The receipt is verified before any payment is settled: a receipt that fails verification is refused with a 422 naming every failed check, and no payment is taken. Storing, verifying and looking up receipts in the registry is free forever; this endpoint sells the issuance performed as a service. It is not a plan or a subscription. By Brennan Zambo.",
+    "title": "Runseal hosted proof issuance (x402)",
+    "version": "1.0.0",
+    "x-guidance": "Use POST /proof when you hold a Runseal (AER-1) receipt and need hosted proof of it: a public proof page and a verified badge that anyone can recheck. The JSON body is the receipt object itself (or an object with the receipt under a \"receipt\" key). The receipt is verified before payment settles; a failing receipt returns 422 with the failed checks named and no payment is taken. Checking a receipt is free at https://runseal.tech/verify and in the public registry; pay for this route only to have the issuance performed and hosted as a service. GET /proof/{receiptId} reads back an existing issuance for free."
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "description": "Returns the full service description: what the paid endpoint issues, its price and payment terms, the input and output shapes, the idempotency rule, and the free registry paths.",
+        "responses": {
+          "200": {
+            "description": "Service description JSON."
+          }
+        },
+        "summary": "Service description (free)"
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "The OpenAPI description of this service."
+          }
+        },
+        "summary": "This OpenAPI document (free)"
+      }
+    },
+    "/proof": {
+      "get": {
+        "description": "The free description of the paid resource, same body as GET /.",
+        "responses": {
+          "200": {
+            "description": "Service description JSON."
+          }
+        },
+        "summary": "Resource description (free)"
+      },
+      "post": {
+        "description": "Body: a Runseal AER-1 receipt JSON object (or an object with the receipt under a \"receipt\" key). Without a payment header, a valid receipt receives the x402 402 handshake. With a PAYMENT-SIGNATURE (x402 v2) or X-PAYMENT (v1) header carrying a signed EIP-3009 authorization, the payment is verified and settled through the facilitator and the issuance is returned. The receipt is always verified first: a failing receipt gets a 422 with the failed checks named and no payment is settled. Issuance is idempotent by receipt id: paying for the same receipt twice issues once and returns the same proof URL.",
+        "parameters": [
+          {
+            "description": "x402 v2 payment payload, base64 encoded JSON.",
+            "in": "header",
+            "name": "PAYMENT-SIGNATURE",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "x402 v1 payment payload, base64 encoded JSON (network \"base\").",
+            "in": "header",
+            "name": "X-PAYMENT",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "description": "A Runseal AER-1 receipt object.",
+                "required": [
+                  "id",
+                  "receipt_schema_version",
+                  "created_at",
+                  "tool",
+                  "provenance_class",
+                  "canonical_bytes",
+                  "output_hash",
+                  "verification_status"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "badge_markdown": {
+                      "description": "Ready to paste badge markdown linking the badge to the proof page.",
+                      "type": "string"
+                    },
+                    "badge_url": {
+                      "description": "The verified badge SVG, to hotlink or embed.",
+                      "type": "string"
+                    },
+                    "issued": {
+                      "type": "boolean"
+                    },
+                    "issued_at": {
+                      "type": "string"
+                    },
+                    "payment": {
+                      "properties": {
+                        "amount_atomic": {
+                          "type": "string"
+                        },
+                        "asset": {
+                          "type": "string"
+                        },
+                        "network": {
+                          "type": "string"
+                        },
+                        "pay_to": {
+                          "type": "string"
+                        },
+                        "payer": {
+                          "type": "string"
+                        },
+                        "transaction": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "proof_url": {
+                      "description": "Public proof page for this receipt.",
+                      "type": "string"
+                    },
+                    "receipt_id": {
+                      "type": "string"
+                    },
+                    "verification": {
+                      "properties": {
+                        "checks_passed": {
+                          "type": "integer"
+                        },
+                        "checks_run": {
+                          "type": "integer"
+                        },
+                        "verdict": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "issued",
+                    "receipt_id",
+                    "proof_url",
+                    "badge_url",
+                    "verification",
+                    "payment"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Proof issued (or the stored issuance, on an idempotent repeat)."
+          },
+          "402": {
+            "description": "x402 Payment Required. The body is the PaymentRequired object (x402Version, error, resource, accepts, extensions.bazaar) and the same object is carried base64 encoded in the PAYMENT-REQUIRED response header. Retry the POST with the payment header set.",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64 encoded PaymentRequired JSON.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A different receipt is already stored under this receipt id; issuance is impossible for this id. No payment was settled."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "checks": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "failed_checks": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "verdict": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The receipt failed verification. The body names every failed check in failed_checks and carries the full checks list. No payment was taken or settled; fix the receipt and retry."
+          },
+          "502": {
+            "description": "The facilitator could not be reached, or settlement could not be confirmed. No issuance was recorded."
+          },
+          "503": {
+            "description": "The registry could not be checked, so issuance cannot be confirmed. No payment was settled."
+          }
+        },
+        "summary": "Issue a hosted proof for one receipt (x402, 1.00 USDC)",
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "1.00"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "tags": [
+          "receipts",
+          "verification",
+          "proof",
+          "evals",
+          "ai-agents",
+          "audit-trail"
+        ]
+      }
+    },
+    "/proof/{receiptId}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "receiptId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The stored issuance record for this receipt id."
+          },
+          "404": {
+            "description": "No proof issuance exists for this receipt id yet."
+          }
+        },
+        "summary": "Read an existing issuance (free)"
+      }
+    }
+  }
+}
