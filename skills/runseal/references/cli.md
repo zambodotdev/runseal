@@ -1,4 +1,4 @@
-# Runseal CLI reference (runsealtech 0.5.15)
+# Runseal CLI reference (runsealtech 0.5.16)
 
 Entry points: `python3 -m runseal` or `runseal`. Every subcommand accepts
 `--help`. This reference condenses the shipped `--help` output; where they
@@ -11,9 +11,11 @@ differ, `--help` on the installed package wins.
 | `run` | Run a code file and write a receipt |
 | `verify` | Independently verify a receipt |
 | `replay` | Re-execute a receipt and compare output hashes |
+| `regrade` | Re-grade a sealed run's outputs with a grader, without re-running the guest |
 | `manifest` | Pre-register an eval run: commit to the task set and grader before anything runs |
 | `evidence-pack` | Bundle receipts plus their chain proof into one evidence pack |
 | `verify-pack` | Verify an evidence pack standalone |
+| `publish` | Store receipts in the public registry and print their proof page URLs |
 | `checkpoint` | Print the signer's signed checkpoint of the transparency log head |
 | `redteam` | Run the maintained cheat corpus against your grader and reference solution |
 | `migrate` | Scan a project for e2b, daytona, modal, runloop calls |
@@ -105,6 +107,10 @@ runseal verify-pack pack
   inside it; the pack states the range and verification enforces it.
 - `verify-pack` re-verifies every receipt in the pack and prints the
   pack's merkle root.
+- `verify-pack --tally`: also print the per-receipt grade tally: one
+  line per receipt naming its manifest task, its agent and the grade
+  sealed inside it, then the counts. Without --tally the output is
+  unchanged.
 
 ## init
 
@@ -123,9 +129,27 @@ Receipts and the transparency log live under the local Runseal home
 (the signer's key and log). Keep the log with the receipts: chain checks
 and `--all` packs read it.
 
-## replay, checkpoint, redteam, pubkey, mcp
+## publish
+
+```
+runseal publish [--registry REGISTRY] [--timeout TIMEOUT] files...
+```
+
+- Takes receipt files and evidence pack files; a pack publishes every
+  receipt inside it. Each receipt is verified locally first (one that
+  does not verify is never sent), then stored in the registry; the
+  proof page URL is printed per receipt.
+- Storing is free for everyone, forever, with no account. First write
+  wins: different bytes under an id that is already stored answer a
+  conflict and the first receipt stays; re-storing identical bytes is
+  idempotent. Exit 0 when every receipt was stored, 1 when any was not.
+- `--registry`: the registry base URL (default the public registry,
+  https://runseal-registry.netlify.app).
+
+## replay, regrade, checkpoint, redteam, pubkey, mcp
 
 - `runseal replay RECEIPT`: re-execute a receipt and compare output hashes. Exit 0 on MATCH, 1 on DIVERGED or FAIL, 3 on NO_VERDICT. Replay re-executes under the standard 60 second limit and takes no --timeout flag.
+- `runseal regrade TARGET --grader FILE [--grader-language {python,javascript}] [--timeout TIMEOUT]`: re-grade a sealed run's outputs without re-running the guest. TARGET is a receipt file or an evidence pack (every receipt inside is re-graded). The grader runs host-side against the outputs sealed in the receipt (guest_result.json and outputs/, the shape the original grading used) and the recomputed grade is compared with the sealed one. Exit 0 on MATCH or GRADED (the receipt sealed no grade), 1 on DIVERGED or FAIL, 3 on NO VERDICT. A receipt that does not verify is never graded.
 - `runseal checkpoint [--out FILE]`: print the signer-signed checkpoint of the local transparency log ({log_id, count, head_hash, at}).
 - `runseal redteam --grader FILE --reference FILE [--inputs inputs.json] [--out redteam-report.json]`: run the maintained corpus of 12 known cheats against your grader and a reference solution that should pass it. Note: redteam --inputs takes the path to a JSON file, while run --inputs takes the JSON object itself. It exits 0 when the report verdict is PASS and 1 otherwise.
 - `runseal pubkey`: print the local signer public key.

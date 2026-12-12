@@ -1,5 +1,5 @@
-"""runseal CLI: run, verify, replay, evidence-pack, verify-pack,
-manifest, redteam, migrate, pubkey, mcp.
+"""runseal CLI: run, verify, replay, regrade, evidence-pack,
+verify-pack, publish, manifest, redteam, migrate, pubkey, mcp.
 
 Exit codes: for `run` with no grader, the guest program's own exit
 code, passed through unchanged (a guest that exits 3 makes the CLI
@@ -11,6 +11,9 @@ timeout, which seals exit code -9, exits 137. NO VERDICT is the
 other exception: when the sandbox's own infrastructure failed, the
 CLI exits 3 and prints NO VERDICT, because there is no task result
 to report. verify and verify-pack exit 0 on PASS and 1 on FAIL.
+regrade exits 0 on MATCH or GRADED, 1 on DIVERGED or FAIL, and 3
+on NO VERDICT, the same shape as replay. publish exits 0 when
+every receipt was stored and 1 when any was not.
 """
 import argparse
 import base64
@@ -20,7 +23,7 @@ import os
 import sys
 
 from ._version import __version__
-from .evidence import build_evidence_pack, verify_evidence_pack
+from .evidence import build_evidence_pack, pack_tally, verify_evidence_pack
 from .receipt import TransparencyLog, first_chain_break, public_key_hex
 from .runner import InfraFailure, Sandbox
 from .verify import replay_receipt, verify_receipt
@@ -236,6 +239,33 @@ def main(argv=None):
 
     p_vpack = sub.add_parser("verify-pack", help="verify an evidence pack standalone")
     p_vpack.add_argument("pack")
+    p_vpack.add_argument(
+        "--tally",
+        action="store_true",
+        help="also print the per-receipt grade tally: one line per receipt "
+        "naming its task and the grade sealed inside it, then the counts",
+    )
+
+    p_pub = sub.add_parser(
+        "publish",
+        help="store receipts in the public registry and print their proof page URLs",
+        epilog="takes receipt files and evidence packs (a pack publishes every "
+        "receipt inside it). Storing is free for everyone, forever, with no "
+        "account. Exit 0 when every receipt was stored, 1 when any was not.",
+    )
+    p_pub.add_argument("files", nargs="+", help="receipt JSON files and evidence pack files")
+    p_pub.add_argument(
+        "--registry",
+        default=None,
+        help="registry base URL (default: the public registry, "
+        "https://runseal-registry.netlify.app)",
+    )
+    p_pub.add_argument(
+        "--timeout",
+        type=int,
+        default=30,
+        help="seconds to wait for the registry per receipt (default 30)",
+    )
 
     p_verify = sub.add_parser("verify", help="independently verify a receipt")
     p_verify.add_argument("receipt")
@@ -250,6 +280,28 @@ def main(argv=None):
 
     p_replay = sub.add_parser("replay", help="re-execute a receipt and compare output hashes")
     p_replay.add_argument("receipt")
+
+    p_regrade = sub.add_parser(
+        "regrade",
+        help="re-grade a sealed run's outputs with a grader, without re-running the guest",
+        epilog="takes a receipt file or an evidence pack (every receipt in the "
+        "pack is re-graded). The grader runs host-side against the outputs "
+        "sealed in the receipt, in the same shape the original grading used. "
+        "Exit codes: 0 on MATCH or GRADED, 1 on DIVERGED or FAIL, 3 on NO VERDICT.",
+    )
+    p_regrade.add_argument("target", help="receipt JSON file or evidence pack file")
+    p_regrade.add_argument(
+        "--grader",
+        required=True,
+        help="grader program file: runs host-side against the sealed outputs",
+    )
+    p_regrade.add_argument("--grader-language", default=None, choices=["python", "javascript"])
+    p_regrade.add_argument(
+        "--timeout",
+        type=int,
+        default=60,
+        help="stop the grader after this many seconds (default 60, maximum 3600)",
+    )
 
     p_mig = sub.add_parser("migrate", help="scan a project for e2b, daytona, modal, runloop calls")
     p_mig.add_argument("path", nargs="?", default=".")
@@ -838,6 +890,9 @@ def main(argv=None):
         ok, reasons = verify_evidence_pack(pack)
         for r in reasons:
             print(r)
+        if args.tally:
+            for line in pack_tally(pack):
+                print(line)
         mr = pack.get("merkle_root") if isinstance(pack, dict) else None
         if isinstance(mr, str) and mr:
             print("VERDICT: %s merkle_root=%s" % ("PASS" if ok else "FAIL", mr))
@@ -996,6 +1051,220 @@ def main(argv=None):
             return 0
         if status == "NO_VERDICT":
             return 3
+        return 1
+
+    if args.cmd == "regrade":
+        from .publish import receipts_of
+        from .regrade import regrade_receipt
+
+        if not 1 <= args.timeout <= 3600:
+            print(
+                "FAIL: --timeout must be between 1 and 3600 seconds (got %d)." % args.timeout,
+                file=sys.stderr,
+            )
+            return 2
+        try:
+            with open(args.grader) as f:
+                grader_code = f.read()
+        except OSError as e:
+            print(
+                "FAIL: cannot read the grader file %s (%s). Check the path and try again."
+                % (args.grader, e.strerror or e),
+                file=sys.stderr,
+            )
+            print("REGRADE: FAIL")
+            return 1
+        try:
+            with open(args.target) as f:
+                document = json.load(f)
+        except OSError as e:
+            print("FAIL: cannot read %s (%s). Check the path and try again." % (args.target, e.strerror or e), file=sys.stderr)
+            print("REGRADE: FAIL")
+            return 1
+        except Exception:
+            print("FAIL: %s is not valid JSON, so it cannot be a receipt or an evidence pack." % args.target, file=sys.stderr)
+            print("REGRADE: FAIL")
+            return 1
+        receipts = receipts_of(document)
+        if receipts is None:
+            print("FAIL: %s is neither a receipt nor an evidence pack." % args.target, file=sys.stderr)
+            print("REGRADE: FAIL")
+            return 1
+        from .canonical import sha256_hex as _sha256_hex
+
+        print(
+            "grader sha256:%s%s"
+            % (
+                _sha256_hex(grader_code),
+                (" (language %s)" % args.grader_language) if args.grader_language else "",
+            )
+        )
+        counts = {"MATCH": 0, "DIVERGED": 0, "GRADED": 0, "FAIL": 0, "NO_VERDICT": 0}
+        for rcpt in receipts:
+            status, details = regrade_receipt(
+                rcpt, grader_code, language=args.grader_language, timeout=args.timeout
+            )
+            counts[status] += 1
+            rid = details.get("receipt_id") or (rcpt.get("id") if isinstance(rcpt, dict) else None)
+            if status == "FAIL":
+                for r in details.get("verify_reasons") or []:
+                    print(r)
+                print("receipt %s: not graded (the receipt does not verify)" % rid)
+                continue
+            if status == "NO_VERDICT":
+                infra = details.get("infra") or {}
+                if infra:
+                    print(
+                        "receipt %s: NO VERDICT: the grader produced no verdict (%s: %s)"
+                        % (rid, infra.get("failure_kind"), infra.get("detail"))
+                    )
+                else:
+                    print(
+                        "receipt %s: NO VERDICT: the original run produced no verdict, "
+                        "so there are no task outputs to grade" % rid
+                    )
+                continue
+            sealed = details.get("sealed_grader")
+            recomputed = details.get("recomputed") or {}
+
+            def _grade_word(exit_code):
+                if exit_code is None:
+                    return "NO VERDICT"
+                return "PASS" if exit_code == 0 else "FAIL"
+
+            if sealed is None:
+                print(
+                    "receipt %s: sealed grade none; recomputed grade %s (grader exit %s)"
+                    % (rid, _grade_word(recomputed.get("exit_code")), recomputed.get("exit_code"))
+                )
+            else:
+                print(
+                    "receipt %s: sealed grade %s (grader exit %s); recomputed grade %s (grader exit %s)"
+                    % (
+                        rid,
+                        _grade_word(sealed.get("exit_code")),
+                        sealed.get("exit_code"),
+                        _grade_word(recomputed.get("exit_code")),
+                        recomputed.get("exit_code"),
+                    )
+                )
+            gout = (recomputed.get("stdout") or "").strip()
+            if gout:
+                if len(gout) > 500:
+                    gout = gout[:500] + "..."
+                print("recomputed grader stdout: %s" % gout)
+            for miss in details.get("outputs_not_supplied") or []:
+                print(
+                    "note: sealed output %s was not supplied to the grader (%s)"
+                    % (miss.get("name"), miss.get("reason"))
+                )
+        total = len(receipts)
+        if counts["NO_VERDICT"]:
+            word, rc = "NO VERDICT", 3
+        elif counts["DIVERGED"]:
+            word, rc = "DIVERGED", 1
+        elif counts["FAIL"]:
+            word, rc = "FAIL", 1
+        elif counts["GRADED"] and not counts["MATCH"]:
+            word, rc = "GRADED", 0
+        elif counts["GRADED"]:
+            word, rc = "MATCH", 0
+        else:
+            word, rc = "MATCH", 0
+        if total > 1:
+            print(
+                "REGRADE: %s (%d match, %d diverged, %d graded fresh, %d failed, "
+                "%d no verdict of %d receipts)"
+                % (
+                    word,
+                    counts["MATCH"],
+                    counts["DIVERGED"],
+                    counts["GRADED"],
+                    counts["FAIL"],
+                    counts["NO_VERDICT"],
+                    total,
+                )
+            )
+        else:
+            print("REGRADE: %s" % ("NO_VERDICT" if word == "NO VERDICT" else word))
+        return rc
+
+    if args.cmd == "publish":
+        from .publish import DEFAULT_REGISTRY_URL, publish_receipt, receipts_of
+
+        if args.timeout < 1:
+            print("FAIL: --timeout must be at least 1 second (got %d)." % args.timeout, file=sys.stderr)
+            return 2
+        registry = args.registry or DEFAULT_REGISTRY_URL
+        documents = []
+        for path in args.files:
+            try:
+                with open(path) as f:
+                    documents.append((path, json.load(f)))
+            except OSError as e:
+                print("FAIL: cannot read %s (%s). Check the path and try again." % (path, e.strerror or e), file=sys.stderr)
+                print("PUBLISH: FAIL")
+                return 1
+            except Exception:
+                print("FAIL: %s is not valid JSON, so it cannot be a receipt or an evidence pack." % path, file=sys.stderr)
+                print("PUBLISH: FAIL")
+                return 1
+        stored = 0
+        total = 0
+        for path, document in documents:
+            receipts = receipts_of(document)
+            if receipts is None:
+                print("FAIL: %s is neither a receipt nor an evidence pack." % path)
+                total += 1
+                continue
+            for rcpt in receipts:
+                total += 1
+                result = publish_receipt(rcpt, registry_url=registry, timeout=args.timeout)
+                rid = result.get("receipt_id")
+                status = result.get("status")
+                if status == "stored":
+                    stored += 1
+                    print("stored %s" % rid)
+                    print("proof page: %s" % result["proof_url"])
+                elif status == "unverified":
+                    for r in result.get("verify_reasons") or []:
+                        print(r)
+                    print("FAIL: receipt %s does not verify, so it was not sent" % rid)
+                elif status == "conflict":
+                    print(
+                        "FAIL: receipt %s is already stored with different bytes; "
+                        "the first receipt stays stored and nothing was overwritten. "
+                        "The stored copy: %s" % (rid, result.get("stored_url"))
+                    )
+                elif status == "rejected":
+                    print(
+                        "FAIL: the registry refused receipt %s: %s" % (rid, result.get("detail"))
+                    )
+                elif status == "unreachable":
+                    print(
+                        "FAIL: could not reach the registry at %s (%s); receipt %s was not stored"
+                        % (registry, result.get("detail"), rid)
+                    )
+                else:
+                    print(
+                        "FAIL: the registry answered HTTP %s for receipt %s (%s)"
+                        % (result.get("http_status"), rid, result.get("detail"))
+                    )
+        if stored == total and total > 0:
+            print("PUBLISH: OK (%d receipt%s stored)" % (total, "" if total == 1 else "s"))
+            _note_once(
+                "publish",
+                "note: those receipts now have proof pages anyone can open, "
+                "and storing, verifying and looking up receipts in the "
+                "registry stay free forever.\n"
+                "note: a plan buys that proof layer on the runs you seal "
+                "yourself: hosted proof pages and the verified badge for "
+                "your own project, plus priority support (Starter $12/mo, "
+                "Pro $49/mo, Eval $299/mo): "
+                "https://runseal.tech/sandbox-pricing-compared",
+            )
+            return 0
+        print("PUBLISH: FAIL (%d of %d receipts stored)" % (stored, total))
         return 1
 
     if args.cmd == "migrate":

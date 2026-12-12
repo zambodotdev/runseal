@@ -91,7 +91,7 @@ class TestVersion(CliBase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.5.15\n")
+        self.assertEqual(out.getvalue(), "runseal 0.5.16\n")
 
 
 class TestRunNote(CliBase):

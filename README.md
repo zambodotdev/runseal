@@ -99,6 +99,8 @@ runseal replay receipt.json        # REPLAY: MATCH
 For `run` with no grader, the CLI exits with the guest program's own exit code,
 passed through unchanged. With `--grader`, the CLI exits with the grader's exit code, because the grader's verdict is the result of a sealed eval; the guest's code stays in the receipt. `verify` exits 0 on PASS and 1 on FAIL.
 
+A grade can also be recomputed later, without re-running anything: `runseal regrade receipt.json --grader grade.py` runs a grader host-side against the outputs sealed in the receipt (the same guest_result.json and outputs/ the original grader saw) and prints whether the recomputed grade matches the sealed one (`REGRADE: MATCH`). Point it at an evidence pack and it re-grades every receipt inside. That is how an independent grader re-scores a run long after it finished, or a second grader checks the first.
+
 For SWE-bench style evals, the template at https://runseal.tech/template-swe-bench runs the candidate's patch in one sandbox and the grader in its own, so the score comes back under a verifiable receipt from a grader the candidate never shared a sandbox with.
 
 ## Evidence packs and completeness
@@ -121,20 +123,29 @@ the signed head of the log. The tasks file is a JSON list of tasks; each task is
 
 One condition: `--all` requires the pack to cover the whole transparency log, so this flow assumes a fresh log. If you ran the cheat-check example above in the same home, its runs are already in the log and the pack step will refuse, naming the missing indices. Run this flow with a fresh `RUNSEAL_HOME`, or pass every receipt in the log to `evidence-pack` instead of one receipt with `--all`.
 
-If a task reads `inputs.json`, register the inputs in the tasks file (an `inputs` object on the task) or pass matching inputs with `--inputs` on the run. A run whose inputs differ from the pre-registered ones still seals, but it does not count toward manifest coverage; a task that expects inputs and gets none fails inside the sandbox, and that failure is what its receipt seals. `verify-pack` proves coverage and integrity, not that the grade passed.
+If a task reads `inputs.json`, register the inputs in the tasks file (an `inputs` object on the task) or pass matching inputs with `--inputs` on the run. A run whose inputs differ from the pre-registered ones still seals, but it does not count toward manifest coverage; a task that expects inputs and gets none fails inside the sandbox, and that failure is what its receipt seals. `verify-pack` proves coverage and integrity, not that the grade passed. The grades themselves are a read, not a script: `--tally` prints them per receipt.
 
 ```bash
 runseal manifest create --tasks tasks.json --grader grader.py --out manifest.json
 runseal run task.py --manifest manifest.json --task 0 --grader grader.py --out r0.json
 runseal evidence-pack r0.json --all --manifest manifest.json --out pack.json
 runseal verify-pack pack.json      # fails if a manifest task is missing, extra, or regraded
+runseal verify-pack pack.json --tally   # plus the per-receipt grade tally: task, grade, counts
 runseal checkpoint                 # the signer's signed statement of the log head: count plus head hash
 ```
 
 ## Share the proof
 
 A receipt sitting on your disk convinces nobody. Store it in
-the public registry and it gets a proof page anyone can open:
+the public registry and it gets a proof page anyone can open.
+One step, from the package:
+
+```bash
+runseal publish receipt.json   # stores it and prints the proof page URL
+runseal publish pack.json      # an evidence pack publishes every receipt inside it
+```
+
+The raw API form, for anything that is not the package:
 
 ```bash
 curl -s -X POST https://runseal-registry.netlify.app/receipts \

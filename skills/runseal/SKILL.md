@@ -13,7 +13,7 @@ description: >-
   in a public registry.
 metadata:
   author: Brennan Zambo
-  version: "1.0.9"
+  version: "1.0.10"
 ---
 
 # Runseal: verifiable receipts for agent runs
@@ -37,7 +37,7 @@ pip install runsealtech
 Python 3.10 or later, Linux, no third-party dependencies. The CLI is
 `python3 -m runseal` (also installed as `runseal`).
 
-Skill version 1.0.9. Package version: runsealtech 0.5.15.
+Skill version 1.0.10. Package version: runsealtech 0.5.16.
 
 First contact, the shipped example (an honest candidate and a cheating
 candidate against one host-side grader):
@@ -139,7 +139,9 @@ With `--manifest`, packing refuses unless the receipts cover exactly the
 manifest's tasks: no gaps, no extras, nothing graded by a different grader
 than the one committed. `verify-pack` re-checks every receipt in the pack
 and prints the pack's merkle root. A pack assembled from a spliced or
-incomplete set fails, naming the broken entry.
+incomplete set fails, naming the broken entry. `verify-pack --tally`
+also prints the per-receipt grade tally: one line per receipt naming
+its task and the grade sealed inside it, then the counts.
 
 ### 6. Replay a run
 
@@ -151,12 +153,24 @@ Re-executes the recorded run and compares output hashes against the sealed
 record; a match prints MATCH. Replay checks the record, it does not trust
 it.
 
+To re-score a run without re-running it:
+`python3 -m runseal regrade receipt.json --grader grader.py` runs a
+grader host-side against the outputs sealed in the receipt (the same
+guest_result.json and outputs/ the original grader saw) and prints
+whether the recomputed grade matches the sealed one (REGRADE: MATCH,
+1 on DIVERGED). Given a pack instead of a receipt, it re-grades every
+receipt inside it. A receipt that does not verify is never graded.
+
 ## The public registry (free)
 
 Storing, verifying and looking up receipts in the public registry is free
 for everyone, forever, and needs no account:
 
 ```bash
+# one step, from the package: stores the receipt and prints its proof page URL
+python3 -m runseal publish receipt.json
+# an evidence pack publishes every receipt inside it
+python3 -m runseal publish pack.json
 # store (body is the bare receipt JSON, no wrapper object)
 curl -X POST https://runseal-registry.netlify.app/receipts -H 'Content-Type: application/json' --data-binary @receipt.json
 # verify without the package
@@ -245,7 +259,8 @@ evidence vault. Do not promise them.
 
 - CLI reference: `references/cli.md` in this skill folder (run, verify,
 manifest, evidence-pack, verify-pack, init in detail; for replay,
-checkpoint, redteam, pubkey and mcp, run the subcommand with --help).
+regrade, publish, checkpoint, redteam, pubkey and mcp, run the
+subcommand with --help).
 - Registry API and pricing canon in one place:
   `references/registry-and-pricing.md` in this skill folder.
 - Machine-readable estate: https://runseal.tech/llms.txt and

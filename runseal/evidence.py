@@ -360,3 +360,73 @@ def verify_evidence_pack(pack):
                 "stated log range %s:%s" % (claim.get("from"), claim.get("to"))
             )
     return ok, reasons
+
+
+def pack_tally(pack):
+    """The per-receipt grade tally for a pack: one line per
+    receipt naming its manifest task, its agent and the grade
+    sealed inside it, then one summary line with the counts.
+    Recomputed from the embedded receipts themselves, never from
+    the pack's coverage section, so the tally is a read of the
+    sealed records, not of the pack's claims about them. This is
+    a report of what the receipts record; verify_evidence_pack
+    remains the verdict on whether the pack is genuine."""
+    lines = []
+    counts = {"PASS": 0, "FAIL": 0, "UNGRADED": 0, "NO VERDICT": 0, "UNREADABLE": 0}
+    receipts = pack.get("receipts") if isinstance(pack, dict) else None
+    if not isinstance(receipts, list):
+        return lines
+    for i, rcpt in enumerate(receipts):
+        rid = rcpt.get("id") if isinstance(rcpt, dict) else None
+        label = rid if isinstance(rid, str) and rid else "receipt %d" % i
+        try:
+            payload, _raw = _payload(rcpt)
+            rs = payload["runseal"]
+        except Exception:
+            lines.append("TALLY %s: grade not readable from the sealed payload" % label)
+            counts["UNREADABLE"] += 1
+            continue
+        stamp = []
+        manifest_ref = rs.get("manifest") or {}
+        if isinstance(manifest_ref, dict) and manifest_ref.get("task_id"):
+            stamp.append("task %s" % manifest_ref["task_id"])
+        if rs.get("agent"):
+            stamp.append("agent %s" % rs["agent"])
+        where = (" " + " ".join(stamp)) if stamp else ""
+        outcome = rs.get("outcome") or {}
+        grader = rs.get("grader")
+        if isinstance(outcome, dict) and outcome.get("kind") == "no_verdict":
+            lines.append(
+                "TALLY %s%s: NO VERDICT (infrastructure failure: %s)"
+                % (label, where, outcome.get("failure_kind") or "unknown")
+            )
+            counts["NO VERDICT"] += 1
+        elif isinstance(grader, dict) and grader.get("present"):
+            exit_code = grader.get("exit_code")
+            if exit_code is None:
+                lines.append("TALLY %s%s: NO VERDICT (the grader produced no exit code)" % (label, where))
+                counts["NO VERDICT"] += 1
+            else:
+                word = "PASS" if exit_code == 0 else "FAIL"
+                lines.append(
+                    "TALLY %s%s: grade %s (grader exit %s)" % (label, where, word, exit_code)
+                )
+                counts[word] += 1
+        else:
+            lines.append("TALLY %s%s: UNGRADED (no grader sealed in this receipt)" % (label, where))
+            counts["UNGRADED"] += 1
+    parts = []
+    if counts["PASS"]:
+        parts.append("%d PASS" % counts["PASS"])
+    if counts["FAIL"]:
+        parts.append("%d FAIL" % counts["FAIL"])
+    if counts["UNGRADED"]:
+        parts.append("%d ungraded" % counts["UNGRADED"])
+    if counts["NO VERDICT"]:
+        parts.append("%d no verdict" % counts["NO VERDICT"])
+    if counts["UNREADABLE"]:
+        parts.append("%d unreadable" % counts["UNREADABLE"])
+    lines.append(
+        "TALLY: %s of %d receipts" % (", ".join(parts) if parts else "no receipts", len(receipts))
+    )
+    return lines
