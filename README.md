@@ -337,19 +337,32 @@ E2B's first paid platform tier is Pro at $150/mo and Modal's is
 Team at $250/mo. Starter is $12/mo, and the price includes the
 watched record: your enrolled receipts re-verified every day.
 
-CI: verify receipts in GitHub Actions with the Runseal Verify
-action, `uses: zambodotdev/runseal-action@v1`
-(https://github.com/zambodotdev/runseal-action).
+CI: gate merges on sealed runs with the Runseal Verify action
+(v2), `uses: zambodotdev/runseal-action@v2`
+(https://github.com/zambodotdev/runseal-action). The action runs
+verify-pack --tally on an evidence pack and fails the check on
+any FAIL; set as a required status check, a run that does not seal
+does not merge. The gate is a Pro and Eval mechanism: it guards a
+team's own pipeline.
 
 Minimal workflow step:
 
 ```yaml
-- uses: zambodotdev/runseal-action@v1
+- uses: zambodotdev/runseal-action@v2
   with:
-    receipt: receipts
+    pack: pack.json
 ```
 
-Inputs: receipt (a receipt file or a directory of receipt files), pack (an evidence pack file), manifest (a pre-registered run manifest), fail-on (any or never, default any). At least one of receipt or pack is required. The action outputs a verdict of PASS or FAIL and writes a verdict table to the job summary. Every receipt it checks carries a verifiable receipt record, and verification runs locally in the job.
+Inputs: receipt (a receipt file or a directory of receipt files), pack
+(an evidence pack file), manifest (a pre-registered run manifest), fail-
+on (any or never, default any). At least one of receipt or pack is
+required. For the gate, use pack with fail-on: any: the action runs
+verify-pack --tally on the pack, outputs a verdict of PASS or FAIL, and
+writes the per-receipt grade tally and a verdict table to the job
+summary; any FAIL then fails the check. With fail-on: never the action
+reports the verdict without failing the job. Every receipt it checks
+carries a verifiable receipt record, and verification runs locally in
+the job.
 
 ## License
 

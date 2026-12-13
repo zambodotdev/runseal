@@ -61,7 +61,7 @@
     "cheat corpus redteam: 12 known cheats against your grader",
     "framework adapters: promptfoo, Inspect AI, DeepEval, lm-eval-harness",
     "Inspect AI, LangChain Deep Agents, Harbor and OpenAI Agents SDK integration packages",
-    "GitHub Action: Runseal Verify (zambodotdev/runseal-action@v1)",
+    "GitHub Action: Runseal Verify, the CI gate (zambodotdev/runseal-action@v2)",
     "multi agent runs with per-agent coverage (--agent)",
     "MCP server on stdio (run_code, verify_receipt)",
     "public receipt registry API (verify, store, lookup, stats)"

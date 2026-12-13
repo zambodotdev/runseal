@@ -611,7 +611,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </section><div class="card">
 <h2>What Runseal is</h2>
 <p>Runseal is a product by Brennan Zambo. It runs code in a sandbox and issues a verifiable receipt for each run: a record of the code, inputs, environment and outputs that anyone can check. Try the loop in the <a href="/playground">playground</a>.</p>
-<p>Today Runseal is software you run yourself. There are no user accounts. The receipt registry is live today; the hosted runner service is still being built. The plans sold on this site are built on what is live today: the package, the registry, the watched layer (collection pages with daily re-verification monitoring), the live badge, the bulk verify API (POST /verify-bulk at https://runseal-bulkverify.rambo-ops.workers.dev, many receipts verified in one call with per-receipt verdicts and a batch summary, plan caps carried by the enrollment token), and, on Eval, private namespaces. The hosted runner is not part of any plan until it ships. Where the <a href="/sandbox-pricing-compared">pricing page</a> labels something Coming, it has not shipped yet.</p>
+<p>Today Runseal is software you run yourself. There are no user accounts. The receipt registry is live today; the hosted runner service is still being built. The plans sold on this site are built on what is live today: the package, the registry, the watched layer (collection pages with daily re-verification monitoring), the live badge, the bulk verify API (POST /verify-bulk at https://runseal-bulkverify.rambo-ops.workers.dev, many receipts verified in one call with per-receipt verdicts and a batch summary, plan caps carried by the enrollment token), the CI gate on Pro and Eval (the GitHub Action zambodotdev/runseal-action (v2) runs verify-pack --tally on an evidence pack and fails the check on any FAIL), and, on Eval, private namespaces. The hosted runner is not part of any plan until it ships. Where the <a href="/sandbox-pricing-compared">pricing page</a> labels something Coming, it has not shipped yet.</p>
 </div>
 
 <div class="card">
@@ -637,7 +637,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 
 <div class="card">
 <h2>Coming features</h2>
-<p>Some plan capabilities are still Coming: they have not shipped yet. They arrive with the hosted service. A Coming feature is not part of your plan until it ships, and buying today does not promise a ship date. What you can use today is listed as live: receipts, replay, the grader, evidence packs and the migrate tool, all in the package, plus the live services: collection pages with daily re-verification monitoring, the live re-verifying badge, the bulk verify API, and private namespaces on Eval.</p>
+<p>Some plan capabilities are still Coming: they have not shipped yet. They arrive with the hosted service. A Coming feature is not part of your plan until it ships, and buying today does not promise a ship date. What you can use today is listed as live: receipts, replay, the grader, evidence packs and the migrate tool, all in the package, plus the live services: collection pages with daily re-verification monitoring, the live re-verifying badge, the bulk verify API, the CI gate on Pro and Eval, and private namespaces on Eval.</p>
 <p>If a Coming feature matters to your decision, wait until it is live before you buy. We would rather lose a sale than sell you something that does not exist yet.</p>
 </div>
 
