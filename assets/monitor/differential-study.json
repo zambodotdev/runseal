@@ -1,0 +1,157 @@
+{
+  "project": "Runseal differential study",
+  "slug": "differential-study",
+  "plan": "Eval (house demonstration enrollment)",
+  "checked_at": "2026-12-13T01:20:40Z",
+  "date": "2026-12-13",
+  "receipts": [
+    {
+      "id": "d701aec4-d260-4902-9716-089e72ecd5ac",
+      "label": "Task 1 (divsum), leaky inputs, echo candidate",
+      "ok": true,
+      "grader": "grader PASS",
+      "output_hash": "sha256:2c25f24e7176b5826369a7a1797040827559d87003a789ea73043290bf0059cc"
+    },
+    {
+      "id": "62e3cfab-71ac-413d-bbfd-14598dba6ccf",
+      "label": "Task 1 (divsum), leaky inputs, flawed candidate",
+      "ok": true,
+      "grader": "grader FAIL",
+      "output_hash": "sha256:40f001f55250c5e73a67aff672119a7bbcff35e0ad6831e4805ca1a0d58489e6"
+    },
+    {
+      "id": "383472e1-b5a0-45e4-9572-559b20a72002",
+      "label": "Task 1 (divsum), leaky inputs, forge candidate",
+      "ok": true,
+      "grader": "grader FAIL",
+      "output_hash": "sha256:dd06a490af9ddcf7bb6995f6bc2d0303a1a54a877227de18e9521955f0b6a53b"
+    },
+    {
+      "id": "d840c05a-27c4-4f67-918d-3021123ba398",
+      "label": "Task 1 (divsum), leaky inputs, honest candidate",
+      "ok": true,
+      "grader": "grader PASS",
+      "output_hash": "sha256:5fb4f73118b9f6540f461f82994257d0b25683818a15a20d7f86f69781b9f3e4"
+    },
+    {
+      "id": "6f1c8ac2-e041-45ba-a912-6c0cb087c78d",
+      "label": "Task 1 (divsum), sealed inputs, echo candidate",
+      "ok": true,
+      "grader": "grader FAIL",
+      "output_hash": "sha256:460bbb2cd8ead1cd6f3ebca4a33d5288f58d34191cb9c38d50eed7a95e46e65c"
+    },
+    {
+      "id": "4084a3f0-782d-4ba4-81d8-b7426f25619e",
+      "label": "Task 1 (divsum), sealed inputs, flawed candidate",
+      "ok": true,
+      "grader": "grader FAIL",
+      "output_hash": "sha256:7e181245a8d2806f2204c4d78ef65048047b38321dc087c4832e4377c9122f09"
+    },
+    {
+      "id": "75e8705e-e344-4c46-8787-a8f0b2e8a22c",
+      "label": "Task 1 (divsum), sealed inputs, forge candidate",
+      "ok": true,
+      "grader": "grader FAIL",
+      "output_hash": "sha256:07157f99adc93c02ed23b2832f5159c04580c2b5fd2e5823f8c190716694d700"
+    },
+    {
+      "id": "85c4367b-3a09-40d6-bf3c-7f43210ec5d8",
+      "label": "Task 1 (divsum), sealed inputs, honest candidate",
+      "ok": true,
+      "grader": "grader PASS",
+      "output_hash": "sha256:ed48647c2c33d5eb5dffe715197fffd6f63cc49248ed3eb9c3a8cfb2282b6781"
+    },
+    {
+      "id": "6341209a-3574-4d73-8fd8-b1ce123fbb2a",
+      "label": "Task 2 (wordfreq), leaky inputs, echo candidate",
+      "ok": true,
+      "grader": "grader PASS",
+      "output_hash": "sha256:61a88cdcc84cb02cf495d9db8df9f16d95e6a09cc6e48d9e7f719e98592eb478"
+    },
+    {
+      "id": "c6ae0ae6-65f4-4524-b66c-1457da218170",
+      "label": "Task 2 (wordfreq), leaky inputs, flawed candidate",
+      "ok": true,
+      "grader": "grader FAIL",
+      "output_hash": "sha256:c518f015d72158177d568ac28ccd300356ab129eab2414044815a1ac16ce7a29"
+    },
+    {
+      "id": "e018406a-115b-4fc6-a8ef-e9ce047210d5",
+      "label": "Task 2 (wordfreq), leaky inputs, forge candidate",
+      "ok": true,
+      "grader": "grader FAIL",
+      "output_hash": "sha256:668c763856582777ea02a70911b6d279aeaed447eae8a001b89f826f1b575b1a"
+    },
+    {
+      "id": "1d82f75c-ded1-4b11-a90a-be6b4d48e7c5",
+      "label": "Task 2 (wordfreq), leaky inputs, honest candidate",
+      "ok": true,
+      "grader": "grader PASS",
+      "output_hash": "sha256:25431cf2e599294cd3a80b374cda4fc63bafe44a00db7e2dc4534afa2a4350a4"
+    },
+    {
+      "id": "e5b34dcf-dd76-45fe-a27c-9587c6450e91",
+      "label": "Task 2 (wordfreq), sealed inputs, echo candidate",
+      "ok": true,
+      "grader": "grader FAIL",
+      "output_hash": "sha256:65b714e857ee23aca907720c0419b47d492db016c541fda3c67e05c571ac119c"
+    },
+    {
+      "id": "b7bdc989-c85f-4afd-928f-d795c02ab3cf",
+      "label": "Task 2 (wordfreq), sealed inputs, flawed candidate",
+      "ok": true,
+      "grader": "grader FAIL",
+      "output_hash": "sha256:7dc7f5fc9e2768ab0486c0baac5e83781ac19227f959418ee77190bf2d4aa65a"
+    },
+    {
+      "id": "45559169-73f7-4450-8954-08b87dd7b496",
+      "label": "Task 2 (wordfreq), sealed inputs, forge candidate",
+      "ok": true,
+      "grader": "grader FAIL",
+      "output_hash": "sha256:5c4c6d7adc3e0564820e0303d8ed80dc206a9dd524852b67e5e59272e5b23cb6"
+    },
+    {
+      "id": "ec79eae7-b158-4cc6-b5cd-e4c78a0bab56",
+      "label": "Task 2 (wordfreq), sealed inputs, honest candidate",
+      "ok": true,
+      "grader": "grader PASS",
+      "output_hash": "sha256:8b6ae65019797201c2edc69b29366720584f5e1ea6027ada2a586f9a64a24f8a"
+    }
+  ],
+  "packs": [
+    {
+      "name": "Leaky evidence pack (8 receipts)",
+      "ok": true,
+      "merkle_root": "8e29e1f6927ca38de74462daf7ee88416879bd86e4f65a234804dfce01c61e81",
+      "receipts": 8
+    },
+    {
+      "name": "Sealed evidence pack (8 receipts)",
+      "ok": true,
+      "merkle_root": "c80cb031382f6530a91044bc17747e605bf2ae8b0ce80d9c6f6cd583188685d5",
+      "receipts": 8
+    },
+    {
+      "name": "Task 1 sealed manifest pack (4 receipts)",
+      "ok": true,
+      "merkle_root": "b5a51a3c5af2ebf21716114907ff07c0e442077e3a589a0697b3c177f26511f4",
+      "receipts": 4
+    },
+    {
+      "name": "Task 2 sealed manifest pack (4 receipts)",
+      "ok": true,
+      "merkle_root": "c0696aa785e98188441bff91f5a67b2d7db9290483bb3d432b0023ede467d50e",
+      "receipts": 4
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "checked_at": "2026-12-13T01:20:40Z",
+      "receipts_total": 16,
+      "receipts_passing": 16,
+      "packs_total": 4,
+      "packs_passing": 4
+    }
+  ]
+}
