@@ -95,7 +95,7 @@ class CliBase(unittest.TestCase):
 
 class TestVersion(unittest.TestCase):
     def test_version_is_0517(self):
-        self.assertEqual(runseal.__version__, "0.6.0")
+        self.assertEqual(runseal.__version__, "0.6.2")
 
     def test_version_flag(self):
         out = io.StringIO()
@@ -103,7 +103,7 @@ class TestVersion(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.6.0\n")
+        self.assertEqual(out.getvalue(), "runseal 0.6.2\n")
 
 
 class TestRegradeNote(CliBase):
@@ -113,7 +113,7 @@ class TestRegradeNote(CliBase):
         self.assertEqual(rc, 0, out + err)
         self.assertIn("REGRADE: MATCH", out)
         self.assertIn(REGRADE_NOTE, err)
-        self.assertIn("re-grading and verification stay free forever", err)
+        self.assertIn("re-grading and verification are never capped", err)
         self.assertIn("runseal publish receipt.json", err)
         self.assertIn(SCOPED_PAID, err)
         self.assertNotIn("note:", out)
@@ -230,7 +230,7 @@ class TestNotesNamePublish(CliBase):
         self.assertEqual(rc, 0, out + err)
         self.assertIn("VERDICT: PASS", out)
         self.assertIn(
-            "verification is free and offline, and it stays free forever", err
+            "verification is free and offline, and it is never capped", err
         )
         self.assertIn("runseal publish receipt.json", err)
         self.assertNotIn("curl -X POST", err)

@@ -15,7 +15,7 @@ under an id that is already stored answer 409 and the first
 receipt stays; a receipt the registry's own checks refuse
 answers 400 with the reason; re-storing identical bytes is
 idempotent. Storing, verifying and looking up receipts in the
-registry is free for everyone, forever, with no account.
+registry costs nothing and needs no account.
 """
 import json
 import urllib.error

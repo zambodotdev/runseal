@@ -305,7 +305,7 @@ Install only the package your stack uses. The receipts verify the same way every
 
 ## Pricing
 
-The local package and verification are free, forever; sealing is a taste of 25 runs in your own workflow, then a license (runseal activate).
+The local package is the taste: sealing is your first 25 runs in your own workflow, then a license (runseal activate). Checking a receipt costs nothing and needs no account.
 Paid plans are sold on the site:
 https://runseal.tech/sandbox-pricing-compared. Payments are PayPal
 only.
@@ -322,8 +322,7 @@ only.
 - Pro $49/mo: 5,000 sealed runs a month, plus everything in Starter at working scale: up to 10
   collection pages, monitoring of up to 500 receipts, and the
   monitoring history export. Storing, verifying and looking up
-  receipts in the registry is free for everyone, never behind a
-  plan. Pro annual is $490, pay once for the year.
+  receipts in the registry is never behind a plan. Pro annual is $490, pay once for the year.
 - Eval $299/mo: unlimited sealed runs, plus everything in Pro, for benchmark owners: a
   collection page per benchmark, monitoring of up to 10,000
   receipts, daily evidence-pack completeness re-checks on

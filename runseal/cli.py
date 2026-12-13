@@ -262,7 +262,7 @@ def main(argv=None):
         "publish",
         help="store receipts in the public registry and print their proof page URLs",
         epilog="takes receipt files and evidence packs (a pack publishes every "
-        "receipt inside it). Storing is free for everyone, forever, with no "
+        "receipt inside it). Storing costs nothing, with no "
         "account. Exit 0 when every receipt was stored, 1 when any was not.",
     )
     p_pub.add_argument("files", nargs="+", help="receipt JSON files and evidence pack files")
@@ -420,6 +420,18 @@ def main(argv=None):
                 _time.strftime("%Y-%m-%d", _time.gmtime(doc["expires"])),
             )
         )
+        if doc.get("bulk_token"):
+            token_dest = _license.save_bulk_token(doc["bulk_token"])
+            print(
+                "bulk verify is active at the %s cap (%s receipts per call) "
+                "at %s; your enrollment token is installed at %s."
+                % (
+                    doc["plan"],
+                    "{:,}".format(_license.BULK_CAPS[doc["plan"]]),
+                    _license.BULK_VERIFY_URL,
+                    token_dest,
+                )
+            )
         return 0
 
     if args.cmd == "pubkey":
@@ -465,7 +477,7 @@ def main(argv=None):
             _note_once(
                 "init",
                 "note: what you just ran is the free core: the package and "
-                "offline verification are free forever, and your first 25 "
+                "offline verification are free, and your first 25 "
                 "runs are sealed free, in your own workflow. The "
                 "demo is the small version of the measured study (16 "
                 "receipts, public data): https://doi.org/10.5281/zenodo.25104540\n"
@@ -675,7 +687,7 @@ def main(argv=None):
         _note_once(
             "run",
             "note: this receipt is the proof of the run. Anyone can check it "
-            "offline, free forever: runseal verify %s\n"
+            "offline, free: runseal verify %s\n"
             "note: to give it a public address, store it in the free registry "
             "(storing is free too): runseal publish %s\n"
             "note: a plan buys the watched layer on the runs you seal yourself: "
@@ -824,7 +836,7 @@ def main(argv=None):
         _note_once(
             "evidence-pack",
             "note: this pack is the set you hand over: anyone can check it "
-            "offline, free forever (runseal verify-pack %s). Its receipts can "
+            "offline, free (runseal verify-pack %s). Its receipts can "
             "also be stored in the free registry, each with a proof page "
             "anyone can open: runseal publish %s\n"
             "note: a plan buys the watched layer on the runs you seal yourself: "
@@ -1116,8 +1128,8 @@ def main(argv=None):
                 )
             _note_once(
                 "verify",
-                "note: verification is free and offline, and it stays free "
-                "forever. To let someone else check this receipt, store it "
+                "note: verification is free and offline, and it is never capped. "
+                "To let someone else check this receipt, store it "
                 "in the public registry (storing is free too): "
                 "runseal publish %s. A stored receipt is public and cannot "
                 "be deleted; if a run is not public work, keep it local or "
@@ -1300,8 +1312,8 @@ def main(argv=None):
             _note_once(
                 "regrade",
                 "note: this re-grade rechecked the sealed outputs without "
-                "re-running the run, and re-grading and verification stay "
-                "free forever. To give the receipt a public address, store "
+                "re-running the run, and re-grading and verification are "
+                "never capped. To give the receipt a public address, store "
                 "it in the free registry (storing is free too): "
                 "runseal publish %s\n"
                 "note: a plan buys the watched layer on the runs you seal "
@@ -1382,7 +1394,7 @@ def main(argv=None):
                 "a stored receipt is public and cannot be deleted; if a run "
                 "is not public work, keep it local or store it in a private "
                 "namespace (Eval). Storing, verifying and looking up "
-                "receipts in the registry stay free forever.\n"
+                "receipts in the registry costs nothing and needs no account.\n"
                 "note: a plan buys the watched layer on the runs you seal "
                 "yourself: a named collection page where your enrolled "
                 "receipts are re-verified every day, with the dated record "

@@ -106,7 +106,7 @@ class CliBase(unittest.TestCase):
 
 class TestVersion(unittest.TestCase):
     def test_version_is_0518(self):
-        self.assertEqual(runseal.__version__, "0.6.0")
+        self.assertEqual(runseal.__version__, "0.6.2")
 
     def test_version_flag(self):
         out = io.StringIO()
@@ -114,7 +114,7 @@ class TestVersion(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.6.0\n")
+        self.assertEqual(out.getvalue(), "runseal 0.6.2\n")
 
 
 class TestVerifyNote(CliBase):
@@ -208,7 +208,7 @@ class TestPublishNote(CliBase):
         self.assertIn(BACKDATE_CLAUSE, err)
         self.assertIn(
             "Storing, verifying and looking up receipts in the "
-            "registry stay free forever",
+            "registry costs nothing and needs no account",
             err,
         )
         self.assertNotIn("hosted proof pages", err)

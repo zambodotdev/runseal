@@ -4,21 +4,30 @@ The free package is a taste, not the solved problem: an install
 may seal up to TASTE_RUNS runs with no license. Sealing is the
 only metered action. Verification (runseal verify, verify-pack,
 publish, regrade, replay) is never capped, on any plan or none:
-checking proof stays free and unlimited forever.
+checking proof is never capped.
 
 A license is a JSON file at $RUNSEAL_HOME/license.json:
 
     {"plan": "pro", "monthly_allowance": 5000,
-     "expires": 1798761600, "signature": "<hex ed25519>"}
+     "expires": 1798761600, "signature": "<hex ed25519>",
+     "bulk_token": "<bulk verify enrollment token>"}
 
 The signature is Ed25519 over the canonical JSON of the other
-three fields, made by the Runseal issuer key. The package embeds
+fields, made by the Runseal issuer key. The package embeds
 only the issuer public key and verifies offline; it never talks
 to a server to decide. Allowances are fixed by plan (starter
 500 per month, pro 5000 per month, eval unlimited) and a license
 whose stated allowance does not match its plan is invalid, as is
 an expired, malformed or forged one: any license that does not
 verify is treated as no license, and taste rules apply.
+
+The bulk_token field is optional and signed when present: it is
+the enrollment token for the bulk verify API at the plan cap
+(starter 25, pro 500, eval 10,000 receipts per call), provisioned
+when the license is minted, so one file carries both credentials.
+`runseal activate` installs it at $RUNSEAL_HOME/bulk-token (0600)
+next to the license. A license with no bulk_token (every license
+issued before 0.6.2) stays valid; it simply activates no token.
 
 Counters live in $RUNSEAL_HOME/license-state.json: the lifetime
 taste count, and per-month counts for licensed sealing. Only a
@@ -40,14 +49,25 @@ PLAN_ALLOWANCES = {"starter": 500, "pro": 5000, "eval": None}
 
 LICENSE_FILENAME = "license.json"
 STATE_FILENAME = "license-state.json"
+BULK_TOKEN_FILENAME = "bulk-token"
+
+# plan -> bulk verify receipts per call with an enrollment token
+BULK_CAPS = {"starter": 25, "pro": 500, "eval": 10000}
+BULK_VERIFY_URL = "https://runseal-bulkverify.rambo-ops.workers.dev/verify-bulk"
 
 _SIGNED_FIELDS = ("plan", "monthly_allowance", "expires")
+_OPTIONAL_SIGNED_FIELDS = ("bulk_token",)
 
 
 def canonical_license_bytes(body):
     """The exact bytes the issuer signature covers: the license
-    fields other than the signature, as canonical JSON."""
+    fields other than the signature, as canonical JSON. Optional
+    signed fields are covered when present, so a license minted
+    before they existed produces the same bytes it always did."""
     payload = {k: body.get(k) for k in _SIGNED_FIELDS}
+    for k in _OPTIONAL_SIGNED_FIELDS:
+        if body.get(k) is not None:
+            payload[k] = body[k]
     return json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
 
 
@@ -110,6 +130,10 @@ def check_license(doc, now=None):
     expires = doc.get("expires")
     if not isinstance(expires, int) or isinstance(expires, bool):
         return "invalid", "expires is not a unix timestamp"
+    if "bulk_token" in doc and doc["bulk_token"] is not None:
+        token = doc["bulk_token"]
+        if not isinstance(token, str) or len(token) < 16:
+            return "invalid", "bulk_token is not an enrollment token string"
     sig_hex = doc.get("signature")
     if not isinstance(sig_hex, str):
         return "invalid", "signature is missing"
@@ -123,6 +147,37 @@ def check_license(doc, now=None):
     if expires <= now:
         return "expired", "the license expired"
     return "ok", ""
+
+
+def bulk_token_path(home=None):
+    return os.path.join(home or key_dir(), BULK_TOKEN_FILENAME)
+
+
+def save_bulk_token(token, home=None):
+    """Install an enrollment token at $RUNSEAL_HOME/bulk-token
+    (0600), the file the documented bulk verify flow reads.
+    Returns the path written."""
+    home = home or key_dir()
+    path = bulk_token_path(home)
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        f.write(token.strip() + "\n")
+    try:
+        os.chmod(tmp, 0o600)
+    except Exception:
+        pass
+    os.replace(tmp, path)
+    return path
+
+
+def load_bulk_token(home=None):
+    """Read the installed enrollment token, or None."""
+    try:
+        with open(bulk_token_path(home)) as f:
+            token = f.read().strip()
+        return token or None
+    except Exception:
+        return None
 
 
 def load_license(home=None, now=None):
@@ -170,11 +225,13 @@ def taste_message(home=None):
         "Then claim in one send (project name plus license request):\n"
         "  %s\n"
         "Support answers with a first response within one business day.\n"
-        "Your license file comes back by email; installing it is one command:\n"
+        "Your license file comes back by email; it also carries your bulk\n"
+        "verify enrollment token inside it, and installing it is one command:\n"
         "  runseal activate license.json\n"
-        "The very next runseal run seals. No restart, no config edit.\n"
+        "The very next runseal run seals, and bulk verify is on at your plan\n"
+        "cap. No restart, no config edit, no second file.\n"
         "Verification is never capped, on any plan or none: runseal verify,\n"
-        "verify-pack, publish and regrade stay free and unlimited forever."
+        "verify-pack, publish and regrade are not metered."
         % (TASTE_RUNS, STARTER_PAY_URL, PRO_PAY_URL, EVAL_PAY_URL, CLAIM_MAILTO)
     )
 
@@ -190,11 +247,12 @@ def monthly_message(plan, allowance, month, home=None):
         "Then claim in one send (project name plus license request):\n"
         "  %s\n"
         "Support answers with a first response within one business day.\n"
-        "When the new license file arrives, install it with one command:\n"
+        "When the new license file arrives (it carries your bulk verify\n"
+        "enrollment token inside it), install it with one command:\n"
         "  runseal activate license.json\n"
         "The very next runseal run seals. No restart, no config edit.\n"
         "Verification is never capped: runseal verify, verify-pack, publish\n"
-        "and regrade stay free and unlimited forever."
+        "and regrade are not metered."
         % (plan, allowance, month, PRO_PAY_URL, EVAL_PAY_URL, CLAIM_MAILTO)
     )
 

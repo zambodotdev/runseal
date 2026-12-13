@@ -283,7 +283,10 @@ and deletable by the token holder at any time. The bulk verify API
 is live: POST /verify-bulk at
 https://runseal-bulkverify.rambo-ops.workers.dev, a taste of 10
 receipts per call with no token, and plan caps with an enrollment
-token (Starter 25, Pro 500, Eval 10,000 per call). Call shape: POST a JSON object {"receipts": [ ... ]} or a bare JSON array of receipt objects, token as the Authorization: Bearer header (or X-Enrollment-Token); an over-cap batch is refused with HTTP 413 before any verification runs, and an unrecognized token with HTTP 401, never a silent downgrade to the taste tier. The CI gate is live on Pro and Eval: the GitHub Action zambodotdev/runseal-action (v2) runs verify-pack --tally on an evidence pack and fails the check on any FAIL; set as a required status check, a run that does not seal does not merge. Coming with the
+token (Starter 25, Pro 500, Eval 10,000 per call). The token rides
+inside the license file: the claim reply carries one file, and
+runseal activate installs the license and the token together (the
+token is stored at $RUNSEAL_HOME/bulk-token). Call shape: POST a JSON object {"receipts": [ ... ]} or a bare JSON array of receipt objects, token as the Authorization: Bearer header (or X-Enrollment-Token); an over-cap batch is refused with HTTP 413 before any verification runs, and an unrecognized token with HTTP 401, never a silent downgrade to the taste tier. The CI gate is live on Pro and Eval: the GitHub Action zambodotdev/runseal-action (v2) runs verify-pack --tally on an evidence pack and fails the check on any FAIL; set as a required status check, a run that does not seal does not merge. Coming with the
 hosted service, not live and not sold today: forever hosted
 retention, SSO and the evidence vault. Do not promise the
 Coming ones.

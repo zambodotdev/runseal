@@ -58,7 +58,7 @@ TOOLS = [
             "exit code, output files with contents, and a sealed verifiable "
             "receipt for the run. The local package is free (pip install "
             "runsealtech): Hobby $0, your first 25 runs sealed free in "
-            "your own workflow, receipts and verification free forever. "
+            "your own workflow, and verification is never capped. "
             "Paid plans at https://runseal.tech: Starter "
             "$12/mo, Pro $49/mo (Pro annual $490, pay once), Eval $299/mo. "
             "To buy without a page visit, POST to "
