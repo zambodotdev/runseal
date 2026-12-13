@@ -618,7 +618,20 @@ main .hero{padding-top:40px;padding-bottom:30px}
 @keyframes sealpress{0%{opacity:0;transform:scale(1.55) rotate(-7deg)}55%{opacity:1;transform:scale(.96) rotate(-2.1deg)}100%{opacity:1;transform:scale(1) rotate(-2.5deg)}}
 #demo-verdict .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) both;font-size:13.5px;padding:7px 14px}
 </style>
-<style id="elevation-need">.needline{border-left:3px solid #0a7a56;background:rgba(10,122,86,.08);padding:10px 14px;border-radius:0 10px 10px 0;font-size:16.5px;line-height:1.5;margin:18px 0 6px;max-width:760px}.nextstep{border:1px solid rgba(62,242,178,.35);background:#21303f;color:#d9e8dc;border-radius:14px;padding:16px 20px;margin:30px 0 10px;font-size:16px;line-height:1.55}.nextstep a{color:#3ef2b2}@media(max-width:420px){header{padding-left:16px;padding-right:16px}.nav-gh{display:none}.nav-cluster{gap:2px}.nav-pricing{padding:10px 2px}header .brand strong{font-size:14px;letter-spacing:.05em}header .brand img{width:30px;height:32px}}</style><style id="elevation-premium">.rsd.shell{border-color:rgba(62,242,178,.28);box-shadow:0 30px 70px rgba(3,10,18,.5),0 4px 18px rgba(3,10,18,.3),0 0 0 1px rgba(62,242,178,.10),0 0 64px rgba(62,242,178,.13)}</style></head>
+<style id="elevation-need">.needline{border-left:3px solid #0a7a56;background:rgba(10,122,86,.08);padding:10px 14px;border-radius:0 10px 10px 0;font-size:16.5px;line-height:1.5;margin:18px 0 6px;max-width:760px}.nextstep{border:1px solid rgba(62,242,178,.35);background:#21303f;color:#d9e8dc;border-radius:14px;padding:16px 20px;margin:30px 0 10px;font-size:16px;line-height:1.55}.nextstep a{color:#3ef2b2}@media(max-width:420px){header{padding-left:16px;padding-right:16px}.nav-gh{display:none}.nav-cluster{gap:2px}.nav-pricing{padding:10px 2px}header .brand strong{font-size:14px;letter-spacing:.05em}header .brand img{width:30px;height:32px}}</style><style id="elevation-premium">.rsd.shell{border-color:rgba(62,242,178,.28);box-shadow:0 30px 70px rgba(3,10,18,.5),0 4px 18px rgba(3,10,18,.3),0 0 0 1px rgba(62,242,178,.10),0 0 64px rgba(62,242,178,.13)}</style><style id="visual-fix-wave2">
+/* Visual fix wave 2: on the playground the demo editor is the main
+   surface, not a teaser. The shared editor box is 138px tall with a
+   bottom fade mask, so the 13 lines of scenario code (about 246px)
+   end dim and half-cut. Here the mask is off and the box holds all
+   13 lines at full opacity; the stage grows to match so the thread
+   keeps its clearance below the bar. The settled collapse and the
+   static (reduced motion) stack keep their own heights. */
+.rsd-mount[data-page="playground"] .rsd-editor{height:250px;-webkit-mask-image:none;mask-image:none}
+.rsd-mount[data-page="playground"] .rsd-stage{height:448px}
+.rsd-mount[data-page="playground"] .rsd-stage.settled{height:0}
+.rsd.rsd-static[data-page="playground"] .rsd-stage{height:auto}
+@media(max-width:640px){.rsd-mount[data-page="playground"] .rsd-stage{height:470px}.rsd-mount[data-page="playground"] .rsd-stage.settled{height:0}}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>

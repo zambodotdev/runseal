@@ -131,7 +131,7 @@ pre,textarea{font-family:var(--mono)}
 pre{background:var(--code);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;overflow:auto;color:#e3f0e7;font-size:13.5px;line-height:1.7;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
 textarea{width:100%;background:var(--code);color:#e3f0e7;border:1px solid var(--line);border-radius:var(--r-md);padding:16px;min-height:130px;font-size:16px;line-height:1.65;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
 textarea:focus{border-color:var(--acc-line);outline:none}
-textarea.receipt{min-height:230px}
+textarea.receipt{min-height:246px;white-space:pre-wrap;overflow-wrap:anywhere}
 input[type=number],input[type=text],input[type=email]{background:var(--code);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font:inherit;font-size:15px}
 input:focus{border-color:var(--acc-line);outline:none}
 
@@ -629,6 +629,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 #verify-result:not(:empty){margin-top:24px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 55%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);animation:rcin .45s cubic-bezier(.22,1,.36,1) both}
 #verify-result:has(> .stamp.pass){border-color:var(--acc-line)}
 #verify-result:has(> .stamp.fail){border-color:rgba(255,122,114,.45)}
+#verify-result{scroll-margin-top:76px}
 @keyframes sealpress{0%{opacity:0;transform:scale(1.55) rotate(-7deg)}55%{opacity:1;transform:scale(.96) rotate(-2.1deg)}100%{opacity:1;transform:scale(1) rotate(-2.5deg)}}
 #verify-result .stamp{animation:sealpress .55s cubic-bezier(.22,1,.36,1) both;font-size:14px;padding:8px 15px;margin:0 0 8px}
 #verify-result .verdict{font-size:22px;margin:0 0 12px}
