@@ -612,12 +612,12 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 # runseal = &quot;langchain_runseal:RunsealSandboxProvider&quot;
 </pre>
 <p style="margin:14px 0 4px"><a class="btn" href="playground">Try the live demo</a> &nbsp; <a class="btn ghost" href="templates">All templates</a></p>
-<p style="color:var(--faint);font-size:.92rem;margin:10px 0 0">Status: package spec, not yet installable, shipping in the launch sequence. The local runner route works today.</p>
+<p style="color:var(--faint);font-size:.92rem;margin:10px 0 0">Status: langchain-runseal is installable today (pip install langchain-runseal, live on PyPI); the Deep Agents provider shape in the code below is the specified target for that package. The local runner route works today.</p>
 </section><h2>The code</h2><pre># pyproject.toml of the provider package (langchain-runseal)
 # [project.entry-points."deepagents_code.sandbox_providers"]
 # runseal = "langchain_runseal:RunsealSandboxProvider"
 
-# then, once the package ships and is installed (spec, not yet installable):
+# with the package installed (pip install langchain-runseal):
 #   dcode --sandbox runseal "run the nightly eval"
 # every session the agent opens is a Runseal sandbox with receipts</pre>
 <h2>Why it is shaped this way</h2><div class="card"><p>Deep Agents is the fastest real listing in the framework world because there is no listing: the entry point is the integration, and this template is its exact shape. It runs on the <a href="sandbox-for-langchain">sandbox for LangChain agents with receipts</a>.</p></div>
