@@ -871,6 +871,50 @@ div.plan-row .plan-price{margin:0}
   .plan-price{min-width:0}
   .needstrip{padding:20px 16px 12px}
 }
+</style>
+<style id="demo-ui-cleanup">
+/* Demo UI cleanup 2026-12-13: presentation only, layered over
+   demo-elite.css from the homepage alone. The demo scripts, their
+   hooks and the demo copy are untouched. Fixes, from rendered
+   screenshots of the served page: the primary action read as a
+   text link, the code block was sliced mid-line by its fade and
+   cut mid-token on phones, and the record's quiet actions read
+   as stray links instead of one designed row. */
+/* one clear primary action: a filled pill like every other
+   primary button on the site */
+.rsd .rsd-run{background:var(--acc);color:var(--acc-ink);border-radius:999px;padding:13px 26px;font-size:15px;box-shadow:0 10px 26px rgba(62,242,178,.28);transition:transform .18s ease,box-shadow .18s ease}
+.rsd .rsd-run:hover{text-decoration:none;transform:translateY(-1px);box-shadow:0 14px 32px rgba(62,242,178,.36)}
+.rsd .rsd-run:active{transform:translateY(0)}
+.rsd .rsd-run:disabled{background:var(--acc);color:var(--acc-ink);opacity:.6;box-shadow:none}
+/* the code fade now ends below the last complete line
+   instead of slicing through a row of glyphs */
+.rsd .rsd-editor{height:145px;-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 84%,transparent 100%)}
+/* code comments up to the demo's own secondary-text contrast */
+.rsd .tk-c{color:#819b84}
+/* the record's quiet actions: one designed row of outline pills,
+   no stray underlines */
+.rsd .rsd-actions .btn.ghost{border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.03);text-decoration:none;padding:10px 18px}
+.rsd .rsd-actions .btn.ghost:hover{border-color:rgba(62,242,178,.5);text-decoration:none}
+.rsd .rsd-actions .btn.ghost[data-act="tamper"]{border-color:rgba(255,122,114,.45)}
+/* replay actions: full touch height, secondary text color */
+.rsd .rsd-replay{display:inline-flex;align-items:center;min-height:44px;color:#a7bca9}
+/* plan strip: a calmer reading rhythm */
+.rsd .rsd-strip{padding-top:20px}
+.rsd .rsd-strip .rsd-vs p,.rsd .rsd-strip .rsd-tier,.rsd .rsd-strip .rsd-proof{line-height:1.65}
+@media(max-width:640px){
+  /* code wraps inside the card instead of cutting mid-token;
+     both editor layers wrap identically, so they stay in sync */
+  .rsd .rsd-hl code{white-space:pre-wrap;overflow-wrap:anywhere}
+  .rsd .rsd-ta{white-space:pre-wrap;overflow-wrap:anywhere}
+  /* the primary action spans the bar on phones */
+  .rsd .rsd-run{flex:1 1 auto;text-align:center}
+  /* the taller pill plus the taller editor need a little more
+     stage on phones, or the pill crowds the seal thread. Scoped
+     to the animated mount and to the pre-settle state, so the
+     post-seal collapse and the reduced-motion stack (whose stage
+     is height auto) are both left exactly as designed. */
+  .rsd.rsd-anim .rsd-stage:not(.settled){height:358px}
+}
 </style><noscript><style>.hero h1,.hero .lead,.rb-step,.rc-row{opacity:1!important;animation:none!important;transition:none!important}</style></noscript>
 </head>
 <body>
