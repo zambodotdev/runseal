@@ -47,6 +47,8 @@ pip install runsealtech
 runseal verify receipts/<receipt-id>.json
 ```
 
+Sealing is a taste: your first 25 runs seal in your own workflow, run 26 stops until a license is installed, and a license keeps the workflow sealing (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). Checking a receipt costs nothing and needs no account. See Pricing for the claim steps and what each plan adds at working scale.
+
 ## How it works
 
 The executor calls `runsealtech`'s `Sandbox.run_code` once per code action. The run's program is a fixed harness, and the action itself travels in the run's inputs, together with the tool definitions and the carried variables, so the receipt shows exactly which action produced the output. `send_tools` and `send_variables` execute nothing: tool definitions are rebuilt from source with smolagents' own `get_tools_definition_code` (the route smolagents' remote executors take) and folded into each sealed run, and variables are carried in as data. The `final_answer` tool is defined by the harness itself: calling it ends the action inside the guest, and the executor returns the answer with `is_final_answer` set.
@@ -75,6 +77,27 @@ Because a Runseal run is stateless, the harness writes the action's variables ba
 
 ## Pricing
 
-The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. A named collection page with daily re-verification monitoring and the verified badge are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo.
+Hobby is $0: this package, and your first 25 runs sealed in your own workflow, on your real work, with no demo mode. Checking a receipt costs nothing and needs no account.
+
+Run 26 is the wall: sealing stops there until a license is installed, and getting one takes four steps:
+
+1. Pay for the plan: Starter https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL, Pro https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W, Eval https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4 (Pro annual is $490 pay once: https://www.paypal.com/ncp/payment/P9N6VEX8KR43L).
+2. Send one email to rambozambo@muse.ai with your project name and your PayPal receipt.
+3. The reply carries one license file; save it as license.json.
+4. Run `runseal activate license.json`. The very next run seals.
+
+What the license adds:
+
+- Starter $12/mo: 500 sealed runs a month, 1 collection page, daily re-verification monitoring of up to 25 receipts, the verified badge, bulk verify up to 25 receipts per call, and support with a first response within one business day.
+- Pro $49/mo: 5,000 sealed runs a month, up to 10 collection pages, monitoring of up to 500 receipts, the monitoring history export, bulk verify up to 500 receipts per call, and the CI gate.
+- Eval $299/mo: unlimited sealed runs, a collection page per benchmark, monitoring of up to 10,000 receipts, daily evidence-pack completeness re-checks on enrolled packs, private namespaces with deletion, and bulk verify up to 10,000 receipts per call.
+
+Monitoring is an observation period: the dated record starts the day of enrollment and cannot be backdated, so the clock has to be running before an auditor, a customer review or a regulator asks for the record.
+
+Bulk verify is live at https://runseal-bulkverify.rambo-ops.workers.dev: up to 10 receipts per call with no token, and the plan caps above with the enrollment token that rides inside the license file.
+
+The CI gate is live on Pro and Eval: the GitHub Action zambodotdev/runseal-action v2 runs verify-pack --tally on an evidence pack and fails the check on any FAIL. Set as a required status check, a run that does not seal does not merge.
+
+Plans: https://runseal.tech/pricing
 
 Runseal is built by Brennan Zambo. Source: https://github.com/zambodotdev/runseal
