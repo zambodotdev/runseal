@@ -254,9 +254,13 @@ receipt. The free package and the registry need no claim and work immediately.
 
 Agents that pay per use can buy the issuance itself over x402, with no plan: POST a receipt to https://runseal-x402.rambo-ops.workers.dev/proof. With no payment header, a genuine receipt returns the x402 402 handshake: 1.00 USDC on Base (network eip155:8453, scheme exact, payTo 0xb753be5Eac5B29c711051DfF91279834e9C9b9AC). The receipt is verified before any payment is settled: a receipt that fails verification gets a 422 naming every failed check and no payment is taken. On settlement the service stores the receipt in the registry and returns the public proof page URL, the verified badge URL and ready-to-paste badge markdown. Issuance is idempotent by receipt id: a repeat returns the stored issuance without settling again. The free service description is GET https://runseal-x402.rambo-ops.workers.dev/ and the OpenAPI document is at https://runseal-x402.rambo-ops.workers.dev/openapi.json. This route is a per-use service, not a plan or a subscription, and storing, verifying and looking up receipts in the registry stays free whether or not it is ever used.
 
-Coming with the hosted service, not live and not sold today: forever
-hosted retention, the bulk verify API, private namespaces, SSO and the
-evidence vault. Do not promise them.
+Private namespaces are live on Eval: a token-gated store at
+https://runseal-vault.rambo-ops.workers.dev, where each receipt is
+verified before it is stored, readable only with the namespace token,
+and deletable by the token holder at any time. Coming with the hosted
+service, not live and not sold today: forever hosted retention, the
+bulk verify API, SSO and the evidence vault. Do not promise the
+Coming ones.
 
 ## More
 

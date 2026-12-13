@@ -69,10 +69,14 @@ POST https://runseal-x402.rambo-ops.workers.dev/proof with a receipt JSON body. 
 
 ## Coming, not live and not sold today
 
-Forever hosted retention, the bulk verify API, private namespaces, SSO
-and the evidence vault arrive with the hosted service. Pages and plans
-label them Coming. Never present them as included in a plan today, and
-never present registry storage as a paid feature: it is free.
+Forever hosted retention, the bulk verify API, SSO and the evidence
+vault arrive with the hosted service. Pages and plans label them
+Coming. Never present them as included in a plan today, and never
+present registry storage as a paid feature: it is free. Private
+namespaces are live on Eval, not Coming: a token-gated store at
+https://runseal-vault.rambo-ops.workers.dev, where each receipt is
+verified before it is stored, readable only with the namespace token,
+and deletable by the token holder at any time.
 
 ## The honest boundary
 

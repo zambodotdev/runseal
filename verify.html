@@ -977,7 +977,7 @@ async function doVerify() {
         if (res.status >= 200 && res.status < 300 && res.body && res.body.id) {
           var regUrl = "https://runseal-registry.netlify.app/receipts/" + res.body.id;
           var proofUrl = window.location.origin + "/proof?r=" + encodeURIComponent(regUrl);
-          var md = "[![Receipt verified](https://runseal.tech/assets/badge-receipt-verified.svg)](" + proofUrl + ")";
+          var md = "[![Receipt verified](https://runseal-x402.rambo-ops.workers.dev/badge/" + res.body.id + ".svg)](" + proofUrl + ")";
           storeDiv.innerHTML = '<p><strong>Stored.</strong> Its proof page: <a href="' + proofUrl + '">' + proofUrl + '</a> <button type="button" class="btn preset" id="verify-store-copy-link">Copy link</button></p><p>Badge this receipt, as markdown:</p><pre id="verify-store-badge-md"></pre><p><button type="button" class="btn preset" id="verify-store-copy-badge">Copy badge</button></p><p class="small">Checking and storing a receipt here is free. A plan buys a named collection page with daily re-verification monitoring and the verified badge for your own project. <a href="sandbox-pricing-compared">See the plans</a>.</p>';
           document.getElementById("verify-store-badge-md").textContent = md;
           wireStoreCopy("verify-store-copy-link", proofUrl);
