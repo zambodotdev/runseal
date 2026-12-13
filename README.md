@@ -38,7 +38,7 @@ https://doi.org/10.5281/zenodo.25104540
 
 ## Free and paid
 
-The taste: your first 25 runs, sealed, in your own workflow, on your real suite. Run 26 is where a license takes over (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). What stays free: the package, offline verification, evidence packs, and storing and looking up receipts in the public registry (a stored receipt gets a proof page anyone can open). Verification is free on every plan and none. Paid plans buy the watched layer on the runs you seal yourself: a named collection page with daily re-verification monitoring and the verified badge for your own project, plus support with a first response within one business day (Starter $12/mo, Pro $49/mo, Eval $299/mo): https://runseal.tech/sandbox-pricing-compared
+The taste: your first 25 runs, sealed, in your own workflow, on your real suite. Paid plans keep the runs sealing past the taste (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). What stays free: the package, offline verification, evidence packs, and storing and looking up receipts in the public registry (a stored receipt gets a proof page anyone can open). Verification is free on every plan and none. Paid plans buy the watched layer on the runs you seal yourself: a named collection page with daily re-verification monitoring and the verified badge for your own project, plus support with a first response within one business day (Starter $12/mo, Pro $49/mo, Eval $299/mo): https://runseal.tech/sandbox-pricing-compared
 
 ## Install
 
