@@ -29,7 +29,7 @@
     "auth": "not available yet: the hosted API has not shipped, so there are no API keys today"
   },
   "verification": "https://runseal.tech/verify",
-  "version": "0.5.18",
+  "version": "0.6.0",
   "contact": "rambozambo@muse.ai",
   "prices": {
     "Hobby": {
@@ -49,7 +49,7 @@
     "payments": "PayPal only",
     "verification": "free forever",
     "paid_layer": "a named collection page with daily re-verification monitoring and the verified badge, at every paid tier",
-    "free_forever": "the package, unlimited local runs, every run's receipt, offline verification, evidence packs, the host-side grader, and storing, verifying and looking up receipts in the public registry"
+    "free_forever": "the package, your first 25 runs sealed in your own workflow, every run's receipt, offline verification, evidence packs, the host-side grader, and storing, verifying and looking up receipts in the public registry"
   },
   "checkout": "POST {\"item\": \"starter_once\"} to https://runseal-registry.netlify.app/api/order (the other items are \"pro_once\", \"pro_annual_once\", \"eval_once\" and \"verdict\"); amounts are set server side (starter_once 12, pro_once 49, pro_annual_once 490, eval_once 299, verdict 49 USD). Creating the order needs no account; paying the PayPal URL it returns needs a browser and a funded PayPal account. After paying, claim by emailing rambozambo@muse.ai: for a plan, quote the plan and amount on the PayPal receipt; for the verdict run, quote verdict and the $49 amount and include your grader code, your reference solution, the PayPal transaction ID and the date on the PayPal receipt. Creating an order charges nothing: the order is created, not paid, and nothing is owed until the PayPal checkout it returns is completed by a human. Report an order as created, never as purchased.",
   "proof_page": "https://runseal.tech/proof?r=https://runseal-registry.netlify.app/receipts/<receipt id> renders a stored receipt and checks it in the browser, free",

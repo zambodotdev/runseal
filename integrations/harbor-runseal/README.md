@@ -86,7 +86,7 @@ runseal verify-pack verifier-evidence-pack.json
 runseal verify <receipt-id>.json
 ```
 
-`runseal publish trial-evidence-pack.json` stores every receipt in the pack in the public registry (free forever) and prints a proof page URL for each, so anyone can open the trial's record without the files. The paid layer is a named collection page with daily re-verification monitoring and the verified badge for your own project (see Pricing).
+`runseal publish trial-evidence-pack.json` stores every receipt in the pack in the public registry (free forever) and prints a proof page URL for each, so anyone can open the trial's record without the files. Sealing through the runseal CLI is a taste: your first 25 runs, sealed, in your own workflow, are free, and a license keeps the workflow sealing (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). Verification is free and unlimited forever. The paid layer is a named collection page with daily re-verification monitoring and the verified badge for your own project (see Pricing).
 
 ## How it works
 

@@ -617,7 +617,7 @@ sb = Sandbox.create()
 result = sb.run_code("print(6 * 7)")
 print(result.stdout)      # 42</pre>
 <p style="margin:14px 0 4px"><a class="btn" href="playground">Try the live demo</a> &nbsp; <a class="btn ghost" href="templates">All templates</a></p>
-<p style="color:var(--faint);font-size:.92rem;margin:10px 0 0">Status: the local runner route above works today. The crewai-runseal tool package is spec, shipping in the launch sequence, the same status the CrewAI template states.</p>
+<p style="color:var(--faint);font-size:.92rem;margin:10px 0 0">Status: the local runner route above works today, and the crewai-runseal tool package is live on PyPI. <code>pip install crewai-runseal</code> gives the crew a RunsealCodeTool: every call is one sealed run, and the tool returns the output, the receipt and the offline verification verdict in one JSON string.</p>
 </section><h2>The gap in the CrewAI stack today</h2><p>CrewAI crews delegate tasks between agents, which makes the execution question plural: which agent ran what, in what order, with what result. Crew logs narrate that story; they do not bind it.</p>
 <h2>How the integration works</h2><div class="card"><p>Give each crew task its own sealed run: the task output carries its receipt, the crew's final deliverable links the chain of receipts, and a disputed step can be replayed on its own.</p></div>
 <h2>The shape of the call</h2><pre>from runseal import Sandbox

@@ -38,7 +38,7 @@ https://doi.org/10.5281/zenodo.25104540
 
 ## Free and paid
 
-Free forever: the package, unlimited local runs, every receipt, offline verification, evidence packs, and storing and looking up receipts in the public registry (a stored receipt gets a proof page anyone can open). Paid plans buy the watched layer on the runs you seal yourself: a named collection page with daily re-verification monitoring and the verified badge for your own project, plus support with a first response within one business day (Starter $12/mo, Pro $49/mo, Eval $299/mo): https://runseal.tech/sandbox-pricing-compared
+Free forever: the package, offline verification, evidence packs, and storing and looking up receipts in the public registry (a stored receipt gets a proof page anyone can open). Sealing is a taste: your first 25 runs, sealed, in your own workflow, on your real suite; run 26 is where a license takes over (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). Verification is free and unlimited forever, on every plan and none. Paid plans buy the watched layer on the runs you seal yourself: a named collection page with daily re-verification monitoring and the verified badge for your own project, plus support with a first response within one business day (Starter $12/mo, Pro $49/mo, Eval $299/mo): https://runseal.tech/sandbox-pricing-compared
 
 ## Install
 
@@ -305,26 +305,26 @@ Install only the package your stack uses. The receipts verify the same way every
 
 ## Pricing
 
-The local package, receipts and verification are free, forever.
+The local package and verification are free, forever; sealing is a taste of 25 runs in your own workflow, then a license (runseal activate).
 Paid plans are sold on the site:
 https://runseal.tech/sandbox-pricing-compared. Payments are PayPal
 only.
 
-- Hobby $0: the local package, unlimited runs on your own
-  machine, receipts and verification free forever.
-- Starter $12/mo: a named collection page for your project with
+- Hobby $0: the local package, your first 25 runs sealed in
+  your own workflow, receipts and verification free forever.
+- Starter $12/mo: 500 sealed runs a month, plus a named collection page for your project with
   daily re-verification monitoring of up to 25 receipts, the
   verified receipt badge for your README and docs, and support
   with a first response within one business day. The receipt
   registry itself is public and free at
   https://runseal-registry.netlify.app, and storing, verifying
   and looking up receipts never sits behind a plan.
-- Pro $49/mo: everything in Starter at working scale: up to 10
+- Pro $49/mo: 5,000 sealed runs a month, plus everything in Starter at working scale: up to 10
   collection pages, monitoring of up to 500 receipts, and the
   monitoring history export. Storing, verifying and looking up
   receipts in the registry is free for everyone, never behind a
   plan. Pro annual is $490, pay once for the year.
-- Eval $299/mo: everything in Pro, for benchmark owners: a
+- Eval $299/mo: unlimited sealed runs, plus everything in Pro, for benchmark owners: a
   collection page per benchmark, monitoring of up to 10,000
   receipts, daily evidence-pack completeness re-checks on
   enrolled packs, and private namespaces with deletion: a

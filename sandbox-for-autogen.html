@@ -617,6 +617,7 @@ sb = Sandbox.create()
 result = sb.run_code("print(6 * 7)")
 print(result.stdout)      # 42</pre>
 <p style="margin:14px 0 4px"><a class="btn" href="playground">Try the live demo</a> &nbsp; <a class="btn ghost" href="templates">All templates</a></p>
+<p style="color:var(--faint);font-size:.92rem;margin:10px 0 0">Status: the local runner route above works today, and the autogen-runseal executor package is live on PyPI. <code>pip install autogen-runseal</code> gives AutoGen a RunsealCodeExecutor implementing the CodeExecutor protocol: every code block is one sealed run and comes back with its own verifiable receipt.</p>
 </section><h2>The gap in the AutoGen stack today</h2><p>AutoGen's code executors are where its agents touch the real world, and its executor story has always been bring your own isolation. The framework assumes the executor is honest because you operate it.</p>
 <h2>How the integration works</h2><div class="card"><p>Point the code executor at Runseal and the assumption becomes a record: every executed block returns with its receipt, so a second agent, or a human reviewer, checks the first agent's work instead of trusting it.</p></div>
 <h2>The shape of the call</h2><pre>from runseal import Sandbox

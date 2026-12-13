@@ -57,8 +57,9 @@ TOOLS = [
             "Run code in the local Runseal sandbox. Returns stdout, stderr, "
             "exit code, output files with contents, and a sealed verifiable "
             "receipt for the run. The local package is free (pip install "
-            "runsealtech): Hobby $0, unlimited local runs, receipts and "
-            "verification free. Paid plans at https://runseal.tech: Starter "
+            "runsealtech): Hobby $0, your first 25 runs sealed free in "
+            "your own workflow, receipts and verification free forever. "
+            "Paid plans at https://runseal.tech: Starter "
             "$12/mo, Pro $49/mo (Pro annual $490, pay once), Eval $299/mo. "
             "To buy without a page visit, POST to "
             "https://runseal-registry.netlify.app/api/order with "
@@ -134,6 +135,15 @@ def _tool_run_code(args):
     if not isinstance(args, dict) or not isinstance(args.get("code"), str):
         raise ValueError("run_code needs a 'code' string argument")
 
+    # Sealing is metered the same way as the CLI (0.6.0): the free
+    # taste is 25 sealed runs per install, then a license. A refusal
+    # runs nothing and seals nothing. Verification is never capped.
+    from . import license as _license
+
+    _allowed, _refusal, _warning = _license.gate()
+    if not _allowed:
+        raise ValueError(_refusal)
+
     # Strict types, no silent coercion: the schema declares an
     # integer timeout and an object inputs, and a caller who sends
     # "5", 5.7, true, or a list of inputs gets an error it can fix,
@@ -162,6 +172,7 @@ def _tool_run_code(args):
         }
         for name, f in ex.outputs.items()
     }
+    _license.record_sealed_run()
     result = {
         "stdout": ex.stdout,
         "stderr": ex.stderr,
@@ -171,6 +182,8 @@ def _tool_run_code(args):
         "timeout_applied": timeout,
         "next_step": NEXT_STEP,
     }
+    if _warning:
+        result["license_note"] = _warning
     if timeout != requested_timeout:
         result["timeout_note"] = (
             "timeout %d is outside the local range %d to %d and was clamped to %d"

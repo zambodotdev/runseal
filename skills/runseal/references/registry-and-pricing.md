@@ -34,18 +34,20 @@ https://runseal.tech/verify
 
 ## Pricing (public, volume only)
 
-- Hobby, $0: the package, unlimited local runs on your own machine,
-  receipts verify free forever. Evidence packs, completeness proofs and
+- Hobby, $0: the package, your first 25 runs sealed in your own
+  workflow, receipts verify free forever. Sealing past the taste
+  takes a license (runseal activate): Starter 500 sealed runs a
+  month, Pro 5,000, Eval unlimited. Evidence packs, completeness proofs and
   the host-side grader are free package features at every tier,
   including free.
-- Starter, $12/mo: a named collection page with daily re-verification
+- Starter, $12/mo: 500 sealed runs a month, plus a named collection page with daily re-verification
   monitoring of up to 25 receipts, the verified badge, and support with
   a first response within one business day.
-- Pro, $49/mo: everything in Starter at working scale: up to 10
+- Pro, $49/mo: 5,000 sealed runs a month, plus everything in Starter at working scale: up to 10
   collection pages, monitoring of up to 500 receipts, and the
   monitoring history export. Pro annual is $490, pay once for the year
   (no subscription).
-- Eval, $299/mo: everything in Pro, for benchmark owners: a collection
+- Eval, $299/mo: unlimited sealed runs, plus everything in Pro, for benchmark owners: a collection
   page per benchmark, monitoring of up to 10,000 receipts, and daily
   evidence-pack completeness re-checks on enrolled packs.
 

@@ -13,7 +13,7 @@ description: >-
   in a public registry.
 metadata:
   author: Brennan Zambo
-  version: "1.0.15"
+  version: "1.0.16"
 ---
 
 # Runseal: verifiable receipts for agent runs
@@ -37,7 +37,7 @@ pip install runsealtech
 Python 3.10 or later, Linux, no third-party dependencies. The CLI is
 `python3 -m runseal` (also installed as `runseal`).
 
-Skill version 1.0.15. Package version: runsealtech 0.5.18.
+Skill version 1.0.16. Package version: runsealtech 0.6.0.
 
 First contact, the shipped example (an honest candidate and a cheating
 candidate against one host-side grader):
@@ -245,12 +245,17 @@ DOI 10.5281/zenodo.25104540.
 
 ## Free and paid, exactly
 
-Free forever: the package and unlimited local runs; verification by CLI,
+Free forever: the package and verification by CLI,
 in a browser at https://runseal.tech/verify, and through the registry;
 storing and looking up receipts in the registry; manifests, evidence
 packs, the host-side grader and the cheat corpus (`python3 -m runseal
 redteam`, which runs the maintained cheat corpus against your grader and
 reference solution; see its `--help`). None of that sits behind a plan.
+Sealing is the one metered action: your first 25 runs, sealed, in your
+own workflow, are free; run 26 is where the workflow would stop without
+a license (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited).
+A license is a signed JSON file installed with `runseal activate` and
+verified offline; the next run after activation seals, no restart.
 
 The paid layer is a named collection page with daily
 re-verification monitoring, the verified badge, and support with a

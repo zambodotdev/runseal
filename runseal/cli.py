@@ -93,6 +93,18 @@ def _note_once(key, text):
         pass
 
 
+def _write_out(path, text):
+    """Write text to an --out path, creating its parent directories
+    first. A first-time user following the examples writes to paths
+    like receipts/score-receipt.json whose directory does not exist
+    yet; a bare open() died with FileNotFoundError on exactly that
+    first run (proven in the runseal-action live CI proof)."""
+    parent = os.path.dirname(os.path.abspath(path))
+    os.makedirs(parent, exist_ok=True)
+    with open(path, "w") as f:
+        f.write(text)
+
+
 def _passthrough(exit_code):
     """The guest's (or grader's) exit code, as a process exit code:
     passed through unchanged for ordinary codes; a signal death
@@ -322,11 +334,93 @@ def main(argv=None):
         help="write the files only, do not run the demo",
     )
 
+    p_act = sub.add_parser(
+        "activate",
+        help="install a license file into the runseal home and confirm its plan",
+        epilog="takes the license JSON as a file path, as pasted JSON, or "
+        "on stdin when no argument is given. The license is verified "
+        "offline before it is installed; an invalid or expired license "
+        "is refused and nothing is installed.",
+    )
+    p_act.add_argument(
+        "source",
+        nargs="?",
+        default=None,
+        help="path to the license JSON file, or the license JSON itself",
+    )
+
     sub.add_parser("pubkey", help="print the local signer public key")
 
     sub.add_parser("mcp", help="run the Runseal MCP server on stdio")
 
     args = ap.parse_args(argv)
+
+    if args.cmd == "activate":
+        import os as _os
+
+        from . import license as _license
+
+        raw = None
+        if args.source and _os.path.exists(args.source):
+            try:
+                with open(args.source) as f:
+                    raw = f.read()
+            except OSError as e:
+                print(
+                    "FAIL: cannot read the license file %s (%s)."
+                    % (args.source, e.strerror or e),
+                    file=sys.stderr,
+                )
+                return 1
+        elif args.source:
+            raw = args.source
+        else:
+            raw = sys.stdin.read()
+        try:
+            doc = json.loads(raw)
+        except Exception:
+            print(
+                "FAIL: that is not license JSON. Pass the license file "
+                "path, paste the license JSON, or pipe it on stdin.",
+                file=sys.stderr,
+            )
+            return 1
+        status, detail = _license.check_license(doc)
+        if status != "ok":
+            print(
+                "FAIL: this license is %s (%s). Nothing was installed."
+                % (status, detail),
+                file=sys.stderr,
+            )
+            return 1
+        dest = _license.license_path()
+        tmp = dest + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(doc, f, indent=2, sort_keys=True)
+        try:
+            _os.chmod(tmp, 0o600)
+        except Exception:
+            pass
+        _os.replace(tmp, dest)
+        allowance = doc["monthly_allowance"]
+        allowance_text = (
+            "unlimited sealed runs"
+            if allowance is None
+            else "{:,} sealed runs a month".format(allowance)
+        )
+        import time as _time
+
+        print(
+            "license installed at %s: plan %s, %s, expires %s. "
+            "The next runseal run seals."
+            % (
+                dest,
+                doc["plan"],
+                allowance_text,
+                _time.strftime("%Y-%m-%d", _time.gmtime(doc["expires"])),
+            )
+        )
+        return 0
 
     if args.cmd == "pubkey":
         try:
@@ -370,8 +464,9 @@ def main(argv=None):
         if summary["as_expected"]:
             _note_once(
                 "init",
-                "note: what you just ran is the free core: the package, the "
-                "receipts and offline verification are free forever. The "
+                "note: what you just ran is the free core: the package and "
+                "offline verification are free forever, and your first 25 "
+                "runs are sealed free, in your own workflow. The "
                 "demo is the small version of the measured study (16 "
                 "receipts, public data): https://doi.org/10.5281/zenodo.25104540\n"
                 "note: paid plans add the watched record: a named collection "
@@ -387,6 +482,18 @@ def main(argv=None):
         return mcp_main()
 
     if args.cmd == "run":
+        # Free taste metering (0.6.0): sealing is the one metered
+        # action. The gate runs before anything executes; a refusal
+        # seals nothing and counts nothing. Verification commands
+        # never pass through here and are never capped.
+        from . import license as _license
+
+        _allowed, _refusal, _warning = _license.gate()
+        if _warning:
+            print(_warning, file=sys.stderr)
+        if not _allowed:
+            print(_refusal, file=sys.stderr)
+            return 2
         if not 1 <= args.timeout <= 3600:
             print(
                 "FAIL: --timeout must be between 1 and 3600 seconds (got %d). "
@@ -537,8 +644,11 @@ def main(argv=None):
             print(str(e), file=sys.stderr)
             print("NO VERDICT", file=sys.stderr)
             return 3
-        with open(args.out, "w") as f:
-            f.write(ex.receipt_json())
+        _write_out(args.out, ex.receipt_json())
+        # A sealed receipt now exists, so the run counts against
+        # the taste or the license month (0.6.0). InfraFailure
+        # above produced no receipt and counts nothing.
+        _license.record_sealed_run()
         sys.stdout.write(ex.stdout)
         if ex.stdout and not ex.stdout.endswith("\n"):
             sys.stdout.write("\n")
@@ -705,8 +815,7 @@ def main(argv=None):
         except ValueError as e:
             print("FAIL: %s" % e, file=sys.stderr)
             return 1
-        with open(args.out, "w") as f:
-            json.dump(pack, f, indent=2, sort_keys=True)
+        _write_out(args.out, json.dumps(pack, indent=2, sort_keys=True))
         print(
             "evidence pack written to %s (%d receipts, merkle root %s)"
             % (args.out, pack["receipt_count"], pack["merkle_root"][:16] + "..."),
@@ -736,8 +845,7 @@ def main(argv=None):
             return 1
         print(json.dumps(record, indent=2, sort_keys=True))
         if args.out:
-            with open(args.out, "w") as f:
-                json.dump(record, f, indent=2, sort_keys=True)
+            _write_out(args.out, json.dumps(record, indent=2, sort_keys=True))
         return 0
 
     if args.cmd == "manifest":
@@ -792,8 +900,7 @@ def main(argv=None):
                 return 1
             if not args.no_anchor:
                 anchor_manifest(manifest)
-            with open(args.out, "w") as f:
-                json.dump(manifest, f, indent=2, sort_keys=True)
+            _write_out(args.out, json.dumps(manifest, indent=2, sort_keys=True))
             print(
                 "run manifest written to %s (%d tasks, manifest_sha256 %s%s)"
                 % (
@@ -868,8 +975,7 @@ def main(argv=None):
             print(str(e), file=sys.stderr)
             print("NO VERDICT", file=sys.stderr)
             return 3
-        with open(args.out, "w") as f:
-            json.dump(report, f, indent=2, sort_keys=True)
+        _write_out(args.out, json.dumps(report, indent=2, sort_keys=True))
         print(format_report(report))
         print("redteam report written to %s" % args.out, file=sys.stderr)
         return 0 if report["verdict"] == "PASS" else 1

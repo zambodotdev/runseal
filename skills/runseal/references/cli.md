@@ -1,4 +1,4 @@
-# Runseal CLI reference (runsealtech 0.5.18)
+# Runseal CLI reference (runsealtech 0.6.0)
 
 Entry points: `python3 -m runseal` or `runseal`. Every subcommand accepts
 `--help`. This reference condenses the shipped `--help` output; where they
@@ -21,6 +21,7 @@ differ, `--help` on the installed package wins.
 | `migrate` | Scan a project for e2b, daytona, modal, runloop calls |
 | `init` | Scaffold an example project and run it |
 | `pubkey` | Print the local signer public key |
+| `activate` | Install a license file into the runseal home and confirm its plan |
 | `mcp` | Run the Runseal MCP server on stdio |
 
 ## run
@@ -51,6 +52,24 @@ runseal run [--language {python,javascript}] [--out OUT]
   2 and 3 are ambiguous on their own. 3 with no task result means NO
   VERDICT (infrastructure failure). Check whether a receipt was written
   and read its outcome field.
+
+## activate
+
+```
+runseal activate [SOURCE]
+```
+
+SOURCE is the license JSON file path, the license JSON itself, or
+stdin when omitted. The license (plan, monthly allowance, expiry,
+Ed25519 issuer signature) is verified offline before anything is
+installed; a forged, expired or plan-inconsistent license is refused
+and nothing is installed. On success it prints the plan and its
+allowance (Starter 500 sealed runs a month, Pro 5,000, Eval
+unlimited) and the very next `runseal run` seals: no restart, no
+config edit. Sealing is metered: the free taste is your first 25
+runs, sealed, in your own workflow; at run 26 `runseal run` refuses
+before executing and prints the upgrade screen with the direct pay
+links and the claim route.
 
 ## verify
 

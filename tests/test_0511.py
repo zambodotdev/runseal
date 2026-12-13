@@ -91,7 +91,7 @@ class TestVersion(CliBase):
     def test_version_flag(self):
         code, out, err = self._run_cli_exit(["--version"])
         self.assertEqual(code, 0)
-        self.assertEqual(out, "runseal 0.5.18\n")
+        self.assertEqual(out, "runseal 0.6.0\n")
 
 
 class TestNotePrices(CliBase):
