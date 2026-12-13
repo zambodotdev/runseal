@@ -62,7 +62,7 @@ Receipts and packs are written under the client's receipts directory, one folder
 
 The live session object exposes the same data: `session._inner.receipts` and `session._inner.latest_receipt_id` (the provider session behind the SDK's `SandboxSession` wrapper).
 
-`runseal publish <session-folder>/session-evidence-pack.json` stores every receipt of the session in the public registry (free forever) and prints a proof page URL for each. Sealing through the runseal CLI is a taste: your first 25 runs, sealed, in your own workflow, are free, and a license keeps the workflow sealing (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). Verification is free and unlimited forever. The paid layer is a named collection page with daily re-verification monitoring and the verified badge for your own project (see Pricing).
+`runseal publish <session-folder>/session-evidence-pack.json` stores every receipt of the session in the public registry (free) and prints a proof page URL for each. Sealing through the runseal CLI is a taste: your first 25 runs, sealed, in your own workflow, are free, and a license keeps the workflow sealing (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). Verification is free and unlimited forever. The paid layer is a named collection page with daily re-verification monitoring and the verified badge for your own project (see Pricing).
 
 ## How it works
 

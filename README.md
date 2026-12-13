@@ -12,7 +12,7 @@ environment and the outputs, hashed and signed with Ed25519 by a
 host-side signer the guest cannot reach, and anchored in a hash
 chained transparency log. That seal is cryptographic proof of execution.
 The grader runs host-side, after the candidate's process is gone.
-Verification is offline and free forever.
+Verification is offline and free.
 
 Site: https://runseal.tech | Source:
 https://github.com/zambodotdev/runseal | PyPI: runsealtech
@@ -38,7 +38,7 @@ https://doi.org/10.5281/zenodo.25104540
 
 ## Free and paid
 
-Free forever: the package, offline verification, evidence packs, and storing and looking up receipts in the public registry (a stored receipt gets a proof page anyone can open). Sealing is a taste: your first 25 runs, sealed, in your own workflow, on your real suite; run 26 is where a license takes over (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). Verification is free and unlimited forever, on every plan and none. Paid plans buy the watched layer on the runs you seal yourself: a named collection page with daily re-verification monitoring and the verified badge for your own project, plus support with a first response within one business day (Starter $12/mo, Pro $49/mo, Eval $299/mo): https://runseal.tech/sandbox-pricing-compared
+The taste: your first 25 runs, sealed, in your own workflow, on your real suite. Run 26 is where a license takes over (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). What stays free: the package, offline verification, evidence packs, and storing and looking up receipts in the public registry (a stored receipt gets a proof page anyone can open). Verification is free on every plan and none. Paid plans buy the watched layer on the runs you seal yourself: a named collection page with daily re-verification monitoring and the verified badge for your own project, plus support with a first response within one business day (Starter $12/mo, Pro $49/mo, Eval $299/mo): https://runseal.tech/sandbox-pricing-compared
 
 ## Install
 
@@ -311,7 +311,7 @@ https://runseal.tech/sandbox-pricing-compared. Payments are PayPal
 only.
 
 - Hobby $0: the local package, your first 25 runs sealed in
-  your own workflow, receipts and verification free forever.
+  your own workflow, receipts and verification free.
 - Starter $12/mo: 500 sealed runs a month, plus a named collection page for your project with
   daily re-verification monitoring of up to 25 receipts, the
   verified receipt badge for your README and docs, and support

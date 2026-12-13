@@ -35,7 +35,7 @@ https://runseal.tech/verify
 ## Pricing (public, volume only)
 
 - Hobby, $0: the package, your first 25 runs sealed in your own
-  workflow, receipts verify free forever. Sealing past the taste
+  workflow, receipts verify free. Sealing past the taste
   takes a license (runseal activate): Starter 500 sealed runs a
   month, Pro 5,000, Eval unlimited. Evidence packs, completeness proofs and
   the host-side grader are free package features at every tier,

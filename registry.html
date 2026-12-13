@@ -631,8 +631,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p><strong>In short:</strong> a stored receipt is a receipt someone saved here. A verified receipt is a receipt that passed the registry's own check at least once. Each receipt counts once in the verified total, however many times it is checked.</p>
 <div id="registry-live" hidden>
 <div class="reg-cards">
-<div class="reg-card"><div class="reg-num" data-reg-stored>0</div><div class="reg-lab">Receipts stored</div></div>
-<div class="reg-card"><div class="reg-num" data-reg-verified>0</div><div class="reg-lab">Receipts verified</div></div>
+<div class="reg-card"><div class="reg-num" data-reg-stored>live</div><div class="reg-lab">Receipts stored</div></div>
+<div class="reg-card"><div class="reg-num" data-reg-verified>live</div><div class="reg-lab">Receipts verified</div></div>
 </div>
 <p class="reg-live"><span class="live-dot" aria-hidden="true"></span><span>Live from the registry, updated as receipts are stored and verified.</span></p>
 </div>
@@ -658,7 +658,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="reg-note" id="reg-store-note"></p>
 <div id="reg-store-kit"></div>
 <h2>For machines</h2>
-<p>The registry API stays JSON, at <code>runseal-registry.netlify.app</code>: <code>GET /stats</code> returns the two counters above, <code>POST /receipts</code> stores a receipt, <code>GET /receipts/:id</code> serves one back byte for byte, and <code>POST /verify</code> runs a check. Agents get the same registry through the root document of that host.</p>
+<p>The registry API stays JSON, at <code>runseal-registry.netlify.app</code>: <code>GET /stats</code> returns the two counters above, <code>POST /receipts</code> stores a receipt, <code>GET /receipts/:id</code> serves one back byte for byte, and <code>POST /verify</code> runs a check. Agents get the same registry through the root document of that host. Storage is not verification: a stored receipt is a public copy, and the registry keeps every receipt ever stored, including test and forged artifacts that fail verification. Trust the verdict from a check, and for high-stakes checks pin the expected signer key.</p>
 <h2>What it costs</h2>
 <p>The registry is free: storing, fetching and checking never sit behind a plan. Paid plans buy the proof layer around the runs you seal yourself: a named collection page with daily re-verification monitoring and the verified badge for your own project: <a href="sandbox-pricing-compared">see the plans</a> (Starter $12/mo, Pro $49/mo, Pro annual $490 pay once, Eval $299/mo). The dated monitoring record starts the day you enroll and cannot be backdated. It is an observation period: it covers only the days monitoring was running, so it has to be started before an auditor, a customer review or a regulator asks for the record.</p>
 </section>

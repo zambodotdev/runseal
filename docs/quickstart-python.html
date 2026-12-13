@@ -612,6 +612,8 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <pre><code>pip install runsealtech</code></pre>
 <p>You need Python 3.10 or later on Linux, and nothing else: the package has zero dependencies. The runner uses Linux namespaces, and a sealed eval requires them, so the graded flow below does not run on macOS or Windows today.</p>
 <p>The PyPI distribution name is <code>runsealtech</code>. The import name is <code>runseal</code>. The package installs three CLI entry points: <code>runseal</code>, <code>runseal-mcp</code> and <code>runsealtech</code> (the last two start the MCP server). You can also call the CLI as a module with <code>python3 -m runseal</code>, which is the form the examples on this page use.</p>
+<h2>The fastest first receipt</h2>
+<p>Run <code>runseal init --example cheat-check</code>. It scaffolds a complete example project and runs it for you: an honest candidate and a cheating candidate against one host-side grader, both sealed. That is the CLI's own start-here path, and it shows the whole loop, scaffold, run, receipt, verdict, before you wire Runseal into your own code. The sections below then take the pieces one at a time.</p>
 <h2>Run code in Python</h2>
 <pre><code>from runseal import Sandbox
 

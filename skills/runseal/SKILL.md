@@ -245,7 +245,7 @@ DOI 10.5281/zenodo.25104540.
 
 ## Free and paid, exactly
 
-Free forever: the package and verification by CLI,
+The taste and what stays free: the package and verification by CLI,
 in a browser at https://runseal.tech/verify, and through the registry;
 storing and looking up receipts in the registry; manifests, evidence
 packs, the host-side grader and the cheat corpus (`python3 -m runseal

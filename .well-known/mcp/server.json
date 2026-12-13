@@ -35,7 +35,7 @@
     },
     "currency": "USD",
     "payments": "PayPal only",
-    "verification": "free forever",
+    "verification": "free",
     "paid_layer": "a named collection page with daily re-verification monitoring and the verified badge, at every paid tier",
     "free_forever": "the package, your first 25 runs sealed in your own workflow, every run's receipt, offline verification, evidence packs, the host-side grader, and storing, verifying and looking up receipts in the public registry"
   },
