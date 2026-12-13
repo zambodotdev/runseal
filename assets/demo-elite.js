@@ -152,8 +152,8 @@
       '<div class="rsd-restbar" hidden><button type="button" class="rsd-replay" data-act="replay">Watch it again</button><button type="button" class="rsd-replay" data-act="edit">Edit the code and run it yourself</button></div>' +
       '<div class="rsd-strip" hidden><p class="rsd-strip-lead">What you just saw was a free sample, running in your browser.</p>' +
       '<div class="rsd-vs"><p><b>This demo:</b> a sample program, sealed in your browser. It is gone when you close the tab.</p>' +
-      '<p><b>Paid Runseal:</b> your own agent code, sealed the same way on every run, with a named collection page where your enrolled receipts are re-verified every day, so the proof still holds when someone checks it later. Storing a receipt in the public registry, and looking one up, are free for everyone.</p></div>' +
-      '<p class="rsd-tier">Starter adds a named collection page with daily re-verification monitoring of up to 25 receipts, the verified badge, and support with a first response within one business day. Pro is everything in Starter at working scale. Eval adds daily evidence-pack completeness re-checks on enrolled packs, for teams whose test scores other people rely on.</p>' +
+      '<p><b>Paid Runseal:</b> the watched layer: a named collection page where your enrolled receipts are re-verified every day, so the proof still holds when someone checks it later. Sealing your own runs, storing a receipt in the public registry, and looking one up are free for everyone.</p></div>' +
+      '<p class="rsd-tier">Starter adds one collection page with daily re-verification monitoring of up to 25 receipts, the verified badge, and support with a first response within one business day. Pro is 10 collection pages, 500 monitored receipts, and the monitoring history export. Eval adds a page per benchmark, 10,000 monitored receipts, daily evidence-pack completeness re-checks on enrolled packs, and private namespaces with deletion, for teams whose test scores other people rely on.</p>' +
       '<p class="rsd-proof">Do not take our word for it: a second grader, written without reading the original grader\'s code, re-graded all 16 runs in the study behind this demo and matched every verdict, 0 disagreements. Reviewers\' own trap tests were run and published, and this demo\'s one-letter change is pinned by a shipped test. <a href="differential-study">Read the study</a></p>' +
       '<div class="rsd-plans">' +
       '<a class="btn" href="' + PAYPAL.starter + '" target="_blank" rel="noopener">Starter, pay once $12</a>' +
@@ -521,7 +521,7 @@
     el.querySelector('[data-act="store"]').addEventListener("click", function () {
       if (!lastReceipt) return;
       statusEl.hidden = false;
-      statusEl.innerHTML = 'This sample record cannot be saved online: it has no signature, and the registry only keeps records that pass its checks. Saving records online is free: the public registry stores any receipt that passes its checks, and anyone can look one up at no cost.';
+      statusEl.innerHTML = 'This sample record cannot be saved online: it has no signature, and the registry only keeps records that pass its checks. Saving records online is free: the public registry stores any receipt that passes its checks, and anyone can look one up at no cost. To make a record you can save, seal a real run with the free package.';
       track("receipt_publish_failed", { page: page });
     });
     setScenario(scenario, false);

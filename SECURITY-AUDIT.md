@@ -188,8 +188,8 @@ zip and takes effect on the next redeploy (see Open items).
 
 ## Fixes shipped
 
-1. **runsealtech 0.5.1, live on PyPI** (the supported version per
-   SECURITY.md): guest disk caps (RLIMIT_FSIZE 512 MiB; tmpfs size
+1. **runsealtech 0.5.1, live on PyPI at the time** (the current release
+   is runsealtech 0.5.17): guest disk caps (RLIMIT_FSIZE 512 MiB; tmpfs size
    caps), signer daemon 64 MiB message cap, execute() rejects
    non-object inputs, tests/test_051.py, changelog entry in
    docs/changelog.html.

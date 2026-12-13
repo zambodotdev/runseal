@@ -669,13 +669,13 @@ open("receipt.json", "w").write(receipt)
 <style>.card.cs-focus{border-color:var(--acc-line,#3EF2B2);box-shadow:0 0 0 1px var(--acc-line,#3EF2B2);scroll-margin-top:84px}</style>
 <script>(function(){var m={starter_once:"Starter:",pro_once:"Pro:",pro_annual_once:"Pro:",eval_once:"Eval:",verdict:"The Cheat-Corpus Verdict:"};var q=null;try{q=new URLSearchParams(location.search).get("item")}catch(e){}
 var claims={
-starter_once:{s:"Runseal claim: Starter, $12 one time",b:"Plan: Starter\nAmount paid: $12 (one time, one month of Starter)\n\nPayPal transaction ID:\nName or email on the PayPal receipt:\n\nAnything else we should know:"},
-pro_once:{s:"Runseal claim: Pro, $49 one time",b:"Plan: Pro\nAmount paid: $49 (one time, one month of Pro)\n\nPayPal transaction ID:\nName or email on the PayPal receipt:\n\nAnything else we should know:"},
-pro_annual_once:{s:"Runseal claim: Pro, $490 one time",b:"Plan: Pro\nAmount paid: $490 (one time, one year of Pro)\n\nPayPal transaction ID:\nName or email on the PayPal receipt:\n\nAnything else we should know:"},
-eval_once:{s:"Runseal claim: Eval, $299 one time",b:"Plan: Eval\nAmount paid: $299 (one time, one month of Eval)\n\nPayPal transaction ID:\nName or email on the PayPal receipt:\n\nAnything else we should know:"},
+starter_once:{s:"Runseal claim: Starter, $12 one time",b:"Plan: Starter\nAmount paid: $12 (one time, one month of Starter)\n\nPayPal transaction ID:\nName or email on the PayPal receipt:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"},
+pro_once:{s:"Runseal claim: Pro, $49 one time",b:"Plan: Pro\nAmount paid: $49 (one time, one month of Pro)\n\nPayPal transaction ID:\nName or email on the PayPal receipt:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"},
+pro_annual_once:{s:"Runseal claim: Pro, $490 one time",b:"Plan: Pro\nAmount paid: $490 (one time, one year of Pro)\n\nPayPal transaction ID:\nName or email on the PayPal receipt:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"},
+eval_once:{s:"Runseal claim: Eval, $299 one time",b:"Plan: Eval\nAmount paid: $299 (one time, one month of Eval)\n\nPayPal transaction ID:\nName or email on the PayPal receipt:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"},
 verdict:{s:"Runseal claim: Cheat-Corpus Verdict, $49 one time",b:"Purchase: Cheat-Corpus Verdict, $49 one time\n\nPayPal transaction ID:\nAmount and date on the receipt:\n\nMy grader code and my reference solution are attached or pasted below:"}
 };
-var genericClaim={s:"Runseal claim",b:"Plan:\nAmount on my PayPal receipt:\nPayPal transaction ID:\n\nAnything else we should know:"};
+var genericClaim={s:"Runseal claim",b:"Plan:\nAmount on my PayPal receipt:\nPayPal transaction ID:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"};
 var cl=claims[q]||genericClaim;
 var mailAs=document.querySelectorAll('a[href="mailto:rambozambo@muse.ai"]');
 for(var j=0;j<mailAs.length;j++){mailAs[j].href="mailto:rambozambo@muse.ai?subject="+encodeURIComponent(cl.s)+"&body="+encodeURIComponent(cl.b);}

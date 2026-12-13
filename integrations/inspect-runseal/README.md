@@ -56,6 +56,21 @@ def kernel_task():
 
 Set target to the text the scorer should find in the model output.
 
+To keep the receipts when the eval ends, pass a sandbox spec with
+`receipts_dir` set (as a task argument or at eval time). The verify and
+share steps below read receipts from that folder. Without it, receipts are
+written next to the sample workspace and removed with it:
+
+```python
+from inspect_ai.util import SandboxEnvironmentSpec
+from inspect_runseal import RunsealSandboxConfig
+
+sandbox = SandboxEnvironmentSpec(
+    "runseal",
+    RunsealSandboxConfig(receipts_dir="receipts"),
+)
+```
+
 Run it the usual way:
 
 ```
@@ -63,7 +78,11 @@ inspect eval kernel_task.py --model openai/gpt-5
 ```
 
 No API key handy? Inspect's built-in mock model runs the same path end to
-end, and every run still seals its receipt:
+end. One honest limit: the mock model answers in text and never calls the
+bash tool, so a mock run executes no command in the sandbox and seals no
+receipt. A receipt is written for every command a task actually executes
+in the sandbox; run with any model that calls tools, or a solver that
+runs a command, and every execution seals:
 
 ```
 inspect eval kernel_task.py --model mockllm/model
@@ -127,6 +146,16 @@ runseal publish receipts/<receipt-id>.json
 ```
 
 Storing, verifying and looking up receipts in the registry is free forever. The paid layer is a named collection page with daily re-verification monitoring and the verified badge for your own project (see Pricing).
+
+Embed the badge for a stored receipt. This one re-verifies the receipt
+every time it loads, and shows the date it last checked:
+
+```
+[![Receipt verified](https://runseal-x402.rambo-ops.workers.dev/badge/<receipt-id>.svg)](<proof page URL from publish>)
+```
+
+For a receipt that is not stored in the registry, use the static badge
+instead: https://runseal.tech/assets/badge-receipt-verified.svg
 
 For whole-benchmark evidence, Runseal also pre-registers the run set in a
 signed manifest and packs the receipts into an evidence pack whose
