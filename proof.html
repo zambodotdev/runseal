@@ -643,6 +643,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p><img src="assets/badge-receipt-verified.svg" alt="Receipt verified badge" width="168" height="28"></p>
 <p>The badge, as markdown, linked to a proof page for a real receipt:</p>
 <pre>[![Receipt verified](https://runseal.tech/assets/badge-receipt-verified.svg)](https://runseal.tech/proof?r=assets/receipts/wall-eval-score.json)</pre>
+<p class="small">For a receipt stored in the registry there is a live badge: <code>https://runseal-x402.rambo-ops.workers.dev/badge/&lt;receipt-id&gt;.svg</code> re-verifies the receipt every time it renders, and shows FAILED in the open if it no longer verifies; the static badge above is a fixed image that never changes. When the proof panel on this page verifies a registry receipt, the badge markdown it hands you is the live one.</p>
 <p class="small">The rule that keeps the badge worth anything: only badge a receipt this page verifies. If a receipt does not verify, this page says FAIL in the open, with the check that failed. A badge over a failing proof page is a claim anyone can falsify in one click, which is exactly the point.</p>
 </div>
 <h2>The proof</h2>
@@ -709,9 +710,14 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
     // the link, the badge (only when this page verifies the receipt,
     // the rule stated on this page) and the way to seal a run of their own.
     var proofUrl = window.location.origin + window.location.pathname + "?r=" + encodeURIComponent(r);
+    // A receipt that lives in the registry gets the live badge, which
+    // re-verifies at render time; any other receipt keeps the static one.
+    var badgeImg = "https://runseal.tech/assets/badge-receipt-verified.svg";
+    var regId = r.match(/^https:\/\/runseal-registry\.netlify\.app\/receipts\/([0-9a-f-]{36})$/i);
+    if (regId) badgeImg = "https://runseal-x402.rambo-ops.workers.dev/badge/" + regId[1] + ".svg";
     var loopHtml = '<div class="proof-loop"><p><strong>Share this proof:</strong> <a href="' + esc(proofUrl) + '">' + esc(proofUrl) + '</a> <button type="button" class="btn preset" id="proof-copy-link">Copy link</button></p>';
     if (ok) {
-      loopHtml += '<p>Badge this receipt, as markdown:</p><pre id="proof-badge-md">[![Receipt verified](https://runseal.tech/assets/badge-receipt-verified.svg)](' + esc(proofUrl) + ')</pre><p><button type="button" class="btn preset" id="proof-copy-badge">Copy badge</button></p>';
+      loopHtml += '<p>Badge this receipt, as markdown:</p><pre id="proof-badge-md">[![Receipt verified](' + badgeImg + ')](' + esc(proofUrl) + ')</pre><p><button type="button" class="btn preset" id="proof-copy-badge">Copy badge</button></p>';
     }
     loopHtml += '<p>You checked a run. Seal your own: <code>pip install runsealtech</code>, or <a href="playground">try the playground</a> first. Receipts, checking and this proof page stay free forever; this check happened once, just now. The paid plans add the watched record: your enrolled receipts on a named collection page, re-verified every day, with the dated history kept. <a href="sandbox-pricing-compared">See the plans</a>.</p></div>';
     panel.insertAdjacentHTML("beforeend", loopHtml);
@@ -726,7 +732,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
       });
     }
     wireCopy("proof-copy-link", proofUrl);
-    if (ok) wireCopy("proof-copy-badge", "[![Receipt verified](https://runseal.tech/assets/badge-receipt-verified.svg)](" + proofUrl + ")");
+    if (ok) wireCopy("proof-copy-badge", "[![Receipt verified](" + badgeImg + ")](" + proofUrl + ")");
     if (window.rsTrack) rsTrack("proof_loop_shown", {page: "proof"});
   }).catch(function (e) {
     panel.innerHTML = '<p><span class="stamp neutral">NOT CHECKED</span></p><p class="verdict neutral">This page could not load a receipt from that address (' + esc(e.message) + '), so nothing was checked and there is no verdict on the receipt itself. Check the URL, or paste the receipt into <a href="verify">the verifier</a> instead.</p>';
