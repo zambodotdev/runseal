@@ -667,12 +667,16 @@ open("receipt.json", "w").write(receipt)
 <script defer src="assets/motion.js"></script>
 <script defer src="assets/copy.js"></script>
 <style>.card.cs-focus{border-color:var(--acc-line,#3EF2B2);box-shadow:0 0 0 1px var(--acc-line,#3EF2B2);scroll-margin-top:84px}</style>
-<script>(function(){var m={starter_once:"Starter:",pro_once:"Pro:",pro_annual_once:"Pro:",eval_once:"Eval:",verdict:"The Cheat-Corpus Verdict:"};var q=null;try{q=new URLSearchParams(location.search).get("item")}catch(e){}
+<script>(function(){var m={starter_once:"Starter:",pro_once:"Pro:",pro_annual_once:"Pro:",eval_once:"Eval:",starter_sub:"Starter:",pro_sub:"Pro:",pro_annual_sub:"Pro:",eval_sub:"Eval:",verdict:"The Cheat-Corpus Verdict:"};var q=null;try{q=new URLSearchParams(location.search).get("item")}catch(e){}
 var claims={
 starter_once:{s:"Runseal claim: Starter, $12 one time",b:"Plan: Starter\nAmount paid: $12 (one time, one month of Starter)\n\nPayPal transaction ID:\nName or email on the PayPal receipt:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"},
 pro_once:{s:"Runseal claim: Pro, $49 one time",b:"Plan: Pro\nAmount paid: $49 (one time, one month of Pro)\n\nPayPal transaction ID:\nName or email on the PayPal receipt:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"},
 pro_annual_once:{s:"Runseal claim: Pro, $490 one time",b:"Plan: Pro\nAmount paid: $490 (one time, one year of Pro)\n\nPayPal transaction ID:\nName or email on the PayPal receipt:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"},
 eval_once:{s:"Runseal claim: Eval, $299 one time",b:"Plan: Eval\nAmount paid: $299 (one time, one month of Eval)\n\nPayPal transaction ID:\nName or email on the PayPal receipt:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"},
+starter_sub:{s:"Runseal claim: Starter, $12/mo subscription",b:"Plan: Starter\nAmount paid: $12 per month on a PayPal subscription\n\nPayPal subscription ID:\nName or email on the PayPal receipt:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"},
+pro_sub:{s:"Runseal claim: Pro, $49/mo subscription",b:"Plan: Pro\nAmount paid: $49 per month on a PayPal subscription\n\nPayPal subscription ID:\nName or email on the PayPal receipt:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"},
+pro_annual_sub:{s:"Runseal claim: Pro, $490/yr subscription",b:"Plan: Pro\nAmount paid: $490 per year on a PayPal subscription\n\nPayPal subscription ID:\nName or email on the PayPal receipt:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"},
+eval_sub:{s:"Runseal claim: Eval, $299/mo subscription",b:"Plan: Eval\nAmount paid: $299 per month on a PayPal subscription\n\nPayPal subscription ID:\nName or email on the PayPal receipt:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"},
 verdict:{s:"Runseal claim: Cheat-Corpus Verdict, $49 one time",b:"Purchase: Cheat-Corpus Verdict, $49 one time\n\nPayPal transaction ID:\nAmount and date on the receipt:\n\nMy grader code and my reference solution are attached or pasted below:"}
 };
 var genericClaim={s:"Runseal claim",b:"Plan:\nAmount on my PayPal receipt:\nPayPal transaction ID:\n\nProject name:\nReceipt ids to watch:\n\nAnything else we should know:"};

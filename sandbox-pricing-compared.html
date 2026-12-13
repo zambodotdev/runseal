@@ -330,7 +330,6 @@ a.plan-row:hover{background:rgba(255,255,255,.025)}
 .plan-price .price,.plan-price .amount{font-family:var(--disp);font-size:2.45rem;font-weight:600;letter-spacing:-.032em;line-height:1;color:var(--txt)}
 .plan-price .per{font-size:1rem;font-weight:500;color:var(--mut)}
 .plan-bill{font-size:13px;color:var(--faint);margin:0 0 16px}
-.plan-plus{font-size:13.5px;color:var(--mut);margin:3px 0 1px}
 .plan-feats{list-style:none;margin:4px 0 20px;padding:0}
 .plan-feats li{position:relative;padding:5px 0 5px 26px;font-size:14.5px;line-height:1.5;color:var(--body)}
 .plan-feats li::before{content:"¹3";position:absolute;left:2px;top:5px;color:var(--acc);font-weight:700;font-size:14px}
@@ -664,7 +663,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <main id="main"><span class="tag">Pricing, dated December 2026</span><h1>Sandbox pricing compared</h1>
 <p class="lead">Start free. Four plans on one standard shape, and a verifiable receipt on every run at every tier. Pick a plan below and pay by subscription or with a single payment.</p>
 <p><strong>Sandboxes sell compute. Runseal sells proof, compute included.</strong></p>
-<div style="border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);padding:16px 20px;margin:18px 0 6px;display:flex;flex-wrap:wrap;gap:8px 30px"><span><strong>What you get:</strong> a verifiable receipt on every run, at every tier.</span><span><strong>Proof:</strong> <a href="flagship-audit">the flagship audit</a> caught a real benchmark cheat, receipts downloadable, and the <a href="differential-study">differential study</a> measured the sealed pipeline against the leaky one, 16 receipts included. <a href="verify">Verify one now</a>.</span><span><strong>Free forever:</strong> running locally and verifying any receipt. Paid buys retention and sharing: receipts are local files, yours forever today; the hosted vault is Coming. Evidence packs anyone can check.</span><span><strong>No risk:</strong> <a href="refunds">14 days to make it right</a> if we fail to deliver, the pilot credits in full, and you cancel anytime in PayPal.</span></div>
+<div style="border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);padding:16px 20px;margin:18px 0 6px;display:flex;flex-wrap:wrap;gap:8px 30px"><span><strong>What you get:</strong> a verifiable receipt on every run, at every tier.</span><span><strong>Proof:</strong> <a href="flagship-audit">the flagship audit</a> caught a real benchmark cheat, receipts downloadable, and the <a href="differential-study">differential study</a> measured the sealed pipeline against the leaky one, 16 receipts included. <a href="verify">Verify one now</a>.</span><span><strong>Free forever:</strong> running locally, verifying any receipt, and storing, verifying and looking up receipts in the public registry. Paid buys the watched layer: a collection page where your receipts are re-verified every day, with the dated record kept. The record starts the day you enroll and cannot be backdated. Evidence packs anyone can check.</span><span><strong>No risk:</strong> <a href="refunds">14 days to make it right</a> if we fail to deliver, the pilot credits in full, and you cancel anytime in PayPal.</span></div>
 <p style="margin:10px 0 2px"><a href="proof?r=assets/receipts/wall-eval-score.json"><img src="assets/badge-receipt-verified.svg" alt="Receipt verified" width="168" height="28"></a> <span class="small">This badge links to a <a href="proof">proof page</a> for a real sealed eval receipt, verified in your browser. Put it on your own receipts the same way.</span></p>
 <h2>Runseal plans</h2>
 <div class="buy-zone">
@@ -675,7 +674,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <div class="nb-grid">
 <div class="nb-item"><span class="nb-num">01</span><strong>Receipts cost nothing</strong>Free at every tier. Verification is free forever, no fee, ever.</div>
 <div class="nb-item"><span class="nb-num">02</span><strong>Minutes to switch</strong>The API is E2B shaped and the migrate tool moves your calls. No rewrite.</div>
-<div class="nb-item"><span class="nb-num">03</span><strong>Proof pages included</strong>Every paid tier gets hosted proof pages for the receipts you share.</div>
+<div class="nb-item"><span class="nb-num">03</span><strong>The watched record</strong>Every paid tier gets a collection page: your receipts re-verified daily, the dated record kept where anyone you send it to can see it.</div>
 <div class="nb-item"><span class="nb-num">04</span><strong>Cancel anytime</strong>Subscriptions live in your PayPal settings. Cancel there, anytime.</div>
 </div>
 <p class="nb-close">Proof, not promises: <a href="flagship-audit">the flagship audit</a> ran a sealed eval, caught the cheat and published every receipt. Check the claim before the price: <a href="verify">verify a real receipt</a>, one click from every plan on this page. Refunds in writing: <a href="refunds">the refund policy</a>.</p>
@@ -688,8 +687,9 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <li><span class="feat-tag">Live</span>Unlimited runs on your own machine</li><li><span class="feat-tag">Live</span>Runs up to 1 hour each, 60 second default (--timeout)</li>
 <li><span class="feat-tag">Live</span>Receipts on every run</li>
 <li><span class="feat-tag">Live</span>The playground and the verifier</li>
+<li><span class="feat-tag">Live</span>The public registry: store, verify and look up receipts, free for everyone</li>
 
-<li><span class="feat-tag">Coming</span>Receipts kept 30 days on the hosted service</li>
+<li><span class="feat-tag">Coming</span>Forever hosted retention</li>
 </ul>
 <p><a href="playground">Start free in the playground</a></p>
 <p class="small">Start free and check every run yourself: receipts cost nothing, verification is free forever, and no card is needed to start. You pay only when the receipts start mattering enough to keep.</p>
@@ -700,58 +700,54 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="card-proof"><span class="stamp pass sm">PASS</span><a href="verify">Verify a real receipt</a></p>
 <ul class="plan-feats">
 <li>Everything in Hobby</li>
-<li><span class="feat-tag">Live</span>Hosted proof pages for your receipts, served from runseal.tech</li>
-<li><span class="feat-tag">Live</span>The verified receipt badge for your README and docs</li>
-<li><span class="feat-tag">Live</span>Priority support through the published contact</li>
-<li><span class="feat-tag">Live</span>The <a href="https://runseal-registry.netlify.app">receipt registry</a>: a lookup link for every receipt (the registry itself is public and free; Starter adds hosted proof pages and the verified badge)</li>
+<li><span class="feat-tag">Live</span>A named collection page for your project, with daily re-verification monitoring of up to 25 receipts: every enrolled receipt re-checked every day, the dated record kept on the page</li>
+<li><span class="feat-tag">Live</span>Bulk verify at the Starter cap: 25 receipts per call with your enrollment token (no token: a taste of 10 per call, free)</li>
+<li><span class="feat-tag">Live</span>The verified badge for your README and docs, including the live badge that re-verifies at render time</li>
+<li><span class="feat-tag">Live</span>Support with a first response within one business day</li>
 </ul>
-<p class="small">The package is free and stays free. Starter is for the runs you have to show someone else: the receipt gets a hosted proof page anyone can open, the badge goes on your README, and support answers first.</p>
+<p class="small">The package is free and stays free. Starter is for one project whose receipts have to stay proven: enroll the runs that matter and they are re-checked every day from that day forward. The record cannot be backdated, so enroll when the work happens, not when a dispute lands.</p>
 <div class="ot-block"><a class="ot-link" data-tier="starter" data-m="Pay once: $12 for one month, no auto-renew" data-a="Pay once: $12 for one month, no auto-renew" data-m-href="https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL" data-a-href="" href="https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL" target="_blank" rel="noopener">Pay once: $12 for one month, no auto-renew</a><p class="ot-wallet">Apple Pay and card on this page.</p><p class="ot-note" data-m="One payment of $12 buys one month of Starter. Nothing auto-renews and no subscription starts." data-a="One payment of $12 buys one month of Starter. Nothing auto-renews and no subscription starts." data-a-nolink="Starter is monthly only: one payment of $12 buys one month of Starter, nothing auto-renews, and no subscription starts. There is no annual price for Starter.">One payment of $12 buys one month of Starter. Nothing auto-renews and no subscription starts.</p></div>
 <div class="wallet-area" id="wallet-container-starter" data-wallet-slot="starter" hidden></div>
-<p class="sub-terms" data-m="Or subscribe: $12/mo, auto-renews, cancel anytime in PayPal" data-a="Or subscribe: $12/mo, auto-renews, cancel anytime in PayPal">Or subscribe: $12/mo, auto-renews, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-starter"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL">or pay with a PayPal payment link</a></p></div>
+<p class="sub-terms" data-m="Or subscribe: $12/mo, auto-renews, cancel anytime in PayPal" data-a="Or subscribe: $12/mo, auto-renews, cancel anytime in PayPal">Or subscribe: $12/mo, auto-renews, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-starter"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL">or pay once: $12 for one month with a PayPal payment link</a></p></div>
 </div>
 <div class="card plan featured" id="plan-pro"><span class="plan-badge">The volume floor</span><div class="plan-tier">Pro</div>
 <div class="plan-price"><span class="price" data-m="$49" data-a="$490">$49</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
-<p class="plan-plus">hosted usage at the published rate card when hosted compute launches; no usage is billed today</p>
 <p class="plan-bill bill-line" data-m="Billed monthly" data-a="Billed annually, two months free">Billed monthly</p>
 <p class="card-proof"><span class="stamp pass sm">PASS</span><a href="verify">Verify a real receipt</a></p>
 <ul class="plan-feats">
-<li><span class="feat-tag">Live</span>Receipts stored in the hosted registry, with lookup links (the registry API itself is public: anyone can verify and look up receipts free)</li>
-<li><span class="feat-tag">Free package</span>Receipts on every run, kept forever as local files</li>
-<li><span class="feat-tag">Free package</span>Replay, the migrate tool and the re-score tool</li>
-<li><span class="feat-tag">Coming</span>100 concurrent runs, no session cap</li>
-<li><span class="feat-tag">Coming</span>Replay bundles, egress allowlists, brokered secrets</li>
+<li>Everything in Starter, at working scale</li>
+<li><span class="feat-tag">Live</span>Up to 10 collection pages, with daily re-verification monitoring of up to 500 receipts</li>
+<li><span class="feat-tag">Live</span>The monitoring history export: the per-project JSON log at a stable URL, so your own systems can poll your evidence's standing</li>
+<li><span class="feat-tag">Live</span>Bulk verify at the Pro cap: 500 receipts per call with your enrollment token</li>
 </ul>
-<p class="small">Your customers will ask what your agent actually did. Pro keeps the receipts forever, so the answer you forward them is a verifiable receipt they can check themselves, not a log you wrote.</p>
+<p class="small">Your customers will ask what your agent actually did. Pro keeps the dated record: up to 500 receipts re-verified daily across 10 collection pages, with the history export your own systems can poll, so the answer you forward is a record that was checked every day, not a log you wrote.</p>
 <div class="ot-block"><a class="ot-link" data-tier="pro" data-m="Pay once: $49 for one month, no auto-renew" data-a="Pay once: $490 for one year, no auto-renew" data-m-href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" data-a-href="https://www.paypal.com/ncp/payment/P9N6VEX8KR43L" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W" target="_blank" rel="noopener">Pay once: $49 for one month, no auto-renew</a><p class="ot-wallet">Apple Pay and card on this page.</p><p class="ot-note" data-m="One payment of $49 buys one month of Pro. Nothing auto-renews and no subscription starts." data-a="One payment of $490 buys one year of Pro. Nothing auto-renews and no subscription starts." data-a-nolink="Pay once is always the monthly price for one month: one payment of $49 buys one month of Pro, nothing auto-renews, and no subscription starts. There is no pay once option at the annual price.">One payment of $49 buys one month of Pro. Nothing auto-renews and no subscription starts.</p></div>
 <div class="wallet-area" id="wallet-container-pro" data-wallet-slot="pro" hidden></div>
-<p class="sub-terms" data-m="Or subscribe: $49/mo, auto-renews, cancel anytime in PayPal" data-a="Or subscribe: $490/yr, auto-renews, cancel anytime in PayPal">Or subscribe: $49/mo, auto-renews, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-pro"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W">or pay with a PayPal payment link</a></p></div>
+<p class="sub-terms" data-m="Or subscribe: $49/mo, auto-renews, cancel anytime in PayPal" data-a="Or subscribe: $490/yr, auto-renews, cancel anytime in PayPal">Or subscribe: $49/mo, auto-renews, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-pro"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W">or pay once: $49 for one month with a PayPal payment link</a></p></div>
 </div>
 <div class="card" id="plan-eval"><div class="plan-tier">Eval</div>
 <div class="plan-price"><span class="price" data-m="$299" data-a="$299">$299</span><span class="per" data-m="/mo" data-a="/mo">/mo</span></div>
-<p class="plan-plus">hosted usage at the published rate card when hosted compute launches; no usage is billed today</p>
 <p class="plan-bill bill-line" data-m="Billed monthly" data-a="Billed monthly">Billed monthly</p>
 <p class="card-proof"><span class="stamp pass sm">PASS</span><a href="verify">Verify a real receipt</a></p>
 <ul class="plan-feats">
 <li>Everything in Pro</li>
-<li><span class="feat-tag">Coming</span>Hosted receipt vault, 1 year retention</li>
-<li><span class="feat-tag">Free package</span>Evidence packs: a whole benchmark under one checksum</li>
-<li><span class="feat-tag">Free package</span>The grader runs outside the sandbox, sealed into the receipt</li>
-<li><span class="feat-tag">Coming</span>The null agent check built into harness runs</li>
-<li><span class="feat-tag">Coming</span>SSO, private templates, priority concurrency</li>
+<li><span class="feat-tag">Live</span>A collection page per benchmark, with daily re-verification monitoring of up to 10,000 receipts</li>
+<li><span class="feat-tag">Live</span>Daily evidence-pack completeness re-checks on enrolled packs: a missing, extra or regraded run fails the check the day it happens</li>
+<li><span class="feat-tag">Live</span>Private namespaces with deletion: a token-gated store where every receipt is verified before it is stored, readable only with your namespace token, and deletable by you at any time</li>
+<li><span class="feat-tag">Live</span>Bulk verify at the Eval cap: 10,000 receipts per call with your enrollment token</li>
 </ul>
-<p class="small">Your product is a score claim, and one public cheating scandal ends it. Eval binds a whole benchmark into one evidence pack, with the grader outside the guest, so the score you publish carries evidence your customers can check.</p>
+<p class="small">Your product is a score claim, and one public cheating scandal ends it. Eval watches the whole benchmark: every enrolled pack re-checked for completeness daily, every receipt re-verified, and non-public runs kept in a private namespace only your token can read, so the score you publish carries a record that is still being checked.</p>
 <p class="small">For RL builders: rewards you cannot prove are rewards nobody buys. Sealed runs with the grader outside the guest make the reward claim checkable by the buyers who pay for it.</p>
 <div class="ot-block"><a class="ot-link" data-tier="eval" data-m="Pay once: $299 for one month, no auto-renew" data-a="Pay once: $299 for one month, no auto-renew" data-m-href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" data-a-href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" target="_blank" rel="noopener">Pay once: $299 for one month, no auto-renew</a><p class="ot-wallet">Apple Pay and card on this page.</p><p class="ot-note" data-m="One payment of $299 buys one month of Eval. Nothing auto-renews and no subscription starts." data-a="One payment of $299 buys one month of Eval. Nothing auto-renews and no subscription starts." data-a-nolink="Pay once is always the monthly price for one month: one payment of $299 buys one month of Eval, nothing auto-renews, and no subscription starts. There is no pay once option at the annual price.">One payment of $299 buys one month of Eval. Nothing auto-renews and no subscription starts.</p></div>
 <div class="wallet-area" id="wallet-container-eval" data-wallet-slot="eval" hidden></div>
-<p class="sub-terms" data-m="Or subscribe: $299/mo, auto-renews, cancel anytime in PayPal" data-a="Or subscribe: $299/mo, auto-renews, cancel anytime in PayPal">Or subscribe: $299/mo, auto-renews, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-eval"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4">or pay with a PayPal payment link</a></p></div>
+<p class="sub-terms" data-m="Or subscribe: $299/mo, auto-renews, cancel anytime in PayPal" data-a="Or subscribe: $299/mo, auto-renews, cancel anytime in PayPal">Or subscribe: $299/mo, auto-renews, cancel anytime in PayPal</p><div class="pay-area" id="paypal-button-container-eval"><p><a class="pp-fallback" href="https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4">or pay once: $299 for one month with a PayPal payment link</a></p></div>
 </div>
 
 </div>
 </div>
-<p class="small">How to read the tags: <strong>Live</strong> means it runs today, in the open source package or on this site, and you can use it the moment you start. <strong>Coming</strong> means it arrives with the hosted service. A Coming feature is part of the plan when it ships, not before, and nothing at checkout presents a Coming feature as if it were live today.</p>
+<p class="small">How to read the tags: <strong>Live</strong> means it runs today, in the open source package or on this site, and you can use it the moment you start. <strong>Coming</strong> means it arrives with the hosted service. A Coming feature is part of the plan when it ships, not before, and nothing at checkout presents a Coming feature as if it were live today. Coming, not included today: forever hosted retention, SSO, evidence vault.</p>
 <h2>Already in the free package</h2>
-<p>Every tier, including Hobby, runs the same package: sealed evals with the grader outside the guest, pre-registered manifests with completeness-checked evidence packs, the 12-cheat redteam corpus, deterministic replay, per-agent swarm stamps and coverage, adapters for promptfoo, Inspect, DeepEval and lm-eval-harness, the MCP stdio server, the Runseal Verify GitHub Action, CLI exit-code passthrough, and the migrate scanner. The paid tiers buy the proof layer around those runs: hosted proof pages, the verified badge and priority support. The registry and evidence packs are free.</p>
+<p>Every tier, including Hobby, runs the same package: sealed evals with the grader outside the guest, pre-registered manifests with completeness-checked evidence packs, the 12-cheat redteam corpus, deterministic replay, per-agent swarm stamps and coverage, adapters for promptfoo, Inspect, DeepEval and lm-eval-harness, the MCP stdio server, the Runseal Verify GitHub Action, CLI exit-code passthrough, and the migrate scanner. The paid tiers buy the watched layer around those runs: collection pages with daily re-verification monitoring, the monitoring history export, bulk verify at plan caps, the verified badge, support with a first response within one business day, and private namespaces on Eval. The registry and evidence packs are free.</p>
 <p>The published hosted rate card is $0.040 per vCPU hour and $0.012 per GiB hour ($0.128 for the standard shape hour). Those rates price the hosted service when it launches; hosted compute is not live today and no usage is billed today. The local package meters every run and prints the amount on the receipt anyway, so the number a hosted bill would carry is never a surprise. Subscriptions run through PayPal.</p>
 
 <h2>What will my workload cost?</h2>
@@ -760,7 +756,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p id="calc-out" style="margin-bottom:0">Standard shape math at $0.128 per sandbox hour (Runseal's hosted rate card; hosted compute is not live today), before plan.</p></div>
 
 <h2 id="per-job-cost">What one sealed job costs</h2>
-<p>A sealed job is one run of your code with the grader outside the guest, sealed into a verifiable receipt that a third party can check without trusting you or us. Runseal's runner is a local package: the compute runs on your own machine, so Runseal charges no usage fee per job today, at any volume. The paid tiers buy the proof layer around the run: hosted proof pages, the verified badge and priority support. The registry and evidence packs are free. Hosted compute is not live today and no usage is billed today. The rate card figures below are the published price of that hosted compute when it launches, printed now so the arithmetic is checkable before it is ever billable.</p>
+<p>A sealed job is one run of your code with the grader outside the guest, sealed into a verifiable receipt that a third party can check without trusting you or us. Runseal's runner is a local package: the compute runs on your own machine, so Runseal charges no usage fee per job today, at any volume. The paid tiers buy the watched layer around the run: collection pages with daily re-verification monitoring, the monitoring history export, bulk verify at plan caps, and private namespaces on Eval. The registry and evidence packs are free. Hosted compute is not live today and no usage is billed today. The rate card figures below are the published price of that hosted compute when it launches, printed now so the arithmetic is checkable before it is ever billable.</p>
 <table><tr><th>One job, standard shape</th><th>Runseal usage charge today</th><th>Runseal rate card (hosted)</th><th>E2B compute</th><th>Modal compute</th></tr>
 <tr class="us"><td>2 minutes</td><td>$0</td><td>$0.0043</td><td>$0.0055</td><td>$0.0079</td></tr>
 <tr class="us"><td>6 minutes, a typical eval task</td><td>$0</td><td>$0.0128</td><td>$0.0166</td><td>$0.0238</td></tr>
@@ -821,7 +817,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 
 <p>Before you pay anything: <a href="verify">verify a real receipt</a>, free, offline, no account. That is the whole pitch in one click.</p>
 <p style="color:var(--mut)">Questions before you pay: <a href="faq">the FAQ</a>, <a href="terms">the terms</a>, <a href="refunds">the refund policy</a>.</p>
-<p style="color:var(--mut)">Two ways to pay on every card. The pay once button takes the amount for the period you selected a single time: no subscription starts, nothing auto-renews, and the plan is activated the same way. The pay once page is also where Apple Pay, Venmo and Pay Later appear, on PayPal's side. Below it, the subscribe button starts a PayPal subscription for the billing period you pick above; you manage or cancel it any time in your PayPal settings. If PayPal's script cannot load, or has not rendered within 3 seconds, the subscribe area never swaps in a different product: on Monthly it promotes the pay once link into a full button labeled with its exact price, and on Annual it says the subscribe button is still loading. There is no card form on this site.</p>
+<p style="color:var(--mut)">Two ways to pay on every card. The pay once button takes the amount for the period you selected a single time: no subscription starts, nothing auto-renews, and the plan is activated the same way. The pay once page is also where Apple Pay, Venmo and Pay Later appear, on PayPal's side. Below it, the subscribe button starts a PayPal subscription for the billing period you pick above; you manage or cancel it any time in your PayPal settings. If PayPal's script cannot load, or has not rendered within 3 seconds, the subscribe area never swaps in a different product: on Monthly it promotes the pay once link into a full button labeled with its exact price, and on Annual it first says the subscribe button is still loading, then, if the script never arrives, shows the pay once link for the period you picked, labeled with its exact price, in place of the loading note. There is no card form on this site.</p>
 <script async src="https://www.paypal.com/sdk/js?client-id=AZ-RLMihnEdwIrs5kYKUdwHoNfCB74QrG6zXfsviRv-5eZzPVP2hFEHBqII1SxMSe4lvTcUvbUI83Vch&components=buttons,applepay,googlepay&currency=USD&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
 <script async src="https://www.paypal.com/sdk/js?client-id=AZ-RLMihnEdwIrs5kYKUdwHoNfCB74QrG6zXfsviRv-5eZzPVP2hFEHBqII1SxMSe4lvTcUvbUI83Vch&components=applepay,googlepay&currency=USD&intent=capture" data-namespace="paypalWallets"></script>
 <script async src="https://www.paypal.com/sdk/js?client-id=AZ-RLMihnEdwIrs5kYKUdwHoNfCB74QrG6zXfsviRv-5eZzPVP2hFEHBqII1SxMSe4lvTcUvbUI83Vch&components=buttons,applepay,googlepay,funding-eligibility&currency=USD&intent=capture" data-namespace="paypalOnce"></script>
@@ -837,8 +833,11 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 // once link becomes a full button labeled with its exact price,
 // and on Annual the area shows a still loading note instead, so
 // a monthly pay once link never takes the main button slot for an
-// annual buyer. On approval the buyer is redirected to the
-// confirmation page, not an alert.
+// annual buyer; if the script never arrives at all, a watchdog
+// replaces the note with the pay once link for the period picked,
+// labeled with its exact price. On approval the buyer is
+// redirected to the confirmation page with the purchased item in
+// the URL, not an alert.
 const PAYPAL_CLIENT_ID = "AZ-RLMihnEdwIrs5kYKUdwHoNfCB74QrG6zXfsviRv-5eZzPVP2hFEHBqII1SxMSe4lvTcUvbUI83Vch";
 // Starter is monthly only: it has no annual plan, so its annual entry
 // points at the monthly plan and its card prices $12/mo in both toggle
@@ -851,10 +850,24 @@ const PAYPAL_PLANS = {
 const PAYPAL_LINKS = { starter: "https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL", pro: "https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W", eval: "https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" };
 const PAYPAL_ONETIME_AMT = { starter: "$12", pro: "$49", eval: "$299" };
 const PAYPAL_SUCCESS_URL = "https://runseal.tech/checkout-success";
-const PP_SLOTS = ["starter", "pro", "eval", "audit"];
+// The item keys the confirmation page keys its plan card and its
+// prefilled claim template off (the same keys payonce.js passes
+// for one time purchases, with _sub for subscriptions).
+const PAYPAL_SUB_ITEMS = {
+  monthly: { starter: "starter_sub", pro: "pro_sub", eval: "eval_sub" },
+  annual: { starter: "starter_sub", pro: "pro_annual_sub", eval: "eval_sub" }
+};
+const PAYPAL_LINKS_ANNUAL = { starter: "https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL", pro: "https://www.paypal.com/ncp/payment/P9N6VEX8KR43L", eval: "https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4" };
+const PAYPAL_ONETIME_LABEL = {
+  monthly: { starter: "Pay once: $12 for one month, no auto-renew", pro: "Pay once: $49 for one month, no auto-renew", eval: "Pay once: $299 for one month, no auto-renew" },
+  annual: { starter: "Pay once: $12 for one month, no auto-renew", pro: "Pay once: $490 for one year, no auto-renew", eval: "Pay once: $299 for one month, no auto-renew" }
+};
+const PAYPAL_FALLBACK_LABEL = { starter: "or pay once: $12 for one month with a PayPal payment link", pro: "or pay once: $49 for one month with a PayPal payment link", eval: "or pay once: $299 for one month with a PayPal payment link" };
+const PP_SLOTS = ["starter", "pro", "eval"];
 let paypalPeriod = "monthly";
 const paypalInstances = {};
 const ppTimers = {};
+const ppWatchTimers = {};
 let ppRendered = false;
 function ppContainer(slot) { return document.getElementById("paypal-button-container-" + slot); }
 function ppHasButton(slot) { const el = ppContainer(slot); return !!(el && el.querySelector("iframe")); }
@@ -869,7 +882,7 @@ function restoreFallback(slot) {
   const a = document.createElement("a");
   a.className = "pp-fallback";
   a.href = PAYPAL_LINKS[slot];
-  a.textContent = "or pay with a PayPal payment link";
+  a.textContent = PAYPAL_FALLBACK_LABEL[slot];
   p.appendChild(a);
   el.appendChild(p);
   trackFallbackClick(a, slot);
@@ -910,10 +923,26 @@ function upgradeFallback(slot) {
   setSubTermsHidden(slot, true);
   rsTrack("paypal_fallback_shown", { tier: slot, period: paypalPeriod });
 }
+function showPricedFallback(slot) {
+  const el = ppContainer(slot); if (!el || ppHasButton(slot)) return;
+  el.innerHTML = "";
+  const p = document.createElement("p");
+  const a = document.createElement("a");
+  a.className = "pp-fallback pp-upgraded";
+  a.href = paypalPeriod === "annual" ? PAYPAL_LINKS_ANNUAL[slot] : PAYPAL_LINKS[slot];
+  a.textContent = PAYPAL_ONETIME_LABEL[paypalPeriod][slot];
+  p.appendChild(a);
+  el.appendChild(p);
+  trackFallbackClick(a, slot);
+  setOtHidden(slot, true);
+  setSubTermsHidden(slot, true);
+  rsTrack("paypal_fallback_shown", { tier: slot, period: paypalPeriod });
+}
 function syncFallbackForPeriod(slot) {
   const el = ppContainer(slot); if (!el || ppHasButton(slot)) return;
+  if (el.querySelector(".pp-upgraded")) { showPricedFallback(slot); return; }
   if (paypalPeriod === "annual") {
-    if (el.querySelector(".pp-upgraded") || el.querySelector(".pp-fallback")) showPeriodWait(slot);
+    if (el.querySelector(".pp-fallback")) showPeriodWait(slot);
   } else if (el.querySelector(".pp-wait")) {
     restoreFallback(slot);
   }
@@ -921,6 +950,8 @@ function syncFallbackForPeriod(slot) {
 function armFallback(slot) {
   clearTimeout(ppTimers[slot]);
   ppTimers[slot] = setTimeout(() => upgradeFallback(slot), 3000);
+  clearTimeout(ppWatchTimers[slot]);
+  ppWatchTimers[slot] = setTimeout(() => { if (!ppHasButton(slot)) showPricedFallback(slot); }, 10000);
 }
 function renderPayPalButtons(period) {
   paypalPeriod = period;
@@ -942,7 +973,7 @@ function renderPayPalButtons(period) {
       },
       onApprove: function (data, actions) {
         rsTrack("paypal_approve", {tier: slot, period: paypalPeriod});
-        window.location.href = PAYPAL_SUCCESS_URL;
+        window.location.href = PAYPAL_SUCCESS_URL + "?item=" + PAYPAL_SUB_ITEMS[paypalPeriod][slot];
       }
     });
     paypalInstances[slot] = btn;
@@ -950,12 +981,14 @@ function renderPayPalButtons(period) {
     if (rendered && typeof rendered.then === "function") {
       rendered.then(() => {
         clearTimeout(ppTimers[slot]);
+        clearTimeout(ppWatchTimers[slot]);
         setOtHidden(slot, false);
         setSubTermsHidden(slot, false);
         ppRendered = true;
         rsTrack("paypal_button_rendered", {tier: slot, period: period});
       }).catch(() => { restoreFallback(slot); armFallback(slot); });
     } else {
+      clearTimeout(ppWatchTimers[slot]);
       setOtHidden(slot, false);
       setSubTermsHidden(slot, false);
       ppRendered = true;
