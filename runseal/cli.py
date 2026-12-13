@@ -374,8 +374,9 @@ def main(argv=None):
                 "receipts and offline verification are free forever. The "
                 "demo is the small version of the measured study (16 "
                 "receipts, public data): https://doi.org/10.5281/zenodo.25104540\n"
-                "note: paid plans add hosted proof pages, the verified badge "
-                "and priority support (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
+                "note: paid plans add the watched record: a named collection "
+                "page where your enrolled receipts are re-verified every day "
+                "(Starter $12/mo, Pro $49/mo, Eval $299/mo): "
                 "https://runseal.tech/sandbox-pricing-compared",
             )
         return 0 if summary["as_expected"] else 1
@@ -567,9 +568,10 @@ def main(argv=None):
             "offline, free forever: runseal verify %s\n"
             "note: to give it a public address, store it in the free registry "
             "(storing is free too): runseal publish %s\n"
-            "note: a plan buys that proof layer on the runs you seal yourself: "
-            "hosted proof pages and the verified badge for your own project, "
-            "plus priority support (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
+            "note: a plan buys the watched layer on the runs you seal yourself: "
+            "a named collection page where your enrolled receipts are "
+            "re-verified every day, plus the verified badge for your own "
+            "project (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
             "https://runseal.tech/sandbox-pricing-compared" % (args.out, args.out),
         )
         if ex.grader is not None:
@@ -716,9 +718,10 @@ def main(argv=None):
             "offline, free forever (runseal verify-pack %s). Its receipts can "
             "also be stored in the free registry, each with a proof page "
             "anyone can open: runseal publish %s\n"
-            "note: a plan buys that proof layer on the runs you seal yourself: "
-            "hosted proof pages and the verified badge for your own project, "
-            "plus priority support (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
+            "note: a plan buys the watched layer on the runs you seal yourself: "
+            "a named collection page where your enrolled receipts are "
+            "re-verified every day, plus the verified badge for your own "
+            "project (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
             "https://runseal.tech/sandbox-pricing-compared" % (args.out, args.out),
         )
         return 0
@@ -1011,9 +1014,9 @@ def main(argv=None):
                 "forever. To let someone else check this receipt, store it "
                 "in the public registry (storing is free too): "
                 "runseal publish %s\n"
-                "note: hosted proof pages, the verified badge and priority "
-                "support are the paid layer (Starter $12/mo, Pro $49/mo, "
-                "Eval $299/mo): "
+                "note: a named collection page with daily re-verification "
+                "monitoring and the verified badge are the paid layer "
+                "(Starter $12/mo, Pro $49/mo, Eval $299/mo): "
                 "https://runseal.tech/sandbox-pricing-compared" % args.receipt,
             )
         return 0 if ok else 1
@@ -1193,10 +1196,11 @@ def main(argv=None):
                 "free forever. To give the receipt a public address, store "
                 "it in the free registry (storing is free too): "
                 "runseal publish %s\n"
-                "note: a plan buys that proof layer on the runs you seal "
-                "yourself: hosted proof pages and the verified badge for "
-                "your own project, plus priority support (Starter $12/mo, "
-                "Pro $49/mo, Eval $299/mo): "
+                "note: a plan buys the watched layer on the runs you seal "
+                "yourself: a named collection page where your enrolled "
+                "receipts are re-verified every day, plus the verified badge "
+                "for your own project (Starter $12/mo, Pro $49/mo, "
+                "Eval $299/mo): "
                 "https://runseal.tech/sandbox-pricing-compared" % args.target,
             )
         return rc
@@ -1269,10 +1273,11 @@ def main(argv=None):
                 "note: those receipts now have proof pages anyone can open, "
                 "and storing, verifying and looking up receipts in the "
                 "registry stay free forever.\n"
-                "note: a plan buys that proof layer on the runs you seal "
-                "yourself: hosted proof pages and the verified badge for "
-                "your own project, plus priority support (Starter $12/mo, "
-                "Pro $49/mo, Eval $299/mo): "
+                "note: a plan buys the watched layer on the runs you seal "
+                "yourself: a named collection page where your enrolled "
+                "receipts are re-verified every day, plus the verified badge "
+                "for your own project (Starter $12/mo, Pro $49/mo, "
+                "Eval $299/mo): "
                 "https://runseal.tech/sandbox-pricing-compared",
             )
             return 0

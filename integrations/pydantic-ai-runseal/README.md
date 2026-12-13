@@ -122,7 +122,7 @@ Install only the package your stack uses. The receipts verify the same way every
 
 ## Pricing
 
-The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. Hosted proof pages, the verified badge and priority support are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo. Plans: https://runseal.tech/pricing
+The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. A named collection page with daily re-verification monitoring and the verified badge are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo. Plans: https://runseal.tech/pricing
 
 ## License
 

@@ -27,8 +27,7 @@ a broken registry. A stored receipt renders as a proof page anyone
 can open:
 `https://runseal.tech/proof?r=https://runseal-registry.netlify.app/receipts/<receipt id>`
 The `r` value must be the full registry URL; a bare receipt id does not
-load. Hosted proof pages are part of the paid layer (Starter and up),
-with the verified badge and priority support.
+load. The paid layer (Starter and up) is the watched layer: a named collection page with daily re-verification monitoring and the verified badge, plus support with a first response within one business day.
 
 Browser verification of any receipt (no install):
 https://runseal.tech/verify
@@ -39,14 +38,18 @@ https://runseal.tech/verify
   receipts verify free forever. Evidence packs, completeness proofs and
   the host-side grader are free package features at every tier,
   including free.
-- Starter, $12/mo: hosted proof pages, the verified badge, priority
-  support.
-- Pro, $49/mo: everything in Starter. Pro annual is $490, pay once for
-  the year (no subscription).
-- Eval, $299/mo: everything in Pro, for eval and benchmark teams.
+- Starter, $12/mo: a named collection page with daily re-verification
+  monitoring of up to 25 receipts, the verified badge, and support with
+  a first response within one business day.
+- Pro, $49/mo: everything in Starter at working scale: up to 10
+  collection pages, monitoring of up to 500 receipts, and the
+  monitoring history export. Pro annual is $490, pay once for the year
+  (no subscription).
+- Eval, $299/mo: everything in Pro, for benchmark owners: a collection
+  page per benchmark, monitoring of up to 10,000 receipts, and daily
+  evidence-pack completeness re-checks on enrolled packs.
 
-The paid layer at every tier is hosted proof pages, the verified badge
-and priority support. Nothing above $299/mo is publicly offered.
+The paid layer at every tier is a named collection page with daily re-verification monitoring, the verified badge, and support with a first response within one business day. Nothing above $299/mo is publicly offered.
 
 Order items for `POST /api/order`: `starter_once` (12 USD), `pro_once`
 (49), `pro_annual_once` (490), `eval_once` (299), `verdict` (49, the

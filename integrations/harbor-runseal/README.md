@@ -86,7 +86,7 @@ runseal verify-pack verifier-evidence-pack.json
 runseal verify <receipt-id>.json
 ```
 
-`runseal publish trial-evidence-pack.json` stores every receipt in the pack in the public registry (free forever) and prints a proof page URL for each, so anyone can open the trial's record without the files. The paid layer is hosted proof pages and the verified badge for your own project, plus priority support (see Pricing).
+`runseal publish trial-evidence-pack.json` stores every receipt in the pack in the public registry (free forever) and prints a proof page URL for each, so anyone can open the trial's record without the files. The paid layer is a named collection page with daily re-verification monitoring and the verified badge for your own project (see Pricing).
 
 ## How it works
 
@@ -165,7 +165,7 @@ Install only the package your stack uses. The receipts verify the same way every
 
 ## Pricing
 
-The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. Hosted proof pages, the verified badge and priority support are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo. Plans: https://runseal.tech/pricing
+The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. A named collection page with daily re-verification monitoring and the verified badge are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo. Plans: https://runseal.tech/pricing
 
 ## License
 

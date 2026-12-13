@@ -114,8 +114,10 @@ E2B and Daytona rate of $0.166, and still leaves roughly 60 to 75
 percent gross margin at 40 percent utilization. The bare metal versus
 resold cloud gap is the entire margin story. These margins are also
 what fund the pricing decisions in PRICING.md, including two months
-free on annual billing and forever receipt retention on Pro (receipts
-are kilobytes each; retention is cheap, evidence is the product).
+free on annual billing and the retention ladder then proposed for
+Pro (that ladder was superseded on 2026-12-08; the current pricing
+canon is PRICING.md, and storing receipts in the public registry is
+free for everyone).
 
 ## Distribution gates and launch sequence
 

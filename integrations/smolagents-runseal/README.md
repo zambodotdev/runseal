@@ -75,6 +75,6 @@ Because a Runseal run is stateless, the harness writes the action's variables ba
 
 ## Pricing
 
-The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. Hosted proof pages, the verified badge and priority support are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo.
+The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. A named collection page with daily re-verification monitoring and the verified badge are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo.
 
 Runseal is built by Brennan Zambo. Source: https://github.com/zambodotdev/runseal

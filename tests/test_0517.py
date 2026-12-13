@@ -39,9 +39,10 @@ GRADER_48 = GRADER_47.replace("'47'", "'48'")
 GRADER_SLOW = "import time\ntime.sleep(30)\n"
 
 SCOPED_PAID = (
-    "a plan buys that proof layer on the runs you seal yourself: "
-    "hosted proof pages and the verified badge for your own project, "
-    "plus priority support (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
+    "a plan buys the watched layer on the runs you seal yourself: "
+    "a named collection page where your enrolled receipts are "
+    "re-verified every day, plus the verified badge for your own "
+    "project (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
     "https://runseal.tech/sandbox-pricing-compared"
 )
 REGRADE_NOTE = "this re-grade rechecked the sealed outputs"
@@ -234,8 +235,9 @@ class TestNotesNamePublish(CliBase):
         self.assertIn("runseal publish receipt.json", err)
         self.assertNotIn("curl -X POST", err)
         self.assertIn(
-            "hosted proof pages, the verified badge and priority support "
-            "are the paid layer (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
+            "a named collection page with daily re-verification "
+            "monitoring and the verified badge are the paid layer "
+            "(Starter $12/mo, Pro $49/mo, Eval $299/mo): "
             "https://runseal.tech/sandbox-pricing-compared",
             err,
         )

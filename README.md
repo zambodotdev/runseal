@@ -38,7 +38,7 @@ https://doi.org/10.5281/zenodo.25104540
 
 ## Free and paid
 
-Free forever: the package, unlimited local runs, every receipt, offline verification, evidence packs, and storing and looking up receipts in the public registry (a stored receipt gets a proof page anyone can open). Paid plans buy that proof layer on the runs you seal yourself: hosted proof pages and the verified badge for your own project, plus priority support (Starter $12/mo, Pro $49/mo, Eval $299/mo): https://runseal.tech/sandbox-pricing-compared
+Free forever: the package, unlimited local runs, every receipt, offline verification, evidence packs, and storing and looking up receipts in the public registry (a stored receipt gets a proof page anyone can open). Paid plans buy the watched layer on the runs you seal yourself: a named collection page with daily re-verification monitoring and the verified badge for your own project, plus support with a first response within one business day (Starter $12/mo, Pro $49/mo, Eval $299/mo): https://runseal.tech/sandbox-pricing-compared
 
 ## Install
 
@@ -162,8 +162,7 @@ The page loads the stored receipt and checks it in the
 reader's browser; on a pass it offers the badge markdown
 for your own README, pre-filled with that proof page's URL.
 Storing, fetching and checking receipts in the registry are free
-for everyone. Hosted proof pages are part of the paid layer
-(Starter and up), with the verified badge and priority support.
+for everyone. The paid layer (Starter and up) is the watched layer: a named collection page with daily re-verification monitoring and the verified badge, plus support with a first response within one business day.
 
 ## Redteam your grader
 
@@ -313,22 +312,26 @@ only.
 
 - Hobby $0: the local package, unlimited runs on your own
   machine, receipts and verification free forever.
-- Starter $12/mo: hosted proof pages for your receipts, served
-  from runseal.tech, the verified receipt badge for your
-  README and docs, and priority support. The receipt registry
-  itself is public and free at
+- Starter $12/mo: a named collection page for your project with
+  daily re-verification monitoring of up to 25 receipts, the
+  verified receipt badge for your README and docs, and support
+  with a first response within one business day. The receipt
+  registry itself is public and free at
   https://runseal-registry.netlify.app, and storing, verifying
   and looking up receipts never sits behind a plan.
-- Pro $49/mo: everything in Starter. The paid layer at every
-  tier is hosted proof pages, the verified badge and priority
-  support, and storing, verifying and looking up receipts in
-  the registry is free for everyone, never behind a plan. Pro
-  annual is $490, pay once for the year.
-- Eval $299/mo: everything in Pro, for eval and benchmark teams.
+- Pro $49/mo: everything in Starter at working scale: up to 10
+  collection pages, monitoring of up to 500 receipts, and the
+  monitoring history export. Storing, verifying and looking up
+  receipts in the registry is free for everyone, never behind a
+  plan. Pro annual is $490, pay once for the year.
+- Eval $299/mo: everything in Pro, for benchmark owners: a
+  collection page per benchmark, monitoring of up to 10,000
+  receipts, and daily evidence-pack completeness re-checks on
+  enrolled packs.
 
 E2B's first paid platform tier is Pro at $150/mo and Modal's is
-Team at $250/mo. Starter is $12/mo, and the price includes
-hosted proof pages for the receipts you share.
+Team at $250/mo. Starter is $12/mo, and the price includes the
+watched record: your enrolled receipts re-verified every day.
 
 CI: verify receipts in GitHub Actions with the Runseal Verify
 action, `uses: zambodotdev/runseal-action@v1`

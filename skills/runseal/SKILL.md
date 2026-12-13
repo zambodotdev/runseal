@@ -204,8 +204,7 @@ not stored, not a broken registry.
 A stored receipt renders as a proof page anyone can open:
 `https://runseal.tech/proof?r=https://runseal-registry.netlify.app/receipts/<receipt id>`
 Storing, verifying and looking up receipts in the registry is free.
-Hosted proof pages are part of the paid layer (Starter and up), with
-the verified badge and priority support.
+The paid layer (Starter and up) is the watched layer: a named collection page with daily re-verification monitoring and the verified badge, plus support with a first response within one business day.
 (use the full registry URL as the `r` value; a bare id does not load).
 Registry counters: `GET https://runseal-registry.netlify.app/stats`.
 
@@ -235,8 +234,10 @@ packs, the host-side grader and the cheat corpus (`python3 -m runseal
 redteam`, which runs the maintained cheat corpus against your grader and
 reference solution; see its `--help`). None of that sits behind a plan.
 
-The paid layer is hosted proof pages, the verified badge and priority
-support: Starter $12/mo, Pro $49/mo, Eval $299/mo, through PayPal. Plans
+The paid layer is a named collection page with daily
+re-verification monitoring, the verified badge, and support with a
+first response within one business day: Starter $12/mo, Pro $49/mo,
+Eval $299/mo, through PayPal. Plans
 and one-time checkouts are at https://runseal.tech/pricing. The full
 pricing comparison is at https://runseal.tech/sandbox-pricing-compared. An agent can
 create an order without any page visit: POST `{"item": "starter_once"}`

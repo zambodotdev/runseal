@@ -38,9 +38,10 @@ from runseal.cli import main as cli_main  # noqa: E402
 from runseal.mcp_server import NEXT_STEP  # noqa: E402
 
 SCOPED_PAID = (
-    "a plan buys that proof layer on the runs you seal yourself: "
-    "hosted proof pages and the verified badge for your own project, "
-    "plus priority support (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
+    "a plan buys the watched layer on the runs you seal yourself: "
+    "a named collection page where your enrolled receipts are "
+    "re-verified every day, plus the verified badge for your own "
+    "project (Starter $12/mo, Pro $49/mo, Eval $299/mo): "
     "https://runseal.tech/sandbox-pricing-compared"
 )
 REGISTRY = "https://runseal-registry.netlify.app/receipts"

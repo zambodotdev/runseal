@@ -126,7 +126,7 @@ Store a receipt in the public registry and it gets a proof page anyone can open:
 runseal publish receipts/<receipt-id>.json
 ```
 
-Storing, verifying and looking up receipts in the registry is free forever. The paid layer is hosted proof pages and the verified badge for your own project, plus priority support (see Pricing).
+Storing, verifying and looking up receipts in the registry is free forever. The paid layer is a named collection page with daily re-verification monitoring and the verified badge for your own project (see Pricing).
 
 For whole-benchmark evidence, Runseal also pre-registers the run set in a
 signed manifest and packs the receipts into an evidence pack whose
@@ -159,7 +159,7 @@ Install only the package your stack uses. The receipts verify the same way every
 
 ## Pricing
 
-The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. Hosted proof pages, the verified badge and priority support are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo. Plans: https://runseal.tech/sandbox-pricing-compared
+The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. A named collection page with daily re-verification monitoring and the verified badge are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo. Plans: https://runseal.tech/sandbox-pricing-compared
 
 ## License
 

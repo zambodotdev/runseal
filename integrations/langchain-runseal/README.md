@@ -114,7 +114,7 @@ pip install runsealtech
 runseal verify <receipts-dir>/<receipt-id>.json
 ```
 
-Share the proof: `runseal publish <receipts-dir>/<receipt-id>.json` stores the receipt in the public registry (free forever) and prints its proof page URL, a page anyone can open to check the run. The paid layer is hosted proof pages and the verified badge for your own project, plus priority support (see Pricing).
+Share the proof: `runseal publish <receipts-dir>/<receipt-id>.json` stores the receipt in the public registry (free forever) and prints its proof page URL, a page anyone can open to check the run. The paid layer is a named collection page with daily re-verification monitoring and the verified badge for your own project (see Pricing).
 
 ## Limitations, stated plainly
 
@@ -140,7 +140,7 @@ Install only the package your stack uses. The receipts verify the same way every
 
 ## Pricing
 
-The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. Hosted proof pages, the verified badge and priority support are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo. Plans: https://runseal.tech/sandbox-pricing-compared
+The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. A named collection page with daily re-verification monitoring and the verified badge are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo. Plans: https://runseal.tech/sandbox-pricing-compared
 
 ## License
 
