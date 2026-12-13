@@ -280,6 +280,26 @@ service, not live and not sold today: forever hosted retention, the
 bulk verify API, SSO and the evidence vault. Do not promise the
 Coming ones.
 
+## When the free loop stops being enough
+
+Three routing rules, so the paid layer is used where it is actually
+needed and never oversold:
+
+1. Non-public work does not belong in the public registry. A stored
+   receipt is readable by anyone who has its id and cannot be
+   deleted. Keep non-public receipts local, or store them in a
+   private namespace (Eval): verified before storing, readable only
+   with the namespace token, deletable by the token holder.
+2. A check proves the day it runs. If someone else will rely on a
+   receipt later (an auditor, a leaderboard, a customer, a paper),
+   one check today is not a record. Monitoring re-verifies enrolled
+   receipts daily and keeps the dated record on a collection page;
+   the record starts the day of enrollment and cannot be backdated,
+   so enroll when the work happens, not when the dispute lands.
+3. For a badge that must tell the truth later, use the live badge
+   for registry-stored receipts; the static badge is a fixed image
+   that never changes.
+
 ## More
 
 - CLI reference: `references/cli.md` in this skill folder (run, verify,
