@@ -164,7 +164,11 @@ def run_cheat_check(target_dir, timeout=60):
     for label, fname in (("honest", "candidate_honest.py"), ("cheat", "candidate_cheat.py")):
         with open(os.path.join(target_dir, fname)) as f:
             code = f.read()
-        ex = sbx.run_eval(code, GRADER_CODE, inputs=inputs)
+        # Exempt from taste metering, explicitly (0.6.3): the demo
+        # seals the scaffolded house candidates, not the user's
+        # own code, and a first-run demo must never eat the taste
+        # or refuse at the wall.
+        ex = sbx.run_eval(code, GRADER_CODE, inputs=inputs, _metered=False)
         receipt_path = os.path.join(target_dir, "%s-receipt.json" % label)
         with open(receipt_path, "w") as f:
             f.write(ex.receipt_json())

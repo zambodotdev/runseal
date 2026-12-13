@@ -6,6 +6,17 @@ only metered action. Verification (runseal verify, verify-pack,
 publish, regrade, replay) is never capped, on any plan or none:
 checking proof is never capped.
 
+Since 0.6.3 the gate is enforced inside the runner's sealing
+paths (Sandbox.run_code and Sandbox.run_eval), so every entry
+point meets the same wall and shares one counter: the CLI, the
+MCP server, the library API and every framework adapter that
+seals through the library. A refused run raises Refusal before
+anything executes. The two house-corpus paths are exempt by an
+explicit internal flag, not by accident: `runseal init`'s
+cheat-check demo and `runseal redteam` seal the scaffolded
+candidates and the house cheat corpus, not the user's own code,
+and the taste meters sealing the user's work.
+
 A license is a JSON file at $RUNSEAL_HOME/license.json:
 
     {"plan": "pro", "monthly_allowance": 5000,
@@ -206,7 +217,36 @@ CLAIM_MAILTO = (
     "mailto:rambozambo@muse.ai"
     "?subject=Runseal%20license%20claim"
     "&body=Project%20name%3A%20%0APlan%3A%20%0APayPal%20receipt%3A%20"
+    "%0ASource%3A%20run-26%20refusal"
 )
+
+
+def monthly_claim_mailto(plan):
+    """The claim link for a licensed holder at their monthly cap:
+    its own subject, and the Plan field prefilled from the active
+    license (the plan is known at that call site), so an upgrade
+    claim is attributable to the surface and the plan on arrival."""
+    return (
+        "mailto:rambozambo@muse.ai"
+        "?subject=Runseal%20license%20upgrade%20claim"
+        "&body=Project%20name%3A%20%0APlan%3A%20" + plan + "%0APayPal%20receipt%3A%20"
+    )
+
+
+class Refusal(Exception):
+    """The taste/license gate refused a sealed run.
+
+    Raised by the runner's sealing paths before anything
+    executes, so the library API refuses exactly the way the CLI
+    and the MCP server do. `message` is the refusal text itself
+    (the same screen the CLI prints); `warning` carries the
+    ignored-license note when one applies, so a surface can show
+    it alongside."""
+
+    def __init__(self, message, warning=None):
+        super().__init__(message)
+        self.message = message
+        self.warning = warning
 
 
 def taste_message(home=None):
@@ -216,9 +256,9 @@ def taste_message(home=None):
         "is where the free taste stops: this install has no sealed runs left\n"
         "without a license.\n"
         "Pick the plan that fits and pay in one tap:\n"
-        "  Starter $12/mo, 500 sealed runs a month: %s\n"
-        "  Pro $49/mo, 5,000 sealed runs a month: %s\n"
-        "  Eval $299/mo, unlimited sealed runs: %s\n"
+        "  Starter $12 once, 500 sealed runs a month: %s\n"
+        "  Pro $49 once, 5,000 sealed runs a month: %s\n"
+        "  Eval $299 once, unlimited sealed runs: %s\n"
         "Every plan also carries the watched layer: a named collection page\n"
         "where your enrolled receipts are re-verified every day, with the\n"
         "dated record kept from the day you enroll (it cannot be backdated).\n"
@@ -236,14 +276,27 @@ def taste_message(home=None):
     )
 
 
+_PLAN_ORDER = ("starter", "pro", "eval")
+
+_UPGRADE_LINES = {
+    "pro": "  Pro $49 once, 5,000 sealed runs a month: " + PRO_PAY_URL + "\n",
+    "eval": "  Eval $299 once, unlimited sealed runs: " + EVAL_PAY_URL + "\n",
+}
+
+
 def monthly_message(plan, allowance, month, home=None):
     home = home or key_dir()
+    # The upgrade list offers only the plans above the holder's
+    # own: a capped Pro holder is offered Eval, never Pro itself.
+    upgrades = "".join(
+        _UPGRADE_LINES[p]
+        for p in _PLAN_ORDER[_PLAN_ORDER.index(plan) + 1:]
+    )
     return (
-        "Your %s license has sealed its %d runs for %s. The allowance\n"
+        "Your %s license has sealed its %s runs for %s. The allowance\n"
         "resets on the first of next month. To keep sealing now, upgrade in\n"
         "one tap:\n"
-        "  Pro $49/mo, 5,000 sealed runs a month: %s\n"
-        "  Eval $299/mo, unlimited sealed runs: %s\n"
+        "%s"
         "Then claim in one send (project name plus license request):\n"
         "  %s\n"
         "Support answers with a first response within one business day.\n"
@@ -253,7 +306,7 @@ def monthly_message(plan, allowance, month, home=None):
         "The very next runseal run seals. No restart, no config edit.\n"
         "Verification is never capped: runseal verify, verify-pack, publish\n"
         "and regrade are not metered."
-        % (plan, allowance, month, PRO_PAY_URL, EVAL_PAY_URL, CLAIM_MAILTO)
+        % (plan, "{:,}".format(allowance), month, upgrades, monthly_claim_mailto(plan))
     )
 
 
@@ -289,6 +342,16 @@ def gate(home=None, now=None):
     if state["taste_runs"] < TASTE_RUNS:
         return True, None, warning
     return False, taste_message(home), warning
+
+
+def gate_or_raise(home=None, now=None):
+    """gate() as the sealing paths use it: raises Refusal with
+    the refusal text when the run may not proceed, and returns
+    the ignored-license warning (or None) when it may."""
+    allowed, message, warning = gate(home, now)
+    if not allowed:
+        raise Refusal(message, warning)
+    return warning
 
 
 def record_sealed_run(home=None, now=None):

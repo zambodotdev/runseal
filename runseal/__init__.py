@@ -8,6 +8,7 @@ transparency log.
 """
 from ._version import __version__
 from .aer1 import verify_aer1_core
+from .license import Refusal
 from .runner import Sandbox, Execution, OutputFile, InfraFailure, execute
 from .verify import verify_receipt, replay_receipt
 from .regrade import regrade_receipt
@@ -19,6 +20,7 @@ __all__ = [
     "Execution",
     "OutputFile",
     "InfraFailure",
+    "Refusal",
     "execute",
     "verify_receipt",
     "verify_aer1_core",

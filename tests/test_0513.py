@@ -54,6 +54,24 @@ def _serve(lines):
     return [json.loads(x) for x in out.getvalue().splitlines() if x.strip()]
 
 
+class _MeteredBase(unittest.TestCase):
+    """Sealing is metered since 0.6.3: the taste counter lives in
+    the ambient home's license-state.json and every library seal
+    counts. These tests seal as the behavior under test, not as
+    customers, so each test starts from a fresh taste counter;
+    the home, its signer and its logs are untouched."""
+
+    def setUp(self):
+        super().setUp()
+        home = os.environ.get("RUNSEAL_HOME")
+        if home:
+            try:
+                with open(os.path.join(home, "license-state.json"), "w") as f:
+                    json.dump({"taste_runs": 0, "months": {}}, f)
+            except OSError:
+                pass
+
+
 class TestTtyHint(unittest.TestCase):
     def test_human_at_terminal_gets_the_hint_and_a_clean_exit(self):
         err = io.StringIO()
@@ -80,7 +98,7 @@ class TestNextStepWording(unittest.TestCase):
         self.assertLess(len(mcp_server.NEXT_STEP), 400)
 
 
-class TestScriptedClientWalk(unittest.TestCase):
+class TestScriptedClientWalk(_MeteredBase):
     def test_initialize_run_code_verify_over_pipes(self):
         responses = _serve(
             [
@@ -101,7 +119,7 @@ class TestScriptedClientWalk(unittest.TestCase):
                 },
             ]
         )
-        self.assertEqual(responses[0]["result"]["serverInfo"]["version"], "0.6.2")
+        self.assertEqual(responses[0]["result"]["serverInfo"]["version"], "0.6.3")
         run_result = json.loads(responses[1]["result"]["content"][0]["text"])
         self.assertEqual(run_result["stdout"], "42\n")
         self.assertIn('"receipt" field', run_result["next_step"])
@@ -131,7 +149,7 @@ class TestVersion(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.6.2\n")
+        self.assertEqual(out.getvalue(), "runseal 0.6.3\n")
 
 
 if __name__ == "__main__":

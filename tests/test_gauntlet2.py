@@ -97,6 +97,24 @@ def _mutated_receipt(testcase, mutate):
     return envelope
 
 
+class _MeteredBase(unittest.TestCase):
+    """Sealing is metered since 0.6.3: the taste counter lives in
+    the ambient home's license-state.json and every library seal
+    counts. These tests seal as the behavior under test, not as
+    customers, so each test starts from a fresh taste counter;
+    the home, its signer and its logs are untouched."""
+
+    def setUp(self):
+        super().setUp()
+        home = os.environ.get("RUNSEAL_HOME")
+        if home:
+            try:
+                with open(os.path.join(home, "license-state.json"), "w") as f:
+                    json.dump({"taste_runs": 0, "months": {}}, f)
+            except OSError:
+                pass
+
+
 class TestCollectorHostileEntries(unittest.TestCase):
     def test_collector_skips_symlink_fifo_device_and_dirlink(self):
         workdir = tempfile.mkdtemp(prefix="runseal-g2-work-")
@@ -269,7 +287,7 @@ class TestMigrateHostileTree(unittest.TestCase):
         self.assertNotIn(("big.py", "Daytona usage"), labels)
 
 
-class TestUXErrorPaths(unittest.TestCase):
+class TestUXErrorPaths(_MeteredBase):
     """Acceptance layer UX bar: every error a real user can hit is
     one plain sentence with a next step, never a traceback."""
 
@@ -331,7 +349,7 @@ class TestUXErrorPaths(unittest.TestCase):
         self.assertNotIn("Traceback", text)
 
 
-class TestProcessCapApplied(unittest.TestCase):
+class TestProcessCapApplied(_MeteredBase):
     def test_guest_reads_back_the_nproc_cap(self):
         _fresh_home(self)
         from runseal.runner import NPROC_CAP

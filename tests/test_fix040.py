@@ -40,8 +40,27 @@ def namespaces_or_skip(test):
     return ex
 
 
-class TestGuestEnvironmentAllowlist(unittest.TestCase):
+class _MeteredBase(unittest.TestCase):
+    """Sealing is metered since 0.6.3: the taste counter lives in
+    the ambient home's license-state.json and every library seal
+    counts. These tests seal as the behavior under test, not as
+    customers, so each test starts from a fresh taste counter;
+    the home, its signer and its logs are untouched."""
+
     def setUp(self):
+        super().setUp()
+        home = os.environ.get("RUNSEAL_HOME")
+        if home:
+            try:
+                with open(os.path.join(home, "license-state.json"), "w") as f:
+                    json.dump({"taste_runs": 0, "months": {}}, f)
+            except OSError:
+                pass
+
+
+class TestGuestEnvironmentAllowlist(_MeteredBase):
+    def setUp(self):
+        super().setUp()
         self._planted = {
             "HTTP_PROXY": "http://host-proxy-marker:9999",
             "HTTPS_PROXY": "http://host-proxy-marker:9999",
@@ -86,7 +105,7 @@ class TestGuestEnvironmentAllowlist(unittest.TestCase):
         self.assertNotIn("host-proxy-marker", ex.stdout)
 
 
-class TestGuestRoot(unittest.TestCase):
+class TestGuestRoot(_MeteredBase):
     def test_guest_cannot_write_host_home_or_system(self):
         namespaces_or_skip(self)
         host_home = pwd.getpwuid(os.getuid()).pw_dir
@@ -161,7 +180,7 @@ class TestGuestRoot(unittest.TestCase):
         self.assertTrue(ok, reasons)
 
 
-class TestFallbackHonesty(unittest.TestCase):
+class TestFallbackHonesty(_MeteredBase):
     def test_fallback_receipt_never_claims_namespaces(self):
         orig = runner._namespaces_available
         runner._namespaces_available = lambda: False
@@ -192,7 +211,7 @@ def _cli(args, home, timeout=240):
     )
 
 
-class TestCliTimeout(unittest.TestCase):
+class TestCliTimeout(_MeteredBase):
     def _script(self, body):
         d = tempfile.mkdtemp(prefix="runseal-fix040-cli-")
         path = os.path.join(d, "job.py")
@@ -226,7 +245,7 @@ class TestCliTimeout(unittest.TestCase):
         self.assertIn("between 1 and 3600", r.stderr)
 
 
-class TestMcpServer(unittest.TestCase):
+class TestMcpServer(_MeteredBase):
     def _call(self, name, arguments):
         from runseal.mcp_server import _handle
 
@@ -265,7 +284,7 @@ class TestMcpServer(unittest.TestCase):
         self.assertEqual(init(None), "2025-06-18")
 
 
-class TestE2BCompatKwargs(unittest.TestCase):
+class TestE2BCompatKwargs(_MeteredBase):
     def test_create_accepts_and_ignores_e2b_kwargs(self):
         from runseal.e2b_compat import Sandbox as E2BSandbox
 
@@ -331,7 +350,7 @@ class TestMigrateMappings(unittest.TestCase):
         self.assertIn("sbx.kill()", text)
 
 
-class TestTransparencyLogRace(unittest.TestCase):
+class TestTransparencyLogRace(_MeteredBase):
     def test_50_parallel_runs_no_duplicate_indexes(self):
         home = tempfile.mkdtemp(prefix="runseal-fix040-race-")
         d = tempfile.mkdtemp(prefix="runseal-fix040-race-work-")

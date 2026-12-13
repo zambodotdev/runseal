@@ -18,6 +18,7 @@ idempotent. Storing, verifying and looking up receipts in the
 registry costs nothing and needs no account.
 """
 import json
+import time
 import urllib.error
 import urllib.request
 
@@ -57,7 +58,14 @@ def _body_json(raw):
     return parsed if isinstance(parsed, dict) else None
 
 
-def publish_receipt(receipt, registry_url=DEFAULT_REGISTRY_URL, timeout=30, transport=None):
+def publish_receipt(
+    receipt,
+    registry_url=DEFAULT_REGISTRY_URL,
+    timeout=30,
+    transport=None,
+    retries=2,
+    retry_delay=0.5,
+):
     """Store one receipt. Returns a result dict:
 
     status "stored" (proof_url set), "unverified" (the local
@@ -67,6 +75,13 @@ def publish_receipt(receipt, registry_url=DEFAULT_REGISTRY_URL, timeout=30, tran
     the reason the registry gave), "unreachable" (no answer from
     the registry; detail says why) or "error" (an unexpected
     HTTP status; http_status set).
+
+    A transport failure (no answer at all: a dropped connection,
+    a proxy reset, a timeout) is retried up to `retries` more
+    times with a growing delay, because the store is idempotent
+    for identical bytes and a transient failure mid-route says
+    nothing about the registry. An HTTP answer, of any status,
+    is the registry speaking and is never retried.
     """
     rid = receipt.get("id") if isinstance(receipt, dict) else None
     result = {"receipt_id": rid, "registry_url": registry_url}
@@ -79,11 +94,20 @@ def publish_receipt(receipt, registry_url=DEFAULT_REGISTRY_URL, timeout=30, tran
     # bytes stored are the bytes the receipt file carries.
     body = json.dumps(receipt, indent=2, sort_keys=True).encode("utf-8")
     post = transport or _post
-    try:
-        status, raw = post(registry_url.rstrip("/") + "/receipts", body, timeout)
-    except Exception as e:
+    status = raw = None
+    failure = None
+    for attempt in range(retries + 1):
+        try:
+            status, raw = post(registry_url.rstrip("/") + "/receipts", body, timeout)
+            failure = None
+            break
+        except Exception as e:
+            failure = e
+            if attempt < retries:
+                time.sleep(retry_delay * (attempt + 1))
+    if failure is not None:
         result["status"] = "unreachable"
-        result["detail"] = "%s: %s" % (type(e).__name__, e)
+        result["detail"] = "%s: %s" % (type(failure).__name__, failure)
         return result
     result["http_status"] = status
     parsed = _body_json(raw)
@@ -128,7 +152,14 @@ def receipts_of(document):
     return None
 
 
-def publish_document(document, registry_url=DEFAULT_REGISTRY_URL, timeout=30, transport=None):
+def publish_document(
+    document,
+    registry_url=DEFAULT_REGISTRY_URL,
+    timeout=30,
+    transport=None,
+    retries=2,
+    retry_delay=0.5,
+):
     """Store every receipt a receipt file or evidence pack
     carries. Returns a list of publish_receipt results, or None
     when the document is neither a receipt nor a pack."""
@@ -136,6 +167,13 @@ def publish_document(document, registry_url=DEFAULT_REGISTRY_URL, timeout=30, tr
     if receipts is None:
         return None
     return [
-        publish_receipt(r, registry_url=registry_url, timeout=timeout, transport=transport)
+        publish_receipt(
+            r,
+            registry_url=registry_url,
+            timeout=timeout,
+            transport=transport,
+            retries=retries,
+            retry_delay=retry_delay,
+        )
         for r in receipts
     ]

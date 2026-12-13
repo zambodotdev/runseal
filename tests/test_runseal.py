@@ -20,6 +20,24 @@ def fresh_receipt(code="print(2 + 3)", **kw):
     return sbx.run_code(code, **kw)
 
 
+class _MeteredBase(unittest.TestCase):
+    """Sealing is metered since 0.6.3: the taste counter lives in
+    the ambient home's license-state.json and every library seal
+    counts. These tests seal as the behavior under test, not as
+    customers, so each test starts from a fresh taste counter;
+    the home, its signer and its logs are untouched."""
+
+    def setUp(self):
+        super().setUp()
+        home = os.environ.get("RUNSEAL_HOME")
+        if home:
+            try:
+                with open(os.path.join(home, "license-state.json"), "w") as f:
+                    json.dump({"taste_runs": 0, "months": {}}, f)
+            except OSError:
+                pass
+
+
 class TestEd25519(unittest.TestCase):
     def test_rfc8032_vector(self):
         # RFC 8032 test vector 1 (empty message).
@@ -39,7 +57,7 @@ class TestEd25519(unittest.TestCase):
         self.assertFalse(ed25519.checkvalid(sig, b"x", pk))
 
 
-class TestCleanRun(unittest.TestCase):
+class TestCleanRun(_MeteredBase):
     def test_python_run_verifies_pass(self):
         ex = fresh_receipt()
         self.assertEqual(ex.stdout.strip(), "5")
@@ -88,7 +106,7 @@ class TestCleanRun(unittest.TestCase):
         self.assertGreaterEqual(meter["vcpu_seconds_milli"], 0)
 
 
-class TestTamper(unittest.TestCase):
+class TestTamper(_MeteredBase):
     def _tamper_payload(self, receipt, fn):
         env = copy.deepcopy(receipt)
         import base64
@@ -128,7 +146,7 @@ class TestTamper(unittest.TestCase):
         self.assertFalse(ok)
 
 
-class TestReplay(unittest.TestCase):
+class TestReplay(_MeteredBase):
     def test_replay_match(self):
         ex = fresh_receipt("print(sum(range(10)))")
         status, details = replay_receipt(ex.receipt)
@@ -140,7 +158,7 @@ class TestReplay(unittest.TestCase):
         self.assertEqual(status, "DIVERGED")
 
 
-class TestE2BCompatShim(unittest.TestCase):
+class TestE2BCompatShim(_MeteredBase):
     def test_e2b_shaped_example(self):
         # Written exactly the way existing E2B code is written.
         from runseal.e2b_compat import Sandbox as E2BSandbox
@@ -181,7 +199,7 @@ class TestMigrate(unittest.TestCase):
         self.assertIn("receipt_json()", text)
 
 
-class TestSignerSeparation(unittest.TestCase):
+class TestSignerSeparation(_MeteredBase):
     """B1: the audit's exact attack, re-run. Guest code hunts the
     host environment, the seed file and the signer socket."""
 
@@ -228,7 +246,7 @@ print('FOUND:', found)
         self.assertTrue(ok, reasons)
 
 
-class TestEvalLoopOutputs(unittest.TestCase):
+class TestEvalLoopOutputs(_MeteredBase):
     """B4/R9: output file contents come back, including nested paths."""
 
     def test_outputs_round_trip(self):
@@ -262,7 +280,7 @@ class TestEvalLoopOutputs(unittest.TestCase):
         self.assertFalse(ok)
 
 
-class TestBinaryStdout(unittest.TestCase):
+class TestBinaryStdout(_MeteredBase):
     """R3: binary stdout must not destroy the run."""
 
     def test_binary_stdout_still_seals(self):
@@ -277,7 +295,7 @@ class TestBinaryStdout(unittest.TestCase):
         self.assertTrue(ok, reasons)
 
 
-class TestReplayAuthAndEnvironment(unittest.TestCase):
+class TestReplayAuthAndEnvironment(_MeteredBase):
     """R2: replay authenticates, and compares the environment."""
 
     def _tamper(self, receipt, fn):
@@ -320,7 +338,7 @@ class TestReplayAuthAndEnvironment(unittest.TestCase):
         self.assertIn("environment", details["diverged"])
 
 
-class TestEgressEnforcement(unittest.TestCase):
+class TestEgressEnforcement(_MeteredBase):
     """R1: with the network namespace, a raw socket goes nowhere."""
 
     def test_direct_socket_blocked(self):
@@ -342,7 +360,7 @@ class TestEgressEnforcement(unittest.TestCase):
         self.assertIn("network namespace", stmt["runseal"]["egress"]["enforcement"])
 
 
-class TestMCPServer(unittest.TestCase):
+class TestMCPServer(_MeteredBase):
     """B2 companion: the MCP server declared in server.json exists."""
 
     def test_mcp_stdio_round_trip(self):
@@ -405,7 +423,7 @@ def _uid_task_count(uid):
     return total
 
 
-class TestBusyHost(unittest.TestCase):
+class TestBusyHost(_MeteredBase):
     def test_guest_run_survives_busy_host(self):
         """Regression for the RLIMIT_NPROC wrapper starvation bug.
 
@@ -454,7 +472,7 @@ class TestBusyHost(unittest.TestCase):
                 t.join(timeout=5)
 
 
-class TestCLIGarbageInput(unittest.TestCase):
+class TestCLIGarbageInput(_MeteredBase):
     """A skeptic's first paste is garbage: the CLI must answer with a
     clean FAIL verdict, exit 1, and no traceback (scenario audit cell c)."""
 

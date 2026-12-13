@@ -62,6 +62,15 @@ class GapCloseBase(unittest.TestCase):
         else:
             os.environ["RUNSEAL_HOME"] = cls._prev_home
 
+    def setUp(self):
+        super().setUp()
+        # Sealing is metered since 0.6.3; the class home is shared
+        # across this class's tests, so each test starts from a
+        # fresh taste counter in it (see _MeteredBase in the other
+        # suites). The signer and logs are untouched.
+        with open(os.path.join(self.HOME, "license-state.json"), "w") as f:
+            json.dump({"taste_runs": 0, "months": {}}, f)
+
 
 class TestSealedEval(GapCloseBase):
     def test_sealed_eval_happy_path_with_grader(self):

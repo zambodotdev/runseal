@@ -497,7 +497,12 @@ def main(argv=None):
         # Free taste metering (0.6.0): sealing is the one metered
         # action. The gate runs before anything executes; a refusal
         # seals nothing and counts nothing. Verification commands
-        # never pass through here and are never capped.
+        # never pass through here and are never capped. Since
+        # 0.6.3 the runner's sealing path enforces the same gate
+        # and does the counting; this call stays for the warning
+        # line and so the refusal still lands before any argument
+        # or file validation, exactly as the surface has always
+        # behaved.
         from . import license as _license
 
         _allowed, _refusal, _warning = _license.gate()
@@ -656,11 +661,19 @@ def main(argv=None):
             print(str(e), file=sys.stderr)
             print("NO VERDICT", file=sys.stderr)
             return 3
+        except _license.Refusal as e:
+            # Backstop: the gate above passed but the runner's own
+            # gate refused (the counter moved in between, for
+            # example a parallel run sealed the last taste run).
+            # Same surface as a gate refusal here: the text on
+            # stderr, exit 2, nothing written.
+            if e.warning:
+                print(e.warning, file=sys.stderr)
+            print(e.message, file=sys.stderr)
+            return 2
         _write_out(args.out, ex.receipt_json())
-        # A sealed receipt now exists, so the run counts against
-        # the taste or the license month (0.6.0). InfraFailure
-        # above produced no receipt and counts nothing.
-        _license.record_sealed_run()
+        # The runner counted this run when it sealed the receipt
+        # (0.6.3); there is no second count here.
         sys.stdout.write(ex.stdout)
         if ex.stdout and not ex.stdout.endswith("\n"):
             sys.stdout.write("\n")

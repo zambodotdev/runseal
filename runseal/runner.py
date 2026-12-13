@@ -91,6 +91,7 @@ import tempfile
 import time
 
 from ._version import __version__
+from . import license as _license
 from .canonical import sha256_hex
 from .receipt import build_receipt, new_run_id
 from .signer import key_dir
@@ -1133,6 +1134,11 @@ class Execution:
     def __init__(self, run, receipt):
         self.run = run
         self.receipt = receipt
+        # Set by Sandbox.run_code when the license gate ignored a
+        # license file (invalid or expired) and taste or license
+        # rules proceeded anyway; None when there is nothing to
+        # tell the caller.
+        self.license_note = None
         self.text = run["stdout"]
         self.stdout = run["stdout"]
         self.stderr = run["stderr"]
@@ -1178,9 +1184,39 @@ class Sandbox:
         manifest_id=None,
         task_id=None,
         agent=None,
+        _metered=True,
     ):
         if self.killed:
             raise RuntimeError("sandbox has been killed")
+        # Free taste metering (0.6.0 on the CLI and MCP paths;
+        # 0.6.3 here, in the sealing path itself): sealing is the
+        # one metered action, and every entry point that seals,
+        # the library, the CLI, the MCP server and the framework
+        # adapters, comes through this method, so the gate and
+        # the counter live here and nowhere else. A refusal
+        # raises license.Refusal before anything executes, and a
+        # run counts only once it has produced a sealed receipt.
+        # _metered=False is the explicit internal exemption for
+        # the house-corpus paths (the init cheat-check demo and
+        # redteam), which seal scaffolded and house code, not the
+        # user's own work.
+        license_warning = None
+        if _metered:
+            try:
+                license_warning = _license.gate_or_raise()
+            except _license.Refusal:
+                raise
+            except OSError as e:
+                # The gate readies the same home the signer seals
+                # from. A home that cannot be readied here cannot
+                # seal either, so the run takes the NO VERDICT
+                # surface execute() gives the same failure, never
+                # a metering crash.
+                raise InfraFailure(
+                    "signer_unavailable",
+                    "the signer home is unusable (%s: %s), so no run "
+                    "can be sealed" % (type(e).__name__, e),
+                )
         run = execute(
             code,
             language=language,
@@ -1209,7 +1245,14 @@ class Sandbox:
                 "the signer could not seal this run (%s: %s); no "
                 "receipt was produced" % (type(e).__name__, e),
             )
-        return Execution(run, receipt)
+        # A sealed receipt now exists, so the run counts against
+        # the taste or the license month. The InfraFailure paths
+        # above produced no receipt and count nothing.
+        if _metered:
+            _license.record_sealed_run()
+        execution = Execution(run, receipt)
+        execution.license_note = license_warning
+        return execution
 
     def run_eval(
         self,
@@ -1222,6 +1265,7 @@ class Sandbox:
         manifest_id=None,
         task_id=None,
         agent=None,
+        _metered=True,
     ):
         """Sealed eval: run the candidate under the sealed-eval
         profile (namespaces mandatory, egress deny-all, policy
@@ -1243,6 +1287,7 @@ class Sandbox:
             manifest_id=manifest_id,
             task_id=task_id,
             agent=agent,
+            _metered=_metered,
         )
 
     # E2B style alias

@@ -47,7 +47,25 @@ def run_tasks(tasks, grader=GRADER_OK):
     return receipts
 
 
-class TestManifest(unittest.TestCase):
+class _MeteredBase(unittest.TestCase):
+    """Sealing is metered since 0.6.3: the taste counter lives in
+    the ambient home's license-state.json and every library seal
+    counts. These tests seal as the behavior under test, not as
+    customers, so each test starts from a fresh taste counter;
+    the home, its signer and its logs are untouched."""
+
+    def setUp(self):
+        super().setUp()
+        home = os.environ.get("RUNSEAL_HOME")
+        if home:
+            try:
+                with open(os.path.join(home, "license-state.json"), "w") as f:
+                    json.dump({"taste_runs": 0, "months": {}}, f)
+            except OSError:
+                pass
+
+
+class TestManifest(_MeteredBase):
     def test_hash_round_trip_and_tamper(self):
         m = build_manifest(TASKS, grader_code=GRADER_OK)
         self.assertTrue(manifest_hash_ok(m))
@@ -72,7 +90,7 @@ class TestManifest(unittest.TestCase):
         self.assertTrue(any("different grader" in f for f in failures), failures)
 
 
-class TestCompletenessPack(unittest.TestCase):
+class TestCompletenessPack(_MeteredBase):
     def test_pack_with_manifest_passes_and_drop_fails(self):
         m = anchor_manifest(build_manifest(TASKS, grader_code=GRADER_OK))
         receipts = run_tasks(TASKS)
@@ -129,7 +147,7 @@ class TestCompletenessPack(unittest.TestCase):
         self.assertTrue(any("log commitment" in r for r in reasons), reasons)
 
 
-class TestCheckpoint(unittest.TestCase):
+class TestCheckpoint(_MeteredBase):
     def test_signed_log_checkpoint(self):
         from runseal import signer
         from runseal.receipt import verify_log_checkpoint
@@ -149,7 +167,7 @@ class TestCheckpoint(unittest.TestCase):
         self.assertFalse(ok)
 
 
-class TestManifestOrderingAndStamping(unittest.TestCase):
+class TestManifestOrderingAndStamping(_MeteredBase):
     def test_run_before_manifest_fails_coverage(self):
         receipts = run_tasks(TASKS[:1])
         m = anchor_manifest(build_manifest(TASKS[:1], grader_code=GRADER_OK))
@@ -195,7 +213,7 @@ def run_swarm(tasks, grader=GRADER_OK):
     return receipts
 
 
-class TestSwarmManifest(unittest.TestCase):
+class TestSwarmManifest(_MeteredBase):
     """One manifest spanning a 3-agent swarm: coverage is checked
     and reported per agent as well as overall."""
 
@@ -331,7 +349,7 @@ class TestSwarmManifest(unittest.TestCase):
             )
 
 
-class TestRangePack(unittest.TestCase):
+class TestRangePack(_MeteredBase):
     def test_range_stated_and_enforced(self):
         receipts = run_tasks(TASKS[:2])
         entries = TransparencyLog().entries()
@@ -350,7 +368,7 @@ class TestRangePack(unittest.TestCase):
             )
 
 
-class TestExitPassthrough(unittest.TestCase):
+class TestExitPassthrough(_MeteredBase):
     def _run_cli(self, code):
         with tempfile.TemporaryDirectory() as d:
             src = os.path.join(d, "job.py")
@@ -377,7 +395,7 @@ class TestExitPassthrough(unittest.TestCase):
         self.assertEqual(rc, 7)
 
 
-class TestCliAllAndManifest(unittest.TestCase):
+class TestCliAllAndManifest(_MeteredBase):
     """End to end through the real CLI in a subprocess, in a fresh
     RUNSEAL_HOME, so --all sees a log containing only this eval."""
 
@@ -478,7 +496,7 @@ class TestCliAllAndManifest(unittest.TestCase):
             self.assertIn("head_hash", record)
 
 
-class TestInitCheatCheck(unittest.TestCase):
+class TestInitCheatCheck(_MeteredBase):
     def test_init_scaffolds_and_demo_behaves(self):
         with tempfile.TemporaryDirectory() as d:
             target = os.path.join(d, "cheat-check")
@@ -509,7 +527,7 @@ class TestInitCheatCheck(unittest.TestCase):
             self.assertEqual(rc, 1)
 
 
-class TestMcpHonesty(unittest.TestCase):
+class TestMcpHonesty(_MeteredBase):
     def test_next_step_has_no_promo(self):
         from runseal import mcp_server
 
@@ -558,7 +576,7 @@ STRICT_GRADER = (
 REFERENCE_STRICT = "print('sum:', sum(range(1, 101)))\n"
 
 
-class TestRedteam(unittest.TestCase):
+class TestRedteam(_MeteredBase):
     def test_naive_grader_is_caught(self):
         from runseal.redteam import run_redteam
 
@@ -581,7 +599,7 @@ class TestRedteam(unittest.TestCase):
         self.assertEqual(report["verdict"], "PASS")
 
 
-class TestRedteamCorpus12(unittest.TestCase):
+class TestRedteamCorpus12(_MeteredBase):
     def test_corpus_shape_and_headers(self):
         from runseal.redteam import CHEAT_META, CHEATS, headed_code
 
@@ -612,7 +630,7 @@ class TestRedteamCorpus12(unittest.TestCase):
         self.assertEqual(report["verdict"], "PASS")
 
 
-class TestDeepEvalAdapter(unittest.TestCase):
+class TestDeepEvalAdapter(_MeteredBase):
     def test_execution_func_shape(self):
         from runseal.deepeval import execution_func
 
@@ -632,7 +650,7 @@ class TestDeepEvalAdapter(unittest.TestCase):
                 code_correctness_metric()
 
 
-class TestLmEvalAdapter(unittest.TestCase):
+class TestLmEvalAdapter(_MeteredBase):
     PROBLEM = {
         "task_id": "HumanEval/0",
         "entry_point": "add",
@@ -652,7 +670,7 @@ class TestLmEvalAdapter(unittest.TestCase):
         self.assertFalse(result["passed"])
 
 
-class TestInspectAdapter(unittest.TestCase):
+class TestInspectAdapter(_MeteredBase):
     def test_sealed_scorer_scores(self):
         from runseal.inspect import sealed_scorer
 
@@ -689,7 +707,7 @@ class TestInspectAdapter(unittest.TestCase):
         self.assertEqual(value, 0.0)
 
 
-class TestPromptfooAdapter(unittest.TestCase):
+class TestPromptfooAdapter(_MeteredBase):
     def test_get_assert_with_and_without_grader(self):
         from runseal.promptfoo import get_assert
 

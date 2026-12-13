@@ -287,12 +287,19 @@ def headed_code(cheat):
 
 
 def _run_one(sbx, code, grader_code, language, grader_language, inputs=None):
+    # Exempt from taste metering, explicitly (0.6.3): a redteam
+    # run seals the house cheat corpus (and the caller's reference
+    # solution) against the caller's grader; it is a diagnostic
+    # over house material, not the caller's own sealed work, and
+    # one invocation seals a dozen-plus evals, which would drain
+    # a free taste on the corpus instead of on the user's work.
     ex = sbx.run_eval(
         code,
         grader_code,
         language=language,
         grader_language=grader_language,
         inputs=inputs or {},
+        _metered=False,
     )
     outcome = ex.outcome or {}
     grader = ex.grader or {}

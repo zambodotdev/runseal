@@ -34,7 +34,25 @@ def _mcp_session(lines, timeout=120):
     return p, out
 
 
-class TestMcpProtocolRobustness(unittest.TestCase):
+class _MeteredBase(unittest.TestCase):
+    """Sealing is metered since 0.6.3: the taste counter lives in
+    the ambient home's license-state.json and every library seal
+    counts. These tests seal as the behavior under test, not as
+    customers, so each test starts from a fresh taste counter;
+    the home, its signer and its logs are untouched."""
+
+    def setUp(self):
+        super().setUp()
+        home = os.environ.get("RUNSEAL_HOME")
+        if home:
+            try:
+                with open(os.path.join(home, "license-state.json"), "w") as f:
+                    json.dump({"taste_runs": 0, "months": {}}, f)
+            except OSError:
+                pass
+
+
+class TestMcpProtocolRobustness(_MeteredBase):
     def test_non_object_params_is_an_error_not_a_crash(self):
         p, out = _mcp_session(
             [
@@ -111,7 +129,7 @@ class TestTimeoutDefaults(unittest.TestCase):
         self.assertEqual(schema["default"], 60)
 
 
-class TestInputsJsonAlwaysWritten(unittest.TestCase):
+class TestInputsJsonAlwaysWritten(_MeteredBase):
     def test_empty_inputs_run_still_gets_inputs_json(self):
         from runseal.runner import Sandbox
 

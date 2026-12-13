@@ -54,7 +54,25 @@ def _mint():
     return sbx.run_code("print(6 * 7)", inputs={"q": "aer1"})
 
 
-class TestAER1Shape(unittest.TestCase):
+class _MeteredBase(unittest.TestCase):
+    """Sealing is metered since 0.6.3: the taste counter lives in
+    the ambient home's license-state.json and every library seal
+    counts. These tests seal as the behavior under test, not as
+    customers, so each test starts from a fresh taste counter;
+    the home, its signer and its logs are untouched."""
+
+    def setUp(self):
+        super().setUp()
+        home = os.environ.get("RUNSEAL_HOME")
+        if home:
+            try:
+                with open(os.path.join(home, "license-state.json"), "w") as f:
+                    json.dump({"taste_runs": 0, "months": {}}, f)
+            except OSError:
+                pass
+
+
+class TestAER1Shape(_MeteredBase):
     def test_core_members_and_binding(self):
         ex = _mint()
         r = ex.receipt
@@ -136,7 +154,7 @@ class TestAER1Shape(unittest.TestCase):
 
 
 @unittest.skipUnless(os.path.exists(AER1_VERIFY), "AER-1 reference verifier not on this machine")
-class TestReferenceVerifier(unittest.TestCase):
+class TestReferenceVerifier(_MeteredBase):
     def test_aer1_verify_passes_a_runseal_receipt(self):
         mod = _load_module("aer1_verify_ref", AER1_VERIFY)
         ex = _mint()
@@ -160,7 +178,7 @@ class TestReferenceVerifier(unittest.TestCase):
     os.path.exists(os.path.join(AER1_REPO, "conformance.py")),
     "AER-1 spec repo not on this machine",
 )
-class TestReferenceConformance(unittest.TestCase):
+class TestReferenceConformance(_MeteredBase):
     def test_conformance_check_functions_report_zero_failures(self):
         mod = _load_module("aer1_conformance_ref", os.path.join(AER1_REPO, "conformance.py"))
         ex = _mint()
@@ -220,7 +238,7 @@ class TestReferenceConformance(unittest.TestCase):
         self.assertIn("CONFORMANCE OK: 126 vectors", proc.stdout, proc.stdout[-500:] + proc.stderr[-500:])
 
 
-class TestSignerDID(unittest.TestCase):
+class TestSignerDID(_MeteredBase):
     def test_receipt_carries_signer_did_key(self):
         from runseal.receipt import did_key_for, pubkey_from_did_key
 

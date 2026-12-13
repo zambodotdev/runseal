@@ -138,6 +138,10 @@ def _tool_run_code(args):
     # Sealing is metered the same way as the CLI (0.6.0): the free
     # taste is 25 sealed runs per install, then a license. A refusal
     # runs nothing and seals nothing. Verification is never capped.
+    # Since 0.6.3 the runner's sealing path enforces the same gate
+    # and does the counting; this call stays for the warning line
+    # and the refusal surface, and the runner's refusal is caught
+    # below as the backstop.
     from . import license as _license
 
     _allowed, _refusal, _warning = _license.gate()
@@ -158,11 +162,19 @@ def _tool_run_code(args):
         raise ValueError("run_code 'inputs' must be an object")
     timeout = max(TIMEOUT_MIN, min(TIMEOUT_MAX, requested_timeout))
     sbx = Sandbox.create(timeout=timeout)
-    ex = sbx.run_code(
-        args["code"],
-        language=args.get("language", "python"),
-        inputs=inputs,
-    )
+    try:
+        ex = sbx.run_code(
+            args["code"],
+            language=args.get("language", "python"),
+            inputs=inputs,
+        )
+    except _license.Refusal as e:
+        # The runner's gate refused (its counter is the one that
+        # counts, so this is the backstop for a counter that moved
+        # after the check above). Same tool error surface as the
+        # gate refusal: the refusal text, nothing run, nothing
+        # sealed.
+        raise ValueError(e.message)
     outputs = {
         name: {
             "sha256": f.sha256,
@@ -172,7 +184,8 @@ def _tool_run_code(args):
         }
         for name, f in ex.outputs.items()
     }
-    _license.record_sealed_run()
+    # The runner counted this run when it sealed the receipt
+    # (0.6.3); there is no second count here.
     result = {
         "stdout": ex.stdout,
         "stderr": ex.stderr,
