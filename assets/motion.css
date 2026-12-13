@@ -14,7 +14,7 @@
 
   /* Page-in: the whole main column settles in once per load. */
   @keyframes mtn-pagein {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: .6; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
   }
   main { animation: mtn-pagein .5s cubic-bezier(.22, 1, .36, 1) both; }
