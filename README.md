@@ -341,8 +341,12 @@ CI: gate merges on sealed runs with the Runseal Verify action
 (https://github.com/zambodotdev/runseal-action). The action runs
 verify-pack --tally on an evidence pack and fails the check on
 any FAIL; set as a required status check, a run that does not seal
-does not merge. The gate is a Pro and Eval mechanism: it guards a
-team's own pipeline.
+does not merge. The action is free to run on any plan or none,
+like all Runseal verification, and verification is never capped.
+What Pro and Eval add is what makes the gate load-bearing at team
+scale: the sealing allowances (5,000 runs a month on Pro, unlimited
+on Eval) and the monitored evidence packs the gate guards, the dated
+record that starts at enrollment and cannot be backdated.
 
 Minimal workflow step:
 

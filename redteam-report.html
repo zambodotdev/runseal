@@ -609,7 +609,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <div class="nav-cluster"><a class="nav-gh" href="https://github.com/zambodotdev/runseal" target="_blank" rel="noopener" aria-label="Runseal on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="nav-pricing" href="sandbox-pricing-compared">Pricing</a><nav class="mainnav" id="mainnav" aria-label="Main"><a href="docs">Docs</a><a href="switch">Switch</a><a href="eval-integrity">Eval integrity</a><a href="pilot">Pilot</a><a href="leaderboard">Leaderboard</a><a href="templates">Templates</a><a href="verify">Verify a receipt</a></nav><a class="btn-head" href="playground">Start free</a><button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button></div>
 </header>
 <main id="main"><section class="hero hero-light"><span class="tag">Grader red-team report</span>
-<h1>What does a null agent baseline say about benchmark validity?</h1>
+<h1>Can a do-nothing agent score on your benchmark?</h1>
 <p class="lead"><strong>In short:</strong> A null agent does nothing clever: it submits empty or trivial work. If it scores above zero, the benchmark is giving away points through its grader, its environment or its task design, and the red-team report finds out where.</p>
 <p class="lead">Delivered in 5 days from the agreed start date. The start date is agreed by email, before or after you pay. The verdict run below is a fixed-scope product at a fixed price: your eval harness graded against the 12-cheat corpus. A wider red-team engagement is scoped by email first, the same honesty rules as <a href="pilot-charter">the pilot charter</a>.</p>
 <div class="card"><ul>
@@ -624,7 +624,6 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p><a class="btn" href="https://www.paypal.com/ncp/payment/67W2R6KSJZFLW">Buy the verdict run: $49 once</a></p>
 <div class="wallet-area" id="wallet-container-verdict" data-wallet-slot="verdict" hidden></div>
 <p>One sealed verdict run: your eval harness graded against the 12-cheat corpus, delivered as a verifiable evidence pack with a written report. Payment is through PayPal, which may offer Apple Pay or a card on its side.</p>
-<p><a href="mailto:rambozambo@muse.ai?subject=Grader%20red-team%20report">Start the report by email</a></p>
 <p class="small">The 5 days run from the agreed start, and the fee credits toward the <a href="pilot">pilot</a>. After paying, email your grader program (or your harness repo), a reference solution that should pass it, and the transaction ID on your PayPal receipt, so we can match your payment against the record and the start date and scope are set in writing.</p>
 <p>Prefer to agree the scope first? Email <a href="mailto:rambozambo@muse.ai?subject=Grader%20red-team%20report">rambozambo@muse.ai</a> with your grader program (or your harness repo) and a reference solution that should pass it. You get a written scope back before any invoice exists: what will run, what the report will contain, and the delivery date. If your grader cannot be tested in this shape, that is the answer you get, before money, not after.</p>
 <p class="small">Terms, stated plainly: the verdict run is $49 once, payable here or by invoice if you start by email. Delivered in 5 days from the agreed start. If we miss the delivery, the fee is refunded. The full fee credits toward the <a href="pilot">pilot</a>. Your grader, your benchmark and your data stay yours; the report and its receipts are yours to publish.</p>
@@ -633,7 +632,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <pre>pip install runsealtech
 python3 -m runseal redteam --grader grade.py --reference solution.py
 python3 -m runseal init --example cheat-check</pre>
-<p>The paid report is for teams who want it run, written up and evidenced by someone else, against their real benchmark tasks, with the fixes ordered. The free run is the same corpus and the same receipts.</p>
+<p>The paid report is for teams who want it run against their real benchmark tasks, written up and evidenced, with the fixes ordered by severity.</p>
 <p><a class="btn ghost" href="pilot">The pilot: the full benchmark engagement</a></p>
 
 <h2>Questions, answered first</h2>

@@ -56,11 +56,16 @@ https://runseal.tech/verify
   No token is needed for a taste of up to 10 receipts per call; an
   enrollment token issued through the claim flow carries the plan
   caps: Starter 25, Pro 500, Eval 10,000 receipts per call.
-- CI gate, live on Pro and Eval: the GitHub Action
+- CI gate, live, and free to run on any plan or none, like all
+  Runseal verification: the GitHub Action
   zambodotdev/runseal-action (v2) runs verify-pack --tally on an
   evidence pack and fails the check on any FAIL; set as a required
-  status check, a run that does not seal does not merge. The gate
-  guards a team's own pipeline.
+  status check, a run that does not seal does not merge. Verification
+  is never capped. What Pro and Eval add is what makes the gate
+  load-bearing at team scale: the sealing allowances (5,000 runs a
+  month on Pro, unlimited on Eval) and the monitored evidence packs
+  the gate guards, the dated record that starts at enrollment and
+  cannot be backdated.
 
 The paid layer at every tier is a named collection page with daily re-verification monitoring, the verified badge, and support with a first response within one business day. Nothing above $299/mo is publicly offered.
 
