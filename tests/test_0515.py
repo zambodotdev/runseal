@@ -29,7 +29,7 @@ FAMILY = [
 
 class TestVersion0515(unittest.TestCase):
     def test_version_is_0515(self):
-        self.assertEqual(runseal.__version__, "0.5.17")
+        self.assertEqual(runseal.__version__, "0.5.18")
 
 
 class TestFamilyBlock(unittest.TestCase):

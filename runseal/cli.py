@@ -1013,7 +1013,9 @@ def main(argv=None):
                 "note: verification is free and offline, and it stays free "
                 "forever. To let someone else check this receipt, store it "
                 "in the public registry (storing is free too): "
-                "runseal publish %s\n"
+                "runseal publish %s. A stored receipt is public and cannot "
+                "be deleted; if a run is not public work, keep it local or "
+                "store it in a private namespace (Eval).\n"
                 "note: a named collection page with daily re-verification "
                 "monitoring and the verified badge are the paid layer "
                 "(Starter $12/mo, Pro $49/mo, Eval $299/mo): "
@@ -1270,14 +1272,17 @@ def main(argv=None):
             print("PUBLISH: OK (%d receipt%s stored)" % (total, "" if total == 1 else "s"))
             _note_once(
                 "publish",
-                "note: those receipts now have proof pages anyone can open, "
-                "and storing, verifying and looking up receipts in the "
-                "registry stay free forever.\n"
+                "note: those receipts now have proof pages anyone can open; "
+                "a stored receipt is public and cannot be deleted; if a run "
+                "is not public work, keep it local or store it in a private "
+                "namespace (Eval). Storing, verifying and looking up "
+                "receipts in the registry stay free forever.\n"
                 "note: a plan buys the watched layer on the runs you seal "
                 "yourself: a named collection page where your enrolled "
-                "receipts are re-verified every day, plus the verified badge "
-                "for your own project (Starter $12/mo, Pro $49/mo, "
-                "Eval $299/mo): "
+                "receipts are re-verified every day, with the dated record "
+                "kept from the day you enroll; it cannot be backdated, plus "
+                "the verified badge for your own project (Starter $12/mo, "
+                "Pro $49/mo, Eval $299/mo): "
                 "https://runseal.tech/sandbox-pricing-compared",
             )
             return 0

@@ -140,7 +140,7 @@ Install only the package your stack uses. The receipts verify the same way every
 
 ## Pricing
 
-The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. A named collection page with daily re-verification monitoring and the verified badge are the paid layer: Starter at $12/mo, Pro at $49/mo, Eval at $299/mo. Plans: https://runseal.tech/sandbox-pricing-compared
+The package, the receipts and verification are free, and so are storing, verifying and looking up receipts in the registry. The paid layer is the watched layer: Starter $12/mo (a named collection page for one project, daily re-verification monitoring of up to 25 receipts, and the verified badge), Pro $49/mo (up to 10 collection pages, monitoring of up to 500 receipts, and the monitoring history export), Eval $299/mo (a collection page per benchmark, monitoring of up to 10,000 receipts, daily evidence-pack completeness re-checks on enrolled packs, and private namespaces with deletion). Support on paid plans answers with a first response within one business day. Plans: https://runseal.tech/sandbox-pricing-compared
 
 ## License
 

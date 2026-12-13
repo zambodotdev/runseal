@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "inspect-runseal"
-version = "0.1.5"
+version = "0.1.6"
 description = "Runseal sandbox provider for Inspect AI: every tool command runs as a sealed Runseal run and returns a verifiable AER-1 receipt."
 readme = "README.md"
 license = { text = "Apache-2.0" }

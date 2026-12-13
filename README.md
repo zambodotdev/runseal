@@ -326,8 +326,12 @@ only.
   plan. Pro annual is $490, pay once for the year.
 - Eval $299/mo: everything in Pro, for benchmark owners: a
   collection page per benchmark, monitoring of up to 10,000
-  receipts, and daily evidence-pack completeness re-checks on
-  enrolled packs.
+  receipts, daily evidence-pack completeness re-checks on
+  enrolled packs, and private namespaces with deletion: a
+  token-gated store at https://runseal-vault.rambo-ops.workers.dev
+  where each receipt is verified before it is stored, readable
+  only with the namespace token, and deletable by the token
+  holder.
 
 E2B's first paid platform tier is Pro at $150/mo and Modal's is
 Team at $250/mo. Starter is $12/mo, and the price includes the
