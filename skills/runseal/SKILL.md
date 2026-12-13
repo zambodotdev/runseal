@@ -269,7 +269,7 @@ set server side (12, 49, 490, 299, 49 USD) and any amount in the request
 is ignored. Creating an order is not a purchase. Paying the returned
 PayPal URL is the human step (a browser and a funded PayPal account), and
 after paying, one email claims it: email rambozambo@muse.ai; for a plan,
-quote the plan and amount on the PayPal receipt; for the verdict run,
+quote the project name, the plan and the amount on the PayPal receipt; for the verdict run,
 quote verdict and the $49 amount and include your grader code, your
 reference solution, the PayPal transaction ID and the date on the PayPal
 receipt. The free package and the registry need no claim and work immediately.
@@ -286,7 +286,7 @@ receipts per call with no token, and plan caps with an enrollment
 token (Starter 25, Pro 500, Eval 10,000 per call). The token rides
 inside the license file: the claim reply carries one file, and
 runseal activate installs the license and the token together (the
-token is stored at $RUNSEAL_HOME/bulk-token). Call shape: POST a JSON object {"receipts": [ ... ]} or a bare JSON array of receipt objects, token as the Authorization: Bearer header (or X-Enrollment-Token); an over-cap batch is refused with HTTP 413 before any verification runs, and an unrecognized token with HTTP 401, never a silent downgrade to the taste tier. The CI gate is Live, and the GitHub Action is free to run on any plan or none, like all Runseal verification: zambodotdev/runseal-action (v2) runs verify-pack --tally on an evidence pack and fails the check on any FAIL; set as a required status check, a run that does not seal does not merge. Verification is never capped. What Pro and Eval add is what makes the gate load-bearing at team scale: the sealing allowances (5,000 runs a month on Pro, unlimited on Eval) and the monitored evidence packs the gate guards, the dated record that starts at enrollment and cannot be backdated. Coming with the
+token is stored at $RUNSEAL_HOME/bulk-token). Call shape: POST a JSON object {"receipts": [ ... ]} or a bare JSON array of receipt objects, token as the Authorization: Bearer <enrollment token> (or X-Enrollment-Token); an over-cap batch is refused with HTTP 413 before any verification runs, and an unrecognized token with HTTP 401, never a silent downgrade to the taste tier. The CI gate is Live, and the GitHub Action is free to run on any plan or none, like all Runseal verification: zambodotdev/runseal-action (v2) runs verify-pack --tally on an evidence pack and fails the check on any FAIL; set as a required status check, a run that does not seal does not merge. Verification is never capped. What Pro and Eval add is what makes the gate load-bearing at team scale: the sealing allowances (5,000 runs a month on Pro, unlimited on Eval) and the monitored evidence packs the gate guards, the dated record that starts at enrollment and cannot be backdated. Coming with the
 hosted service, not live and not sold today: forever hosted
 retention, SSO and the evidence vault. Do not promise the
 Coming ones.
@@ -322,6 +322,6 @@ subcommand with --help).
 - Machine-readable estate: https://runseal.tech/llms.txt and
   https://runseal.tech/agent.json. Docs: https://runseal.tech/docs.
 - The package also ships an MCP server on stdio:
-  `python3 -m runseal mcp` (tools run_code and verify_receipt), plus
+  `python3 -m runseal mcp` (tools run_code and verify_receipt; run_code seals and counts toward the same 25 run taste and license as the CLI, verify_receipt is never capped), plus
   Inspect AI and LangChain integrations in the repository:
   https://github.com/zambodotdev/runseal

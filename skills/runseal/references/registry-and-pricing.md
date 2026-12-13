@@ -74,7 +74,7 @@ Order items for `POST /api/order`: `starter_once` (12 USD), `pro_once`
 fixed-price cheat-corpus verdict run). Creating an order needs no
 account. The order returns a PayPal URL; paying it needs a browser and a
 funded PayPal account, so paying is the human step. After paying, one
-email claims the plan: email rambozambo@muse.ai quoting the plan and
+email claims the plan: email rambozambo@muse.ai quoting the project name, the plan and
 amount on the PayPal receipt. Creating an order charges nothing: the
 order is created, not paid, and nothing is owed until the PayPal
 checkout it returns is completed by a human. Report an order as
