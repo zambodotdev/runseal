@@ -280,9 +280,13 @@ Agents that pay per use can buy the issuance itself over x402, with no plan: POS
 Private namespaces are live on Eval: a token-gated store at
 https://runseal-vault.rambo-ops.workers.dev, where each receipt is
 verified before it is stored, readable only with the namespace token,
-and deletable by the token holder at any time. Coming with the hosted
-service, not live and not sold today: forever hosted retention, the
-bulk verify API, SSO and the evidence vault. Do not promise the
+and deletable by the token holder at any time. The bulk verify API
+is live: POST /verify-bulk at
+https://runseal-bulkverify.rambo-ops.workers.dev, a taste of 10
+receipts per call with no token, and plan caps with an enrollment
+token (Starter 25, Pro 500, Eval 10,000 per call). Coming with the
+hosted service, not live and not sold today: forever hosted
+retention, SSO and the evidence vault. Do not promise the
 Coming ones.
 
 ## When the free loop stops being enough

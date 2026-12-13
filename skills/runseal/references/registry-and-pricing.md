@@ -71,8 +71,10 @@ POST https://runseal-x402.rambo-ops.workers.dev/proof with a receipt JSON body. 
 
 ## Coming, not live and not sold today
 
-Forever hosted retention, the bulk verify API, SSO and the evidence
-vault arrive with the hosted service. Pages and plans label them
+Forever hosted retention, SSO and the evidence vault arrive with
+the hosted service. The bulk verify API is live, not Coming: POST
+/verify-bulk at https://runseal-bulkverify.rambo-ops.workers.dev
+(taste 10 per call, plan caps 25 / 500 / 10,000 with a token). Pages and plans label them
 Coming. Never present them as included in a plan today, and never
 present registry storage as a paid feature: it is free. Private
 namespaces are live on Eval, not Coming: a token-gated store at
