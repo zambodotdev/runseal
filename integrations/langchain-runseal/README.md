@@ -114,7 +114,7 @@ pip install runsealtech
 runseal verify <receipts-dir>/<receipt-id>.json
 ```
 
-Share the proof: `runseal publish <receipts-dir>/<receipt-id>.json` stores the receipt in the public registry (free) and prints its proof page URL, a page anyone can open to check the run. Sealing through the runseal CLI is a taste: your first 25 runs, sealed, in your own workflow, are free, and a license keeps the workflow sealing (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). Verification is free and unlimited forever. The paid layer is a named collection page with daily re-verification monitoring and the verified badge for your own project (see Pricing).
+Share the proof: `runseal publish <receipts-dir>/<receipt-id>.json` stores the receipt in the public registry (free) and prints its proof page URL, a page anyone can open to check the run. Sealing through the runseal CLI is a taste: your first 25 runs, sealed, in your own workflow, are free, and a license keeps the workflow sealing (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). Checking a receipt costs nothing and needs no account. The paid layer is a named collection page with daily re-verification monitoring and the verified badge for your own project (see Pricing).
 
 ## Limitations, stated plainly
 
