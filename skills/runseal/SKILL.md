@@ -81,6 +81,24 @@ Prints a verdict line carrying both hashes, for example
 the exact file bytes read). A tampered receipt fails, and the failure names
 the field that changed. Verification is free and offline.
 
+Try the failure side once, so you know what a refusal looks like. Take any receipt, set its output_hash value to sha256: followed by 64 zeros, save it under a new name, and verify the copy:
+
+```bash
+python3 -m runseal verify tampered.json
+```
+
+Expected: exit code 1 and exactly these four failure lines before the verdict line:
+
+```
+FAIL: output_hash does not match sha256(canonical_bytes)
+FAIL: metadata_hash does not match the recomputed Section 3.1 metadata block
+FAIL: transparency entry_hash does not bind prev_hash and output_hash
+FAIL: transparency anchor names a different output_hash
+VERDICT: FAIL ...
+```
+
+If a tamper ever fails with fewer named lines than the set it should name, a check has gone quiet: treat that as a defect, not a pass. Verify always names every check that failed; it never reduces to a bare exit code.
+
 Pinning: with no key pinned, verify prints PASS and a note that the
 receipt is authentic for the key it carries, not that the key belongs
 to a specific operator. To check that a specific operator sealed a receipt, pin
