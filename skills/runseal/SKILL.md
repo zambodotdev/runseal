@@ -13,7 +13,7 @@ description: >-
   in a public registry.
 metadata:
   author: Brennan Zambo
-  version: "1.0.11"
+  version: "1.0.12"
 ---
 
 # Runseal: verifiable receipts for agent runs
@@ -37,7 +37,7 @@ pip install runsealtech
 Python 3.10 or later, Linux, no third-party dependencies. The CLI is
 `python3 -m runseal` (also installed as `runseal`).
 
-Skill version 1.0.11. Package version: runsealtech 0.5.17.
+Skill version 1.0.12. Package version: runsealtech 0.5.17.
 
 First contact, the shipped example (an honest candidate and a cheating
 candidate against one host-side grader):
@@ -250,6 +250,8 @@ quote the plan and amount on the PayPal receipt; for the verdict run,
 quote verdict and the $49 amount and include your grader code, your
 reference solution, the PayPal transaction ID and the date on the PayPal
 receipt. The free package and the registry need no claim and work immediately.
+
+Agents that pay per use can buy the issuance itself over x402, with no plan: POST a receipt to https://runseal-x402.rambo-ops.workers.dev/proof. With no payment header, a genuine receipt returns the x402 402 handshake: 1.00 USDC on Base (network eip155:8453, scheme exact, payTo 0xb753be5Eac5B29c711051DfF91279834e9C9b9AC). The receipt is verified before any payment is settled: a receipt that fails verification gets a 422 naming every failed check and no payment is taken. On settlement the service stores the receipt in the registry and returns the public proof page URL, the verified badge URL and ready-to-paste badge markdown. Issuance is idempotent by receipt id: a repeat returns the stored issuance without settling again. The free service description is GET https://runseal-x402.rambo-ops.workers.dev/ and the OpenAPI document is at https://runseal-x402.rambo-ops.workers.dev/openapi.json. This route is a per-use service, not a plan or a subscription, and storing, verifying and looking up receipts in the registry stays free whether or not it is ever used.
 
 Coming with the hosted service, not live and not sold today: forever
 hosted retention, the bulk verify API, private namespaces, SSO and the

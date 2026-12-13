@@ -60,6 +60,10 @@ checkout it returns is completed by a human. Report an order as
 created, never as purchased. Subscriptions at the same monthly prices
 are on https://runseal.tech/pricing.
 
+## Hosted proof issuance over x402 (per use, for agents)
+
+POST https://runseal-x402.rambo-ops.workers.dev/proof with a receipt JSON body. Price: exactly 1.00 USDC on Base (network eip155:8453, scheme exact, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb753be5Eac5B29c711051DfF91279834e9C9b9AC), paid through the x402 402 handshake (PAYMENT-SIGNATURE v2 or X-PAYMENT v1 header). The receipt is verified first: a failing receipt returns 422 naming every failed check and no payment is taken; a conflicting receipt id returns 409 before payment. On settlement the receipt is stored in the registry and the response carries the public proof page URL, the verified badge URL, badge markdown, the verification summary and the payment record. Idempotent by receipt id. GET / on the service origin returns the full free description; GET /openapi.json is the OpenAPI document; GET /proof/<receipt id> reads back an issuance free. This is a per-use service, not a plan or a subscription; registry storage, verification and lookup stay free.
+
 ## Coming, not live and not sold today
 
 Forever hosted retention, the bulk verify API, private namespaces, SSO
