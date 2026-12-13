@@ -1,6 +1,6 @@
-# Runseal Embedder: integration patterns
+# Runseal: integration patterns
 
-Companion reference for the `runseal-embedder` skill. Everything here was
+Companion reference for the `runseal` skill. Everything here was
 run against runsealtech 0.6.3.
 
 ## The Python pattern (tested)
