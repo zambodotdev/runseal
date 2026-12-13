@@ -622,6 +622,15 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p>Two steps can say no, in plain words. Building a pack refuses when the runs do not match the list written down before the runs: a task is missing, a run is on no listed task, a run was scored by a different checker than the one listed, or a run was locked before the list was. Checking a built pack fails when anything inside it no longer matches its fingerprint: a receipt, a run, or the links between them. Either way, the step names what failed.</p>
 <h2>Why a pack, not a dashboard</h2>
 <p>A dashboard is a claim rendered nicely. A pack is an object: it can be attached to a contract, forwarded to a security review, archived for the retention period your duties set (for the technical documentation behind a high-risk AI system, Article 18 of the EU AI Act sets ten years; a pack is a file you keep, and it re-verifies offline at any point in that period), and checked by a party who has never heard of Runseal. It is simultaneously the pilot deliverable, the security review answer and the sales demo, which is why it is specified here in public, in full. Size, measured on the published sample pack: a receipt adds about 8 KB (24,400 bytes for 3 receipts), so a 10,000 receipt pack is roughly 80 MB of JSON.</p>
+<h2>Hand it to a security review</h2>
+<p>A pack becomes evidence when a named party accepts it. When a customer security review, a leaderboard or an auditor asks how you know your numbers are real, hand over the packet below instead of a dashboard link. Everything in it can be checked offline, without an account, by the party doing the accepting.</p>
+<p><strong>The packet:</strong> (1) the evidence pack file itself; (2) the pre-registered manifest the pack was checked against, so completeness is part of the claim; (3) the address of the collection page where the pack's receipts are re-verified every day, with the enrollment start date, so the record shows how long it has been watched; (4) the one command that rechecks the whole pack: <code>runseal verify-pack evidence-pack.json --tally</code>.</p>
+<p><strong>Acceptance language a customer or leaderboard can adopt as written:</strong></p>
+<pre>We accept benchmark and eval results accompanied by a monitored
+evidence pack: the runs pre-registered in a manifest, sealed as
+verifiable receipts, and re-verified daily under an enrollment
+whose dated record cannot be backdated. Results submitted
+without a monitored pack are recorded as self-reported.</pre>
 <h2>Check one yourself</h2>
 <p><a class="btn" href="playground">Run your first sealed run in the playground, no signup</a></p>
 <div class="card"><p>Do not take the spec on faith. This is a real evidence pack, bundled locally with runsealtech 0.3.0 from three small runs and kept as a worked example; the current release, runsealtech 0.6.0, builds and checks packs the same way: <a href="assets/sample-evidence-pack.json" download>download sample-evidence-pack.json</a>. Check it standalone, offline, with the free package:</p>
