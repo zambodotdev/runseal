@@ -807,7 +807,20 @@ function plainForFail(c) {
 }
 async function doVerify() {
   const box = document.getElementById("verify-result");
-  let j; try { j = JSON.parse(document.getElementById("verify-input").value); }
+  // The verdict this run renders, and anything it arms (the store
+  // button), bind to the exact bytes in the box at this moment.
+  // rawAtStart is that snapshot; verifyGen orders overlapping runs.
+  const rawAtStart = document.getElementById("verify-input").value;
+  const verifyGen = (window.__rsVerifyGen = (window.__rsVerifyGen || 0) + 1);
+  const boxMoved = () => verifyGen !== window.__rsVerifyGen || document.getElementById("verify-input").value !== rawAtStart;
+  const renderUnchecked = () => {
+    box.innerHTML = '<p class="verdict neutral">Unchecked: the receipt was edited. Run verify to check it.</p>';
+    const passCard = document.getElementById("pass-explainer");
+    const failCard = document.getElementById("fail-explainer");
+    if (passCard) passCard.hidden = true;
+    if (failCard) failCard.hidden = true;
+  };
+  let j; try { j = JSON.parse(rawAtStart); }
   catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">FAIL: not valid JSON. Paste a receipt, or load the sample above.</p>' + RS_NEXT_STEP_FAIL; showExplainer(false); rsTrack("verify_fail", {page: "verify", reason: "json"}); return; }
   if (j && j.demo === true && typeof j.code === "string" && j.code_sha256 && !j.canonical_bytes) {
     // A browser demo receipt carried over from the homepage or the
@@ -820,6 +833,7 @@ async function doVerify() {
     const parts = [["code", j.code, j.code_sha256], ["inputs", canon(j.inputs || {}), j.inputs_sha256], ["stdout", j.stdout || "", j.stdout_sha256], ["stderr", j.stderr || "", j.stderr_sha256]];
     const bad = [];
     for (const [name, val, want] of parts) { if ((await h(val)) !== want) bad.push(name); }
+    if (boxMoved()) { renderUnchecked(); return; }
     const passEl = document.getElementById("pass-explainer"); const failEl = document.getElementById("fail-explainer");
     if (passEl) passEl.hidden = true; if (failEl) failEl.hidden = true;
     if (bad.length) {
@@ -834,6 +848,11 @@ async function doVerify() {
   let res;
   try { res = await RunsealVerify.verifyAer1(j); }
   catch(e){ box.innerHTML = '<span class="stamp fail">FAIL</span><p class="verdict fail">VERDICT: FAIL. This receipt could not be checked: the verifier itself failed on its structure, so no verdict is issued for it.</p>' + RS_NEXT_STEP_FAIL; showExplainer(false); rsTrack("verify_fail", {page: "verify", reason: "verifier-throw"}); return; }
+  // A completion that lands after the box changed (an edit, or one
+  // of the page's own programmatic loads) must not stamp a verdict
+  // for bytes that are no longer on screen, nor arm the store
+  // button from it. The verdict describes the snapshot or nothing.
+  if (boxMoved()) { renderUnchecked(); return; }
   // Optional signer pin: compare the visitor's pin only to the key
   // whose Ed25519 signature actually verified in RunsealVerify. The
   // signer record inside the payload is a claim, never the pin target.
@@ -935,7 +954,12 @@ async function doVerify() {
     var storeBtn = document.getElementById("verify-store-btn");
     var storeNote = document.getElementById("verify-store-note");
     storeBtn.addEventListener("click", function () {
-      var raw = document.getElementById("verify-input").value.trim();
+      // Store the snapshot this verdict checked, never whatever the
+      // box happens to hold at click time. If the box moved since
+      // the check, store nothing and say so: the share payload must
+      // name the receipt that was verified, byte for byte.
+      if (document.getElementById("verify-input").value !== rawAtStart) { storeNote.textContent = "The receipt in the box changed after this check, so nothing was stored. Verify it again, then store it."; return; }
+      var raw = rawAtStart.trim();
       if (!raw) { storeNote.textContent = "There is no receipt in the box to store."; return; }
       storeBtn.disabled = true;
       var btnLabel = storeBtn.textContent;
