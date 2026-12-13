@@ -158,7 +158,7 @@ runseal publish [--registry REGISTRY] [--timeout TIMEOUT] files...
   receipt inside it. Each receipt is verified locally first (one that
   does not verify is never sent), then stored in the registry; the
   proof page URL is printed per receipt.
-- Storing is free for everyone, forever, with no account. First write
+- Storing costs nothing and needs no account. First write
   wins: different bytes under an id that is already stored answer a
   conflict and the first receipt stays; re-storing identical bytes is
   idempotent. Exit 0 when every receipt was stored, 1 when any was not.

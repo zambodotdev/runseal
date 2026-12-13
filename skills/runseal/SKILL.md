@@ -13,7 +13,7 @@ description: >-
   in a public registry.
 metadata:
   author: Brennan Zambo
-  version: "1.0.16"
+  version: "1.0.17"
 ---
 
 # Runseal: verifiable receipts for agent runs
@@ -37,7 +37,7 @@ pip install runsealtech
 Python 3.10 or later, Linux, no third-party dependencies. The CLI is
 `python3 -m runseal` (also installed as `runseal`).
 
-Skill version 1.0.16. Package version: runsealtech 0.6.0.
+Skill version 1.0.17. Package version: runsealtech 0.6.0.
 
 First contact, the shipped example (an honest candidate and a cheating
 candidate against one host-side grader):
@@ -181,8 +181,7 @@ receipt inside it. A receipt that does not verify is never graded.
 
 ## The public registry (free)
 
-Storing, verifying and looking up receipts in the public registry is free
-for everyone, forever, and needs no account:
+Storing, verifying and looking up receipts in the public registry costs nothing and needs no account:
 
 ```bash
 # one step, from the package: stores the receipt and prints its proof page URL
@@ -251,7 +250,7 @@ storing and looking up receipts in the registry; manifests, evidence
 packs, the host-side grader and the cheat corpus (`python3 -m runseal
 redteam`, which runs the maintained cheat corpus against your grader and
 reference solution; see its `--help`). None of that sits behind a plan.
-Sealing is the one metered action: your first 25 runs, sealed, in your
+Sealing is the one metered action. Verification is free and unlimited: verify, verify-pack, publish and regrade are never capped: your first 25 runs, sealed, in your
 own workflow, are free; run 26 is where the workflow would stop without
 a license (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited).
 A license is a signed JSON file installed with `runseal activate` and
@@ -284,7 +283,7 @@ and deletable by the token holder at any time. The bulk verify API
 is live: POST /verify-bulk at
 https://runseal-bulkverify.rambo-ops.workers.dev, a taste of 10
 receipts per call with no token, and plan caps with an enrollment
-token (Starter 25, Pro 500, Eval 10,000 per call). Coming with the
+token (Starter 25, Pro 500, Eval 10,000 per call). Call shape: POST a JSON object {"receipts": [ ... ]} or a bare JSON array of receipt objects, token as the Authorization: Bearer header (or X-Enrollment-Token); an over-cap batch is refused with HTTP 413 before any verification runs, and an unrecognized token with HTTP 401, never a silent downgrade to the taste tier. The CI gate is live on Pro and Eval: the GitHub Action zambodotdev/runseal-action (v2) runs verify-pack --tally on an evidence pack and fails the check on any FAIL; set as a required status check, a run that does not seal does not merge. Coming with the
 hosted service, not live and not sold today: forever hosted
 retention, SSO and the evidence vault. Do not promise the
 Coming ones.

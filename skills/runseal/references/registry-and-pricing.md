@@ -14,8 +14,7 @@ Base: https://runseal-registry.netlify.app
 
 A receipt that fails the registry checks is not stored: POST /receipts returns HTTP 400 with stored set to false, a reason, and the verification result, whose checks name the check that failed. Fix the receipt, do not resend the same body.
 
-Storing, verifying and looking up receipts in the registry is free for
-everyone, forever, with no account. The receipt id is the value of the
+Storing, verifying and looking up receipts in the registry costs nothing and needs no account. The receipt id is the value of the
 receipt's top level id field. Store the receipt first (POST /receipts),
 then use that same id for lookup and for the proof page URL.
 POST /verify also returns it as receipt_id. POST /verify checks a
@@ -50,6 +49,18 @@ https://runseal.tech/verify
 - Eval, $299/mo: unlimited sealed runs, plus everything in Pro, for benchmark owners: a collection
   page per benchmark, monitoring of up to 10,000 receipts, and daily
   evidence-pack completeness re-checks on enrolled packs.
+- Bulk verify API, live with plan caps: POST /verify-bulk at
+  https://runseal-bulkverify.rambo-ops.workers.dev verifies many
+  receipts in one call with the same full verification procedure as
+  the registry, returning per-receipt verdicts and a batch summary.
+  No token is needed for a taste of up to 10 receipts per call; an
+  enrollment token issued through the claim flow carries the plan
+  caps: Starter 25, Pro 500, Eval 10,000 receipts per call.
+- CI gate, live on Pro and Eval: the GitHub Action
+  zambodotdev/runseal-action (v2) runs verify-pack --tally on an
+  evidence pack and fails the check on any FAIL; set as a required
+  status check, a run that does not seal does not merge. The gate
+  guards a team's own pipeline.
 
 The paid layer at every tier is a named collection page with daily re-verification monitoring, the verified badge, and support with a first response within one business day. Nothing above $299/mo is publicly offered.
 
