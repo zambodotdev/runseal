@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openai-agents-runseal"
-version = "0.1.6"
+version = "0.1.8"
 description = "Runseal sandbox provider for the OpenAI Agents SDK: every session exec runs sealed and returns a verifiable receipt (an AER-1 receipt)"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -20,7 +20,7 @@ classifiers = [
 ]
 dependencies = [
     "openai-agents>=0.27,<0.28",
-    "runsealtech>=0.5.16",
+    "runsealtech>=0.6.3",
 ]
 
 [project.urls]
