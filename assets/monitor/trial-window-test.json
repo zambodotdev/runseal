@@ -1,0 +1,48 @@
+{
+  "project": "Trial window test project",
+  "slug": "trial-window-test",
+  "plan": "Watched-record trial (Starter depth)",
+  "checked_at": "2026-12-14T23:39:26Z",
+  "date": "2026-12-14",
+  "receipts": [
+    {
+      "id": "1c87b29e-35bf-4573-af1b-55aaffd6dafd",
+      "label": "Trial test run A (print 2 + 3)",
+      "ok": true,
+      "grader": "no grader",
+      "output_hash": "sha256:bdee72a31dac454f9f33e43c144525c8937306a57be8ea635aafa1fb4ae1b426"
+    },
+    {
+      "id": "519f6c3d-7d3c-46d3-a073-9e1e4ddd820c",
+      "label": "Trial test run B (print trial window)",
+      "ok": true,
+      "grader": "no grader",
+      "output_hash": "sha256:46d96089ce929d6393e7a1c6e7f0f1065cdb3ec95a7e8883a457dccebc42bf2d"
+    },
+    {
+      "id": "fe8c8a53-7803-4514-8857-75ec9e1853bb",
+      "label": "Trial test run C (mean of 4, 8, 15)",
+      "ok": true,
+      "grader": "no grader",
+      "output_hash": "sha256:6da939b8c4e6a69f2c41717fb9c6a2838ce09a1ce2ae4d277dc4d661490d97ee"
+    }
+  ],
+  "packs": [],
+  "history": [
+    {
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14T23:39:26Z",
+      "receipts_total": 3,
+      "receipts_passing": 3,
+      "packs_total": 0,
+      "packs_passing": 0
+    }
+  ],
+  "monitoring": "trial",
+  "trial": {
+    "start": "2026-12-14",
+    "end": "2027-01-13",
+    "email": "rambo-ops@agentmail.to",
+    "status": "active"
+  }
+}
