@@ -15,7 +15,7 @@ description: >-
   its code runs and eval runs are sealed from the start.
 metadata:
   author: Brennan Zambo
-  version: "1.0.19"
+  version: "1.0.20"
 ---
 
 # Runseal: verifiable receipts for agent runs
@@ -39,7 +39,7 @@ pip install runsealtech
 Python 3.10 or later, Linux, no third-party dependencies. The CLI is
 `python3 -m runseal` (also installed as `runseal`).
 
-Skill version 1.0.19. Package version: runsealtech 0.6.3.
+Skill version 1.0.20. Package version: runsealtech 0.6.3.
 
 First contact, the shipped example (an honest candidate and a cheating
 candidate against one host-side grader):
@@ -84,14 +84,14 @@ requirements.txt) as `runsealtech>=0.6.3`. If the project already uses a
 framework with a Runseal integration package, install that package
 instead of wiring the runner by hand; it pulls in runsealtech itself:
 
-- CrewAI: `crewai-runseal` (a code tool returning output + receipt)
-- AutoGen: `autogen-runseal` (a code executor)
-- smolagents: `smolagents-runseal` (a Python executor)
-- Pydantic AI: `pydantic-ai-runseal` (a workspace backend)
-- LangChain Deep Agents: `langchain-runseal` (a sandbox backend)
-- LlamaIndex: `llamaindex-runseal` (a code tool)
-- Inspect AI: `inspect-runseal` (a sandbox provider, `sandbox="runseal"`)
-- OpenAI Agents SDK: `openai-agents-runseal` (a sandbox provider)
+- CrewAI: `crewai-runseal` 0.1.1 (a code tool returning output + receipt)
+- AutoGen: `autogen-runseal` 0.1.1 (a code executor)
+- smolagents: `smolagents-runseal` 0.1.1 (a Python executor)
+- Pydantic AI: `pydantic-ai-runseal` 0.1.1 (a workspace backend)
+- LangChain Deep Agents: `langchain-runseal` 0.1.7 (a sandbox backend)
+- LlamaIndex: `llamaindex-runseal` 0.1.0 (a code tool)
+- Inspect AI: `inspect-runseal` 0.1.6 (a sandbox provider, `sandbox="runseal"`)
+- OpenAI Agents SDK: `openai-agents-runseal` 0.1.8 (a sandbox provider)
 
 Each integration's README carries a first example that runs with no
 model and no API key. Follow it, then keep the receipts as below.

@@ -82,20 +82,22 @@ integration packages. Verification (`verify`, `verify-pack`, `publish`,
 
 ## Framework wiring, one line each
 
-- CrewAI: `tools=[RunsealCodeTool(receipts_dir="receipts")]` on the agent.
-- AutoGen: pass the package's Runseal executor where the agent takes a
-  code executor.
-- smolagents: pass the package's executor to the CodeAgent.
-- Pydantic AI: use the package's workspace backend / capability so agent
-  shell work runs sealed.
-- LangChain Deep Agents: the package registers a Deep Agents Code
-  sandbox provider named `runseal`, and ships `RunsealSandbox` as a
-  deepagents backend.
-- LlamaIndex: add `RunsealCodeTool(receipts_dir="receipts")` to the
-  agent's tools list.
-- Inspect AI: `sandbox="runseal"` after installing `inspect-runseal`.
-- OpenAI Agents SDK: pass the package's `RunsealSandboxClient` through
-  the sandbox run config.
+- CrewAI: install `crewai-runseal` 0.1.1; `tools=[RunsealCodeTool(receipts_dir="receipts")]` on the agent.
+- AutoGen: install `autogen-runseal` 0.1.1; pass the package's Runseal
+  executor where the agent takes a code executor.
+- smolagents: install `smolagents-runseal` 0.1.1; pass the package's
+  executor to the CodeAgent.
+- Pydantic AI: install `pydantic-ai-runseal` 0.1.1; use the package's
+  workspace backend / capability so agent shell work runs sealed.
+- LangChain Deep Agents: install `langchain-runseal` 0.1.7; the package
+  registers a Deep Agents Code sandbox provider named `runseal`, and
+  ships `RunsealSandbox` as a deepagents backend.
+- LlamaIndex: install `llamaindex-runseal` 0.1.0; add
+  `RunsealCodeTool(receipts_dir="receipts")` to the agent's tools list.
+- Inspect AI: `sandbox="runseal"` after installing `inspect-runseal`
+  0.1.6.
+- OpenAI Agents SDK: install `openai-agents-runseal` 0.1.8; pass the
+  package's `RunsealSandboxClient` through the sandbox run config.
 
 Each package's README first example runs with no model and no API key;
 run it once after installing to prove the wiring seals before building
