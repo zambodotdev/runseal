@@ -915,6 +915,76 @@ div.plan-row .plan-price{margin:0}
      is height auto) are both left exactly as designed. */
   .rsd.rsd-anim .rsd-stage:not(.settled){height:358px}
 }
+</style>
+<style id="demo-ui-sexy">
+/* Demo UI sexy pass 2026-12-14 (ORDER 66): presentation only,
+   layered over demo-elite.css and the 2026-12-13 cleanup from the
+   homepage alone. No script, hook or copy changes. The seal now
+   lands like a stamp, the verdict carries a shockwave, the
+   receipt wears an embossed seal badge, the stage breathes with
+   the run, and the opened record reads in a staggered rhythm. */
+/* the heading gets a mint rule, so the demo reads as the second
+   act of the hero */
+.demo-heading::before{content:"";display:block;width:46px;height:4px;border-radius:2px;background:linear-gradient(90deg,#067a56,var(--acc));margin-bottom:14px;box-shadow:0 0 12px rgba(62,242,178,.35)}
+/* the card: a lit top edge and a deeper, warmer finish */
+.demo-card{position:relative;background:linear-gradient(180deg,#182a3c,var(--code) 34%)}
+.demo-card::before{content:"";position:absolute;top:0;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,rgba(62,242,178,.55),transparent);z-index:5;pointer-events:none}
+/* the whole card pulses once when a verdict lands */
+html.mtn .demo-card:has(.rsd-verdict.show .rsd-word.mint){animation:demo-ui-cardmint 1s cubic-bezier(.22,1,.36,1) both}
+html.mtn .demo-card:has(.rsd-verdict.show .rsd-word.red){animation:demo-ui-cardred 1s cubic-bezier(.22,1,.36,1) both}
+@keyframes demo-ui-cardmint{0%,100%{box-shadow:0 30px 70px rgba(9,54,36,.24),0 4px 18px rgba(9,54,36,.14),0 0 0 1px rgba(6,122,86,.10),0 0 64px rgba(62,242,178,.20)}30%{box-shadow:0 30px 70px rgba(9,54,36,.24),0 4px 18px rgba(9,54,36,.14),0 0 0 3px rgba(62,242,178,.55),0 0 96px rgba(62,242,178,.38)}}
+@keyframes demo-ui-cardred{0%,100%{box-shadow:0 30px 70px rgba(9,54,36,.24),0 4px 18px rgba(9,54,36,.14),0 0 0 1px rgba(6,122,86,.10),0 0 64px rgba(62,242,178,.20)}30%{box-shadow:0 30px 70px rgba(9,54,36,.24),0 4px 18px rgba(9,54,36,.14),0 0 0 3px rgba(255,122,114,.55),0 0 96px rgba(255,122,114,.34)}}
+/* the stage breathes: a bloom that follows the run, the seal
+   and the verdict */
+.rsd .rsd-stage::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(60% 55% at 50% 46%,rgba(62,242,178,.13),transparent 70%);opacity:0;pointer-events:none}
+html.mtn .rsd .rsd-stage::before{transition:opacity .6s ease}
+.rsd .rsd-stage[data-stage="run"]::before{opacity:.55}
+.rsd .rsd-stage[data-stage="seal"]::before,.rsd .rsd-stage[data-stage="ring"]::before{opacity:1}
+.rsd .rsd-stage[data-stage="verdict"]::before{opacity:.8}
+.rsd .rsd-stage[data-stage="verdict"]:has(.rsd-word.red)::before{background:radial-gradient(60% 55% at 50% 46%,rgba(255,122,114,.15),transparent 70%)}
+/* what it printed glows a little, like fresh ink under light */
+.rsd .rsd-out{text-shadow:0 0 22px rgba(62,242,178,.25)}
+/* the active scenario word carries the mint */
+.rsd .rsd-tab[aria-selected="true"]{text-shadow:0 0 18px rgba(62,242,178,.35)}
+/* the run pill breathes until it is pressed */
+html.mtn .rsd .rsd-run{animation:demo-ui-breathe 2.6s ease-in-out infinite}
+@keyframes demo-ui-breathe{0%,100%{box-shadow:0 10px 26px rgba(62,242,178,.28)}50%{box-shadow:0 10px 34px rgba(62,242,178,.48),0 0 0 6px rgba(62,242,178,.07)}}
+.rsd .rsd-run:hover,.rsd .rsd-run:disabled{animation:none}
+/* the verdict: the mint word pops, the red word slams down
+   like a stamp and stays tilted, and both throw a shockwave */
+.rsd .rsd-word{position:relative;z-index:0}
+.rsd .rsd-word.red{transform:rotate(-2deg)}
+html.mtn .rsd .rsd-verdict.show .rsd-word.mint{animation:demo-ui-wordpop .6s cubic-bezier(.34,1.45,.64,1) both}
+html.mtn .rsd .rsd-verdict.show .rsd-word.red{animation:demo-ui-stamp .52s cubic-bezier(.22,1,.36,1) both}
+@keyframes demo-ui-wordpop{0%{opacity:0;transform:scale(.82)}55%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes demo-ui-stamp{0%{opacity:0;transform:scale(1.7) rotate(-7deg)}55%{opacity:1;transform:scale(.95) rotate(-1.6deg)}75%{transform:scale(1.02) rotate(-2.2deg)}100%{opacity:1;transform:scale(1) rotate(-2deg)}}
+html.mtn .rsd .rsd-verdict.show .rsd-word::after{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:1.9em;height:1.9em;border-radius:50%;border:2px solid rgba(62,242,178,.5);opacity:0;pointer-events:none;animation:demo-ui-shock .8s cubic-bezier(.22,1,.36,1) .05s both}
+html.mtn .rsd .rsd-verdict.show .rsd-word.red::after{border-color:rgba(255,122,114,.55)}
+@keyframes demo-ui-shock{0%{opacity:.85;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.65)}}
+/* the receipt wears an embossed seal badge on its corner; an
+   edited record turns the badge red and renames it */
+.rsd .rsd-receipt{position:relative}
+.rsd .rsd-receipt::before{content:"SEALED";position:absolute;bottom:-16px;right:16px;z-index:3;width:64px;height:64px;border-radius:50%;border:2px solid rgba(62,242,178,.75);color:rgba(62,242,178,.95);background:rgba(6,32,24,.9);font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.16em;padding-left:.16em;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(10deg);box-shadow:0 0 0 4px rgba(6,32,24,.35),inset 0 0 0 3px rgba(6,32,24,.9),inset 0 0 0 5px rgba(62,242,178,.35),0 10px 22px rgba(3,10,18,.45);pointer-events:none}
+.rsd .rsd-receipt.tampered::before{content:"EDITED";border-color:rgba(255,122,114,.85);color:rgba(255,180,174,.97);box-shadow:0 0 0 4px rgba(6,32,24,.35),inset 0 0 0 3px rgba(6,32,24,.9),inset 0 0 0 5px rgba(255,122,114,.4),0 10px 22px rgba(3,10,18,.45)}
+html.mtn .rsd .rsd-receipt.fresh::before{animation:demo-ui-badge .55s cubic-bezier(.22,1,.36,1) .18s both}
+/* when the full record is open, the badge steps aside so it
+   never sits on the record's own actions */
+.rsd .rsd-receipt:has(.rsd-cardhead[aria-expanded="true"])::before{opacity:0;animation:none}
+html.mtn .rsd .rsd-receipt::before{transition:opacity .3s ease}
+@keyframes demo-ui-badge{0%{opacity:0;transform:rotate(24deg) scale(1.7)}60%{opacity:1;transform:rotate(8deg) scale(.94)}100%{opacity:1;transform:rotate(10deg) scale(1)}}
+/* the opened record reads in rhythm: rows rise together, then
+   the five seal steps tick in one by one */
+html.mtn .rsd .rsd-more:not([hidden]) .rsd-row{animation:demo-ui-rowin .5s cubic-bezier(.22,1,.36,1) both}
+html.mtn .rsd .rsd-more:not([hidden]) .rsd-flowlist .rsd-sealrow{animation:demo-ui-rowin .45s cubic-bezier(.22,1,.36,1) both}
+html.mtn .rsd .rsd-more:not([hidden]) .rsd-flowlist .rsd-sealrow:nth-child(1){animation-delay:.05s}
+html.mtn .rsd .rsd-more:not([hidden]) .rsd-flowlist .rsd-sealrow:nth-child(2){animation-delay:.12s}
+html.mtn .rsd .rsd-more:not([hidden]) .rsd-flowlist .rsd-sealrow:nth-child(3){animation-delay:.19s}
+html.mtn .rsd .rsd-more:not([hidden]) .rsd-flowlist .rsd-sealrow:nth-child(4){animation-delay:.26s}
+html.mtn .rsd .rsd-more:not([hidden]) .rsd-flowlist .rsd-sealrow:nth-child(5){animation-delay:.33s}
+@keyframes demo-ui-rowin{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@media(max-width:640px){
+  .rsd .rsd-receipt::before{width:56px;height:56px;font-size:9.5px;bottom:-14px;right:12px}
+}
 </style><noscript><style>.hero h1,.hero .lead,.rb-step,.rc-row{opacity:1!important;animation:none!important;transition:none!important}</style></noscript>
 </head>
 <body>
