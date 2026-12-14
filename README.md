@@ -2,9 +2,10 @@
 
 **Every run. Sealed.**
 
-Runseal: verifiable eval proof. Run candidate code and an outside
-grader locally; get a verifiable receipt for every run; bundle runs into
-evidence packs anyone can check offline.
+Runseal is an AI agent sandbox with a verifiable receipt on every
+run. Run candidate code and an outside grader locally; every run
+comes back sealed, and the receipts bundle into evidence packs
+anyone can check offline.
 
 Runseal is a local runner for AI agent code (Python and JavaScript).
 Every run is sealed into an AER-1 receipt: the code, the inputs, the
@@ -133,6 +134,31 @@ runseal verify-pack pack.json      # fails if a manifest task is missing, extra,
 runseal verify-pack pack.json --tally   # plus the per-receipt grade tally: task, grade, counts
 runseal checkpoint                 # the signer's signed statement of the log head: count plus head hash
 ```
+
+## Offline verification of agent runs
+
+Every receipt verifies offline, on any machine, with no account
+and no network. The verifier ships in the free open source
+package:
+
+```bash
+pip install runsealtech
+runseal verify receipt.json   # VERDICT: PASS
+```
+
+The check runs entirely against the local file. It recomputes
+the hashes over the code, inputs, environment and outputs, and
+checks the Ed25519 seal over them. Change one character anywhere
+in the record and the verdict is FAIL, naming the field that no
+longer matches. Evidence packs verify the same way:
+`runseal verify-pack pack.json` checks every receipt in the
+bundle and the completeness of the bundle itself, still offline.
+Anyone holding the receipt gets the same verdict, whether they
+ran the job or were handed the record months later; checking a
+receipt never needs a plan or an account. The same check also
+runs in the browser at https://runseal.tech/verify, for anyone
+who does not want to install anything. The full walkthrough is
+the guide at https://runseal.tech/offline-verification-of-agent-runs
 
 ## Share the proof
 
