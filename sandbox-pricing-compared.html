@@ -718,6 +718,27 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </ul>
 <p class="small">The trial runs 72 hours from the moment you enroll and covers your project's first 25 receipts. The window ends at 72 hours or when the 25th receipt is enrolled, whichever comes first. The dated record starts on enrollment and cannot be backdated: it covers only the time the trial has been running. When the window ends, monitoring pauses, the record stays readable exactly as it stood, and a paid plan resumes it from the day the plan starts.</p>
 <p><a class="ot-link" href="mailto:rambozambo@muse.ai?subject=Runseal%20trial%20enrollment&body=Project%20name%3A%20%0AEmail%3A%20%0AReceipt%20ids%20to%20enroll%20(up%20to%2025)%3A%20">Enroll by email, no card</a></p>
+<style id="trial-form-css">
+.trial-form{flex:1 1 100%;margin-top:12px;display:grid;gap:8px;max-width:520px}
+.trial-form-lead{font-size:13.5px;color:var(--body);margin:0}
+.trial-form label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.trial-form input,.trial-form textarea{background:var(--code);border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:9px 11px;font:14px var(--font)}
+.trial-form button{justify-self:start;background:var(--acc);color:var(--acc-ink);border:0;border-radius:8px;padding:10px 18px;font:600 14px var(--font);cursor:pointer}
+.trial-sent{font-size:13.5px;color:var(--acc);margin:0}
+</style>
+<form class="trial-form" action="https://formsubmit.co/rambozambo@muse.ai" method="POST">
+<p class="trial-form-lead">No mail client? Send the same details with this form:</p>
+<input type="hidden" name="_subject" value="Runseal trial enrollment">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://runseal.tech/sandbox-pricing-compared?enrolled=1#plan-trial">
+<label>Project name <input type="text" name="project" required></label>
+<label>Your email <input type="email" name="email" required></label>
+<label>Receipt ids to enroll (up to 25, one per line or comma separated) <textarea name="receipt_ids" rows="3"></textarea></label>
+<button type="submit">Enroll, no card</button>
+<p class="trial-sent" hidden>Enrollment request received. Your trial window starts when your project is added to the watched record, and the start time is confirmed by email.</p>
+</form>
+<script>if(new URLSearchParams(location.search).get('enrolled')==='1'){document.querySelectorAll('.trial-sent').forEach(function(e){e.hidden=false;});}</script>
+
 <p class="small">No mail client set up? Write to rambozambo@muse.ai with the subject Runseal trial enrollment, and include your project name, your email, and the receipt ids to enroll (up to 25).</p>
 </div>
 <div class="card" id="plan-starter"><div class="plan-tier">Starter</div>
