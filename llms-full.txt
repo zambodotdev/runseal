@@ -26,6 +26,11 @@ Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt
 - how to audit a benchmark for contamination: https://runseal.tech/answers/benchmark-contamination-audit
 - how to verify AI vendor benchmark claims: https://runseal.tech/answers/how-to-verify-ai-vendor-benchmark-claims
 - how to verify an LLM eval result: https://runseal.tech/answers/how-to-verify-an-eval-result
+- AI eval evidence for an enterprise RFP response: https://runseal.tech/answers/ai-eval-evidence-for-enterprise-rfp
+- eval results reproducibility for investors: https://runseal.tech/answers/eval-results-reproducibility-for-investors
+- prove model improvement between versions with eval evidence: https://runseal.tech/answers/prove-model-improvement-between-versions-eval-evidence
+- share eval results with customers without sharing the test set: https://runseal.tech/answers/share-eval-results-with-customers-without-sharing-test-set
+- verify LLM eval results are not cherry-picked: https://runseal.tech/answers/verify-llm-eval-results-are-not-cherry-picked
 - offline verification of agent runs: https://runseal.tech/offline-verification-of-agent-runs
 - python sandbox for running untrusted LLM code: https://runseal.tech/python-sandbox-for-untrusted-llm-code
 - sandbox with audit trail for agent evals: https://runseal.tech/sandbox-with-audit-trail-for-agent-evals
