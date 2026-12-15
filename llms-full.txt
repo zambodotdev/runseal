@@ -23,6 +23,8 @@ Runseal is a receipt-native AI agent sandbox. Every run returns a verifiable rec
 - sandbox python code locally without docker for AI agents: https://runseal.tech/answers/local-vs-hosted-sandbox
 - how to run SWE-bench style evaluation locally: https://runseal.tech/answers/how-to-run-swe-bench-style-evals-with-a-sealed-grader
 - how to evaluate coding agents: https://runseal.tech/template-coding-agent
+- how to audit a benchmark for contamination: https://runseal.tech/answers/benchmark-contamination-audit
+- how to verify AI vendor benchmark claims: https://runseal.tech/answers/how-to-verify-ai-vendor-benchmark-claims
 - how to verify an LLM eval result: https://runseal.tech/answers/how-to-verify-an-eval-result
 - offline verification of agent runs: https://runseal.tech/offline-verification-of-agent-runs
 - python sandbox for running untrusted LLM code: https://runseal.tech/python-sandbox-for-untrusted-llm-code
