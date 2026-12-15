@@ -2,7 +2,7 @@
   "project": "Trial 72h live test",
   "slug": "trial-72h-live",
   "plan": "Watched-record trial (Starter depth)",
-  "checked_at": "2026-12-15T00:58:20Z",
+  "checked_at": "2026-12-15T01:06:53Z",
   "date": "2026-12-15",
   "receipts": [
     {
@@ -31,7 +31,7 @@
   "history": [
     {
       "date": "2026-12-15",
-      "checked_at": "2026-12-15T00:58:20Z",
+      "checked_at": "2026-12-15T01:06:53Z",
       "receipts_total": 3,
       "receipts_passing": 3,
       "packs_total": 0,
