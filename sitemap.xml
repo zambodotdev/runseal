@@ -143,4 +143,9 @@
 <url><loc>https://runseal.tech/answers/share-eval-results-with-customers-without-sharing-test-set</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://runseal.tech/answers/prove-model-improvement-between-versions-eval-evidence</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://runseal.tech/wall</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://runseal.tech/answers/how-to-prove-an-agent-could-not-reach-the-answer-key</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://runseal.tech/answers/how-to-prove-two-eval-runs-used-the-same-code-and-inputs</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://runseal.tech/answers/how-to-keep-a-verifiable-record-of-mcp-code-execution</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://runseal.tech/answers/how-to-gate-ci-on-sealed-eval-results</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://runseal.tech/answers/how-to-keep-verifiable-records-of-rl-training-runs</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>
