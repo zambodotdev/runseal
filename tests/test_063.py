@@ -118,7 +118,7 @@ class GateBase(unittest.TestCase):
 
 class TestVersion(unittest.TestCase):
     def test_version_is_063(self):
-        self.assertEqual(runseal.__version__, "0.6.5")
+        self.assertEqual(runseal.__version__, "0.6.6")
 
     def test_version_flag(self):
         out = io.StringIO()
@@ -126,7 +126,7 @@ class TestVersion(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.6.5\n")
+        self.assertEqual(out.getvalue(), "runseal 0.6.6\n")
 
 
 class TestLibraryGate(GateBase):
@@ -285,9 +285,11 @@ class TestRefusalText(unittest.TestCase):
         self.assertNotIn("$299/mo", msg)
 
     def test_taste_claim_marker(self):
+        # 0.6.6: the claim is the claim page, not a mailto. The
+        # marker is the page URL in the refusal text.
         msg = lic.taste_message()
-        self.assertIn("subject=Runseal%20license%20claim", msg)
-        self.assertIn("Source%3A%20run-26%20refusal", msg)
+        self.assertIn("https://runseal.tech/claim", msg)
+        self.assertNotIn("mailto:", msg)
 
     def test_monthly_message_omits_own_plan_and_separates(self):
         msg = lic.monthly_message("pro", 5000, "2026-12")
@@ -295,15 +297,15 @@ class TestRefusalText(unittest.TestCase):
         self.assertNotIn("5000 runs", msg)
         self.assertIn("Eval $299 once, unlimited sealed runs", msg)
         self.assertNotIn("Pro $49 once", msg)
-        self.assertIn("subject=Runseal%20license%20upgrade%20claim", msg)
-        self.assertIn("Plan%3A%20pro", msg)
+        self.assertIn("https://runseal.tech/claim", msg)
+        self.assertNotIn("mailto:", msg)
 
     def test_monthly_message_starter_offers_pro_and_eval(self):
         msg = lic.monthly_message("starter", 500, "2026-12")
         self.assertIn("sealed its 500 runs for 2026-12", msg)
         self.assertIn("Pro $49 once, 5,000 sealed runs a month", msg)
         self.assertIn("Eval $299 once, unlimited sealed runs", msg)
-        self.assertIn("Plan%3A%20starter", msg)
+        self.assertIn("https://runseal.tech/claim", msg)
 
 
 class TestPublishRetry(GateBase):

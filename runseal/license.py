@@ -24,13 +24,20 @@ A license is a JSON file at $RUNSEAL_HOME/license.json:
      "bulk_token": "<bulk verify enrollment token>"}
 
 The signature is Ed25519 over the canonical JSON of the other
-fields, made by the Runseal issuer key. The package embeds
-only the issuer public key and verifies offline; it never talks
-to a server to decide. Allowances are fixed by plan (starter
-500 per month, pro 5000 per month, eval unlimited) and a license
-whose stated allowance does not match its plan is invalid, as is
-an expired, malformed or forged one: any license that does not
-verify is treated as no license, and taste rules apply.
+fields, made by a Runseal issuer key. The package embeds the
+issuer public keys and verifies offline; it never talks to a
+server to decide. Two keys are trusted: the primary issuer key
+(the mint tool's key, held offline) and, since 0.6.6, the claim
+mint key, whose private half lives only as a secret on the
+claim service at runseal-claim.rambo-ops.workers.dev, so the
+self-serve claim page can mint in the buyer's own visit without
+the primary key ever leaving its offline home. A signature from
+any other key is a forgery. Allowances are fixed by plan
+(starter 500 per month, pro 5000 per month, eval unlimited) and
+a license whose stated allowance does not match its plan is
+invalid, as is an expired, malformed or forged one: any license
+that does not verify is treated as no license, and taste rules
+apply.
 
 The bulk_token field is optional and signed when present: it is
 the enrollment token for the bulk verify API at the plan cap
@@ -52,6 +59,13 @@ from . import ed25519
 from .signer import key_dir
 
 ISSUER_PUBLIC_KEY_HEX = "2ae140cc9888e8bdee0671a03d87637cc5a283aa6cc9b93a6d6edfd0afea3ba1"
+
+# The claim mint key (0.6.6): the self-serve claim service's
+# signing key. Its private half is a secret on that service only;
+# the primary issuer key above is never on a server.
+CLAIM_MINT_PUBLIC_KEY_HEX = "cb82ff1b0e00eb11b0ba7bd0fafd6ac376a1d41287cc3939aff627983899ae13"
+
+ISSUER_PUBLIC_KEYS_HEX = (ISSUER_PUBLIC_KEY_HEX, CLAIM_MINT_PUBLIC_KEY_HEX)
 
 TASTE_RUNS = 25
 
@@ -150,10 +164,12 @@ def check_license(doc, now=None):
         return "invalid", "signature is missing"
     try:
         sig = bytes.fromhex(sig_hex)
-        pk = bytes.fromhex(ISSUER_PUBLIC_KEY_HEX)
+        pks = [bytes.fromhex(k) for k in ISSUER_PUBLIC_KEYS_HEX]
     except Exception:
         return "invalid", "signature is not hex"
-    if not ed25519.checkvalid(sig, canonical_license_bytes(doc), pk):
+    if not any(
+        ed25519.checkvalid(sig, canonical_license_bytes(doc), pk) for pk in pks
+    ):
         return "invalid", "signature does not verify"
     if expires <= now:
         return "expired", "the license expired"
@@ -213,24 +229,9 @@ STARTER_PAY_URL = "https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL"
 PRO_PAY_URL = "https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W"
 EVAL_PAY_URL = "https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4"
 
-CLAIM_MAILTO = (
-    "mailto:rambozambo@muse.ai"
-    "?subject=Runseal%20license%20claim"
-    "&body=Project%20name%3A%20%0APlan%3A%20%0APayPal%20receipt%3A%20"
-    "%0ASource%3A%20run-26%20refusal"
-)
+CLAIM_URL = "https://runseal.tech/claim"
 
-
-def monthly_claim_mailto(plan):
-    """The claim link for a licensed holder at their monthly cap:
-    its own subject, and the Plan field prefilled from the active
-    license (the plan is known at that call site), so an upgrade
-    claim is attributable to the surface and the plan on arrival."""
-    return (
-        "mailto:rambozambo@muse.ai"
-        "?subject=Runseal%20license%20upgrade%20claim"
-        "&body=Project%20name%3A%20%0APlan%3A%20" + plan + "%0APayPal%20receipt%3A%20"
-    )
+SUPPORT_EMAIL = "rambozambo@muse.ai"
 
 
 class Refusal(Exception):
@@ -279,12 +280,17 @@ def taste_message(home=None):
         "  Starter $12 once, 500 sealed runs a month: %s\n"
         "  Pro $49 once, 5,000 sealed runs a month: %s\n"
         "  Eval $299 once, unlimited sealed runs: %s\n"
-        "Then claim in one send (project name plus license request):\n"
+        "Then claim your license on the claim page, in the same visit:\n"
+        "enter the plan, the email you paid with and the transaction ID\n"
+        "on your PayPal receipt, and the license file downloads on the\n"
+        "page:\n"
         "  %s\n"
-        "Support answers with a first response within one business day.\n"
-        "Your license file comes back by email; it also carries your bulk\n"
-        "verify enrollment token inside it, and installing it is one command:\n"
+        "The license carries your bulk verify enrollment token inside\n"
+        "it, and installing it is one command:\n"
         "  runseal activate license.json\n"
+        "If the claim page cannot complete your claim, email support at\n"
+        "%s with your plan name and your PayPal receipt; support answers\n"
+        "with a first response within one business day.\n"
         "The very next runseal run seals, and bulk verify is on at your plan\n"
         "cap. No restart, no config edit, no second file.\n"
         "\n"
@@ -300,7 +306,8 @@ def taste_message(home=None):
             STARTER_PAY_URL,
             PRO_PAY_URL,
             EVAL_PAY_URL,
-            CLAIM_MAILTO,
+            CLAIM_URL,
+            SUPPORT_EMAIL,
         )
     )
 
@@ -326,16 +333,21 @@ def monthly_message(plan, allowance, month, home=None):
         "resets on the first of next month. To keep sealing now, upgrade in\n"
         "one tap:\n"
         "%s"
-        "Then claim in one send (project name plus license request):\n"
+        "Then claim the new license on the claim page, in the same visit:\n"
+        "enter the plan, the email you paid with and the transaction ID\n"
+        "on your PayPal receipt, and the license file downloads on the\n"
+        "page:\n"
         "  %s\n"
-        "Support answers with a first response within one business day.\n"
-        "When the new license file arrives (it carries your bulk verify\n"
-        "enrollment token inside it), install it with one command:\n"
+        "The new license carries your bulk verify enrollment token inside\n"
+        "it; install it with one command:\n"
         "  runseal activate license.json\n"
+        "If the claim page cannot complete your claim, email support at\n"
+        "%s with your plan name and your PayPal receipt; support answers\n"
+        "with a first response within one business day.\n"
         "The very next runseal run seals. No restart, no config edit.\n"
         "Verification is never capped: runseal verify, verify-pack, publish\n"
         "and regrade are not metered."
-        % (plan, "{:,}".format(allowance), month, upgrades, monthly_claim_mailto(plan))
+        % (plan, "{:,}".format(allowance), month, upgrades, CLAIM_URL, SUPPORT_EMAIL)
     )
 
 

@@ -3,7 +3,7 @@
 Sealing is the one metered action. The taste counts `runseal run`
 invocations that produce a sealed receipt, per RUNSEAL_HOME, and
 the 26th run refuses before executing with the full upgrade screen
-(direct pay links, prefilled claim mailto, the activate command).
+(direct pay links, the claim page, the activate command).
 A license is an Ed25519-signed JSON file verified offline against
 the embedded issuer public key: starter 500 sealed runs a month,
 pro 5000, eval unlimited. A forged, expired or plan-inconsistent
@@ -100,7 +100,7 @@ class LicenseBase(unittest.TestCase):
 
 class TestVersion(unittest.TestCase):
     def test_version_is_060(self):
-        self.assertEqual(runseal.__version__, "0.6.5")
+        self.assertEqual(runseal.__version__, "0.6.6")
 
     def test_version_flag(self):
         out = io.StringIO()
@@ -108,7 +108,7 @@ class TestVersion(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.6.5\n")
+        self.assertEqual(out.getvalue(), "runseal 0.6.6\n")
 
 
 class TestTasteGate(LicenseBase):
@@ -123,7 +123,8 @@ class TestTasteGate(LicenseBase):
         self.assertIn("Your first 25 runs are sealed", refusal)
         self.assertIn("https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL", refusal)
         self.assertIn("https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W", refusal)
-        self.assertIn("mailto:rambozambo@muse.ai", refusal)
+        self.assertIn("https://runseal.tech/claim", refusal)
+        self.assertIn("rambozambo@muse.ai", refusal)
         self.assertIn("runseal activate license.json", refusal)
         self.assertIn("first response within one business day", refusal)
         self.assertNotIn("instant", refusal)

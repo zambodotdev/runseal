@@ -7,10 +7,11 @@ carry the whole purchase:
    run_code's order item list gains "verdict" in its qualified
    form (the cheat-corpus verdict run, $49 once, not a plan),
    and both descriptions state that creating an order is not
-   a purchase and give the claim step in its split form: a
-   plan buyer quotes the plan and amount on the PayPal
-   receipt; the verdict buyer quotes verdict and the $49
-   amount.
+   a purchase and give the claim step in its split form
+   (updated in 0.6.6): a plan buyer claims on the claim page
+   with the plan, the email they paid with, the amount and
+   the transaction ID; the verdict buyer emails, quoting
+   verdict and the $49 amount.
 2. The two once-per-home CLI notes gain the price line
    "(Starter $12/mo, Pro $49/mo, Eval $299/mo)" beside the
    paid layer. Marker semantics, stderr-only delivery and the
@@ -34,10 +35,15 @@ from runseal.mcp_server import TOOLS  # noqa: E402
 PRICE_LINE = "(Starter $12/mo, Pro $49/mo, Eval $299/mo)"
 CLAIM_SENTENCE = (
     "Creating an order is not a purchase. After paying at the "
-    "PayPal URL it returns, claim by emailing rambozambo@muse.ai: "
-    "for a plan, quote the plan and amount on the PayPal receipt; "
-    "for the verdict run, quote verdict and the $49 amount and "
-    "include your grader code, your reference solution, the "
+    "PayPal URL it returns, claim a plan on the claim page at "
+    "https://runseal.tech/claim: enter the plan, the email you "
+    "paid with, the amount and the transaction ID on the PayPal "
+    "receipt, and the license file downloads in the same visit; "
+    "if the claim page cannot complete the claim, email "
+    "rambozambo@muse.ai with the plan name and the PayPal "
+    "receipt and support completes it. For the verdict run, "
+    "email rambozambo@muse.ai: quote verdict and the $49 amount "
+    "and include your grader code, your reference solution, the "
     "PayPal transaction ID and the date on the PayPal receipt."
 )
 VERDICT_ITEM = "The verdict item is the cheat-corpus verdict run, $49 once, not a plan."
@@ -91,7 +97,7 @@ class TestVersion(CliBase):
     def test_version_flag(self):
         code, out, err = self._run_cli_exit(["--version"])
         self.assertEqual(code, 0)
-        self.assertEqual(out, "runseal 0.6.5\n")
+        self.assertEqual(out, "runseal 0.6.6\n")
 
 
 class TestNotePrices(CliBase):
