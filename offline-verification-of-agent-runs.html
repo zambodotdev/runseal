@@ -625,6 +625,7 @@ runseal verify receipt.json   # VERDICT: PASS</pre>
 <h2>In the browser instead</h2>
 <p>The same check also runs on this site, for anyone who does not want to install anything: paste a receipt into the <a href="verify">verifier</a> and it is checked in the page. The offline command is the stronger form, because it depends on nothing but the file and the published verifier.</p>
 <p><a class="btn" href="verify">Open the verifier</a></p>
+<p>Checking is free at any count. Sealing is the metered side: your first 25 runs seal free in your own workflow, and paid plans (Starter $12/mo, Pro $49/mo, Eval $299/mo) keep sealing past the taste and add the watched record, a dated collection page where your receipts are re-verified daily.</p>
 <h2>Questions, answered first</h2>
 <p><strong>Can you verify an AI agent run offline?</strong><br>Yes. Every Runseal receipt verifies offline with the free open source verifier: pip install runsealtech, then runseal verify receipt.json against the local file. The verifier recomputes the hashes over the code, inputs, environment and outputs and checks the Ed25519 seal over them. No account and no network are needed, and a changed record fails, naming the field that no longer matches. Evidence packs verify the same way with runseal verify-pack.</p>
 <h2>Related</h2>
