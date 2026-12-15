@@ -1,0 +1,34 @@
+{
+  "project": "FIXTEST dual delivery home 20261215 (internal test, not a customer)",
+  "slug": "fixtest-dual-delivery-home",
+  "plan": "Watched-record trial (Starter depth)",
+  "checked_at": "2026-12-15T23:38:06Z",
+  "date": "2026-12-15",
+  "receipts": [
+    {
+      "id": "04792eaf-f2f6-4a48-87f9-3d9df7668264",
+      "label": "FIXTEST enrollment receipt",
+      "ok": true,
+      "grader": "no grader",
+      "output_hash": "sha256:8ac07cd800cd9452c09ec6b565eb91a3f4cfab21f744dd5197b452f8859d930c"
+    }
+  ],
+  "packs": [],
+  "history": [
+    {
+      "date": "2026-12-15",
+      "checked_at": "2026-12-15T23:38:06Z",
+      "receipts_total": 1,
+      "receipts_passing": 1,
+      "packs_total": 0,
+      "packs_passing": 0
+    }
+  ],
+  "monitoring": "trial",
+  "trial": {
+    "start": "2026-12-15T23:38:05Z",
+    "end": "2026-12-18T23:38:05Z",
+    "email": "rambozambo@muse.ai",
+    "status": "active"
+  }
+}
