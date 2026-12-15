@@ -123,7 +123,9 @@ def main(argv=None):
         description="Runseal: the receipt native sandbox",
         epilog="start here: runseal init --example cheat-check "
         "(two sealed evals against one host-side grader: the honest run "
-        "passes, the cheat is refused, both receipts verify offline)",
+        "passes, the cheat is refused, both receipts verify offline). "
+        "MCP clients: runseal mcp --help prints the client config "
+        "(command, args, RUNSEAL_HOME).",
     )
     ap.add_argument("--version", action="version", version="runseal %s" % __version__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -351,7 +353,21 @@ def main(argv=None):
 
     sub.add_parser("pubkey", help="print the local signer public key")
 
-    sub.add_parser("mcp", help="run the Runseal MCP server on stdio")
+    sub.add_parser(
+        "mcp",
+        help="run the Runseal MCP server on stdio",
+        # 0.6.4 (F4): the help now carries the client config
+        # example (command, args, RUNSEAL_HOME) for both server
+        # entry points; before this it named neither.
+        epilog="MCP client config: {\"mcpServers\": {\"runseal\": "
+        "{\"command\": \"runseal-mcp\", \"args\": [], \"env\": "
+        "{\"RUNSEAL_HOME\": \"~/.runseal\"}}}}. The server entry "
+        "points are the runseal-mcp command and this subcommand "
+        "(runseal mcp); both speak MCP over stdio and expose the "
+        "run_code and verify_receipt tools. RUNSEAL_HOME holds "
+        "the signer key, the license and the run counter, and "
+        "defaults to ~/.runseal when the client sets nothing.",
+    )
 
     args = ap.parse_args(argv)
 

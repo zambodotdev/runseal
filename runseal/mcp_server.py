@@ -10,7 +10,8 @@ Tools:
   return stdout, stderr, exit code, the output files, and the sealed
   verifiable receipt for the run.
 - verify_receipt: verify an AER-1 receipt (hashes recomputed,
-  Ed25519 signature checked) and return the verdict.
+  Ed25519 signature checked) and return the verdict, as text and
+  (since 0.6.4) as structuredContent matching its outputSchema.
 
 Local only: there is no hosted Runseal API yet, and this server needs
 no API key. Signing is done by the local signer daemon, which guest
@@ -125,6 +126,19 @@ TOOLS = [
             "properties": {"receipt": {"type": "object"}},
             "required": ["receipt"],
         },
+        # 0.6.4 (F2): the verdict also rides as structuredContent
+        # in this shape, alongside the long-standing text result,
+        # so clients no longer string-parse the verdict. The text
+        # content is unchanged.
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "verdict": {"type": "string", "enum": ["PASS", "FAIL"]},
+                "ok": {"type": "boolean"},
+                "reasons": {"type": "array", "items": {"type": "string"}},
+            },
+            "required": ["verdict", "ok", "reasons"],
+        },
     },
 ]
 
@@ -215,7 +229,15 @@ def _tool_verify_receipt(args):
     text = ("VERDICT: %s\n" % ("PASS" if ok else "FAIL")) + "\n".join(reasons)
     if ok:
         text += "\n" + NEXT_STEP
-    return text
+    # 0.6.4 (F2): the same verdict as structured data. The text
+    # above is byte-identical to the pre-0.6.4 result; the
+    # structured shape is additive only.
+    structured = {
+        "verdict": "PASS" if ok else "FAIL",
+        "ok": bool(ok),
+        "reasons": list(reasons),
+    }
+    return text, structured
 
 
 def _handle(req):
@@ -283,21 +305,21 @@ def _handle(req):
                 },
             }
         try:
+            structured = None
             if name == "run_code":
                 text = _tool_run_code(args)
             elif name == "verify_receipt":
-                text = _tool_verify_receipt(args)
+                text, structured = _tool_verify_receipt(args)
             else:
                 return {
                     "jsonrpc": "2.0",
                     "id": rid,
                     "error": {"code": -32602, "message": "unknown tool %r" % name},
                 }
-            return {
-                "jsonrpc": "2.0",
-                "id": rid,
-                "result": {"content": [{"type": "text", "text": text}]},
-            }
+            result = {"content": [{"type": "text", "text": text}]}
+            if structured is not None:
+                result["structuredContent"] = structured
+            return {"jsonrpc": "2.0", "id": rid, "result": result}
         except Exception as e:
             return {
                 "jsonrpc": "2.0",
@@ -315,8 +337,9 @@ def _handle(req):
 
 
 def main():
-    # The console scripts that land here (runsealtech, runseal-mcp)
-    # are the MCP server: an MCP client starts them over stdio
+    # The console script that lands here (runseal-mcp, 0.6.4; the
+    # runsealtech alias was dropped, F3) is the MCP server: an MCP
+    # client starts it over stdio
     # pipes. A human who types the name at a terminal would
     # otherwise wait on stdin in silence; say what this is, name
     # the interactive command, and exit. A pipe is never a TTY, so

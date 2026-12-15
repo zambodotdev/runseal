@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "runsealtech"
-version = "0.6.3"
+version = "0.6.4"
 description = "Runseal: the receipt-native sandbox for AI agents. A verifiable receipt for every run."
 authors = [{ name = "Brennan Zambo", email = "brennanzambo@zambo.dev" }]
 readme = "README.md"
@@ -33,7 +33,10 @@ Documentation = "https://runseal.tech"
 [project.scripts]
 runseal = "runseal.cli:main"
 runseal-mcp = "runseal.mcp_server:main"
-runsealtech = "runseal.mcp_server:main"
+# 0.6.4 (F3): no runsealtech console script. runsealtech is the
+# distribution name only; the MCP server's one console name is
+# runseal-mcp (the name every published machine card already
+# gives as the command), and runseal is the interactive CLI.
 
 [tool.setuptools]
 packages = ["runseal"]

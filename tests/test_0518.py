@@ -106,7 +106,7 @@ class CliBase(unittest.TestCase):
 
 class TestVersion(unittest.TestCase):
     def test_version_is_0518(self):
-        self.assertEqual(runseal.__version__, "0.6.3")
+        self.assertEqual(runseal.__version__, "0.6.4")
 
     def test_version_flag(self):
         out = io.StringIO()
@@ -114,7 +114,7 @@ class TestVersion(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.6.3\n")
+        self.assertEqual(out.getvalue(), "runseal 0.6.4\n")
 
 
 class TestVerifyNote(CliBase):
