@@ -34,7 +34,19 @@ From source instead:
 pip install git+https://github.com/zambodotdev/runseal#subdirectory=integrations/pydantic-ai-runseal
 ```
 
+That installs the workspace backend, pydantic-ai-slim and
+runsealtech. Provider packages are not included: if your agent uses
+a model provider, install that provider's extra as well, for
+example `pip install "pydantic-ai-slim[anthropic]"` (or this
+package's own extra, `pip install "pydantic-ai-runseal[anthropic]"`,
+which pulls in the same provider package), and set the provider's
+API key in the environment. The backend itself, and the quick start
+below, need no key and no provider package.
+
 ## Quick start
+
+Pass the backend a path to a directory that exists. A leading "~" is expanded to your home directory before use.
+
 
 As a capability, the shape Pydantic AI ships workspaces in:
 

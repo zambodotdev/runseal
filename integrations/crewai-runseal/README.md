@@ -24,6 +24,24 @@ pip install git+https://github.com/zambodotdev/runseal#subdirectory=integrations
 
 ## Use
 
+Fastest first receipt, no crew, no model and no API key needed. The
+tool itself is the integration point, and calling it runs the code
+as one sealed run:
+
+```python
+import json
+
+from crewai_runseal import RunsealCodeTool
+
+tool = RunsealCodeTool(receipts_dir="receipts")
+result = json.loads(tool.run(code="print(6 * 7)", language="python"))
+print(result["stdout"])      # 42
+print(result["receipt_id"])
+print(result["verdict"])     # PASS
+```
+
+Hand the same tool to an agent the way you hand it any other tool:
+
 ```python
 from crewai import Agent
 from crewai_runseal import RunsealCodeTool
@@ -35,6 +53,12 @@ agent = Agent(
     tools=[RunsealCodeTool(receipts_dir="receipts")],
 )
 ```
+
+That snippet only wires the tool up. For the agent to call it you
+also need a Task and a Crew and a crew kickoff, and a running crew
+needs an LLM, which is a CrewAI prerequisite with its own API key
+(for example OPENAI_API_KEY). The tool and the sealing need no key,
+as the direct call above shows.
 
 The agent calls the tool with `code` (and optionally `language`, `python` or `javascript`). The tool result is one JSON string:
 

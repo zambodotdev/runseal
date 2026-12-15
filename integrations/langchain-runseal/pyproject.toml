@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "langchain-runseal"
-version = "0.1.6"
+version = "0.1.8"
 description = "Runseal sandbox backend and Deep Agents Code provider for LangChain Deep Agents: every command runs as a sealed Runseal run and returns a verifiable receipt (AER-1)."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -34,7 +34,7 @@ classifiers = [
 ]
 dependencies = [
     "deepagents>=0.6,<0.8",
-    "runsealtech>=0.5.16",
+    "runsealtech>=0.6.3",
 ]
 
 [project.urls]

@@ -38,7 +38,8 @@ class RunsealWorkspace(AbstractCapability[AgentDepsT]):
     receipt, instead of running as plain host subprocesses.
 
     Args:
-        base_dir: The staged workspace directory. When omitted, a
+        base_dir: The staged workspace directory. A leading "~" is
+            expanded to the home directory. When omitted, a
             fresh directory under the system temp dir is chosen for
             this capability instance.
         receipts_dir: Directory that receives one JSON file per
@@ -73,7 +74,9 @@ class RunsealWorkspace(AbstractCapability[AgentDepsT]):
 
     def __post_init__(self) -> None:
         if self.base_dir is not None:
-            self._root = os.path.abspath(os.fspath(self.base_dir))
+            self._root = os.path.abspath(
+                os.path.expanduser(os.fspath(self.base_dir))
+            )
         else:
             self._root = os.path.join(
                 tempfile.gettempdir(), "runseal-pydantic-ai", uuid.uuid4().hex

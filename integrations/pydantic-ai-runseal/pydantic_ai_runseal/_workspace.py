@@ -62,8 +62,10 @@ class SealedWorkspace:
     """A host directory staged into sealed Runseal runs."""
 
     def __init__(self, root, receipts_dir=None):
-        self.root = root
-        self.receipts_dir = receipts_dir
+        self.root = os.path.expanduser(os.fspath(root))
+        self.receipts_dir = (
+            os.path.expanduser(os.fspath(receipts_dir)) if receipts_dir else None
+        )
         self.receipts = []
 
     def prepare(self):

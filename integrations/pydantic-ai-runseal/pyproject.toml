@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pydantic-ai-runseal"
-version = "0.1.0"
+version = "0.1.2"
 description = "Runseal workspace backend for Pydantic AI: every command an agent runs in its workspace is a sealed Runseal run and returns a verifiable receipt (AER-1)."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -34,7 +34,12 @@ classifiers = [
 ]
 dependencies = [
     "pydantic-ai-slim>=2.81,<3.0",
-    "runsealtech>=0.5.12",
+    "runsealtech>=0.6.0",
+]
+
+[project.optional-dependencies]
+anthropic = [
+    "pydantic-ai-slim[anthropic]>=2.81,<3.0",
 ]
 
 [project.urls]

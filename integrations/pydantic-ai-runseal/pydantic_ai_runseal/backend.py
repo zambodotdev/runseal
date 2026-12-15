@@ -49,7 +49,8 @@ class RunsealWorkspaceBackend:
     """A workspace backend that seals every command it runs.
 
     Args:
-        root: The staged workspace directory. When omitted, a fresh
+        root: The staged workspace directory. A leading "~" is
+            expanded to the home directory. When omitted, a fresh
             directory path under the system temp dir is chosen at
             construction; the directory itself is created lazily on
             the first operation, never at construction.
@@ -87,10 +88,12 @@ class RunsealWorkspaceBackend:
             root = os.path.join(
                 tempfile.gettempdir(), "runseal-pydantic-ai", uuid.uuid4().hex
             )
-        self._root = os.path.abspath(os.fspath(root))
+        self._root = os.path.abspath(os.path.expanduser(os.fspath(root)))
         self._ref = WorkspaceRef(provider=PROVIDER, id=self._root)
         self._receipts_dir = (
-            os.path.abspath(os.fspath(receipts_dir)) if receipts_dir else None
+            os.path.abspath(os.path.expanduser(os.fspath(receipts_dir)))
+            if receipts_dir
+            else None
         )
         self._timeout = timeout
         self._env = dict(env or {})

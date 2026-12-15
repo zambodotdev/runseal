@@ -185,6 +185,37 @@ def test_run_in_directory(tmp_path):
     assert result.stdout.strip().endswith("/sub")
 
 
+def test_tilde_in_backend_root_expands_to_home(tmp_path, monkeypatch):
+    """Regression: "~/project" used to stage a literal ./~/project
+    directory and seal a PASS receipt for the wrong workspace."""
+    monkeypatch.setenv("HOME", str(tmp_path))
+    (tmp_path / "project").mkdir()
+    (tmp_path / "project" / "note.txt").write_text("hello from home\n")
+    backend = RunsealWorkspaceBackend(
+        "~/project", receipts_dir=tmp_path / "receipts"
+    )
+    assert backend.ref.id == str(tmp_path / "project")
+
+    async def go():
+        return await backend.run(["cat", "note.txt"])
+
+    result = asyncio.run(go())
+    assert result.exit_code == 0
+    assert "hello from home" in result.stdout
+    ok, reasons = verify_receipt(backend.receipts[0])
+    assert ok, reasons
+    # No literal tilde directory was created anywhere under the cwd.
+    assert not (tmp_path / "~").exists()
+
+
+def test_tilde_in_capability_base_dir_expands_to_home(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    capability = RunsealWorkspace("~/project")
+    backend = capability.get_workspace(None, ref=None)
+    assert backend is not None
+    assert backend.ref.id == str(tmp_path / "project")
+
+
 def test_attach_to_a_gone_workspace_raises_unavailable(tmp_path):
     ref = WorkspaceRef(provider="runseal", id=str(tmp_path / "gone"))
     backend = RunsealWorkspaceBackend(ref=ref)

@@ -22,6 +22,18 @@ From source instead:
 pip install git+https://github.com/zambodotdev/runseal#subdirectory=integrations/autogen-runseal
 ```
 
+That installs the executor, AutoGen core and runsealtech. The agent
+classes used below live in separate AutoGen packages; pull them in
+through this package's agent extra before using the agent example:
+
+```bash
+pip install "autogen-runseal[agent]"
+```
+
+The extra installs autogen-agentchat and autogen-ext; installing
+those two packages directly works too. The executor alone, driven
+with autogen_core CodeBlock objects, needs neither.
+
 ## Use
 
 ```python

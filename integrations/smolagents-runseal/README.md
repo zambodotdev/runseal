@@ -22,6 +22,27 @@ pip install git+https://github.com/zambodotdev/runseal#subdirectory=integrations
 
 ## Use
 
+Fastest first receipt, no model and no API key needed. The executor
+itself is the integration point, and calling it runs one code action
+as one sealed run:
+
+```python
+from smolagents_runseal import RunsealPythonExecutor
+
+executor = RunsealPythonExecutor(receipts_dir="receipts")
+result = executor("print('hello logs')\n6 * 7")
+print(result.output)   # 42
+print(result.logs)     # hello logs
+
+for receipt_id, verified in executor.verify_all():
+    print(receipt_id, verified)
+```
+
+With a CodeAgent, pass the same executor in. A real model is a
+smolagents prerequisite and needs that provider's key (for example a
+Hugging Face token for InferenceClientModel); the executor and the
+sealing need no key:
+
 ```python
 from smolagents import CodeAgent
 from smolagents_runseal import RunsealPythonExecutor

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "autogen-runseal"
-version = "0.1.0"
+version = "0.1.2"
 description = "An AutoGen code executor backed by Runseal: every executed code block is a sealed run and produces a verifiable AER-1 receipt."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -34,7 +34,13 @@ classifiers = [
 ]
 dependencies = [
     "autogen-core>=0.7,<0.8",
-    "runsealtech>=0.5.11",
+    "runsealtech>=0.6.0",
+]
+
+[project.optional-dependencies]
+agent = [
+    "autogen-agentchat>=0.7,<0.8",
+    "autogen-ext>=0.7,<0.8",
 ]
 
 [project.urls]
