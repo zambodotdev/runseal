@@ -248,6 +248,7 @@ The open source package (runsealtech 0.6.6) runs Python and JavaScript in a subp
 - Playground, run code in the browser: https://runseal.tech/playground
 - Live receipt verifier: https://runseal.tech/verify
 - Receipt proof pages and the verified badge: https://runseal.tech/proof
+- The wall, sealed runs from enrolled projects, listed with a proof page for each: https://runseal.tech/wall
 - Eval integrity: https://runseal.tech/eval-integrity
 - Evidence packs: https://runseal.tech/evidence-pack
 - Pricing compared: https://runseal.tech/sandbox-pricing-compared
