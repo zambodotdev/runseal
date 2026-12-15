@@ -607,7 +607,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <main id="main"><section class="hero hero-light">
 <span class="tag">Answers</span>
 <h1>How do you give an MCP client a code sandbox?</h1>
-<p>You give an MCP client a code sandbox by adding a sandbox tool behind the MCP interface: the client sends code and inputs, the server runs them in isolation with bounded time and resources, and the tool returns the output plus a record of the run that the client and user can check.</p>
+<p class="lead"><strong>In short:</strong> You give an MCP client a code sandbox by adding a sandbox tool behind the MCP interface: the client sends code and inputs, the server runs them in isolation with bounded time and resources, and the tool returns the output plus a record of the run that the client and user can check.</p>
 </section><h2>The shape of the integration</h2>
 <p>MCP, the Model Context Protocol, gives a client a standard way to call tools offered by a server. A code sandbox fits that shape cleanly: it is one tool that takes code, and optionally inputs, a language choice, and a time limit, and returns the output, the exit status, and any files the run produced. The client does not manage the environment. It asks for an execution and gets a result, the same way it would call a search tool or a database tool.</p>
 <p>The design work is in the contract. Keep the tool surface small and explicit: what languages are accepted, how inputs are passed, how large code and output may be, and what a timeout returns. Agents plan around tool descriptions, so a precise description with honest limits produces better agent behavior than a vague one that promises a full computer.</p>

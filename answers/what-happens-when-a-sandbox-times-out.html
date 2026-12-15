@@ -607,7 +607,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <main id="main"><section class="hero hero-light">
 <span class="tag">Answers</span>
 <h1>What happens when a sandbox times out?</h1>
-<p>When a sandbox times out, the runner stops the run at the limit, kills the process, and discards or freezes the environment according to its policy. You get a timeout result instead of normal output, partial work is usually lost, and a good runner still records the code, inputs, elapsed time, and timeout event.</p>
+<p class="lead"><strong>In short:</strong> When a sandbox times out, the runner stops the run at the limit, kills the process, and discards or freezes the environment according to its policy. You get a timeout result instead of normal output, partial work is usually lost, and a good runner still records the code, inputs, elapsed time, and timeout event.</p>
 </section><h2>What the limit is actually doing</h2>
 <p>A timeout is not a performance feature. It is the boundary that keeps one bad run from becoming everyone's bad day. Agent code loops, waits on network calls that never return, and retries failing operations forever if you let it. The limit converts all of that into a single predictable outcome: at the deadline, the run ends, the resources come back, and the caller gets an answer it can handle.</p>
 <p>Most platforms run two clocks. A per run or per session limit caps how long one execution may take, and an idle limit ends environments that have stopped doing anything. The numbers vary widely by vendor and by plan, and the same product may treat a short code run and a long lived session very differently, so check the limit that applies to your pattern, not the one in the headline.</p>

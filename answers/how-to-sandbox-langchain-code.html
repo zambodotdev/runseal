@@ -607,7 +607,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <main id="main"><section class="hero hero-light">
 <span class="tag">Answers</span>
 <h1>How do you sandbox LangChain code?</h1>
-<p>You sandbox LangChain code by keeping the chain or agent on your host and sending only model written code into an isolated runner. The runner executes that code with no network and no host access, returns the output, and you attach a verifiable record to the run.</p>
+<p class="lead"><strong>In short:</strong> You sandbox LangChain code by keeping the chain or agent on your host and sending only model written code into an isolated runner. The runner executes that code with no network and no host access, returns the output, and you attach a verifiable record to the run.</p>
 </section><h2>What actually needs the sandbox</h2>
 <p>LangChain covers a wide range: chains, agents, retrievers, tools, and callbacks, all running in your process. Most of that code is yours and trusted. The part that needs isolation is the code the model writes or selects at run time: a Python REPL step, a generated data transform, a generated query helper, or any tool that evaluates a model supplied string. Running that in the same process as your retriever and your API keys gives untrusted code full access to everything the chain can reach.</p>
 <p>The standard fix is to replace direct execution with a tool boundary. Your chain still decides what to run and still sees the result, but execution happens in a separate isolated environment. The tool takes a code string and returns output. Nothing else crosses the boundary unless you pass it on purpose. That one change removes the largest risk in most LangChain agent setups without rewriting the chain itself.</p>

@@ -607,7 +607,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <main id="main"><section class="hero hero-light">
 <span class="tag">Answers</span>
 <h1>How do you sandbox OpenAI Agents SDK code?</h1>
-<p>You sandbox OpenAI Agents SDK code by keeping the agent loop on your host and sending only model written tool code into an isolated runner. The runner executes that code with no network and no host access, returns the output, and you attach a verifiable record to the trace.</p>
+<p class="lead"><strong>In short:</strong> You sandbox OpenAI Agents SDK code by keeping the agent loop on your host and sending only model written tool code into an isolated runner. The runner executes that code with no network and no host access, returns the output, and you attach a verifiable record to the trace.</p>
 </section><h2>What actually needs the sandbox</h2>
 <p>The OpenAI Agents SDK runs the agent loop, tool calls, handoffs, and guardrails in your application. That host code is yours. The isolation question starts when a tool executes code the model wrote: a function tool that evaluates a snippet, a code helper the agent composes, or a data step built from model output. If that tool runs in your application process, the snippet inherits your file access, your network, and your environment.</p>
 <p>The fix follows the same shape as other frameworks. Keep the agent, the model calls, and the orchestration on the host. Put a sandbox behind the one tool that executes model written code. The tool signature stays the same from the agent point of view: code in, result out. Behind the signature, execution moves to an isolated guest with no network and no host access, and the result comes back with a record you can keep with the trace.</p>

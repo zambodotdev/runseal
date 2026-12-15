@@ -607,7 +607,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <main id="main"><section class="hero hero-light">
 <span class="tag">Answers</span>
 <h1>Can an AI agent install packages in a sandbox?</h1>
-<p>Yes, in many sandboxes an agent can install packages, but only if the sandbox has network access to a package index and permission to write to its environment. Safer setups preinstall dependencies, allowlist indexes, or install on the host side, because open installs add supply chain and escape risk to every run.</p>
+<p class="lead"><strong>In short:</strong> Yes, in many sandboxes an agent can install packages, but only if the sandbox has network access to a package index and permission to write to its environment. Safer setups preinstall dependencies, allowlist indexes, or install on the host side, because open installs add supply chain and escape risk to every run.</p>
 </section><h2>What decides whether installs work</h2>
 <p>Installing a package is three operations wearing one coat: reach a package index over the network, download code written by strangers, and write it into the environment so later code can import it. A sandbox that blocks any one of the three blocks installs, whether it means to or not. This is why the same agent code installs happily on one platform and fails with a network error on another: the policy differs, not the code.</p>
 <p>Hosted sandboxes commonly allow installs because their network is open or allowlisted to public indexes. Local and locked down runners commonly do not, because the whole point is that the guest cannot reach out. When you read a sandbox comparison, look for the network default first. It predicts install behavior better than any feature list.</p>
