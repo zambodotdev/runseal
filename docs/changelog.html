@@ -609,7 +609,11 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h1>Changelog: runsealtech releases in plain words</h1>
 <p>Every release of the <code>runsealtech</code> package, newest first, described by what changed for the people who use it. No internal ticket numbers, no inflated claims: if a release fixed a defect, this page says what the defect was.</p>
 
-</section><h2>0.6.6</h2>
+</section><h2>0.6.7</h2>
+<div class="card">
+<p>0.6.7 makes the run counter exact under parallel processes. Sealing is metered: the first 25 runs per install are the taste, and a license adds a monthly allowance. Before this release the gate read the counter and the count was recorded after the run, with nothing locking either step, so processes sealing in parallel against one install (a CI fleet, a parallel eval harness) could pass the gate on the same count: an audit run of 8 parallel processes sealed 33 runs against the 25 run taste, and the counter itself landed on 32. The gate now takes the run's slot in the same locked step that checks it, a run that produces no receipt gives the slot back, and the counter is updated under the same lock, so the count a parallel fleet seals is the count the meter holds. Serial behavior is unchanged: the taste is still 25 runs, run 26 still refuses before executing, plan allowances and prices are unchanged, and receipt format, the signer protocol and every verification rule are untouched.</p>
+</div>
+<h2>0.6.6</h2>
 <div class="card">
 <p>0.6.6 removes the email from the claim path. Paying used to end in an instruction to email the receipt and wait for a reply carrying the license; the claim is now a page: runseal.tech/claim takes the plan, the email you paid with, the amount and the transaction ID on the PayPal receipt, and the license file downloads in the same visit. The claim service mints with a separate claim key, added in this release as a second trusted issuer key; licenses signed by the primary issuer key verify exactly as before, and the package checks both. The bulk verify enrollment token is provisioned at claim time and rides inside the license as before. The run 26 refusal and the monthly reminder now carry the claim page address instead of the email, and the email survives only as the support fallback for a claim the page cannot complete. The MCP tool descriptions state the same route. Receipt format, the signer protocol and every verification rule are untouched, and every earlier receipt verifies exactly as before.</p>
 </div>

@@ -16,6 +16,7 @@ import pwd
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -353,6 +354,31 @@ class TestMigrateMappings(unittest.TestCase):
 class TestTransparencyLogRace(_MeteredBase):
     def test_50_parallel_runs_no_duplicate_indexes(self):
         home = tempfile.mkdtemp(prefix="runseal-fix040-race-")
+        # The subject is the transparency log race, not metering:
+        # 50 metered seals in one home exceed the 25-run taste by
+        # design (and since 0.6.7 the counter is atomic, so the
+        # excess refuses). An Eval license in the race home keeps
+        # metering out of the way so only the log race is tested.
+        issuer_path = os.path.join(
+            os.path.dirname(REPO_ROOT), "hidden_files", "license",
+            "issuer-private.json")
+        if not os.path.exists(issuer_path):
+            self.skipTest("issuer key not available")
+        with open(issuer_path) as f:
+            issuer = json.load(f)
+        from runseal import ed25519 as _ed
+        from runseal import license as _lic
+        doc = {
+            "plan": "eval",
+            "monthly_allowance": None,
+            "expires": int(time.time()) + 30 * 86400,
+        }
+        seed = bytes.fromhex(issuer["seed_hex"])
+        pk = bytes.fromhex(issuer["public_key_hex"])
+        doc["signature"] = _ed.signature(
+            _lic.canonical_license_bytes(doc), seed, pk).hex()
+        with open(os.path.join(home, "license.json"), "w") as f:
+            json.dump(doc, f)
         d = tempfile.mkdtemp(prefix="runseal-fix040-race-work-")
         script = os.path.join(d, "sync.py")
         with open(script, "w") as f:

@@ -260,6 +260,10 @@ SNIPPET_EXCLUSIONS = {
 class TestTemplateSnippets(unittest.TestCase):
     def test_every_self_contained_template_snippet_runs(self):
         site = os.path.join(ROOT, "site")
+        if not os.path.isdir(site):
+            # Current layout: the repo root is the site root and
+            # the template pages live there directly.
+            site = ROOT
         pages = sorted(
             f for f in os.listdir(site) if f.startswith("template-") and f.endswith(".html")
         )

@@ -83,7 +83,7 @@ class TestVersionAndHelp(CliBase):
     def test_version_flag(self):
         code, out, err = self._run_cli_exit(["--version"])
         self.assertEqual(code, 0)
-        self.assertEqual(out, "runseal 0.6.6\n")
+        self.assertEqual(out, "runseal 0.6.7\n")
 
     def test_help_names_the_first_command(self):
         code, out, err = self._run_cli_exit(["--help"])

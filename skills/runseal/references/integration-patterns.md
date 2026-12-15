@@ -1,7 +1,18 @@
 # Runseal: integration patterns
 
 Companion reference for the `runseal` skill. Everything here was
-run against runsealtech 0.6.3.
+run against runsealtech 0.6.3. Every receipt these patterns
+produce is an AER-1 receipt, and every pattern shares the
+core's metering as of runsealtech 0.6.6: the first 25 runs per
+install seal free, run 26 stops until a license is installed
+(claim it at https://runseal.tech/claim after paying). A
+project's first 25 receipts can also be watched free for 72
+hours from enrollment under the watched-record trial:
+re-verified daily, ending at 72 hours or the 25th enrolled
+receipt, whichever comes first; then monitoring pauses and a
+paid plan resumes it; no card; enroll by email to
+rambozambo@muse.ai with the subject Runseal trial enrollment,
+or with the enrollment form on the home and pricing pages.
 
 ## The Python pattern (tested)
 

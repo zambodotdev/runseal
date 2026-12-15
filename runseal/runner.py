@@ -1203,7 +1203,7 @@ class Sandbox:
         license_warning = None
         if _metered:
             try:
-                license_warning = _license.gate_or_raise()
+                license_warning = _license.gate_or_raise(reserve=True)
             except _license.Refusal:
                 raise
             except OSError as e:
@@ -1217,39 +1217,49 @@ class Sandbox:
                     "the signer home is unusable (%s: %s), so no run "
                     "can be sealed" % (type(e).__name__, e),
                 )
-        run = execute(
-            code,
-            language=language,
-            inputs=inputs,
-            timeout=timeout or self.timeout,
-            vcpu=self.vcpu,
-            memory_gib=self.memory_gib,
-            profile=profile or self.profile,
-            grader_code=grader_code,
-            grader_language=grader_language,
-            manifest_id=manifest_id,
-            task_id=task_id,
-            agent=agent,
-        )
+        try:
+            run = execute(
+                code,
+                language=language,
+                inputs=inputs,
+                timeout=timeout or self.timeout,
+                vcpu=self.vcpu,
+                memory_gib=self.memory_gib,
+                profile=profile or self.profile,
+                grader_code=grader_code,
+                grader_language=grader_language,
+                manifest_id=manifest_id,
+                task_id=task_id,
+                agent=agent,
+            )
+        except Exception:
+            # No run, no receipt: the reserved slot goes back.
+            if _metered:
+                _license.release_reservation()
+            raise
         try:
             receipt = build_receipt(run)
         except InfraFailure:
+            if _metered:
+                _license.release_reservation()
             raise
         except Exception as e:
             # Sealing is part of the sandbox's own infrastructure.
             # If it fails, no honest receipt can exist, so the run
             # has NO VERDICT and the failure is stated, never hidden
             # behind a score or an unsealed claim.
+            if _metered:
+                _license.release_reservation()
             raise InfraFailure(
                 "sealing_failed",
                 "the signer could not seal this run (%s: %s); no "
                 "receipt was produced" % (type(e).__name__, e),
             )
         # A sealed receipt now exists, so the run counts against
-        # the taste or the license month. The InfraFailure paths
-        # above produced no receipt and count nothing.
-        if _metered:
-            _license.record_sealed_run()
+        # the taste or the license month: the reservation taken
+        # at the gate is the count. The failure paths above
+        # produced no receipt and released the reservation, so
+        # they count nothing.
         execution = Execution(run, receipt)
         execution.license_note = license_warning
         return execution

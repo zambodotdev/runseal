@@ -137,6 +137,58 @@ def _save_state(state, home=None):
     os.replace(tmp, path)
 
 
+try:
+    import fcntl
+except Exception:  # pragma: no cover, non-POSIX platforms
+    fcntl = None
+
+
+class _state_lock:
+    """Exclusive lock around one license-state read-modify-write.
+
+    Parallel processes sealing against one home (a CI fleet, a
+    parallel eval harness) must not read the same counter and
+    both proceed: the gate's check and the counter's increment
+    are one critical section, held only for the state file
+    update, never for the run itself. On a platform or home
+    where the lock cannot be taken the section runs unlocked
+    rather than breaking the run; serial use is unaffected.
+    """
+
+    def __init__(self, home):
+        self._home = home
+        self._fd = None
+
+    def __enter__(self):
+        if fcntl is not None:
+            try:
+                self._fd = os.open(
+                    os.path.join(self._home, "license-state.lock"),
+                    os.O_CREAT | os.O_RDWR, 0o600)
+                fcntl.flock(self._fd, fcntl.LOCK_EX)
+            except Exception:
+                if self._fd is not None:
+                    try:
+                        os.close(self._fd)
+                    except Exception:
+                        pass
+                    self._fd = None
+        return self
+
+    def __exit__(self, *exc):
+        if self._fd is not None:
+            try:
+                fcntl.flock(self._fd, fcntl.LOCK_UN)
+            except Exception:
+                pass
+            try:
+                os.close(self._fd)
+            except Exception:
+                pass
+            self._fd = None
+        return False
+
+
 def check_license(doc, now=None):
     """Validate a parsed license document. Returns (status, detail):
     status is "ok", "invalid" or "expired". Pure and offline."""
@@ -385,14 +437,72 @@ def gate(home=None, now=None):
     return False, taste_message(home), warning
 
 
-def gate_or_raise(home=None, now=None):
+def gate_or_raise(home=None, now=None, reserve=False):
     """gate() as the sealing paths use it: raises Refusal with
     the refusal text when the run may not proceed, and returns
-    the ignored-license warning (or None) when it may."""
+    the ignored-license warning (or None) when it may.
+
+    With reserve=True the caller takes the run's slot in the
+    same critical section that checks it: the taste or monthly
+    counter is incremented under the state lock before the run
+    starts, so parallel processes cannot all pass the gate on
+    the same count. A caller that reserves and then produces
+    no sealed receipt must call release_reservation, so a run
+    still counts exactly when it seals; the reservation is the
+    count, and record_sealed_run is not called for a reserved
+    run."""
     allowed, message, warning = gate(home, now)
     if not allowed:
         raise Refusal(message, warning)
+    if not reserve:
+        return warning
+    home = home or key_dir()
+    now = int(time.time()) if now is None else int(now)
+    with _state_lock(home):
+        status, doc, _detail = load_license(home, now=now)
+        state = _load_state(home)
+        if status == "ok":
+            allowance = PLAN_ALLOWANCES[doc["plan"]]
+            if allowance is None:
+                return warning
+            key = _month_key(now)
+            if state["months"].get(key, 0) >= allowance:
+                raise Refusal(
+                    monthly_message(doc["plan"], allowance, key, home),
+                    warning)
+            state["months"][key] = state["months"].get(key, 0) + 1
+        else:
+            if state["taste_runs"] >= TASTE_RUNS:
+                raise Refusal(taste_message(home), warning)
+            state["taste_runs"] = state.get("taste_runs", 0) + 1
+        _save_state(state, home)
     return warning
+
+
+def release_reservation(home=None, now=None):
+    """Give back a slot taken by gate_or_raise(reserve=True)
+    for a run that produced no sealed receipt. Decrements the
+    same counter the reservation incremented, floored at zero.
+    Never raises: an abandoned run must not take the caller
+    down with a metering error."""
+    try:
+        home = home or key_dir()
+        now = int(time.time()) if now is None else int(now)
+        with _state_lock(home):
+            status, doc, _detail = load_license(home, now=now)
+            state = _load_state(home)
+            if status == "ok":
+                if PLAN_ALLOWANCES[doc["plan"]] is None:
+                    return
+                key = _month_key(now)
+                if state["months"].get(key, 0) > 0:
+                    state["months"][key] -= 1
+            else:
+                if state.get("taste_runs", 0) > 0:
+                    state["taste_runs"] -= 1
+            _save_state(state, home)
+    except Exception:
+        pass
 
 
 def record_sealed_run(home=None, now=None):
@@ -404,15 +514,16 @@ def record_sealed_run(home=None, now=None):
     try:
         home = home or key_dir()
         now = int(time.time()) if now is None else int(now)
-        status, doc, _detail = load_license(home, now=now)
-        state = _load_state(home)
-        if status == "ok":
-            if PLAN_ALLOWANCES[doc["plan"]] is None:
-                return
-            key = _month_key(now)
-            state["months"][key] = state["months"].get(key, 0) + 1
-        else:
-            state["taste_runs"] = state.get("taste_runs", 0) + 1
-        _save_state(state, home)
+        with _state_lock(home):
+            status, doc, _detail = load_license(home, now=now)
+            state = _load_state(home)
+            if status == "ok":
+                if PLAN_ALLOWANCES[doc["plan"]] is None:
+                    return
+                key = _month_key(now)
+                state["months"][key] = state["months"].get(key, 0) + 1
+            else:
+                state["taste_runs"] = state.get("taste_runs", 0) + 1
+            _save_state(state, home)
     except Exception:
         pass

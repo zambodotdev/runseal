@@ -14,6 +14,10 @@ Base: https://runseal-registry.netlify.app
 
 A receipt that fails the registry checks is not stored: POST /receipts returns HTTP 400 with stored set to false, a reason, and the verification result, whose checks name the check that failed. Fix the receipt, do not resend the same body.
 
+Every Runseal receipt is an AER-1 receipt (the AER-1 execution
+receipt format), and registry verification is the AER-1
+verification procedure.
+
 Storing, verifying and looking up receipts in the registry costs nothing and needs no account. The receipt id is the value of the
 receipt's top level id field. Store the receipt first (POST /receipts),
 then use that same id for lookup and for the proof page URL.
@@ -68,6 +72,13 @@ https://runseal.tech/verify
   cannot be backdated.
 
 The paid layer at every tier is a named collection page with daily re-verification monitoring, the verified badge, and support with a first response within one business day. Nothing above $299/mo is publicly offered.
+
+- Watched-record trial: a project's first 25 receipts can be
+  watched free for 72 hours from enrollment, ending at 72 hours
+  or the 25th enrolled receipt, whichever comes first; then
+  monitoring pauses and a paid plan resumes it. Enroll by email
+  to rambozambo@muse.ai with the subject Runseal trial
+  enrollment, or the enrollment form on runseal.tech; no card.
 
 Order items for `POST /api/order`: `starter_once` (12 USD), `pro_once`
 (49), `pro_annual_once` (490), `eval_once` (299), `verdict` (49, the
