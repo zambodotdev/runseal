@@ -738,6 +738,36 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <p class="trial-sent" hidden>Enrollment request received. Your trial window starts when your project is added to the watched record, and the start time is confirmed by email.</p>
 </form>
 <script>if(new URLSearchParams(location.search).get('enrolled')==='1'){document.querySelectorAll('.trial-sent').forEach(function(e){e.hidden=false;});}</script>
+<script>
+(function(){
+  // Second, independent enrollment delivery (dual pipeline, 2026-12-15):
+  // fires a parallel submission to the runseal-enroll worker with the
+  // same field values. Fire-and-forget only: it never blocks, prevents,
+  // or errors the buyer's FormSubmit submission, and it changes nothing
+  // the buyer sees.
+  var form = document.querySelector('form.trial-form');
+  if(!form){ return; }
+  form.addEventListener('submit', function(){
+    try {
+      var payload = {
+        subject: 'Runseal trial enrollment',
+        project: form.querySelector('[name="project"]').value,
+        email: form.querySelector('[name="email"]').value,
+        receipt_ids: form.querySelector('[name="receipt_ids"]').value,
+        delivery_pipeline: 'enroll-worker',
+        form_surface: 'pricing'
+      };
+      var body = JSON.stringify(payload);
+      var url = 'https://runseal-enroll.rambozambo.workers.dev/enroll';
+      if(window.fetch){
+        fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: body, keepalive: true}).catch(function(){});
+      } else if(navigator.sendBeacon){
+        navigator.sendBeacon(url, new Blob([body], {type: 'application/json'}));
+      }
+    } catch(e) {}
+  });
+})();
+</script>
 
 <p class="small">No mail client set up? Write to rambozambo@muse.ai with the subject Runseal trial enrollment, and include your project name, your email, and the receipt ids to enroll (up to 25).</p>
 </div>
