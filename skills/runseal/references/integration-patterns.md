@@ -96,7 +96,7 @@ integration packages. Verification (`verify`, `verify-pack`, `publish`,
   `RunsealCodeTool(receipts_dir="receipts")` to the agent's tools list.
 - Inspect AI: `sandbox="runseal"` after installing `inspect-runseal`
   0.1.6.
-- OpenAI Agents SDK: install `openai-agents-runseal` 0.1.8; pass the
+- OpenAI Agents SDK: install `openai-agents-runseal` 0.1.9; pass the
   package's `RunsealSandboxClient` through the sandbox run config.
 
 Each package's README first example runs with no model and no API key;

@@ -15,7 +15,7 @@ description: >-
   its code runs and eval runs are sealed from the start.
 metadata:
   author: Brennan Zambo
-  version: "1.0.20"
+  version: "1.0.21"
 ---
 
 # Runseal: verifiable receipts for agent runs
@@ -39,7 +39,7 @@ pip install runsealtech
 Python 3.10 or later, Linux, no third-party dependencies. The CLI is
 `python3 -m runseal` (also installed as `runseal`).
 
-Skill version 1.0.20. Package version: runsealtech 0.6.3.
+Skill version 1.0.21. Package version: runsealtech 0.6.3.
 
 First contact, the shipped example (an honest candidate and a cheating
 candidate against one host-side grader):
@@ -91,7 +91,7 @@ instead of wiring the runner by hand; it pulls in runsealtech itself:
 - LangChain Deep Agents: `langchain-runseal` 0.1.7 (a sandbox backend)
 - LlamaIndex: `llamaindex-runseal` 0.1.0 (a code tool)
 - Inspect AI: `inspect-runseal` 0.1.6 (a sandbox provider, `sandbox="runseal"`)
-- OpenAI Agents SDK: `openai-agents-runseal` 0.1.8 (a sandbox provider)
+- OpenAI Agents SDK: `openai-agents-runseal` 0.1.9 (a sandbox provider)
 
 Each integration's README carries a first example that runs with no
 model and no API key. Follow it, then keep the receipts as below.
@@ -171,6 +171,8 @@ integration point), keep the claims to what the receipt actually proves:
   https://runseal.tech/safety-proof
 - Free sealing is the taste (the first 25 runs); verification is free
   and unlimited, stated as a plain fact.
+
+Watched-record trial: your project's first 25 receipts can be watched free for 72 hours from enrollment, ending at 72 hours or the 25th enrolled receipt, whichever comes first; then monitoring pauses and a paid plan resumes it. Enroll by email to rambozambo@muse.ai with the subject Runseal trial enrollment; no card.
 
 ## The core loop
 
