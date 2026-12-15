@@ -79,8 +79,8 @@ Hobby is $0: this package, and your first 25 runs sealed in your own workflow, o
 Run 26 is the wall: sealing stops there until a license is installed, and getting one takes four steps:
 
 1. Pay for the plan: Starter https://www.paypal.com/ncp/payment/U6YN2QC4BE4TL, Pro https://www.paypal.com/ncp/payment/7GQ7GS8JXEF2W, Eval https://www.paypal.com/ncp/payment/AVPS8TSRA83Q4 (Pro annual is $490 pay once: https://www.paypal.com/ncp/payment/P9N6VEX8KR43L).
-2. Send one email to rambozambo@muse.ai with your project name and your PayPal receipt.
-3. The reply carries one license file; save it as license.json.
+2. Claim your license on the claim page: https://runseal.tech/claim. Enter your plan, the email you paid with, the amount, and the transaction ID on your PayPal receipt, and the license file downloads in the same visit. If the claim page cannot complete your claim, email rambozambo@muse.ai with your plan name and your PayPal receipt and support completes it.
+3. Save the downloaded file as license.json.
 4. Run `runseal activate license.json`. The very next run seals.
 
 What the license adds:

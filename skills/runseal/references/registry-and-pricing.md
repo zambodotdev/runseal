@@ -74,8 +74,11 @@ Order items for `POST /api/order`: `starter_once` (12 USD), `pro_once`
 fixed-price cheat-corpus verdict run). Creating an order needs no
 account. The order returns a PayPal URL; paying it needs a browser and a
 funded PayPal account, so paying is the human step. After paying, one
-email claims the plan: email rambozambo@muse.ai quoting the project name, the plan and
-amount on the PayPal receipt. Creating an order charges nothing: the
+the claim page at https://runseal.tech/claim claims the plan: enter the
+plan, the email you paid with, the amount and the transaction ID on the
+PayPal receipt, and the license file downloads in the same visit. If the
+claim page cannot complete the claim, email rambozambo@muse.ai with the
+plan name and the PayPal receipt and support completes it. Creating an order charges nothing: the
 order is created, not paid, and nothing is owed until the PayPal
 checkout it returns is completed by a human. Report an order as
 created, never as purchased. Subscriptions at the same monthly prices

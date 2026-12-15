@@ -57,7 +57,7 @@ python3 -m runseal verify-pack pack.json
 
 ## The wall, exactly
 
-Measured on runsealtech 0.6.3: 25 `run_code` calls seal; the 26th raises
+Measured on runsealtech 0.6.6: 25 `run_code` calls seal; the 26th raises
 `runseal.license.Refusal` (also importable as `runseal.Refusal`) before
 executing anything, and no receipt is written for the refused call. The
 exception's text is the whole claim path:
@@ -68,10 +68,12 @@ exception's text is the whole claim path:
 - the watched layer every plan carries (a named collection page, daily
   re-verification, a dated record that starts at enrollment and cannot
   be backdated);
-- the claim: one email (the refusal carries a prefilled mailto to
-  rambozambo@muse.ai quoting the project name, the plan and the PayPal
-  receipt);
-- activation: the license file comes back by email, and
+- the claim: the claim page (the refusal carries the claim page
+  address, https://runseal.tech/claim, where the buyer enters the
+  plan, the email they paid with, the amount and the transaction ID
+  on the PayPal receipt, and downloads the license in the same
+  visit);
+- activation: the license file downloads on the claim page, and
   `runseal activate license.json` installs it (the bulk verify
   enrollment token rides inside the same file); the next run seals.
 
