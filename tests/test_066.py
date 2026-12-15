@@ -3,7 +3,7 @@
 The license claim stops being an email. Two changes carry it:
 
 1. A second trusted issuer key. The claim service
-   (runseal-claim.rambo-ops.workers.dev) mints with its own
+   (runseal-claim.rambozambo.workers.dev) mints with its own
    claim mint key, whose private half lives only as a secret on
    that service; the primary issuer key stays offline in the
    mint tool. check_license accepts a signature from either

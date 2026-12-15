@@ -29,7 +29,7 @@ issuer public keys and verifies offline; it never talks to a
 server to decide. Two keys are trusted: the primary issuer key
 (the mint tool's key, held offline) and, since 0.6.6, the claim
 mint key, whose private half lives only as a secret on the
-claim service at runseal-claim.rambo-ops.workers.dev, so the
+claim service at runseal-claim.rambozambo.workers.dev, so the
 self-serve claim page can mint in the buyer's own visit without
 the primary key ever leaving its offline home. A signature from
 any other key is a forgery. Allowances are fixed by plan
