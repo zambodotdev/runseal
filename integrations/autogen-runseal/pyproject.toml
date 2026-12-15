@@ -12,6 +12,26 @@ requires-python = ">=3.10"
 authors = [
     { name = "Brennan Zambo", email = "brennanzambo@zambo.dev" },
 ]
+keywords = [
+    "autogen",
+    "ai-agents",
+    "sandbox",
+    "code-executor",
+    "verifiable-receipts",
+    "aer-1",
+    "agent-execution",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Systems Administration",
+]
 dependencies = [
     "autogen-core>=0.7,<0.8",
     "runsealtech>=0.5.11",

@@ -12,6 +12,26 @@ requires-python = ">=3.10"
 authors = [
     { name = "Brennan Zambo", email = "brennanzambo@zambo.dev" },
 ]
+keywords = [
+    "smolagents",
+    "ai-agents",
+    "sandbox",
+    "python-executor",
+    "verifiable-receipts",
+    "aer-1",
+    "agent-execution",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Systems Administration",
+]
 dependencies = [
     "smolagents>=1.26,<1.27",
     "runsealtech>=0.5.12",
