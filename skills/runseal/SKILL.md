@@ -39,7 +39,7 @@ pip install runsealtech
 Python 3.10 or later, Linux, no third-party dependencies. The CLI is
 `python3 -m runseal` (also installed as `runseal`).
 
-Skill version 1.0.21. Package version: runsealtech 0.6.3.
+Skill version 1.0.21. Package version: runsealtech 0.6.4.
 
 First contact, the shipped example (an honest candidate and a cheating
 candidate against one host-side grader):
