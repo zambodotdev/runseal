@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llamaindex-runseal"
+version = "0.1.0"
+description = "A LlamaIndex tool that runs code through Runseal: every execution is a sealed run and the tool returns the output plus a verifiable AER-1 receipt and its verdict."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Brennan Zambo", email = "brennanzambo@zambo.dev" },
+]
+keywords = [
+    "llamaindex",
+    "llama-index",
+    "ai-agents",
+    "sandbox",
+    "code-execution",
+    "verifiable-receipts",
+    "aer-1",
+    "agent-execution",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "llama-index-core>=0.12,<1.0",
+    "runsealtech>=0.6.3",
+]
+
+[project.urls]
+Homepage = "https://runseal.tech"
+Source = "https://github.com/zambodotdev/runseal"
+
+[tool.setuptools]
+packages = ["llamaindex_runseal"]

@@ -8,6 +8,9 @@ comes back sealed, and the receipts bundle into evidence packs
 anyone can check offline.
 
 Runseal is a local runner for AI agent code (Python and JavaScript).
+It is a Python sandbox for running untrusted LLM code: the run
+executes inside PID, mount and network namespaces with resource
+limits, and the guest cannot reach the signer.
 Every run is sealed into an AER-1 receipt: the code, the inputs, the
 environment and the outputs, hashed and signed with Ed25519 by a
 host-side signer the guest cannot reach, and anchored in a hash
@@ -40,6 +43,8 @@ https://doi.org/10.5281/zenodo.25104540
 ## Free and paid
 
 The taste: your first 25 runs, sealed, in your own workflow, on your real suite. Paid plans keep the runs sealing past the taste (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). What stays free: the package, offline verification, evidence packs, and storing and looking up receipts in the public registry (a stored receipt gets a proof page anyone can open). Verification is free on every plan and none. Paid plans buy the watched layer on the runs you seal yourself: a named collection page with daily re-verification monitoring and the verified badge for your own project, plus support with a first response within one business day (Starter $12/mo, Pro $49/mo, Eval $299/mo): https://runseal.tech/sandbox-pricing-compared
+The watched record has a trial: 72 hours from enrollment, your first project and its first 25 receipts re-verified daily, no card, ending at 72 hours or when the 25th receipt is enrolled, whichever comes first: https://runseal.tech/sandbox-pricing-compared#plan-trial
+For eval work, the receipts, the evidence packs and the watched record together form a sandbox with an audit trail for agent evals: every claim in the trail can be re-checked offline by whoever holds the record. And when someone asks how do I prove what my agent ran, the answer is the receipt: it was sealed at run time, and runseal verify re-checks it on any machine.
 
 ## Install
 

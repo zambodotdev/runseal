@@ -92,6 +92,8 @@ Bulk verify is live at https://runseal-bulkverify.rambo-ops.workers.dev: up to 1
 
 The CI gate is live, and the GitHub Action is free to run on any plan or none, like all Runseal verification: zambodotdev/runseal-action v2 runs verify-pack --tally on an evidence pack and fails the check on any FAIL. Set as a required status check, a run that does not seal does not merge. What Pro and Eval add is the sealing allowances (5,000 runs a month on Pro, unlimited on Eval) and the monitored evidence packs the gate guards.
 
+Watched-record trial: your project's first 25 receipts can be watched free for 72 hours from enrollment, ending at 72 hours or the 25th enrolled receipt, whichever comes first; then monitoring pauses and a paid plan resumes it. Enroll by email to rambozambo@muse.ai with the subject Runseal trial enrollment; no card.
+
 Plans: https://runseal.tech/pricing
 
 Runseal is built by Brennan Zambo. Source: https://github.com/zambodotdev/runseal
