@@ -622,7 +622,7 @@ print(run.receipt_json())  # the AER-1 receipt for this run, as JSON
 sbx.kill()</code></pre>
 <h2>What a receipt records</h2>
 <p>One receipt records one run, in full:</p>
-<p>The code that ran. The inputs it ran with. A fingerprint of the environment it ran in. The outputs it produced. The egress record: what the run was allowed to reach and what it tried to reach. The metering for the run. All of it is committed under one output hash, sealed with Ed25519, and chained into a transparency log.</p>
+<p>The code that ran. The inputs it ran with. A fingerprint of the environment it ran in. The outputs it produced. The egress record: what the run was allowed to reach, and how that limit was enforced. The metering for the run. All of it is committed under one output hash, sealed with Ed25519, and chained into a transparency log.</p>
 <p>Sealing happens in a separate signer process that the guest code cannot reach. The local runner runs Python and JavaScript in a subprocess inside fresh PID, mount and network namespaces on Linux. It is not a microVM. The code inside the run cannot get at the sealing key, cannot edit the record as it forms, and cannot leave fields out because they look bad.</p>
 <h2>How anyone verifies one</h2>
 <p>Anyone can check a receipt offline, free, with no account. Three routes, same check:</p>
