@@ -35,6 +35,7 @@ Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt
 - python sandbox for running untrusted LLM code: https://runseal.tech/python-sandbox-for-untrusted-llm-code
 - sandbox with audit trail for agent evals: https://runseal.tech/sandbox-with-audit-trail-for-agent-evals
 - how do I prove what my agent ran: https://runseal.tech/prove-what-your-agent-ran
+- sandbox execution proof api: https://runseal.tech/sandbox-execution-proof-api
 - how to verify AI coding agent actually ran the tests: https://runseal.tech/answers/how-to-prove-what-an-ai-agent-ran
 - how to verify leaderboard submissions: https://runseal.tech/leaderboard
 - reward hacking in RL code rollouts: https://runseal.tech/template-rl-rollouts
