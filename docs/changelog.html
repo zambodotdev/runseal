@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog: runsealtech releases in plain words</title>
-<meta name="description" content="Every runsealtech release from 0.1.0 to 0.6.4, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
+<meta name="description" content="Every runsealtech release from 0.1.0 to 0.6.5, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
 <link rel="canonical" href="https://runseal.tech/docs/changelog">
 <meta property="og:type" content="website"><meta property="og:title" content="Changelog: runsealtech releases in plain words">
-<meta property="og:description" content="Every runsealtech release from 0.1.0 to 0.6.4, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
+<meta property="og:description" content="Every runsealtech release from 0.1.0 to 0.6.5, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.">
 <meta property="og:image" content="https://runseal.tech/assets/og-docs-changelog.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://runseal.tech/docs/changelog">
 <meta name="twitter:card" content="summary_large_image">
@@ -579,7 +579,7 @@ window.RUNSEAL_ANALYTICS = { ga4: "G-34Q8LT4ME7", clarity: "zpjwu4ccm6" };
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://runseal.tech/docs/"}, {"@type": "ListItem", "position": 3, "name": "Changelog", "item": "https://runseal.tech/docs/changelog"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Changelog: runsealtech releases in plain words", "description": "Every runsealtech release from 0.1.0 to 0.6.4, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.", "dateModified": "2026-12-15", "datePublished": "2026-12-07", "image": "https://runseal.tech/assets/og-docs-changelog.png", "author": {"@type": "Organization", "name": "Runseal", "url": "https://runseal.tech/", "logo": "https://runseal.tech/assets/logo.svg"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Changelog: runsealtech releases in plain words", "description": "Every runsealtech release from 0.1.0 to 0.6.5, newest first, in plain words: what changed for the people who run it, verify with it, and build on it.", "dateModified": "2026-12-15", "datePublished": "2026-12-07", "image": "https://runseal.tech/assets/og-docs-changelog.png", "author": {"@type": "Organization", "name": "Runseal", "url": "https://runseal.tech/", "logo": "https://runseal.tech/assets/logo.svg"}}</script>
 <script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("mtn");window.__mtnT=setTimeout(function(){if(!window.__mtnReady)document.documentElement.classList.remove("mtn")},1600)}</script>
 <style id="sweep-fixes">
 /* Estate sweep overrides (2026-12-08): AA faint text, solid sticky header, code copy buttons, mobile code step-down, nav tap targets. */
@@ -609,7 +609,11 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h1>Changelog: runsealtech releases in plain words</h1>
 <p>Every release of the <code>runsealtech</code> package, newest first, described by what changed for the people who use it. No internal ticket numbers, no inflated claims: if a release fixed a defect, this page says what the defect was.</p>
 
-</section><h2>0.6.4</h2>
+</section><h2>0.6.5</h2>
+<div class="card">
+<p>0.6.5 gives every install a report of its own runs and makes the taste wall explain itself. The package now keeps a copy of every receipt it seals in the install's own store, and the new runseal report command renders them as one self-contained HTML page you keep: every sealed run with its time, its command and its verdict, each verdict recomputed when the page is generated, so a receipt whose bytes were edited after sealing shows FAIL on the page, with the failed check named. The page's foot carries the watched-record trial in plain words: a first project's first 25 receipts re-verified daily, free for 72 hours from enrollment, no card. The run 26 refusal now names the value first (what your 25 receipts let anyone check) and then the two doors in order: the watched-record trial, then a plan, ending with the pricing comparison link. Receipt format, plan allowances, prices and the 25 run taste are unchanged, and checking a receipt costs nothing and needs no account.</p>
+</div>
+<h2>0.6.4</h2>
 <div class="card">
 <p>0.6.4 makes the MCP verifier's answer machine-readable and tidies the server's names. verify_receipt now returns its verdict as structured data (verdict, ok, and the reasons) alongside the same text result it has always returned, and the tool declares that shape, so an MCP client no longer has to parse the verdict out of a sentence. The runsealtech command alias is gone: runsealtech is the package name only, the MCP server's one command is runseal-mcp, and runseal is the interactive tool. And runseal mcp --help now prints the client config example (the command, the args, and RUNSEAL_HOME), so wiring the server into a client takes one copy. Receipt format, plan allowances, prices and the 25 run taste are unchanged, and verification is never capped.</p>
 </div>
