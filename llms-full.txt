@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14.
 
-Runseal is a receipt-native AI agent sandbox. Every run returns a verifiable receipt, the Runseal receipt format, so the run can be checked later by anyone, offline, free, with no account. The open source package is runsealtech on PyPI (version 0.6.3); the hosted service is Coming and has not launched.
+Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt, the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26), so the run can be checked later by anyone, offline, free, with no account. The open source package is runsealtech on PyPI (version 0.6.3); the hosted service is Coming and has not launched.
 
 
 ## Answers by question
@@ -74,7 +74,7 @@ Runseal is a receipt-native AI agent sandbox. Every run returns a verifiable rec
 
 ## The five pillars
 
-1. Proof for every run: every completed run returns a verifiable receipt. Live today in the local package.
+1. Proof for every run: every completed run returns an AER-1 receipt. Live today in the local package.
 2. Check it without trusting us: anyone verifies a receipt offline or in the browser, at no cost and with no account. Live today.
 3. Sealed evals and graders: the sealed-eval profile runs guest code with egress denied, and a grader runs outside the sandbox with its own result sealed into the receipt. Live today.
 4. Replay, do not re-argue: replay re-executes a run and compares it against its receipt, MATCH or DIVERGED. Live today.
@@ -91,7 +91,7 @@ This file is the extended companion to https://runseal.tech/llms.txt. The facts 
 
 ## What Runseal is
 
-Runseal runs code for AI agents and returns more than output. Alongside stdout, stderr and output files, every run returns a receipt: a verifiable receipt (the Runseal receipt format) that binds the exact code, the exact inputs, a fingerprint of the environment and the exact outputs, sealed with an Ed25519 signature by a host side recorder, and anchored in a hash chained transparency log. Verification recomputes every hash and checks the signature and the chain, offline, with no account.
+Runseal runs code for AI agents and returns more than output. Alongside stdout, stderr and output files, every run returns a receipt: an AER-1 receipt (the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26)) that binds the exact code, the exact inputs, a fingerprint of the environment and the exact outputs, sealed with an Ed25519 signature by a host side recorder, and anchored in a hash chained transparency log. Verification recomputes every hash and checks the signature and the chain, offline, with no account.
 
 ## What a receipt proves, and what it does not
 
@@ -126,7 +126,7 @@ python3 -m runseal run job.py --inputs '{"correct": 47, "total": 50}' --out rece
 # accuracy: 0.94 ; receipt written to receipt.json (exit code 0)
 
 python3 -m runseal verify receipt.json
-# PASS: verifiable receipt verified (output commitment, metadata hash, provenance binding, Ed25519 signature, all Runseal field hashes recomputed and matching, transparency anchor consistent)
+# PASS: AER-1 receipt verified (output commitment, metadata hash, provenance binding, Ed25519 signature, all Runseal field hashes recomputed and matching, transparency anchor consistent)
 # VERDICT: PASS output_hash=sha256:... read_sha256=sha256:...
 # note: isolation mode namespaces, runner runseal-mvp-subprocess/0.6.2 (as sealed in the receipt)
 # note: no key was pinned, so this proves the receipt is authentic for the key it carries, not that the key belongs to a specific operator. Pin one with --pubkey to bind it.
@@ -161,7 +161,7 @@ RUNSEAL_HOME sets the Runseal home directory. It holds the signer key (keys.json
 Console scripts installed by the package: `runseal`, `runseal-mcp`, `runsealtech` (the last two start the MCP server). The module form `python3 -m runseal` accepts the same subcommands:
 
 - `runseal run FILE [--language python|javascript] [--inputs JSON] [--out receipt.json] [--profile standard|sealed-eval] [--grader GRADER] [--grader-language python|javascript] [--agent NAME] [--manifest FILE] [--task N] [--timeout SECONDS]`: run a code file, write a receipt. `--grader` implies sealed-eval: the grader runs host side after the guest finishes. `--timeout` defaults to 60 and has a maximum of 3600. The CLI exits with the guest program's own exit code, passed through unchanged (a signal death maps to 128 plus the signal number, so a run stopped at its time limit exits 137). With --grader, the CLI exits with the grader's exit code instead. If the sandbox infrastructure fails, the run is NO VERDICT and the CLI exits 3 and writes no score. Bad arguments exit 2. A guest program can exit 2 or 3 itself, and that code passes through unchanged, so 2 and 3 are ambiguous on their own. Check whether a receipt was written and read its outcome field: a NO VERDICT run says NO VERDICT on stderr, and its receipt, when one exists, carries outcome kind no_verdict. `--agent` stamps the run with an agent name. Per-agent coverage is reported when the runs are packed against a manifest whose tasks name an agent each; stamping alone, without a manifest, records the name in each verifiable receipt but produces no per-agent coverage report. When a run's --agent differs from the agent its manifest task names, the run still seals, the CLI warns at run time, and the run does not count toward that task's coverage at pack time.
-- `runseal verify RECEIPT [--log LOG.jsonl] [--pubkey HEX] [--core]`: independently verify a receipt. Exit 0 on PASS, 1 on FAIL. A receipt that is authentic but records a NO VERDICT run also exits 0 and prints VERDICT: AUTHENTIC instead of PASS, so a script that must reject no-verdict runs should check the printed verdict line or the receipt outcome, not the exit code alone. `--core` checks the core receipt alone, for any verifiable receipt.
+- `runseal verify RECEIPT [--log LOG.jsonl] [--pubkey HEX] [--core]`: independently verify a receipt. Exit 0 on PASS, 1 on FAIL. A receipt that is authentic but records a NO VERDICT run also exits 0 and prints VERDICT: AUTHENTIC instead of PASS, so a script that must reject no-verdict runs should check the printed verdict line or the receipt outcome, not the exit code alone. `--core` checks the AER-1 core alone, for any AER-1 receipt.
 - `runseal replay RECEIPT`: re-execute a receipt and compare output hashes. Exit 0 on MATCH, 1 on DIVERGED or FAIL, 3 on NO_VERDICT. Replay re-executes under the standard 60 second limit and takes no --timeout flag. A receipt whose original run needed more than 60 seconds will report DIVERGED on replay, with exit code and stderr among the diverged fields, because the re-execution stops at 60 seconds. Verify such a receipt with runseal verify, which has no time limit on checking.
 - `runseal evidence-pack RECEIPT... [--out evidence-pack.json] [--manifest FILE] [--all] [--range A:B] [--log FILE]`: bundle receipts plus their transparency chain segment into one evidence pack. `--all` requires the receipts to cover the whole transparency log and verification fails when a log index is missing. `--range A:B` states a log range for the pack: every receipt in the pack must sit inside it and verification enforces that, but the range claim does not require every index inside the range to be covered. Pass --all or --range, not both; when both are passed, --all applies and the range is ignored. evidence-pack takes the receipt files as arguments; --all checks that the files you passed cover the whole transparency log; it does not collect receipt files from the log for you.
 - `runseal verify-pack PACK`: verify an evidence pack standalone.
@@ -189,8 +189,8 @@ Inputs: receipt (a receipt file or a directory of receipt files), pack (an evide
 
 ## Receipt format
 
-- Format: a verifiable receipt (schema version "0.4"), not the retired 0.2.x envelope. The outer object carries the core members: output commitment, Section 3.1 metadata hash, Section 3.3 input hash, canonical byte length, signatures and transparency anchor. Receipts from 0.5.5 and earlier also carried an execution context member outside the signed payload; 0.5.6 emits none, and the environment record inside the signed runseal member is the environment statement. The canonical payload records inputs (code, language, the call inputs, each hashed), outputs (stdout, stderr, exit code, output files and their Merkle root), issuer claims, and a `runseal` member carrying the environment, isolation, egress record and policy hash, metering, the grader record, the outcome and a verify_url (https://runseal.tech/verify, which serves the browser verifier at https://runseal.tech/verify).
-- Signature: Ed25519 under the receipt signature profile, over the canonical bytes. Sealing happens in a separate signer process; guest code runs in fresh PID, mount and network namespaces and cannot reach the key.
+- Format: an AER-1 receipt (schema version "0.4"), not the retired 0.2.x envelope. The outer object carries the AER-1 core members: output commitment, Section 3.1 metadata hash, Section 3.3 input hash, canonical byte length, signatures and transparency anchor. Receipts from 0.5.5 and earlier also carried an execution context member outside the signed payload; 0.5.6 emits none, and the environment record inside the signed runseal member is the environment statement. The canonical payload records inputs (code, language, the call inputs, each hashed), outputs (stdout, stderr, exit code, output files and their Merkle root), issuer claims, and a `runseal` member carrying the environment, isolation, egress record and policy hash, metering, the grader record, the outcome and a verify_url (https://runseal.tech/verify, which serves the browser verifier at https://runseal.tech/verify).
+- Signature: Ed25519 under the AER-1 signature profile, over the canonical bytes. Sealing happens in a separate signer process; guest code runs in fresh PID, mount and network namespaces and cannot reach the key.
 - Transparency log: hash chained, append only. Verify checks the receipt's entry against the chain when a log is supplied.
 
 ## Pricing

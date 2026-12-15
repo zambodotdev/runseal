@@ -191,7 +191,7 @@ Python API: `from runseal import Sandbox, verify_receipt`. MCP server: `runseal-
 
 ## What a receipt proves, and what it does not
 
-A Runseal receipt is a verifiable receipt (Runseal is built on an open receipt format; conformance to the receipt format ships in runsealtech 0.3.0 and later). It is an operator attestation: tamper evident and third party checkable, that hashed code and hashed inputs, in a fingerprinted environment, produced hashed outputs at a recorded time under a recorded egress policy. It does not prove the computation was correct. For deterministic workloads, Runseal replay re-executes a run from its receipt and reports MATCH or DIVERGED.
+A Runseal receipt is an AER-1 receipt (AER-1 is the receipt format created by Brennan Zambo, published as an independent submission Internet-Draft (draft-zambo-aer1-26); conformance to AER-1 draft 26 ships in runsealtech 0.3.0 and later). It is an operator attestation: tamper evident and third party checkable, that hashed code and hashed inputs, in a fingerprinted environment, produced hashed outputs at a recorded time under a recorded egress policy. It does not prove the computation was correct. For deterministic workloads, Runseal replay re-executes a run from its receipt and reports MATCH or DIVERGED.
 
 An evidence pack with a pre-registered manifest proves the receipts cover exactly the committed task set, no cherry-picking inside that manifest, and a pack built with --all commits to the transparency log head, so dropped receipts show up as missing indexes. It cannot prove nobody ran the whole eval again under a different manifest. Publish the manifest before the run to close that.
 

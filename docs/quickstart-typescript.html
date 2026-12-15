@@ -608,7 +608,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <span class="tag">Docs</span>
 <h1>TypeScript quickstart</h1>
 <p>Here is the plain state of TypeScript support today, before anything else on this page: there is no Runseal npm package today, and there is no TypeScript SDK. The TypeScript SDK is Coming. Any page, package or post that implies you can install Runseal from npm today is wrong, and this page will not do it.</p>
-<p>That does not leave TypeScript projects out. The runner itself ships today as the Python package <code>runsealtech</code>, and two routes from a TypeScript project to that runner work right now. Both routes produce the same verifiable receipts as the <a href="/docs/quickstart-python">Python quickstart</a>. Pick the route that fits how your project already talks to tools.</p>
+<p>That does not leave TypeScript projects out. The runner itself ships today as the Python package <code>runsealtech</code>, and two routes from a TypeScript project to that runner work right now. Both routes produce the same AER-1 receipts as the <a href="/docs/quickstart-python">Python quickstart</a>. Pick the route that fits how your project already talks to tools.</p>
 </section><h2>Route 1: call the MCP server</h2>
 <p>Runseal ships a stdio MCP server. Any TypeScript MCP client can start it as a subprocess and call its two tools, <code>run_code</code> and <code>verify_receipt</code>. First install the package on the machine your client runs on:</p>
 <pre><code>pip install runsealtech</code></pre>
