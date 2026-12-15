@@ -624,7 +624,7 @@ answer: 81
 
 $ python3 -m runseal verify eval-receipt.json
 VERDICT: PASS</code></pre>
-<p>In a sealed Runseal run the candidate cannot reach the grader or the network, and the grader's verdict is sealed into the same AER-1 verifiable receipt as the run itself. Contamination that survives those controls still has to survive replay: the recorded run can be re-executed and compared, field by field.</p>
+<p>In a sealed Runseal run the candidate cannot reach the grader or the network, and the grader's verdict is sealed into the same verifiable receipt as the run itself. Contamination that survives those controls still has to survive replay: the recorded run can be re-executed and compared, field by field.</p>
 <p>Measured, not claimed: in the <a href="https://runseal.tech/differential-study">differential study</a>, leaky 4 of 8 vs sealed 2 of 8, 16 verifiable receipts.</p>
 <h2>How to ensure eval contamination detection proof</h2>
 <p>Detection tests estimate contamination after a score exists. Ensuring proof means setting the run up so the evidence exists before anyone has to argue about it, in four steps.</p>

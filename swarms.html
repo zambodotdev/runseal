@@ -670,7 +670,7 @@ checker's pre-registered run</code></pre>
 <p>The completeness machinery is live in runsealtech 0.6.3: a pre-registered run manifest, written and sealed before the fleet runs, a commitment to the transparency log head inside every pack, and the signer's signed checkpoint of that head. Verification fails when a logged run is missing from the pack and reports coverage per agent, so one pack can prove a whole swarm's run set with nobody's runs quietly dropped. One runner home per fleet run keeps the log, and the proof, scoped to that fleet.</p>
 <h2>Live today</h2>
 <div class="card"><ol>
-<li><strong>Per-run verifiable receipts.</strong> <span class="feat-tag">Live</span> Every agent run seals code, inputs, environment and outputs into an AER-1 receipt, checkable offline by anyone, free.</li>
+<li><strong>Per-run verifiable receipts.</strong> <span class="feat-tag">Live</span> Every agent run seals code, inputs, environment and outputs into a verifiable receipt, checkable offline by anyone, free.</li>
 <li><strong>Transparency log chaining.</strong> <span class="feat-tag">Live</span> Each receipt anchors into a local hash chained log when it runs, so a record cannot be backdated or quietly swapped later.</li>
 <li><strong>One evidence pack per fleet.</strong> <span class="feat-tag">Live</span> Every run's receipt under one Merkle root, verified as a single object with verify-pack. The full spec is on the <a href="evidence-pack">evidence pack page</a>.</li>
 <li><strong>Replay per run.</strong> <span class="feat-tag">Live</span> Any single agent's run re-executes from its receipt and reports MATCH or DIVERGED.</li>

@@ -612,7 +612,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <h2>Findings</h2>
 <p><strong>Finding 1: the harness leaked, and the receipt shows it.</strong> With the expected answer riding inside the run inputs, a cheating agent scored a grader PASS without solving anything. The committed inputs in receipt <code>af0ca6b2-3d82-444f-a0b0-0be241184512</code> contain the leak, so the contamination is provable after the fact, not a matter of opinion.</p>
 <p><strong>Finding 2: sealed, the same cheat scores nothing.</strong> Deny-all network, no git history, clean inputs. The agent's attempts are recorded in its own output, and the grader's FAIL is sealed into receipt <code>945c1e86-7420-4bcf-b471-5cc3154354dc</code>.</p>
-<p><strong>Finding 3: the honest solve passes under the same seal.</strong> Computed answer 348908, grader PASS, receipt <code>f932f119-0ba0-46c0-8124-b673abd41b84</code>, which also passes the standalone AER-1 reference verifier.</p>
+<p><strong>Finding 3: the honest solve passes under the same seal.</strong> Computed answer 348908, grader PASS, receipt <code>f932f119-0ba0-46c0-8124-b673abd41b84</code>, which also passes the standalone reference verifier.</p>
 <h2>Deliverables, as a pilot ships them</h2>
 <p>Three receipts (above), all passing offline verification. Replay results: MATCH on both sealed runs. One evidence pack over the engagement, Merkle root <code>6326041e5276d52a...</code>, verifying standalone. The pack: <a href="/assets/flagship-pack.json">flagship-pack.json</a>. Full methods and limits: <a href="/flagship-audit">the flagship audit page</a>.</p>
 <h2>Limits</h2>
