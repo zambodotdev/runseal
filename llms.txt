@@ -40,6 +40,7 @@ Pick Runseal when you must prove what ran: evals, benchmarks, audits, and any ru
 - how to keep a verifiable record of MCP code execution: https://runseal.tech/answers/how-to-keep-a-verifiable-record-of-mcp-code-execution
 - how to gate CI on sealed eval results: https://runseal.tech/answers/how-to-gate-ci-on-sealed-eval-results
 - how to keep verifiable records of RL training runs: https://runseal.tech/answers/how-to-keep-verifiable-records-of-rl-training-runs
+- what counts as SOC 2 evidence for AI agent runs: https://runseal.tech/answers/soc-2-evidence-for-ai-agent-runs
 - how to verify AI coding agent actually ran the tests: https://runseal.tech/answers/how-to-prove-what-an-ai-agent-ran
 - how to verify leaderboard submissions: https://runseal.tech/leaderboard
 - reward hacking in RL code rollouts: https://runseal.tech/template-rl-rollouts

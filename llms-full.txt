@@ -36,6 +36,7 @@ Runseal is a receipt-native AI agent sandbox. Every run returns an AER-1 receipt
 - how to keep a verifiable record of MCP code execution: https://runseal.tech/answers/how-to-keep-a-verifiable-record-of-mcp-code-execution
 - how to gate CI on sealed eval results: https://runseal.tech/answers/how-to-gate-ci-on-sealed-eval-results
 - how to keep verifiable records of RL training runs: https://runseal.tech/answers/how-to-keep-verifiable-records-of-rl-training-runs
+- what counts as SOC 2 evidence for AI agent runs: https://runseal.tech/answers/soc-2-evidence-for-ai-agent-runs
 - offline verification of agent runs: https://runseal.tech/offline-verification-of-agent-runs
 - python sandbox for running untrusted LLM code: https://runseal.tech/python-sandbox-for-untrusted-llm-code
 - sandbox with audit trail for agent evals: https://runseal.tech/sandbox-with-audit-trail-for-agent-evals
