@@ -247,7 +247,7 @@ If your grader reads `inputs.json`, pass the inputs file: `runseal redteam --gra
 
 ## MCP
 
-Runseal ships a zero-dependency MCP server on stdio:
+Runseal ships a zero-dependency MCP server on stdio. It is a sandbox execution proof API in the plain sense: `run_code` executes Python or JavaScript in the local sandbox and returns the output with the run's AER-1 receipt, and `verify_receipt` checks a receipt offline and reports PASS, or FAIL naming the field that changed:
 
 ```json
 {

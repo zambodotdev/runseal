@@ -617,6 +617,7 @@ runseal-mcp</code></pre>
 <p>In normal use you never run those by hand. Your MCP client starts the server as a subprocess, speaks to it over stdio, and closes it when the session ends. Your job is one config block, below.</p>
 </section><h2>Two tools, exactly</h2>
 <p>The server exposes exactly two tools. That is the whole surface, on purpose.</p>
+<p>Together, the two tools are a sandbox execution proof API: <code>run_code</code> runs code in the sandbox and returns the proof with the output, and <code>verify_receipt</code> checks that proof. <a href="/sandbox-execution-proof-api">The guide</a> walks the surface end to end.</p>
 <div class="card">
 <h3>run_code</h3>
 <p><code>run_code</code> arguments: code (string, required), language (python or javascript, default python), inputs (object, default empty), timeout (integer seconds, default 60, range 1 to 3600). The result carries stdout, stderr, exit code, output files and the verifiable receipt for the run.</p>
