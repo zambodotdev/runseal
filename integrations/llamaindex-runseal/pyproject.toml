@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llamaindex-runseal"
-version = "0.1.1"
+version = "0.1.2"
 description = "A LlamaIndex tool that runs code through Runseal: every execution is a sealed run and the tool returns the output plus a verifiable AER-1 receipt and its verdict."
 readme = "README.md"
 license = { text = "Apache-2.0" }
