@@ -10,6 +10,8 @@ network namespaces, egress deny-all) and produces a verifiable AER-1
 receipt: the command, the workspace state going in, and every file
 coming out, bound together and checkable offline by anyone, free.
 
+**The deal, plainly:** sealing is a taste. Your first 25 runs seal in your own workflow; run 26 stops until a license is installed. Plans: Starter $12/mo (500 sealed runs a month), Pro $49/mo (5,000), Eval $299/mo (unlimited). Paid plans add the watched record: a named collection page where your receipts are re-verified every day, dated from the day you enroll. Checking a receipt costs nothing and needs no account.
+
 ## Why
 
 An agent's tool calls are the part of the run nobody can check
@@ -106,6 +108,22 @@ runseal verify receipts/<receipt-id>.json
 ```
 
 Sealing is a taste: your first 25 runs seal in your own workflow, run 26 stops until a license is installed, and a license keeps the workflow sealing (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). Checking a receipt costs nothing and needs no account. See Pricing for the claim steps and what each plan adds at working scale.
+
+## Share the proof
+
+Store a receipt in the public registry and it gets a proof page anyone can open:
+
+```
+runseal publish receipts/<receipt-id>.json
+```
+
+Embed the badge for a stored receipt. This one re-verifies the receipt every time it loads, and shows the date it last checked:
+
+```
+[![Receipt verified](https://runseal-x402.rambo-ops.workers.dev/badge/<receipt-id>.svg)](<proof page URL from publish>)
+```
+
+For a receipt that is not stored in the registry, use the static badge instead: https://runseal.tech/assets/badge-receipt-verified.svg
 
 ## Limitations, stated plainly
 

@@ -121,6 +121,14 @@ runseal verify <receipts-dir>/<receipt-id>.json
 
 Share the proof: `runseal publish <receipts-dir>/<receipt-id>.json` stores the receipt in the public registry (free) and prints its proof page URL, a page anyone can open to check the run. Sealing is a taste: your first 25 runs seal in your own workflow, run 26 stops until a license is installed, and a license keeps the workflow sealing (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). Checking a receipt costs nothing and needs no account. See Pricing for the claim steps and what each plan adds at working scale.
 
+Embed the badge for a stored receipt. This one re-verifies the receipt every time it loads, and shows the date it last checked:
+
+```
+[![Receipt verified](https://runseal-x402.rambo-ops.workers.dev/badge/<receipt-id>.svg)](<proof page URL from publish>)
+```
+
+For a receipt that is not stored in the registry, use the static badge instead: https://runseal.tech/assets/badge-receipt-verified.svg
+
 ## Limitations, stated plainly
 
 - Files are addressed under the sandbox working directory; paths outside

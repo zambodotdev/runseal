@@ -11,6 +11,8 @@ evidence packs.
 
 Docs: [eval framework adapters with a receipt for every run](https://runseal.tech/docs/framework-adapters).
 
+**The deal, plainly:** sealing is a taste. Your first 25 runs seal in your own workflow; run 26 stops until a license is installed. Plans: Starter $12/mo (500 sealed runs a month), Pro $49/mo (5,000), Eval $299/mo (unlimited). Paid plans add the watched record: a named collection page where your receipts are re-verified every day, dated from the day you enroll. Checking a receipt costs nothing and needs no account.
+
 ## Why
 
 A leaderboard number is only as good as the run record behind it, and
@@ -125,6 +127,22 @@ Passed as environment kwargs (`--ek key=value` or the config's
 | `receipts_dir` | `<trial artifacts>/runseal` | Where receipts, manifests and packs are written. |
 | `cleanup` | true | Remove the staged workspace when the trial stops and deletes. Receipts in the receipts directory are never removed. |
 
+## Share the proof
+
+Store a receipt in the public registry and it gets a proof page anyone can open:
+
+```
+runseal publish receipts/<receipt-id>.json
+```
+
+Embed the badge for a stored receipt. This one re-verifies the receipt every time it loads, and shows the date it last checked:
+
+```
+[![Receipt verified](https://runseal-x402.rambo-ops.workers.dev/badge/<receipt-id>.svg)](<proof page URL from publish>)
+```
+
+For a receipt that is not stored in the registry, use the static badge instead: https://runseal.tech/assets/badge-receipt-verified.svg
+
 ## Limitations, stated plainly
 
 - The runner is a namespace process sandbox, not a container and
@@ -185,6 +203,8 @@ Monitoring is an observation period: the dated record starts the day of enrollme
 Bulk verify is live at https://runseal-bulkverify.rambo-ops.workers.dev: up to 10 receipts per call with no token, and the plan caps above with the enrollment token that rides inside the license file.
 
 The CI gate is live, and the GitHub Action is free to run on any plan or none, like all Runseal verification: zambodotdev/runseal-action v2 runs verify-pack --tally on an evidence pack and fails the check on any FAIL. Set as a required status check, a run that does not seal does not merge. What Pro and Eval add is the sealing allowances (5,000 runs a month on Pro, unlimited on Eval) and the monitored evidence packs the gate guards.
+
+Watched-record trial: your project's first 25 receipts can be watched free for 72 hours from enrollment, ending at 72 hours or the 25th enrolled receipt, whichever comes first; then monitoring pauses and a paid plan resumes it. Enroll by email to rambozambo@muse.ai with the subject Runseal trial enrollment, or with the enrollment form on the home and pricing pages; no card.
 
 Plans: https://runseal.tech/pricing
 

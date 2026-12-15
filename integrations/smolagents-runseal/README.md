@@ -2,6 +2,8 @@
 
 A Runseal Python executor for [smolagents](https://github.com/huggingface/smolagents): a smolagents code executor with a verifiable receipt for every run. `RunsealPythonExecutor` implements smolagents' `PythonExecutor` protocol, so it drops into a `CodeAgent` where the local or remote executors go: every code action the agent executes is a sealed Runseal run, and the executor keeps the receipt for each one.
 
+**The deal, plainly:** sealing is a taste. Your first 25 runs seal in your own workflow; run 26 stops until a license is installed. Plans: Starter $12/mo (500 sealed runs a month), Pro $49/mo (5,000), Eval $299/mo (unlimited). Paid plans add the watched record: a named collection page where your receipts are re-verified every day, dated from the day you enroll. Checking a receipt costs nothing and needs no account.
+
 ## Why
 
 A smolagents CodeAgent that executes model-written code normally leaves the conversation as its only record: the code block the model says it ran, and the output the framework pasted back. This executor changes what execution produces. Each code action runs in the Runseal guest (PID, mount and network namespaces, egress deny-all), a host-side signer the guest cannot reach seals the run into a verifiable AER-1 receipt, and the executor collects the receipts in run order. The receipt proves which code produced the output the agent acted on, and anyone can check it later, free, with no account.
@@ -75,6 +77,22 @@ Sealing is a taste: your first 25 runs seal in your own workflow, run 26 stops u
 The executor calls `runsealtech`'s `Sandbox.run_code` once per code action. The run's program is a fixed harness, and the action itself travels in the run's inputs, together with the tool definitions and the carried variables, so the receipt shows exactly which action produced the output. `send_tools` and `send_variables` execute nothing: tool definitions are rebuilt from source with smolagents' own `get_tools_definition_code` (the route smolagents' remote executors take) and folded into each sealed run, and variables are carried in as data. The `final_answer` tool is defined by the harness itself: calling it ends the action inside the guest, and the executor returns the answer with `is_final_answer` set.
 
 Because a Runseal run is stateless, the harness writes the action's variables back after each step and the executor carries the JSON safe ones into the next run. An action whose program fails still produces an authentic receipt: the receipt attests the record, and the record states the failure.
+
+## Share the proof
+
+Store a receipt in the public registry and it gets a proof page anyone can open:
+
+```
+runseal publish receipts/<receipt-id>.json
+```
+
+Embed the badge for a stored receipt. This one re-verifies the receipt every time it loads, and shows the date it last checked:
+
+```
+[![Receipt verified](https://runseal-x402.rambo-ops.workers.dev/badge/<receipt-id>.svg)](<proof page URL from publish>)
+```
+
+For a receipt that is not stored in the registry, use the static badge instead: https://runseal.tech/assets/badge-receipt-verified.svg
 
 ## Limitations, stated plainly
 

@@ -9,6 +9,8 @@ anyone, free.
 
 Docs: [eval framework adapters with a receipt for every run](https://runseal.tech/docs/framework-adapters).
 
+**The deal, plainly:** sealing is a taste. Your first 25 runs seal in your own workflow; run 26 stops until a license is installed. Plans: Starter $12/mo (500 sealed runs a month), Pro $49/mo (5,000), Eval $299/mo (unlimited). Paid plans add the watched record: a named collection page where your receipts are re-verified every day, dated from the day you enroll. Checking a receipt costs nothing and needs no account.
+
 ## Why
 
 A benchmark score is only as good as the run that produced it. In Runseal's

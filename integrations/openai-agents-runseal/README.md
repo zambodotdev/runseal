@@ -2,6 +2,8 @@
 
 A Runseal sandbox provider for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/). Plug it into `SandboxRunConfig` and every command the SDK executes in the session runs sealed: a verifiable receipt (an AER-1 receipt, signed host-side with Ed25519) binds the exact command, the workspace snapshot it ran against, and its outputs, and the session's receipts collect into an evidence pack anyone can verify offline. No Runseal account, no API key, no network at verify time.
 
+**The deal, plainly:** sealing is a taste. Your first 25 runs seal in your own workflow; run 26 stops until a license is installed. Plans: Starter $12/mo (500 sealed runs a month), Pro $49/mo (5,000), Eval $299/mo (unlimited). Paid plans add the watched record: a named collection page where your receipts are re-verified every day, dated from the day you enroll. Checking a receipt costs nothing and needs no account.
+
 ## Why
 
 An agent session's commands are the part of the run nobody can check afterwards: the SDK reports the session's results and outputs, but nothing seals the actual commands that ran. In Runseal's published [differential study](https://runseal.tech/differential-study), the same 4 candidates over 2 tasks (8 runs per condition, 16 receipts, the same host-side grader in both conditions) scored 4 of 8 in a leaky pipeline and 2 of 8 in a sealed one; the entire gap was an answer-echo cheat that the leaky pipeline passed and the sealed pipeline failed. Sealing does not make an agent honest, but it makes each command executed through Runseal checkable after the fact, to a customer, an auditor, or whoever has to sign off on the work.
@@ -130,6 +132,22 @@ The live session object exposes the same data: `session._inner.receipts` and `se
 The provider implements the SDK's provider contract (`BaseSandboxClient` / `BaseSandboxSession`) the way OpenAI's "Build a sandbox provider" guide prescribes. The client owns the staged workspace and the receipts directory as live configuration; serialized session state carries only the SDK's own fields (session id, manifest, snapshot), so a stored state can resume only through a live client your application constructs.
 
 Each `exec` snapshots the workspace, binds the snapshot and the exact command string into a Runseal run, executes it inside the sandbox, and syncs the resulting files back, so the workspace persists across commands and every command's receipt commits to the state it actually saw. File reads and writes through the SDK's session API operate on the same staged workspace and are bound into the next exec's receipt. Workspace persistence between stop and resume runs through the SDK's tar-based `persist_workspace` / `hydrate_workspace`.
+
+## Share the proof
+
+Store a receipt in the public registry and it gets a proof page anyone can open:
+
+```
+runseal publish receipts/<receipt-id>.json
+```
+
+Embed the badge for a stored receipt. This one re-verifies the receipt every time it loads, and shows the date it last checked:
+
+```
+[![Receipt verified](https://runseal-x402.rambo-ops.workers.dev/badge/<receipt-id>.svg)](<proof page URL from publish>)
+```
+
+For a receipt that is not stored in the registry, use the static badge instead: https://runseal.tech/assets/badge-receipt-verified.svg
 
 ## What is not supported, stated plainly
 

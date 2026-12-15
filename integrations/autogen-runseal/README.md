@@ -4,6 +4,8 @@ A Runseal code executor for [AutoGen](https://microsoft.github.io/autogen/): an 
 
 Guide: [sandbox for AutoGen agents with receipts](https://runseal.tech/sandbox-for-autogen).
 
+**The deal, plainly:** sealing is a taste. Your first 25 runs seal in your own workflow; run 26 stops until a license is installed. Plans: Starter $12/mo (500 sealed runs a month), Pro $49/mo (5,000), Eval $299/mo (unlimited). Paid plans add the watched record: a named collection page where your receipts are re-verified every day, dated from the day you enroll. Checking a receipt costs nothing and needs no account.
+
 ## Why
 
 An AutoGen agent that executes model-written code normally leaves the conversation as its only record: the block the model says it ran, and the output the framework pasted back. This executor changes what execution produces. Each block runs in the Runseal guest (PID, mount and network namespaces, egress deny-all), a host-side signer the guest cannot reach seals the run into a verifiable AER-1 receipt, and the executor collects the receipts in run order. The receipt proves which code produced the output the agent acted on, and anyone can check it later, free, with no account.
@@ -65,6 +67,22 @@ Sealing is a taste: your first 25 runs seal in your own workflow, run 26 stops u
 ## How it works
 
 The executor calls `runsealtech`'s `Sandbox.run_code` once per block: the code executes in the local runner's namespaces with egress denied, and the host-side recorder seals code, inputs, environment and outputs into the receipt as the run happens. A block whose program fails still produces an authentic receipt: the receipt attests the record, and the record states the failure and its exit code.
+
+## Share the proof
+
+Store a receipt in the public registry and it gets a proof page anyone can open:
+
+```
+runseal publish receipts/<receipt-id>.json
+```
+
+Embed the badge for a stored receipt. This one re-verifies the receipt every time it loads, and shows the date it last checked:
+
+```
+[![Receipt verified](https://runseal-x402.rambo-ops.workers.dev/badge/<receipt-id>.svg)](<proof page URL from publish>)
+```
+
+For a receipt that is not stored in the registry, use the static badge instead: https://runseal.tech/assets/badge-receipt-verified.svg
 
 ## Limitations, stated plainly
 
