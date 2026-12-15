@@ -3,11 +3,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A sandbox with an audit trail for agent evals | Runseal</title>
 <meta name="description" content="A sandbox with an audit trail for agent evals: a sealed receipt per run, evidence packs under one Merkle root, and a watched record that re-verifies the trail daily.">
-<link rel="canonical" href="https://runseal.tech/offline-verification-of-agent-runs">
+<link rel="canonical" href="https://runseal.tech/sandbox-with-audit-trail-for-agent-evals">
 <meta property="og:type" content="website"><meta property="og:title" content="A sandbox with an audit trail for agent evals">
 <meta property="og:description" content="A sandbox with an audit trail for agent evals: a sealed receipt per run, evidence packs under one Merkle root, and a watched record that re-verifies the trail daily.">
 <meta property="og:image" content="https://runseal.tech/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
-<meta property="og:url" content="https://runseal.tech/offline-verification-of-agent-runs">
+<meta property="og:url" content="https://runseal.tech/sandbox-with-audit-trail-for-agent-evals">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -598,7 +598,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 @media (max-width:700px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="assets/motion.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "Offline verification of agent runs", "item": "https://runseal.tech/offline-verification-of-agent-runs"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runseal.tech/"}, {"@type": "ListItem", "position": 2, "name": "A sandbox with an audit trail for agent evals", "item": "https://runseal.tech/sandbox-with-audit-trail-for-agent-evals"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you verify an AI agent run offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every Runseal receipt verifies offline with the free open source verifier: pip install runsealtech, then runseal verify receipt.json against the local file. The verifier recomputes the hashes over the code, inputs, environment and outputs and checks the Ed25519 seal over them. No account and no network are needed, and a changed record fails, naming the field that no longer matches. Evidence packs verify the same way with runseal verify-pack."}}]}</script>
 </head>
 <body>
