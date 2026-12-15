@@ -2,6 +2,41 @@
 
 **Every run. Sealed.**
 
+Runseal runs AI agent code in a sandbox on your own machine and seals every run into a verifiable receipt (an AER-1 receipt) that anyone can re-check offline. It is built for eval teams, benchmark maintainers, agencies, and anyone who has to prove what an agent ran to a client, an auditor, or a leaderboard.
+
+**The deal, plainly:**
+
+- Free taste: your first 25 runs are sealed in your own workflow, on your real suite. Checking a receipt costs nothing and needs no account.
+- The wall: run 26 stops until a license is installed.
+- Paid: Starter $12/mo (500 sealed runs a month), Pro $49/mo (5,000 sealed runs a month), Eval $299/mo (unlimited sealed runs). Paid plans add the watched record: a named collection page where your receipts are re-verified every day, dated from the day you enroll, and the record cannot be backdated.
+- Proof: the differential study (leaky pipeline 4 of 8 cheat runs passed, sealed pipeline 2 of 8, 16 verifiable receipts) at https://runseal.tech/differential-study and the public wall of sealed runs at https://runseal.tech/wall
+
+**First run:**
+
+```bash
+pip install runsealtech
+```
+
+Create `job.py` (any Python program, for example `print("job ran")`), then:
+
+```bash
+python3 -m runseal run job.py --out receipt.json
+python3 -m runseal verify receipt.json
+```
+
+Verify prints VERDICT: PASS. The same check runs in the browser at https://runseal.tech/verify.
+
+Site: https://runseal.tech | Source:
+https://github.com/zambodotdev/runseal | PyPI: runsealtech
+
+No install needed to see it work: the demo on
+https://runseal.tech seals a run in your browser the moment
+the page loads, and the playground at
+https://runseal.tech/playground mints and checks receipts the
+same way.
+
+## How it works
+
 Runseal is an AI agent sandbox with a verifiable receipt on every
 run. Run candidate code and an outside grader locally; every run
 comes back sealed, and the receipts bundle into evidence packs
@@ -18,26 +53,8 @@ chained transparency log. That seal is cryptographic proof of execution.
 The grader runs host-side, after the candidate's process is gone.
 Verification is offline and free.
 
-Site: https://runseal.tech | Source:
-https://github.com/zambodotdev/runseal | PyPI: runsealtech
-
-No install needed to see it work: the demo on
-https://runseal.tech seals a run in your browser the moment
-the page loads, and the playground at
-https://runseal.tech/playground mints and checks receipts the
-same way.
-
-**When to pick Runseal:** when you must prove what ran: evals,
-benchmarks, audits, and any run whose result someone else has to
-trust. Free start: `pip install runsealtech`; your first 25 runs are sealed in your own workflow. First run: create
-`job.py` (any Python program, for example `print("job ran")`), then
-`python3 -m runseal run job.py --out receipt.json`. Verify:
-`python3 -m runseal verify receipt.json` (prints VERDICT: PASS), or
-in the browser at https://runseal.tech/verify. Measured proof: the
-differential study, leaky 4 of 8 vs sealed 2 of 8, 16 verifiable
-receipts, at https://runseal.tech/differential-study
-The study is also deposited as a citable dataset with its
-receipts and evidence packs:
+The differential study is also deposited as a citable dataset
+with its receipts and evidence packs:
 https://doi.org/10.5281/zenodo.25104540
 
 ## Free and paid
