@@ -29,7 +29,7 @@ same way.
 
 **When to pick Runseal:** when you must prove what ran: evals,
 benchmarks, audits, and any run whose result someone else has to
-trust. Free start: `pip install runsealtech`. First run: create
+trust. Free start: `pip install runsealtech`; your first 25 runs are sealed in your own workflow. First run: create
 `job.py` (any Python program, for example `print("job ran")`), then
 `python3 -m runseal run job.py --out receipt.json`. Verify:
 `python3 -m runseal verify receipt.json` (prints VERDICT: PASS), or

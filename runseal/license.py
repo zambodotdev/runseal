@@ -255,13 +255,30 @@ def taste_message(home=None):
         "Your first %d runs are sealed, in your own workflow. The next one\n"
         "is where the free taste stops: this install has no sealed runs left\n"
         "without a license.\n"
-        "Pick the plan that fits and pay in one tap:\n"
+        "\n"
+        "Those %d receipts are the record of that work, and they stay yours.\n"
+        "Each is an AER-1 receipt, and anyone you hand one to can check it\n"
+        "offline: the code that ran, the output it produced, and whether a\n"
+        "byte has changed since it sealed. Checking a receipt costs nothing\n"
+        "and needs no account.\n"
+        "\n"
+        "From here there are two doors.\n"
+        "\n"
+        "Door one: watch those receipts, free for 72 hours. Enroll your\n"
+        "first project and its first %d receipts are re-verified every day\n"
+        "on a named collection page, with the dated record kept from the\n"
+        "day you enroll (it cannot be backdated). No card. Email\n"
+        "rambozambo@muse.ai with the subject \"Runseal trial enrollment\",\n"
+        "your project name and the receipt ids to enroll. If you have\n"
+        "already used the trial, its window has run, and door two is the\n"
+        "way on.\n"
+        "\n"
+        "Door two: a plan keeps the runs sealing, and the watched record\n"
+        "keeps running past the trial window. Pick the plan that fits and\n"
+        "pay in one tap:\n"
         "  Starter $12 once, 500 sealed runs a month: %s\n"
         "  Pro $49 once, 5,000 sealed runs a month: %s\n"
         "  Eval $299 once, unlimited sealed runs: %s\n"
-        "Every plan also carries the watched layer: a named collection page\n"
-        "where your enrolled receipts are re-verified every day, with the\n"
-        "dated record kept from the day you enroll (it cannot be backdated).\n"
         "Then claim in one send (project name plus license request):\n"
         "  %s\n"
         "Support answers with a first response within one business day.\n"
@@ -270,9 +287,21 @@ def taste_message(home=None):
         "  runseal activate license.json\n"
         "The very next runseal run seals, and bulk verify is on at your plan\n"
         "cap. No restart, no config edit, no second file.\n"
+        "\n"
         "Verification is never capped, on any plan or none: runseal verify,\n"
-        "verify-pack, publish and regrade are not metered."
-        % (TASTE_RUNS, STARTER_PAY_URL, PRO_PAY_URL, EVAL_PAY_URL, CLAIM_MAILTO)
+        "verify-pack, publish and regrade are not metered.\n"
+        "\n"
+        "The trial and the plans, side by side:\n"
+        "https://runseal.tech/sandbox-pricing-compared"
+        % (
+            TASTE_RUNS,
+            TASTE_RUNS,
+            TASTE_RUNS,
+            STARTER_PAY_URL,
+            PRO_PAY_URL,
+            EVAL_PAY_URL,
+            CLAIM_MAILTO,
+        )
     )
 
 

@@ -1,5 +1,6 @@
 """runseal CLI: run, verify, replay, regrade, evidence-pack,
-verify-pack, publish, manifest, redteam, migrate, pubkey, mcp.
+verify-pack, publish, manifest, redteam, migrate, pubkey, mcp,
+report.
 
 Exit codes: for `run` with no grader, the guest program's own exit
 code, passed through unchanged (a guest that exits 3 makes the CLI
@@ -279,6 +280,22 @@ def main(argv=None):
         type=int,
         default=30,
         help="seconds to wait for the registry per receipt (default 30)",
+    )
+
+    p_report = sub.add_parser(
+        "report",
+        help="render this install's sealed runs as one HTML page, every verdict recomputed now",
+        epilog="with no arguments it reports the receipts this install has "
+        "stored (a copy of every receipt it seals, kept since 0.6.5). "
+        "Pass receipt files to include runs sealed before that, or runs "
+        "from elsewhere. Exit 0 when every listed run verifies, 1 when "
+        "any fails or none are found.",
+    )
+    p_report.add_argument("receipts", nargs="*", help="receipt JSON files to include")
+    p_report.add_argument(
+        "--out",
+        default="runseal-report.html",
+        help="HTML file to write (default runseal-report.html)",
     )
 
     p_verify = sub.add_parser("verify", help="independently verify a receipt")
@@ -1169,6 +1186,31 @@ def main(argv=None):
                 "https://runseal.tech/sandbox-pricing-compared" % args.receipt,
             )
         return 0 if ok else 1
+
+    if args.cmd == "report":
+        from .report import collect_rows, render_report
+
+        rows, log_count = collect_rows(args.receipts)
+        if not rows:
+            print(
+                "FAIL: no sealed runs to report. This install has stored no "
+                "receipts yet (runsealtech 0.6.5 keeps a copy of every "
+                "receipt it seals), and no receipt files were passed. Seal "
+                "a run first (runseal run), or pass receipt files.",
+                file=sys.stderr,
+            )
+            return 1
+        page = render_report(rows, log_count)
+        with open(args.out, "w") as f:
+            f.write(page)
+        passed = sum(1 for r in rows if r["ok"])
+        print(
+            "report written to %s (%d sealed runs, %d PASS, %d FAIL; every "
+            "verdict recomputed at generation time)"
+            % (args.out, len(rows), passed, len(rows) - passed),
+            file=sys.stderr,
+        )
+        return 0 if passed == len(rows) else 1
 
     if args.cmd == "replay":
         try:

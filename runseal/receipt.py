@@ -467,6 +467,38 @@ def append_ledger(record, path=None):
     return path
 
 
+def receipts_dir(home=None):
+    """The install's own receipt store (0.6.5): one file per
+    sealed receipt, beside the transparency log and the ledger.
+    The log carries the chain and the ledger carries the metering;
+    this directory carries the artifacts themselves, so the
+    install can report on its own runs (runseal report) without
+    depending on wherever each --out file landed."""
+    return os.path.join(home or key_dir(), "receipts")
+
+
+def store_receipt_copy(receipt, home=None):
+    """Keep a copy of a freshly sealed receipt in the install's
+    own store. Never raises and never blocks the seal: a run that
+    sealed must not fail because its copy could not be kept, so
+    any failure here returns None and the receipt still stands."""
+    try:
+        d = receipts_dir(home)
+        os.makedirs(d, mode=0o700, exist_ok=True)
+        path = os.path.join(d, receipt["id"] + ".json")
+        tmp = path + ".tmp"
+        with open(tmp, "w") as f:
+            f.write(json.dumps(receipt, indent=2, sort_keys=True))
+        try:
+            os.chmod(tmp, 0o600)
+        except Exception:
+            pass
+        os.replace(tmp, path)
+        return path
+    except Exception:
+        return None
+
+
 def build_payload(run, signer_mode, pk=None):
     """Pure construction of the AER-1 canonical payload (the object
     whose canonical bytes the output_hash commits to and the signer
@@ -644,6 +676,7 @@ def build_receipt(run, seed=None, pk=None, log=None):
 
         receipt = signer.seal_run(run)
     _append_ledger_for(run, receipt)
+    store_receipt_copy(receipt)
     return receipt
 
 
