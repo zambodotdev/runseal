@@ -651,7 +651,7 @@ FAIL: refusing to pack an incomplete set against its manifest: a receipt (code_s
 exit 1</code></pre>
 <h2>Next steps</h2>
 <p>To see what a sealed eval record looks like end to end, read the <a href="/pilot">pilot</a> page, or check any receipt yourself in the free <a href="/verify">verifier</a>. No account is needed to verify.</p>
-<h2>Questions, answered first</h2>
+<h2>Questions and answers</h2>
 <p><strong>How do I verify LLM eval results are not cherry-picked?</strong><br>Ask for a manifest created before the runs and an evidence pack built against it with --all, then run verify-pack and read the completeness and whole-log coverage lines.</p>
 <p><strong>What if a task really failed?</strong><br>It stays in the pack. A failure is reported, not removed; packing refuses an incomplete set.</p>
 <p><strong>Does this stop someone choosing easy tasks up front?</strong><br>No. It shows every committed task was reported. Whether the task set is fair is a separate review question.</p>

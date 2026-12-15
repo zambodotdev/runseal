@@ -675,7 +675,7 @@ VERDICT: PASS (the reference passed and every cheat was refused)</code></pre>
 <p>Put a small table in the release notes: one row per task, the old version's verdict and the new version's verdict. Link both packs, both manifests and your public key, so anyone can check the rows.</p>
 <h2>Next steps</h2>
 <p>To see what a sealed eval record looks like end to end, read the <a href="/pilot">pilot</a> page, or check any receipt yourself in the free <a href="/verify">verifier</a>. No account is needed to verify.</p>
-<h2>Questions, answered first</h2>
+<h2>Questions and answers</h2>
 <p><strong>How do I prove model improvement between versions?</strong><br>Commit the task set and grader in a manifest before running, run both versions against the same committed tasks with the same host-side grader, and build one evidence pack per version. Reviewers check each pack with verify-pack and compare the grader verdicts task by task.</p>
 <p><strong>How does a reviewer know both versions ran the same tasks?</strong><br>Each manifest lists a code_sha256 for every task and for the grader, so the reviewer compares those hashes across the two manifests.</p>
 <p><strong>What if a task was changed between versions?</strong><br>Packing against the manifest refuses it: a receipt that matches no pre-registered task is rejected.</p>

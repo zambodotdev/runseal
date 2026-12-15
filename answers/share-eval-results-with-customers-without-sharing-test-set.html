@@ -659,7 +659,7 @@ exit 1</code></pre>
 <p>Publish the hash when you share the results. When you rotate or reveal the set, the customer can check it matches the hash they were given.</p>
 <h2>Next steps</h2>
 <p>To see what a sealed eval record looks like end to end, read the <a href="/pilot">pilot</a> page, or check any receipt yourself in the free <a href="/verify">verifier</a>. No account is needed to verify.</p>
-<h2>Questions, answered first</h2>
+<h2>Questions and answers</h2>
 <p><strong>How to share eval results with customers without sharing test set?</strong><br>Keep the hidden cases in a separate file, have the host-side grader print the test file's hash, and share the evidence pack, the manifest, your public key and that hash. The customer checks the results without seeing the cases.</p>
 <p><strong>Will publishing receipts reveal my hidden tests?</strong><br>Not if the tests live in a separate file. The receipt seals the grader's code and its output, so keep the cases out of the grader code and print their hash instead.</p>
 <p><strong>Can the customer confirm the same tests were used for every run?</strong><br>Yes. The grader's test hash is sealed into every receipt, so every run shows the same hash.</p>
