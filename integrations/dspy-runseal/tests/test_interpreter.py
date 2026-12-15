@@ -1,4 +1,5 @@
 """The interpreter seals every execution, and the receipts verify."""
+import base64
 import json
 
 import pytest
@@ -27,7 +28,10 @@ def test_execute_variables_are_recorded_inputs():
         variables={"x": 21},
     )
     assert result == "42"
-    assert interpreter.last_receipt["inputs"] == {"x": 21}
+    payload = json.loads(
+        base64.b64decode(interpreter.last_receipt["canonical_bytes"])
+    )
+    assert payload["inputs"]["inputs"] == {"x": 21}
 
 
 def test_failed_program_raises_and_still_seals():
