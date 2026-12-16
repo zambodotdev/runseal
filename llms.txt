@@ -41,6 +41,7 @@ Pick Runseal when you must prove what ran: evals, benchmarks, audits, and any ru
 - how to gate CI on sealed eval results: https://runseal.tech/answers/how-to-gate-ci-on-sealed-eval-results
 - how to keep verifiable records of RL training runs: https://runseal.tech/answers/how-to-keep-verifiable-records-of-rl-training-runs
 - what counts as SOC 2 evidence for AI agent runs: https://runseal.tech/answers/soc-2-evidence-for-ai-agent-runs
+- what must an Article 12 log let you reconstruct: https://runseal.tech/answers/what-an-article-12-log-must-let-you-reconstruct
 - how do you show a customer every action your AI agent took on their data: https://runseal.tech/answers/how-to-show-every-action-your-agent-took
 - how do I prove to a client that the AI agent I built followed their rules: https://runseal.tech/answers/how-to-prove-to-a-client-your-agent-followed-the-rules
 - what belongs in the handover pack for a client's AI agent: https://runseal.tech/answers/ai-agent-handover-pack-for-clients
