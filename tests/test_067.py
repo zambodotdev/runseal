@@ -73,7 +73,7 @@ def _state(home):
 
 class TestVersion067(unittest.TestCase):
     def test_version_is_067(self):
-        self.assertEqual(runseal.__version__, "0.6.7")
+        self.assertEqual(runseal.__version__, "0.6.8")
 
     def test_version_flag(self):
         import contextlib
@@ -86,7 +86,7 @@ class TestVersion067(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.6.7\n")
+        self.assertEqual(out.getvalue(), "runseal 0.6.8\n")
 
 
 class ParallelTaste(unittest.TestCase):

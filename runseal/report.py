@@ -12,6 +12,16 @@ receipt is anchored in it. A stored receipt whose bytes were
 edited after it sealed therefore shows FAIL on the page, with the
 check that caught the edit named in its verify detail.
 
+A file passed explicitly is verified byte for byte as given
+(0.6.8). Before 0.6.8 the stored copies were read first and the
+dedup by receipt id let a stored copy shadow a passed file with
+the same id, so a tampered file handed to report on the machine
+that sealed it was judged by the genuine stored copy and showed
+PASS. Now the passed files are read first and win the dedup; a
+stored copy is cross-referenced (the transparency log anchor)
+but never substituted, and when a passed file's bytes differ
+from the stored copy under the same id the row says so.
+
 The page is a snapshot. It does not update itself, and its footer
 says so, next to the watched record that does stay current.
 """
@@ -90,21 +100,47 @@ def collect_rows(extra_paths=(), home=None):
         if isinstance(e, dict) and e.get("receipt_id"):
             by_id[e["receipt_id"]] = e
 
-    sources = []  # (label, path)
+    # The stored copies, parsed, by receipt id, read once so a
+    # passed file can be compared against the copy this install
+    # kept under the same id (cross-reference only, never a
+    # substitute for the bytes handed in). The comparison is on
+    # the parsed receipt, so a file that merely reserializes the
+    # same receipt counts as the same receipt.
+    stored_env_by_id = {}
+    stored_paths = []
     d = receipts_dir(home)
     if os.path.isdir(d):
         for name in sorted(os.listdir(d)):
             if name.endswith(".json"):
-                sources.append((name[: -len(".json")], os.path.join(d, name)))
+                stored_paths.append(os.path.join(d, name))
+    for path in stored_paths:
+        try:
+            with open(path, "rb") as f:
+                env = json.loads(f.read())
+            if isinstance(env, dict) and env.get("id"):
+                stored_env_by_id.setdefault(env["id"], env)
+        except Exception:
+            continue
+
+    # Passed files come first: the dedup by receipt id below keeps
+    # the first row per id, so a file handed to report is the row
+    # that gets verified, byte for byte as given, and the stored
+    # copy with the same id fills nothing in for it. Stored
+    # receipts follow, for the ids nobody passed.
+    sources = []  # (label, path, explicit)
     for p in extra_paths:
-        sources.append((os.path.basename(p), p))
+        sources.append((os.path.basename(p), p, True))
+    for path in stored_paths:
+        name = os.path.basename(path)
+        sources.append((name[: -len(".json")], path, False))
 
     rows = []
     seen_ids = set()
-    for label, path in sources:
+    for label, path, explicit in sources:
         try:
             with open(path, "rb") as f:
-                envelope = json.loads(f.read())
+                raw = f.read()
+            envelope = json.loads(raw)
             if not isinstance(envelope, dict):
                 raise ValueError("not a JSON object")
         except Exception as e:
@@ -117,9 +153,13 @@ def collect_rows(extra_paths=(), home=None):
                     "language": "",
                     "ok": False,
                     "reasons": [
-                        "FAIL: the stored copy at %s is not a readable receipt "
+                        "FAIL: %s at %s is not a readable receipt "
                         "(%s); it cannot be verified, so it does not pass"
-                        % (path, e)
+                        % (
+                            "the file passed in" if explicit else "the stored copy",
+                            path,
+                            e,
+                        )
                     ],
                     "output_hash": None,
                     "anchored": False,
@@ -150,6 +190,15 @@ def collect_rows(extra_paths=(), home=None):
                 "transparency log, so it was verified standalone; its log "
                 "position is unproven here"
             ]
+        if explicit:
+            stored_env = stored_env_by_id.get(rid)
+            if stored_env is not None and stored_env != envelope:
+                reasons = list(reasons) + [
+                    "note: the bytes of the file passed in differ from "
+                    "the copy this install stored under the same receipt "
+                    "id; the verdict above is computed on the file as "
+                    "passed, byte for byte"
+                ]
         rows.append(
             {
                 "id": rid,
