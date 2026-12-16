@@ -1,6 +1,6 @@
 # openai-agents-runseal
 
-A Runseal sandbox provider for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/). Plug it into `SandboxRunConfig` and every command the SDK executes in the session runs sealed: a verifiable receipt (an AER-1 receipt, signed host-side with Ed25519) binds the exact command, the workspace snapshot it ran against, and its outputs, and the session's receipts collect into an evidence pack anyone can verify offline. No Runseal account, no API key, no network at verify time.
+A Runseal sandbox provider for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/). Plug it into `SandboxRunConfig` and every command the SDK executes in the session runs sealed: a verifiable receipt (an AER-1 receipt, signed host-side with Ed25519) binds the exact command, the workspace snapshot it ran against, and its outputs, and the session's receipts collect into an evidence pack anyone can verify offline. No Runseal account and no Runseal API key, and no network at verify time. The Runner path below uses your own OpenAI API key, set `OPENAI_API_KEY` before you run it; the first sealed run further down needs no model and no key at all.
 
 **The deal, plainly:** sealing is a taste. Your first 25 runs seal in your own workflow; run 26 stops until a license is installed. Plans: Starter $12/mo (500 sealed runs a month), Pro $49/mo (5,000), Eval $299/mo (unlimited). Paid plans add the watched record: a named collection page where your receipts are re-verified every day, dated from the day you enroll. Checking a receipt costs nothing and needs no account.
 
@@ -184,6 +184,10 @@ One core, one receipt format, a package for each stack:
 - [langchain-runseal](https://pypi.org/project/langchain-runseal/): the sealed sandbox backend for LangChain Deep Agents.
 - [harbor-runseal](https://pypi.org/project/harbor-runseal/): the sealed environment for Harbor trials and verifier runs.
 - [openai-agents-runseal](https://pypi.org/project/openai-agents-runseal/): the sealed sandbox client for the OpenAI Agents SDK (this package).
+- [crewai-runseal](https://pypi.org/project/crewai-runseal/): the sealed code tool for CrewAI.
+- [autogen-runseal](https://pypi.org/project/autogen-runseal/): the sealed code executor for AutoGen.
+- [smolagents-runseal](https://pypi.org/project/smolagents-runseal/): the sealed code executor for smolagents.
+- [pydantic-ai-runseal](https://pypi.org/project/pydantic-ai-runseal/): the sealed workspace backend for Pydantic AI.
 
 Install only the package your stack uses. The receipts verify the same way everywhere.
 

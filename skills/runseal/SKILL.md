@@ -373,9 +373,11 @@ storing and looking up receipts in the registry; manifests, evidence
 packs, the host-side grader and the cheat corpus (`python3 -m runseal
 redteam`, which runs the maintained cheat corpus against your grader and
 reference solution; see its `--help`). None of that sits behind a plan.
-Sealing is the one metered action. Verification is free and unlimited: verify, verify-pack, publish and regrade are never capped: your first 25 runs, sealed, in your
-own workflow, are free; run 26 is where the workflow would stop without
-a license (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited).
+Sealing is the one metered action. Checking a receipt costs nothing and
+needs no account, and verify, verify-pack, publish and regrade are never
+capped: your first 25 runs, sealed, in your own workflow, are the taste;
+run 26 is where the workflow stops without a license (Starter 500
+sealed runs a month, Pro 5,000, Eval unlimited).
 A license is a signed JSON file installed with `runseal activate` and
 verified offline; the next run after activation seals, no restart.
 

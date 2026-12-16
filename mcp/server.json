@@ -18,7 +18,17 @@
     "status": "planned with the hosted service, not live yet"
   },
   "about": "Runseal is the receipt-native AI agent sandbox. Every run returns a verifiable AER-1 receipt binding code, inputs, environment and outputs, checkable offline by anyone.",
-  "free": "Free package on PyPI: pip install runsealtech (version 0.6.6). Your first 25 runs sealed free in your own workflow; verification free and unlimited, with no account.",
+  "free": "Free package on PyPI: pip install runsealtech (version 0.6.8). Your first 25 runs sealed in your own workflow; checking a receipt costs nothing and needs no account.",
+  "taste_and_wall": "Sealing is the one metered action, over MCP exactly as on the CLI: run_code seals your first 25 runs in your own workflow, and run 26 refuses until a license is installed with runseal activate license.json (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). The license file also carries your bulk verify enrollment token, and the one activate command installs both.",
+  "client_config": {
+    "mcpServers": {
+      "runseal": {
+        "command": "runseal-mcp",
+        "args": []
+      }
+    }
+  },
+  "first_call": "Add client_config to your MCP client's server config, restart the client, then call the run_code tool with code to run. The tool result carries the output and the sealed receipt for that run.",
   "pricing": {
     "Hobby": {
       "usd_per_month": 0

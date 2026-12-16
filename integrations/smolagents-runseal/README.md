@@ -16,6 +16,8 @@ Runseal's published [differential study](https://runseal.tech/differential-study
 pip install smolagents-runseal
 ```
 
+The install above also installs runsealtech, so the `runseal` command used below is already on your path.
+
 From source instead:
 
 ```bash
@@ -51,22 +53,30 @@ from smolagents_runseal import RunsealPythonExecutor
 
 executor = RunsealPythonExecutor(receipts_dir="receipts")
 agent = CodeAgent(
-    tools=[...],
-    model=my_model,
+    tools=[],  # or the tools your agent already uses
+    model=my_model,  # the model your app already uses
     executor=executor,
 )
 
 answer = agent.run("Add 20 and 22 for me.")
 
-# After any run:
+# Every code action in that run sealed a receipt:
 for receipt_id, verified in executor.verify_all():
     print(receipt_id, verified)
 ```
 
+Save it as `sealed_agent.py` with your model in place and run it:
+
+```bash
+python sealed_agent.py
+```
+
+The first code action the agent executes is your first sealed run. Swap
+the task string for the task your workflow already gives the agent.
+
 Each code action is one run and one receipt. The executor returns a standard smolagents `CodeOutput`: `output` is the value of the action's last expression (or the value passed to `final_answer(...)`, with `is_final_answer` set), and `logs` is everything the action printed. A failing action still seals a receipt and then raises smolagents' `InterpreterError`, so the agent reports it the usual way. With `receipts_dir` set, each receipt is also written there as JSON. Verify any receipt offline, with no account:
 
 ```bash
-pip install runsealtech
 runseal verify receipts/<receipt-id>.json
 ```
 

@@ -30,6 +30,8 @@ maintainer.
 pip install pydantic-ai-runseal
 ```
 
+The install above also installs runsealtech, so the `runseal` command used below is already on your path.
+
 From source instead:
 
 ```
@@ -79,6 +81,15 @@ async def main():
 asyncio.run(main())
 ```
 
+Save that as `sealed_backend.py`, point the workspace at your own
+project folder, and run it:
+
+```bash
+python sealed_backend.py
+```
+
+That run is your first sealed run, inside your own workspace.
+
 The capability serves refs of provider `runseal` and declines every
 other provider's ref. A backend built with a ref attaches to the
 workspace it names and never creates a replacement: if that
@@ -103,7 +114,6 @@ missing program exits 127.
 Verify any receipt offline, with no account:
 
 ```
-pip install runsealtech
 runseal verify receipts/<receipt-id>.json
 ```
 

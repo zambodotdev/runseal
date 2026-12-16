@@ -32,6 +32,8 @@ and the whole set checkable offline by anyone, free.
 pip install harbor-runseal
 ```
 
+The install above also installs runsealtech, so the `runseal` command used below is already on your path.
+
 From source instead:
 
 ```
@@ -61,9 +63,13 @@ environment = {
 ```
 
 A complete, runnable sample (a terminal-bench-style task, the oracle
-agent, and offline pack verification) ships in `examples/`:
+agent, and offline pack verification) ships in the repository, under
+`examples/`. The pip install above does not include it, so run it from a
+repository checkout:
 
-```
+```bash
+git clone https://github.com/zambodotdev/runseal
+cd runseal/integrations/harbor-runseal
 python examples/run_sample_trial.py
 ```
 
@@ -83,7 +89,6 @@ Everything lands in the receipts directory (default:
 Verify any of it offline, with no account:
 
 ```
-pip install runsealtech
 runseal verify-pack verifier-evidence-pack.json
 runseal verify <receipt-id>.json
 ```
@@ -178,6 +183,10 @@ One core, one receipt format, a package for each stack:
 - [langchain-runseal](https://pypi.org/project/langchain-runseal/): the sealed sandbox backend for LangChain Deep Agents.
 - [harbor-runseal](https://pypi.org/project/harbor-runseal/): the sealed environment for Harbor trials and verifier runs (this package).
 - [openai-agents-runseal](https://pypi.org/project/openai-agents-runseal/): the sealed sandbox client for the OpenAI Agents SDK.
+- [crewai-runseal](https://pypi.org/project/crewai-runseal/): the sealed code tool for CrewAI.
+- [autogen-runseal](https://pypi.org/project/autogen-runseal/): the sealed code executor for AutoGen.
+- [smolagents-runseal](https://pypi.org/project/smolagents-runseal/): the sealed code executor for smolagents.
+- [pydantic-ai-runseal](https://pypi.org/project/pydantic-ai-runseal/): the sealed workspace backend for Pydantic AI.
 
 Install only the package your stack uses. The receipts verify the same way everywhere.
 

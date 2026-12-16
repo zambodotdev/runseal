@@ -28,6 +28,8 @@ auditor, or a benchmark maintainer.
 pip install langchain-runseal
 ```
 
+The install above also installs runsealtech, so the `runseal` command used below is already on your path.
+
 From source instead:
 
 ```
@@ -36,7 +38,8 @@ pip install git+https://github.com/zambodotdev/runseal#subdirectory=integrations
 
 ## Direct use, no model needed
 
-The sandbox is useful on its own, in three lines:
+The sandbox is useful on its own, in three lines. Save them as
+`sealed_run.py` and run the file:
 
 ```python
 from langchain_runseal import RunsealSandbox
@@ -46,6 +49,13 @@ result = sandbox.execute("echo hello && echo $((6 * 7))")
 print(result.output)               # hello, then 42
 print(sandbox.receipts[0]["id"])   # the sealed run's receipt id
 ```
+
+```bash
+python sealed_run.py
+```
+
+That first `execute` is your first sealed run, inside your own code. Swap
+the command string for the command your workflow already runs.
 
 Every `execute` is a sealed run; `sandbox.receipts` holds the receipt of
 each one, checkable offline with `runseal verify`.
@@ -115,7 +125,6 @@ and `sandbox.receipts_dir` returns its exact path.
 Verify any receipt offline, with no account:
 
 ```
-pip install runsealtech
 runseal verify <receipts-dir>/<receipt-id>.json
 ```
 
@@ -148,6 +157,10 @@ One core, one receipt format, a package for each stack:
 - [langchain-runseal](https://pypi.org/project/langchain-runseal/): the sealed sandbox backend for LangChain Deep Agents (this package).
 - [harbor-runseal](https://pypi.org/project/harbor-runseal/): the sealed environment for Harbor trials and verifier runs.
 - [openai-agents-runseal](https://pypi.org/project/openai-agents-runseal/): the sealed sandbox client for the OpenAI Agents SDK.
+- [crewai-runseal](https://pypi.org/project/crewai-runseal/): the sealed code tool for CrewAI.
+- [autogen-runseal](https://pypi.org/project/autogen-runseal/): the sealed code executor for AutoGen.
+- [smolagents-runseal](https://pypi.org/project/smolagents-runseal/): the sealed code executor for smolagents.
+- [pydantic-ai-runseal](https://pypi.org/project/pydantic-ai-runseal/): the sealed workspace backend for Pydantic AI.
 
 Install only the package your stack uses. The receipts verify the same way everywhere.
 

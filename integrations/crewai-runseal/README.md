@@ -18,6 +18,8 @@ Runseal's published [differential study](https://runseal.tech/differential-study
 pip install crewai-runseal
 ```
 
+The install above also installs runsealtech, so the `runseal` command used below is already on your path.
+
 From source instead:
 
 ```bash
@@ -79,7 +81,6 @@ The agent calls the tool with `code` (and optionally `language`, `python` or `ja
 With `receipts_dir` set, each receipt is also written there as JSON, one file per receipt id. Verify any receipt offline, with no account:
 
 ```bash
-pip install runsealtech
 runseal verify receipts/<receipt-id>.json
 ```
 

@@ -18,6 +18,8 @@ Runseal's published [differential study](https://runseal.tech/differential-study
 pip install autogen-runseal
 ```
 
+The install above also installs runsealtech, so the `runseal` command used below is already on your path.
+
 From source instead:
 
 ```bash
@@ -39,26 +41,39 @@ with autogen_core CodeBlock objects, needs neither.
 ## Use
 
 ```python
+import asyncio
 from autogen_agentchat.agents import CodeExecutorAgent
+from autogen_agentchat.messages import TextMessage
+from autogen_core import CancellationToken
 from autogen_runseal import RunsealCodeExecutor
 
 executor = RunsealCodeExecutor(receipts_dir="receipts")
 agent = CodeExecutorAgent(
     name="executor",
     code_executor=executor,
-    model_client=my_model_client,
+    model_client=my_model_client,  # the model client your app already uses
     supported_languages=["python"],
 )
 
-# After any run:
-for receipt_id, verified in executor.verify_all():
-    print(receipt_id, verified)
+async def main():
+    response = await agent.on_messages(
+        [TextMessage(content="Run the test suite and report what fails.", source="user")],
+        CancellationToken(),
+    )
+    print(response.chat_message.content)
+    # Every code block the agent executed in that run sealed a receipt:
+    for receipt_id, verified in executor.verify_all():
+        print(receipt_id, verified)
+
+asyncio.run(main())
 ```
+
+Save it with your app's model client in place and run the file. The first
+code block the agent executes is your first sealed run.
 
 Each block is one run and one receipt. Outputs are concatenated in block order; the result's exit code is the first non-zero block's. With `receipts_dir` set, each receipt is also written there as JSON. Verify any receipt offline, with no account:
 
 ```bash
-pip install runsealtech
 runseal verify receipts/<receipt-id>.json
 ```
 

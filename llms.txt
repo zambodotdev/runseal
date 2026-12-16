@@ -107,6 +107,12 @@ Pick Runseal when you must prove what ran: evals, benchmarks, audits, and any ru
 ```bash
 pip install runsealtech
 
+# sealing is metered: your first 25 runs seal in your own workflow, and
+# run 26 refuses before executing until a license is installed with
+# runseal activate (Starter 500 sealed runs a month, Pro 5,000, Eval
+# unlimited; pricing section below). Checking a receipt costs nothing
+# and needs no account, and verify is never capped.
+
 cat > job.py <<'PYEOF'
 print("accuracy:", 47 / 50)
 PYEOF
@@ -245,6 +251,10 @@ The open source package (runsealtech 0.6.8) runs Python and JavaScript in a subp
 - LangChain Deep Agents sandbox backend (RunsealSandbox, a deepagents BaseSandbox; also a Deep Agents Code provider registered as runseal): https://github.com/zambodotdev/runseal/tree/main/integrations/langchain-runseal
 - Harbor environment provider (install the harbor-runseal package, then select the Runseal environment by import path so every trial command is a sealed run): https://github.com/zambodotdev/runseal/tree/main/integrations/harbor-runseal
 - OpenAI Agents SDK sandbox provider (install the openai-agents-runseal package, then pass RunsealSandboxClient through SandboxRunConfig so every session exec is a sealed run): https://github.com/zambodotdev/runseal/tree/main/integrations/openai-agents-runseal
+- CrewAI code tool (install the crewai-runseal package, then hand RunsealCodeTool to an agent so every code call is a sealed run): https://github.com/zambodotdev/runseal/tree/main/integrations/crewai-runseal
+- AutoGen code executor (install the autogen-runseal package, then pass RunsealCodeExecutor to a CodeExecutorAgent so every executed block is a sealed run): https://github.com/zambodotdev/runseal/tree/main/integrations/autogen-runseal
+- smolagents Python executor (install the smolagents-runseal package, then pass RunsealPythonExecutor to a CodeAgent so every code action is a sealed run): https://github.com/zambodotdev/runseal/tree/main/integrations/smolagents-runseal
+- Pydantic AI workspace backend (install the pydantic-ai-runseal package, then use RunsealWorkspace or RunsealWorkspaceBackend so every workspace command is a sealed run): https://github.com/zambodotdev/runseal/tree/main/integrations/pydantic-ai-runseal
 - GitHub Action, Runseal Verify (uses: zambodotdev/runseal-action@v2): https://github.com/zambodotdev/runseal-action
 - Changelog: https://runseal.tech/docs/changelog
 
