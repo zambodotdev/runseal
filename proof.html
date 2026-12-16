@@ -639,15 +639,15 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 <h1>Check the receipt, then pay.</h1>
 <p class="lead"><strong>In short:</strong> Do not trust the agent's report. Trust its receipt: what ran, what it produced, and how it ended, sealed so no one can edit it after the run. If the receipt checks out, pay.</p>
 <p class="lead">Open a receipt on this page and it is checked in your browser, on the spot. You see what ran, what it produced, and whether the record was changed after the run. No trust in the sender, and no trust in us, is needed.</p>
-</section><div class="card">
+</section><h2>The proof</h2>
+<div class="card" id="proof-panel"><p>Loading the receipt and verifying it in your browser. Nothing is sent anywhere; the checks run here.</p></div>
+<div class="card">
 <p><img src="assets/badge-receipt-verified.svg" alt="Receipt verified badge" width="168" height="28"></p>
 <p>Want to show a checked receipt on your own page? Use this badge:</p>
 <pre>[![Receipt verified](https://runseal.tech/assets/badge-receipt-verified.svg)](https://runseal.tech/proof?r=assets/receipts/wall-eval-score.json)</pre>
 <p class="small">For a receipt stored in the registry there is a live badge: <code>https://runseal-x402.rambo-ops.workers.dev/badge/&lt;receipt-id&gt;.svg</code> re-verifies the receipt every time it renders, and shows FAILED in the open if it no longer verifies; the static badge above is a fixed image that never changes. When the proof panel on this page verifies a registry receipt, the badge markdown it hands you is the live one.</p>
 <p class="small">The rule that keeps the badge worth anything: only badge a receipt this page verifies. If a receipt does not verify, this page says FAIL in the open, with the check that failed. A badge over a failing proof page is a claim anyone can falsify in one click, which is exactly the point.</p>
 </div>
-<h2>The proof</h2>
-<div class="card" id="proof-panel"><p>Loading the receipt and verifying it in your browser. Nothing is sent anywhere; the checks run here.</p></div>
 <p class="small">The <code>?r</code> parameter takes a receipt JSON: a path on this site, or a receipt URL on <a href="registry">the Runseal registry</a> (runseal-registry.netlify.app). Other addresses are not loaded; a proof page on this domain only ever vouches for receipts it can name. No parameter: <a href="proof?r=assets/receipts/wall-eval-score.json">see a live proof for a real sealed eval receipt</a>. The full verifier, for pasting any receipt: <a href="verify">runseal.tech/verify</a>. Offline, the same verdict: <code>python3 -m runseal verify receipt.json</code>.</p>
 <h2>What this page checks</h2>
 <p>This page rebuilds the fingerprints of the code, the inputs and the outputs from the receipt itself, and checks the seal that locks them. It then shows how the run ended, and the score the checker gave it if the run was a scored test. The full technical list, every AER-1 check, the Ed25519 seal and the transparency log entry, is in the <a href="docs/receipts">receipts doc</a> for technical readers.</p>
