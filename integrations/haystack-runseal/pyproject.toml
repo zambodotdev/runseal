@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "haystack-runseal"
-version = "0.1.0"
+version = "0.1.1"
 description = "A Runseal code runner component for Haystack: every run a pipeline or agent executes is sealed into a verifiable AER-1 receipt."
 readme = "README.md"
 requires-python = ">=3.10"
