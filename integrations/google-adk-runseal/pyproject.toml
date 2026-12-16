@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "google-adk-runseal"
+version = "0.1.0"
+description = "A Runseal code tool for Google ADK: every code execution an ADK agent makes is a sealed run and produces a verifiable AER-1 receipt."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Brennan Zambo", email = "brennanzambo@zambo.dev" },
+]
+keywords = [
+    "google-adk",
+    "ai-agents",
+    "sandbox",
+    "code-execution",
+    "verifiable-receipts",
+    "aer-1",
+    "agent-execution",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "google-adk>=2.0,<3.0",
+    "runsealtech>=0.6.0",
+]
+
+[project.urls]
+Homepage = "https://runseal.tech"
+Source = "https://github.com/zambodotdev/runseal"
+
+[tool.setuptools]
+packages = ["google_adk_runseal"]
