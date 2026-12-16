@@ -350,6 +350,14 @@ One core, one receipt format, a package for each stack:
 - [langchain-runseal](https://pypi.org/project/langchain-runseal/): the sealed sandbox backend for LangChain Deep Agents.
 - [harbor-runseal](https://pypi.org/project/harbor-runseal/): the sealed environment for Harbor trials and verifier runs.
 - [openai-agents-runseal](https://pypi.org/project/openai-agents-runseal/): the sealed sandbox client for the OpenAI Agents SDK.
+- [crewai-runseal](https://pypi.org/project/crewai-runseal/): the sealed code tool for CrewAI.
+- [autogen-runseal](https://pypi.org/project/autogen-runseal/): the sealed code executor for AutoGen.
+- [smolagents-runseal](https://pypi.org/project/smolagents-runseal/): the sealed code executor for smolagents.
+- [pydantic-ai-runseal](https://pypi.org/project/pydantic-ai-runseal/): the sealed workspace backend for Pydantic AI.
+- [llamaindex-runseal](https://pypi.org/project/llamaindex-runseal/): the sealed code tool for LlamaIndex.
+- [dspy-runseal](https://pypi.org/project/dspy-runseal/): the sealed code interpreter for DSPy.
+- [haystack-runseal](https://pypi.org/project/haystack-runseal/): the sealed code runner component for Haystack.
+- [google-adk-runseal](https://pypi.org/project/google-adk-runseal/): the sealed code tool for Google ADK.
 
 Install only the package your stack uses. The receipts verify the same way everywhere.
 

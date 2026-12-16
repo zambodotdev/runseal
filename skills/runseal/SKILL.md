@@ -456,5 +456,7 @@ subcommand with --help).
   https://runseal.tech/agent.json. Docs: https://runseal.tech/docs.
 - The package also ships an MCP server on stdio:
   `python3 -m runseal mcp` (tools run_code and verify_receipt; run_code seals and counts toward the same 25 run taste and license as the CLI, verify_receipt is never capped), plus
-  Inspect AI and LangChain integrations in the repository:
-  https://github.com/zambodotdev/runseal
+  twelve integration packages in the repository (Inspect AI, LangChain,
+  Harbor, OpenAI Agents, CrewAI, AutoGen, smolagents, Pydantic AI,
+  LlamaIndex, DSPy, Haystack and Google ADK):
+  https://github.com/zambodotdev/runseal/tree/main/integrations

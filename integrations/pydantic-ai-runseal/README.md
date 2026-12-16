@@ -49,22 +49,10 @@ below, need no key and no provider package.
 
 ## Quick start
 
-Pass the backend a path to a directory that exists. A leading "~" is expanded to your home directory before use.
-
-
-As a capability, the shape Pydantic AI ships workspaces in:
-
-```python
-from pydantic_ai import Agent
-from pydantic_ai_runseal import RunsealWorkspace
-
-agent = Agent(
-    "anthropic:claude-opus-5-5",
-    capabilities=[RunsealWorkspace("~/project", receipts_dir="receipts")],
-)
-```
-
-Or pass the backend to a run directly:
+Start with the backend on its own: the direct run below is a complete
+first sealed run, with no agent and no model. Pass the backend a path
+to a directory that exists. A leading "~" is expanded to your home
+directory before use.
 
 ```python
 import asyncio
@@ -89,6 +77,23 @@ python sealed_backend.py
 ```
 
 That run is your first sealed run, inside your own workspace.
+
+Then wire the capability into your agent, the shape Pydantic AI ships
+workspaces in:
+
+```python
+from pydantic_ai import Agent
+from pydantic_ai_runseal import RunsealWorkspace
+
+agent = Agent(
+    "anthropic:claude-opus-5-5",
+    capabilities=[RunsealWorkspace("~/project", receipts_dir="receipts")],
+)
+```
+
+Run the agent the way you run any Pydantic AI agent, with your model's
+API key set. The first workspace command it executes seals a receipt
+into `receipts/`.
 
 The capability serves refs of provider `runseal` and declines every
 other provider's ref. A backend built with a ref attaches to the
@@ -159,6 +164,10 @@ One core, one receipt format, a package for each stack:
 - [autogen-runseal](https://pypi.org/project/autogen-runseal/): the sealed code executor for AutoGen.
 - [smolagents-runseal](https://pypi.org/project/smolagents-runseal/): the sealed code executor for smolagents.
 - [pydantic-ai-runseal](https://pypi.org/project/pydantic-ai-runseal/): the sealed workspace backend for Pydantic AI (this package).
+- [llamaindex-runseal](https://pypi.org/project/llamaindex-runseal/): the sealed code tool for LlamaIndex.
+- [dspy-runseal](https://pypi.org/project/dspy-runseal/): the sealed code interpreter for DSPy.
+- [haystack-runseal](https://pypi.org/project/haystack-runseal/): the sealed code runner component for Haystack.
+- [google-adk-runseal](https://pypi.org/project/google-adk-runseal/): the sealed code tool for Google ADK.
 
 Install only the package your stack uses. The receipts verify the same way everywhere.
 
