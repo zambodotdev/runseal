@@ -618,7 +618,7 @@ result = sb.run_code("print(6 * 7)")
 print(result.stdout)      # 42</pre>
 <p style="margin:14px 0 4px"><a class="btn" href="playground">Try the live demo</a> &nbsp; <a class="btn ghost" href="templates">All templates</a></p>
 </section><h2>The gap in the LangChain stack today</h2><p>LangChain agents call tools, and the moment a tool executes code, the framework needs a sandbox behind it. LangChain's own sandbox comparison weighs authority, credentials and egress across six vendors, and not one of them attests the execution.</p>
-<h2>How the integration works</h2><div class="card"><p>Wrap Sandbox.create as a LangChain tool today and the tool returns the run output and the receipt, so the receipt rides the agent's message history and can be attached to the final answer as evidence. The Deep Agents sandbox backend package, langchain-runseal, is installable from the Runseal repository today, and every command it executes for an agent seals a receipt. It is not on PyPI yet, and this page says so plainly.</p></div>
+<h2>How the integration works</h2><div class="card"><p>Wrap Sandbox.create as a LangChain tool today and the tool returns the run output and the receipt, so the receipt rides the agent's message history and can be attached to the final answer as evidence. The Deep Agents sandbox backend package, langchain-runseal, is on PyPI today (pip install langchain-runseal), and every command it executes for an agent seals a receipt.</p></div>
 <h2>The shape of the call</h2><p>What works today, the local runner:</p><pre>from runseal import Sandbox
 
 sb = Sandbox.create()
