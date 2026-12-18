@@ -97,7 +97,7 @@ class TestVersion(CliBase):
     def test_version_flag(self):
         code, out, err = self._run_cli_exit(["--version"])
         self.assertEqual(code, 0)
-        self.assertEqual(out, "runseal 0.6.8\n")
+        self.assertEqual(out, "runseal 0.6.9\n")
 
 
 class TestNotePrices(CliBase):
@@ -126,16 +126,26 @@ class TestMcpDescriptions(unittest.TestCase):
                 return tool["description"]
         self.fail("no tool named %s" % name)
 
-    def test_both_descriptions_list_every_item_and_qualify_verdict(self):
+    # 0.6.9 (F-MCP-SURFACE) reverses the 0.5.11 contract above:
+    # the tool descriptions are trimmed to function. The buy route
+    # and the claim step no longer ride inside a tool definition,
+    # where a client agent would read a pitch as tool data. The
+    # purchase lives on the pricing and claim pages; the CLI notes
+    # above still carry the price line.
+    def test_both_descriptions_state_function_only(self):
+        self.assertIn("sealed verifiable receipt", self._desc("run_code"))
+        self.assertIn("first 25 sealed runs are free", self._desc("run_code"))
+        self.assertIn("Verify a Runseal AER-1 receipt", self._desc("verify_receipt"))
+        self.assertIn("Verification is free", self._desc("verify_receipt"))
+
+    def test_both_descriptions_carry_no_sales_text(self):
         for name in ("run_code", "verify_receipt"):
             desc = self._desc(name)
-            self.assertIn(VERDICT_ITEM, desc)
+            self.assertNotIn(VERDICT_ITEM, desc)
+            self.assertNotIn(CLAIM_SENTENCE, desc)
+            self.assertNotIn("PayPal", desc)
             for item in ("starter_once", "pro_once", "pro_annual_once", "eval_once", "verdict"):
-                self.assertIn('"%s"' % item, desc)
-
-    def test_both_descriptions_carry_the_claim_step(self):
-        for name in ("run_code", "verify_receipt"):
-            self.assertIn(CLAIM_SENTENCE, self._desc(name))
+                self.assertNotIn('"%s"' % item, desc)
 
 
 if __name__ == "__main__":

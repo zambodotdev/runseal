@@ -24,7 +24,7 @@ import os
 import sys
 
 from ._version import __version__
-from .evidence import build_evidence_pack, pack_tally, verify_evidence_pack
+from .evidence import build_evidence_pack, pack_signers, pack_tally, verify_evidence_pack
 from .receipt import TransparencyLog, first_chain_break, public_key_hex
 from .runner import InfraFailure, Sandbox
 from .verify import replay_receipt, verify_receipt
@@ -54,6 +54,25 @@ def _verdict_line(verdict, envelope, read_hash=None):
     if isinstance(read_hash, str) and read_hash:
         line += " read_sha256=%s" % read_hash
     return line
+
+
+def _newline_only_mismatch(text, want_hash):
+    """True when text fails want_hash but a trailing-newline-only
+    variant of it matches: the inline-vs-file trap (0.6.9,
+    F-MANIFEST), where a task registered from inline code (no
+    trailing newline) is run from a file (trailing newline), or
+    the reverse. The bytes differ, so coverage is void, but the
+    difference is one invisible byte and the warning has to
+    name it exactly or the user cannot find it."""
+    if want_hash is None:
+        return False
+    from .canonical import sha256_hex
+
+    base = text.rstrip("\n")
+    for variant in (base, base + "\n"):
+        if variant != text and sha256_hex(variant) == want_hash:
+            return True
+    return False
 
 
 _NOTES_FILE = ".cli-notes.json"
@@ -169,7 +188,8 @@ def main(argv=None):
         "--task",
         type=int,
         default=None,
-        help="task index in the --manifest file this run executes",
+        help="task index in the --manifest file this run executes "
+        "(tasks are numbered from 0: the first task is --task 0)",
     )
     p_run.add_argument(
         "--agent",
@@ -219,7 +239,9 @@ def main(argv=None):
         required=True,
         help="JSON file: a list of tasks, each {\"code\": ...} or {\"code_file\": path}, "
         "with optional \"inputs\", \"language\", \"id\" and \"agent\" (the swarm "
-        "member this task belongs to; coverage is then reported per agent)",
+        "member this task belongs to; coverage is then reported per agent). "
+        "Tasks are numbered from 0 in list order: run each one with "
+        "run --manifest <file> --task N, N starting at 0",
     )
     p_man_new.add_argument(
         "--agent",
@@ -259,6 +281,13 @@ def main(argv=None):
         action="store_true",
         help="also print the per-receipt grade tally: one line per receipt "
         "naming its task and the grade sealed inside it, then the counts",
+    )
+    p_vpack.add_argument(
+        "--pubkey",
+        default=None,
+        help="pinned signer public key (hex or did:key): every receipt "
+        "in the pack must carry this signer or the pack fails by name. "
+        "Without a pin the verdict prints the signer the pack carries.",
     )
 
     p_pub = sub.add_parser(
@@ -611,12 +640,26 @@ def main(argv=None):
             from .canonical import obj_sha256, sha256_hex
 
             if sha256_hex(code) != entry.get("code_sha256"):
-                print(
-                    "warning: this code does not match pre-registered task %d "
-                    "(code hash differs). The run still seals, but it will not "
-                    "satisfy manifest coverage at pack time." % args.task,
-                    file=sys.stderr,
-                )
+                if _newline_only_mismatch(code, entry.get("code_sha256")):
+                    print(
+                        "COVERAGE FAILURE: this code differs from "
+                        "pre-registered task %d only by a trailing "
+                        "newline, so the bytes are not the pre-registered "
+                        "bytes and the hash differs. The run still seals, "
+                        "but it will NOT satisfy manifest coverage at "
+                        "pack time. Run the exact pre-registered bytes "
+                        "(registered inline code and a code file differ "
+                        "by exactly this byte) to make the run count."
+                        % args.task,
+                        file=sys.stderr,
+                    )
+                else:
+                    print(
+                        "warning: this code does not match pre-registered task %d "
+                        "(code hash differs). The run still seals, but it will not "
+                        "satisfy manifest coverage at pack time." % args.task,
+                        file=sys.stderr,
+                    )
             elif inputs and obj_sha256(inputs) != entry.get("inputs_sha256"):
                 print(
                     "warning: these inputs do not match pre-registered task %d "
@@ -640,13 +683,25 @@ def main(argv=None):
                 return 1
             profile = "sealed-eval"
             if manifest_grader and sha256_hex(grader_code) != manifest_grader.get("code_sha256"):
-                print(
-                    "warning: this grader does not match the grader the "
-                    "manifest pre-registered (grader hash differs). The run "
-                    "still seals, but it will not satisfy manifest coverage "
-                    "at pack time.",
-                    file=sys.stderr,
-                )
+                if _newline_only_mismatch(grader_code, manifest_grader.get("code_sha256")):
+                    print(
+                        "COVERAGE FAILURE: this grader differs from the "
+                        "manifest's pre-registered grader only by a "
+                        "trailing newline, so the bytes are not the "
+                        "pre-registered bytes and the hash differs. The "
+                        "run still seals, but it will NOT satisfy "
+                        "manifest coverage at pack time. Run the exact "
+                        "pre-registered grader bytes to make it count.",
+                        file=sys.stderr,
+                    )
+                else:
+                    print(
+                        "warning: this grader does not match the grader the "
+                        "manifest pre-registered (grader hash differs). The run "
+                        "still seals, but it will not satisfy manifest coverage "
+                        "at pack time.",
+                        file=sys.stderr,
+                    )
         elif manifest_grader:
             # The manifest pre-registers a grader: it applies by
             # default. Sealing an ungraded receipt here would only
@@ -716,6 +771,23 @@ def main(argv=None):
             # last stderr line (the 0.3.1 garble: "process
             # killedreceipt written to ...").
             sys.stderr.write("\n")
+        def _taste_note():
+            # F-WALL-WARNING (0.6.9): once the free taste is
+            # nearly spent, the run notes say how much is left,
+            # so run 26 never arrives unannounced.
+            try:
+                remaining = _license.taste_remaining()
+            except Exception:
+                remaining = None
+            if remaining is not None and remaining <= 5:
+                print(
+                    "note: %d of your %d free sealed runs remain; when "
+                    "they run out, sealing stops until a license is "
+                    "installed. Verification is never capped."
+                    % (remaining, _license.TASTE_RUNS),
+                    file=sys.stderr,
+                )
+
         outcome = ex.outcome or {}
         if outcome.get("kind") == "completed" and (ex.run or {}).get("timed_out"):
             print(
@@ -724,12 +796,18 @@ def main(argv=None):
             )
         if outcome.get("kind") == "no_verdict":
             print(
-                "receipt written to %s — NO VERDICT: infrastructure failure (%s): %s"
-                % (args.out, outcome.get("failure_kind"), outcome.get("detail")),
+                "receipt written to %s (receipt id %s) — NO VERDICT: infrastructure failure (%s): %s"
+                % (args.out, (ex.receipt or {}).get("id") or "unknown", outcome.get("failure_kind"), outcome.get("detail")),
                 file=sys.stderr,
             )
+            _taste_note()
             return 3
-        print("receipt written to %s (exit code %s)" % (args.out, ex.exit_code), file=sys.stderr)
+        print(
+            "receipt written to %s (receipt id %s, exit code %s)"
+            % (args.out, (ex.receipt or {}).get("id") or "unknown", ex.exit_code),
+            file=sys.stderr,
+        )
+        _taste_note()
         _note_once(
             "run",
             "note: this receipt is the proof of the run. Anyone can check it "
@@ -1050,17 +1128,37 @@ def main(argv=None):
             print("FAIL: %s is not valid JSON, so it cannot be an evidence pack. Pass the pack file written by runseal evidence-pack." % args.pack)
             print("VERDICT: FAIL")
             return 1
-        ok, reasons = verify_evidence_pack(pack)
+        ok, reasons = verify_evidence_pack(pack, pinned_pubkey=args.pubkey)
         for r in reasons:
             print(r)
         if args.tally:
             for line in pack_tally(pack):
                 print(line)
+        # The signer line rides on every verdict, PASS or FAIL
+        # (0.6.9): a pack proves it is authentic for the signer it
+        # carries, and the reader should never have to dig the key
+        # out of a receipt to learn whose it is.
+        signers = pack_signers(pack)
+        if len(signers) == 1:
+            from .receipt import did_key_for
+
+            print(
+                "signer: %s (%s)"
+                % (signers[0], did_key_for(bytes.fromhex(signers[0])))
+            )
+        elif signers:
+            print("signers: %s" % ", ".join(signers))
         mr = pack.get("merkle_root") if isinstance(pack, dict) else None
         if isinstance(mr, str) and mr:
             print("VERDICT: %s merkle_root=%s" % ("PASS" if ok else "FAIL", mr))
         else:
             print("VERDICT: %s" % ("PASS" if ok else "FAIL"))
+        if ok and not args.pubkey:
+            print(
+                "note: no key was pinned, so this proves the pack is "
+                "authentic for the signer it carries, not that the signer "
+                "is a specific operator. Pin one with --pubkey to bind it."
+            )
         return 0 if ok else 1
 
     if args.cmd == "verify":

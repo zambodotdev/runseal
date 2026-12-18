@@ -91,6 +91,59 @@ def _coverage_for(receipt):
     }
 
 
+def _receipt_signer_keyid(receipt):
+    """The hex keyid of the key that signed a receipt, read from
+    its first Ed25519 signature entry (the same resolution
+    runseal/verify.py applies), or None when no usable entry
+    exists."""
+    if not isinstance(receipt, dict):
+        return None
+    sigs = receipt.get("signatures")
+    if not isinstance(sigs, list):
+        return None
+    for entry in sigs:
+        if isinstance(entry, dict) and entry.get("algorithm") == "Ed25519":
+            try:
+                pk = base64.b64decode(entry["public_key"], validate=True)
+            except Exception:
+                return None
+            return pk.hex() if len(pk) == 32 else None
+    return None
+
+
+def pack_signers(pack):
+    """The signer keyids (hex) of a pack's receipts, in pack
+    order, duplicates removed. This is the identity verify-pack
+    prints on every verdict and the set a pin is checked
+    against: a pack proves it is authentic for the signer it
+    carries; the pin is what binds that signer to an operator."""
+    keyids = []
+    receipts = pack.get("receipts") if isinstance(pack, dict) else None
+    if not isinstance(receipts, list):
+        return keyids
+    for rcpt in receipts:
+        keyid = _receipt_signer_keyid(rcpt)
+        if keyid and keyid not in keyids:
+            keyids.append(keyid)
+    return keyids
+
+
+def _pin_hex(pinned_pubkey):
+    """Normalize a pinned signer key (hex or did:key) to hex,
+    the same normalization runseal verify applies to --pubkey.
+    An unparseable did:key normalizes to None, which matches
+    no signer, so the pin fails closed."""
+    pin = pinned_pubkey
+    if isinstance(pin, str) and pin.startswith("did:key:"):
+        from .receipt import pubkey_from_did_key
+
+        try:
+            return pubkey_from_did_key(pin).hex()
+        except Exception:
+            return None
+    return pin
+
+
 def build_evidence_pack(receipts, log_entries=None, manifest=None, checkpoint=None,
                         log_coverage=None):
     """Bundle verified receipts into one evidence pack.
@@ -171,13 +224,20 @@ def build_evidence_pack(receipts, log_entries=None, manifest=None, checkpoint=No
     return pack
 
 
-def verify_evidence_pack(pack):
+def verify_evidence_pack(pack, pinned_pubkey=None):
     """Standalone verification of an evidence pack.
 
     Returns (ok, reasons). Recomputes the pack hash, the Merkle
     root, every receipt (authenticity and, when a chain segment is
     embedded, the full chain from genesis), and every coverage
     field from the receipts themselves.
+
+    pinned_pubkey (hex or did:key, the same pin runseal verify
+    takes) additionally binds the pack to one signer: every
+    receipt whose signer is not the pinned key fails by name.
+    Without a pin the pack still verifies, and the verdict names
+    the signer it carries (see pack_signers), so an unpinned PASS
+    never silently stands for an operator binding.
     """
     reasons = []
 
@@ -209,6 +269,15 @@ def verify_evidence_pack(pack):
         ok, rs = verify_receipt(rcpt, log_entries=segment)
         if not ok:
             fail("receipt %d does not verify: %s" % (i, "; ".join(rs)))
+    if pinned_pubkey:
+        pin = _pin_hex(pinned_pubkey)
+        for i, rcpt in enumerate(receipts):
+            keyid = _receipt_signer_keyid(rcpt)
+            if keyid != pin:
+                fail(
+                    "receipt %d signer key %s does not match pinned "
+                    "public key %s" % (i, keyid or "unreadable", pinned_pubkey)
+                )
     coverage = pack.get("coverage") or []
     if len(coverage) != len(receipts):
         fail("coverage has %d entries for %d receipts" % (len(coverage), len(receipts)))
@@ -323,6 +392,24 @@ def verify_evidence_pack(pack):
             "PASS: pack hash, merkle root, %d receipt(s), chain segment and "
             "every coverage field recomputed and matching" % len(receipts)
         ]
+        signers = pack_signers(pack)
+        if len(signers) == 1:
+            from .receipt import did_key_for
+
+            reasons.append(
+                "PASS: pack signer: %s (%s)"
+                % (signers[0], did_key_for(bytes.fromhex(signers[0])))
+            )
+        elif signers:
+            reasons.append(
+                "PASS: pack signers: %s (more than one signer across the "
+                "pack's receipts)" % ", ".join(signers)
+            )
+        if pinned_pubkey:
+            reasons.append(
+                "PASS: every receipt's signer matches the pinned public "
+                "key %s" % pinned_pubkey
+            )
         if manifest is not None:
             reasons.append(
                 "PASS: completeness: the receipts cover exactly the %d "

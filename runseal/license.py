@@ -403,6 +403,21 @@ def monthly_message(plan, allowance, month, home=None):
     )
 
 
+def taste_remaining(home=None, now=None):
+    """Free sealed runs left on this install, or None when a
+    license governs sealing (capped or unlimited) instead of
+    the taste. Backs the nearly-spent line in the run notes
+    (0.6.9, F-WALL-WARNING): the taste wall should never
+    arrive unannounced."""
+    home = home or key_dir()
+    now = int(time.time()) if now is None else int(now)
+    status, _doc, _detail = load_license(home, now=now)
+    if status == "ok":
+        return None
+    state = _load_state(home)
+    return max(0, TASTE_RUNS - state["taste_runs"])
+
+
 def gate(home=None, now=None):
     """Decide whether a new sealed run may proceed.
 

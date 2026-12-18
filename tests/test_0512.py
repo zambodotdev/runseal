@@ -166,9 +166,13 @@ class TestMcpIntake(unittest.TestCase):
                 return tool["description"]
         self.fail("no tool named %s" % name)
 
-    def test_both_descriptions_carry_completed_verdict_intake(self):
+    def test_both_descriptions_carry_no_completed_verdict_intake(self):
+        # 0.6.9 (F-MCP-SURFACE): the verdict intake instructions
+        # no longer ride in the tool descriptions; the descriptions
+        # are trimmed to function and the intake lives on the
+        # claim route, not inside a tool definition.
         for name in ("run_code", "verify_receipt"):
-            self.assertIn(INTAKE, self._desc(name))
+            self.assertNotIn(INTAKE, self._desc(name))
 
 
 class TestVersion(unittest.TestCase):
@@ -178,7 +182,7 @@ class TestVersion(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.6.8\n")
+        self.assertEqual(out.getvalue(), "runseal 0.6.9\n")
 
 
 if __name__ == "__main__":

@@ -118,7 +118,7 @@ class GateBase(unittest.TestCase):
 
 class TestVersion(unittest.TestCase):
     def test_version_is_063(self):
-        self.assertEqual(runseal.__version__, "0.6.8")
+        self.assertEqual(runseal.__version__, "0.6.9")
 
     def test_version_flag(self):
         out = io.StringIO()
@@ -126,7 +126,7 @@ class TestVersion(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.6.8\n")
+        self.assertEqual(out.getvalue(), "runseal 0.6.9\n")
 
 
 class TestLibraryGate(GateBase):

@@ -2,7 +2,7 @@
 
 **Every run. Sealed.**
 
-Runseal runs AI agent code in a sandbox on your own machine and seals every run into a verifiable receipt (an AER-1 receipt) that anyone can re-check offline. It is built for eval teams, benchmark maintainers, agencies, and anyone who has to prove what an agent ran to a client, an auditor, or a leaderboard.
+Runseal is verifiable eval proof for AI agent runs: it runs agent code in a sandbox on your own machine and seals every run into a verifiable receipt (an AER-1 receipt) that anyone can re-check offline. It is built for eval teams, benchmark maintainers, agencies, and anyone who has to prove what an agent ran to a client, an auditor, or a leaderboard.
 
 **The deal, plainly:**
 
@@ -149,6 +149,8 @@ the signed head of the log. The tasks file is a JSON list of tasks; each task is
 One condition: `--all` requires the pack to cover the whole transparency log, so this flow assumes a fresh log. If you ran the cheat-check example above in the same home, its runs are already in the log and the pack step will refuse, naming the missing indices. Run this flow with a fresh `RUNSEAL_HOME`, or pass every receipt in the log to `evidence-pack` instead of one receipt with `--all`.
 
 If a task reads `inputs.json`, register the inputs in the tasks file (an `inputs` object on the task) or pass matching inputs with `--inputs` on the run. A run whose inputs differ from the pre-registered ones still seals, but it does not count toward manifest coverage; a task that expects inputs and gets none fails inside the sandbox, and that failure is what its receipt seals. `verify-pack` proves coverage and integrity, not that the grade passed. The grades themselves are a read, not a script: `--tally` prints them per receipt.
+
+Tasks are numbered from 0 in list order: the first task in the file runs as `--task 0`, the second as `--task 1`, and so on.
 
 ```bash
 runseal manifest create --tasks tasks.json --grader grader.py --out manifest.json
