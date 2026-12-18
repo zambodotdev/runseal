@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "harbor-runseal"
-version = "0.1.7"
-description = "Runseal environment provider for Harbor: every trial command runs as a sealed Runseal run, and the verifier phase is graded under a pre-registered manifest with an offline-verifiable evidence pack."
+version = "0.1.8"
+description = "Runseal environment provider for Harbor: every trial command runs as a sealed Runseal run, and the verifier phase is graded under a pre-registered manifest with an offline-verifiable evidence pack, for terminal-bench style evals in Harbor."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.12"
@@ -15,6 +15,7 @@ authors = [
 keywords = [
     "harbor",
     "terminal-bench",
+    "terminal-bench-style-evals",
     "ai-evals",
     "eval-integrity",
     "benchmark-integrity",
