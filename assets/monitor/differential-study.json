@@ -2,7 +2,7 @@
   "project": "Runseal differential study",
   "slug": "differential-study",
   "plan": "Eval (house demonstration enrollment)",
-  "checked_at": "2026-12-19T00:03:24Z",
+  "checked_at": "2026-12-19T12:57:27Z",
   "date": "2026-12-19",
   "receipts": [
     {
@@ -199,7 +199,7 @@
     },
     {
       "date": "2026-12-19",
-      "checked_at": "2026-12-19T00:03:24Z",
+      "checked_at": "2026-12-19T12:57:27Z",
       "receipts_total": 16,
       "receipts_passing": 16,
       "packs_total": 4,
