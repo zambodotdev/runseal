@@ -1,7 +1,7 @@
 # Egress, credentials and sessions: the spec as implemented
 
 This is the honest spec of the local package today (runsealtech
-0.6.6), written from the code, not from the roadmap. Where a
+0.6.9), written from the code, not from the roadmap. Where a
 capability belongs to the hosted service, it says so in one plain
 line. The same text, in page form, lives at
 https://runseal.tech/security-and-isolation.

@@ -1,6 +1,6 @@
 # Runseal Security Audit
 
-Audit scope note, updated 2026-12-09: this audit covered runsealtech 0.5.1 (the scope text below names the 0.5.0/0.5.1 builds it ran against). The current release is runsealtech 0.6.6; later fixes are listed in the changelog.
+Audit scope note, updated 2026-12-09: this audit covered runsealtech 0.5.1 (the scope text below names the 0.5.0/0.5.1 builds it ran against). The current release is runsealtech 0.6.9; later fixes are listed in the changelog.
 
 Date: 2026-12-08. Auditor: the Runseal security swarm (first-party,
 adversarial). Scope: the shipped `runsealtech` 0.5.0 package from
@@ -189,7 +189,7 @@ zip and takes effect on the next redeploy (see Open items).
 ## Fixes shipped
 
 1. **runsealtech 0.5.1, live on PyPI at the time** (the current release
-   is runsealtech 0.6.6): guest disk caps (RLIMIT_FSIZE 512 MiB; tmpfs size
+   is runsealtech 0.6.9): guest disk caps (RLIMIT_FSIZE 512 MiB; tmpfs size
    caps), signer daemon 64 MiB message cap, execute() rejects
    non-object inputs, tests/test_051.py, changelog entry in
    docs/changelog.html.

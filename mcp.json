@@ -5,7 +5,7 @@
   "tagline": "Every run. Sealed.",
   "founder": "Brennan Zambo",
   "receipt_standard": "AER-1 (draft-zambo-aer1-26), an independent submission Internet-Draft created by Brennan Zambo. It is not an adopted IETF standard.",
-  "version": "0.6.6",
+  "version": "0.6.9",
   "transport": "stdio",
   "command": "runseal-mcp",
   "args": [],
