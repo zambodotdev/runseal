@@ -600,22 +600,65 @@ def _run_grader(grader_code, language, workdir, guest_fname, guest, timeout):
         os.makedirs(outdir)
         copied = []
         budget = OUTPUT_TOTAL_CAP
+        # Security contract, the same one _collect_outputs states
+        # (gauntlet finding G2-1): this copy runs host-side over
+        # entries the guest planted, so every entry is lstat checked
+        # and only plain regular files with a single hard link are
+        # ever opened, with O_NOFOLLOW set. A symlink the guest left
+        # pointing at a host file is skipped outright: its target is
+        # never copied into the grader's outputs, so host file
+        # contents cannot reach the grader or the receipt through
+        # this path. Symlinked directories are never descended, and
+        # FIFOs, sockets and devices are skipped, so a planted FIFO
+        # can never block the copy on open.
+        import stat
+
+        flags = (
+            os.O_RDONLY
+            | getattr(os, "O_NOFOLLOW", 0)
+            | getattr(os, "O_NONBLOCK", 0)
+        )
         for dirpath, dirnames, filenames in os.walk(workdir):
             dirnames.sort()
+            # Never descend through a symlinked directory.
+            dirnames[:] = [
+                d
+                for d in dirnames
+                if not os.path.islink(os.path.join(dirpath, d))
+            ]
             for fn in sorted(filenames):
                 full = os.path.join(dirpath, fn)
                 rel = os.path.relpath(full, workdir).replace(os.sep, "/")
                 if rel in (guest_fname, "inputs.json", GUEST_MARKER_NAME):
                     continue
                 try:
-                    size = os.path.getsize(full)
+                    st = os.lstat(full)
                 except OSError:
                     continue
+                if not stat.S_ISREG(st.st_mode) or st.st_nlink > 1:
+                    continue
+                try:
+                    fd = os.open(full, flags)
+                    fst = os.fstat(fd)
+                except OSError:
+                    continue
+                if not stat.S_ISREG(fst.st_mode) or fst.st_nlink > 1:
+                    os.close(fd)
+                    continue
+                size = fst.st_size
                 if size > budget:
+                    os.close(fd)
                     continue
                 dest = os.path.join(outdir, rel)
                 os.makedirs(os.path.dirname(dest), exist_ok=True)
-                shutil.copyfile(full, dest)
+                remaining = size
+                with os.fdopen(fd, "rb") as src, open(dest, "wb") as dst:
+                    while remaining > 0:
+                        chunk = src.read(min(65536, remaining))
+                        if not chunk:
+                            break
+                        dst.write(chunk)
+                        remaining -= len(chunk)
                 budget -= size
                 copied.append(rel)
         record["guest_outputs_supplied"] = copied
