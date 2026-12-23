@@ -22,6 +22,12 @@ stored copy is cross-referenced (the transparency log anchor)
 but never substituted, and when a passed file's bytes differ
 from the stored copy under the same id the row says so.
 
+Since 0.6.11 a second passed file carrying an id the first
+already claimed is listed as a SKIPPED duplicate naming the
+conflict, never dropped silently (swarm finding A-F2): the
+first passed copy keeps the verdict row, and the skipped row
+is excluded from the PASS/FAIL counts but named on the page.
+
 The page is a snapshot. It does not update itself, and its footer
 says so, next to the watched record that does stay current.
 """
@@ -136,6 +142,7 @@ def collect_rows(extra_paths=(), home=None):
 
     rows = []
     seen_ids = set()
+    seen_from = {}
     for label, path, explicit in sources:
         try:
             with open(path, "rb") as f:
@@ -167,11 +174,51 @@ def collect_rows(extra_paths=(), home=None):
             )
             continue
         rid = envelope.get("id")
-        if rid in seen_ids:
-            continue
-        seen_ids.add(rid)
         payload = _payload_of(envelope)
         language, command = _command_label(payload)
+        if rid is not None and rid in seen_ids:
+            if explicit:
+                # A file handed in under a receipt id another
+                # handed-in file already carries (swarm finding
+                # A-F2): it is never dropped silently. The first
+                # copy keeps the verdict row; this one is listed
+                # as a skipped duplicate naming the conflict, so
+                # a user auditing a disputed receipt can see
+                # that two different files carried the id. A
+                # stored copy under an already-seen id stays a
+                # silent fill-in: nobody handed it in.
+                rows.append(
+                    {
+                        "id": rid,
+                        "created_at": envelope.get("created_at"),
+                        "index": None,
+                        "command": command,
+                        "language": language,
+                        "ok": False,
+                        "skipped_duplicate": True,
+                        "reasons": [
+                            "SKIPPED: the file %s was handed in under "
+                            "receipt id %s, which %s already carried. "
+                            "Two different files carrying one receipt "
+                            "id cannot both be the receipt, so this "
+                            "copy was not verified; the row for %s "
+                            "carries the verdict, computed on that "
+                            "file byte for byte."
+                            % (
+                                label,
+                                rid,
+                                seen_from.get(rid, "another file"),
+                                seen_from.get(rid, "the first file"),
+                            )
+                        ],
+                        "output_hash": envelope.get("output_hash"),
+                        "anchored": False,
+                    }
+                )
+            continue
+        if rid is not None:
+            seen_ids.add(rid)
+            seen_from[rid] = ("the file %s" % label) if explicit else ("the stored copy %s" % label)
         entry = by_id.get(rid)
         t = envelope.get("transparency") or {}
         anchored = bool(
@@ -228,6 +275,7 @@ th{color:#9aa7b4;font-weight:600}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all}
 .pass{color:#3fb950;font-weight:700}
 .fail{color:#f85149;font-weight:700}
+.skip{color:#d29922;font-weight:700}
 details{margin-top:4px}
 summary{cursor:pointer;color:#9aa7b4;font-size:12.5px}
 pre{white-space:pre-wrap;word-break:break-word;background:#161b22;border:1px solid #26303c;border-radius:6px;padding:10px;font-size:12px}
@@ -242,8 +290,10 @@ def render_report(rows, log_count, generated=None):
     external references, so it reads the same offline, forwarded
     or archived."""
     generated = generated or _now_stamp()
-    total = len(rows)
-    passed = sum(1 for r in rows if r["ok"])
+    skipped_rows = [r for r in rows if r.get("skipped_duplicate")]
+    verdict_rows = [r for r in rows if not r.get("skipped_duplicate")]
+    total = len(verdict_rows)
+    passed = sum(1 for r in verdict_rows if r["ok"])
     failed = total - passed
     esc = html.escape
     parts = []
@@ -273,6 +323,14 @@ def render_report(rows, log_count, generated=None):
         )
     )
     parts.append("<p>%s</p>" % esc(INTRO_LINE))
+    if skipped_rows:
+        parts.append(
+            "<p>%d handed-in file%s skipped as a duplicate: another "
+            "file with the same receipt id was verified in its place. "
+            "Each skipped file is listed below, marked SKIPPED, with "
+            "the conflict named.</p>"
+            % (len(skipped_rows), "" if len(skipped_rows) == 1 else "s")
+        )
     if log_count > total:
         parts.append(
             "<p>The transparency log of this install holds %d sealed runs. "
@@ -283,9 +341,12 @@ def render_report(rows, log_count, generated=None):
         )
     parts.append("<table><thead><tr><th>Sealed</th><th>Run</th><th>Verdict</th></tr></thead><tbody>")
     for r in rows:
-        verdict = (
-            '<span class="pass">PASS</span>' if r["ok"] else '<span class="fail">FAIL</span>'
-        )
+        if r.get("skipped_duplicate"):
+            verdict = '<span class="skip">SKIPPED</span>'
+        else:
+            verdict = (
+                '<span class="pass">PASS</span>' if r["ok"] else '<span class="fail">FAIL</span>'
+            )
         detail = []
         detail.append("receipt id: %s" % (r["id"] or "unknown"))
         if r["index"] is not None:

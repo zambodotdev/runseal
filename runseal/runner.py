@@ -599,6 +599,7 @@ def _run_grader(grader_code, language, workdir, guest_fname, guest, timeout):
         outdir = os.path.join(gdir, "outputs")
         os.makedirs(outdir)
         copied = []
+        omitted = 0
         budget = OUTPUT_TOTAL_CAP
         # Security contract, the same one _collect_outputs states
         # (gauntlet finding G2-1): this copy runs host-side over
@@ -634,13 +635,29 @@ def _run_grader(grader_code, language, workdir, guest_fname, guest, timeout):
                 try:
                     st = os.lstat(full)
                 except OSError:
+                    # A regular output the host could not even
+                    # stat (a path past PATH_MAX, a file that
+                    # vanished mid-copy): it exists but cannot be
+                    # supplied, and that omission is counted, not
+                    # silent (swarm finding A-F4).
+                    omitted += 1
                     continue
                 if not stat.S_ISREG(st.st_mode) or st.st_nlink > 1:
+                    continue
+                if len(copied) >= MAX_OUTPUT_ENTRIES:
+                    # The same entry-count cap _collect_outputs
+                    # states (swarm finding C4): past it, further
+                    # outputs are omitted and counted, never
+                    # copied, so a guest planting a hundred
+                    # thousand tiny files cannot make the host
+                    # create them all in the grader's folder.
+                    omitted += 1
                     continue
                 try:
                     fd = os.open(full, flags)
                     fst = os.fstat(fd)
                 except OSError:
+                    omitted += 1
                     continue
                 if not stat.S_ISREG(fst.st_mode) or fst.st_nlink > 1:
                     os.close(fd)
@@ -648,6 +665,7 @@ def _run_grader(grader_code, language, workdir, guest_fname, guest, timeout):
                 size = fst.st_size
                 if size > budget:
                     os.close(fd)
+                    omitted += 1
                     continue
                 dest = os.path.join(outdir, rel)
                 os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -662,6 +680,10 @@ def _run_grader(grader_code, language, workdir, guest_fname, guest, timeout):
                 budget -= size
                 copied.append(rel)
         record["guest_outputs_supplied"] = copied
+        if omitted:
+            # Present only when something was actually omitted,
+            # so an ordinary run's record is unchanged.
+            record["guest_outputs_omitted"] = omitted
         with open(os.path.join(gdir, "guest_stdout.txt"), "w") as f:
             f.write(guest["stdout"])
         with open(os.path.join(gdir, "guest_stderr.txt"), "w") as f:
@@ -733,6 +755,7 @@ def _read_stream(path):
     decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
     parts = []
     stored = 0
+    decoded_total = 0
     with open(path, "rb") as f:
         while True:
             chunk = f.read(65536)
@@ -740,16 +763,26 @@ def _read_stream(path):
                 break
             h.update(chunk)
             total += len(chunk)
+            text = decoder.decode(chunk)
+            # The decoded length is counted even past the
+            # retained cap (the retained text stays bounded), so
+            # the truncation flag below is exact: the old flag
+            # compared only the retained count and could report
+            # False when the decoded text landed exactly at the
+            # cap with more of the stream behind it (swarm
+            # finding C10).
+            decoded_total += len(text)
             if stored <= MAX_OUTPUT:
-                text = decoder.decode(chunk)
                 parts.append(text)
                 stored += len(text)
     tail = decoder.decode(b"", final=True)
-    if tail and stored <= MAX_OUTPUT:
-        parts.append(tail)
-        stored += len(tail)
+    if tail:
+        decoded_total += len(tail)
+        if stored <= MAX_OUTPUT:
+            parts.append(tail)
+            stored += len(tail)
     text = "".join(parts)
-    truncated = stored > MAX_OUTPUT
+    truncated = decoded_total > MAX_OUTPUT
     if truncated:
         text = text[:MAX_OUTPUT]
     return text, h.hexdigest(), total, truncated

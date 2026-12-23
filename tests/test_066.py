@@ -32,6 +32,18 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+
+def _declared_version():
+    """The version this tree's build metadata declares. The
+    version assertions in this file compare the package, the
+    CLI and the MCP server against it dynamically (0.6.11), so
+    they verify the wiring instead of pinning one release's
+    string and failing on every later release."""
+    import re
+
+    with open(os.path.join(ROOT, "pyproject.toml"), encoding="utf-8") as f:
+        return re.search(r'(?m)^version = "([^"]+)"', f.read()).group(1)
+
 import runseal  # noqa: E402
 from runseal import ed25519, license as lic  # noqa: E402
 from runseal.cli import main as cli_main  # noqa: E402
@@ -78,7 +90,7 @@ def mint(plan, seed, expires=None, bulk_token=None, allowance="canon"):
 
 class TestVersion066(unittest.TestCase):
     def test_version_is_066(self):
-        self.assertEqual(runseal.__version__, "0.6.9")
+        self.assertEqual(runseal.__version__, _declared_version())
 
     def test_version_flag(self):
         out = io.StringIO()
@@ -86,7 +98,7 @@ class TestVersion066(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.6.9\n")
+        self.assertEqual(out.getvalue(), "runseal %s\n" % _declared_version())
 
 
 class TestClaimKeyTrust(unittest.TestCase):

@@ -238,7 +238,16 @@ def verify_evidence_pack(pack, pinned_pubkey=None):
     Without a pin the pack still verifies, and the verdict names
     the signer it carries (see pack_signers), so an unpinned PASS
     never silently stands for an operator binding.
+
+    An empty pinned_pubkey is a FAIL by name, never a silent
+    unpinned verify (swarm finding B2-5).
     """
+    if pinned_pubkey is not None and not str(pinned_pubkey).strip():
+        return False, [
+            "FAIL: an empty pinned public key was supplied; pass the "
+            "signer's public key (hex or did:key), or pass no pin to "
+            "verify unpinned"
+        ]
     reasons = []
 
     def fail(msg):

@@ -3,7 +3,7 @@
 Companion reference for the `runseal` skill. Everything here was
 run against runsealtech 0.6.3. Every receipt these patterns
 produce is an AER-1 receipt, and every pattern shares the
-core's metering as of runsealtech 0.6.10: the first 25 runs per
+core's metering as of runsealtech 0.6.11: the first 25 runs per
 install seal free, run 26 stops until a license is installed
 (claim it at https://runseal.tech/claim after paying). A
 project's first 25 receipts can also be watched free for 72

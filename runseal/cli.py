@@ -567,7 +567,19 @@ def main(argv=None):
         # behaved.
         from . import license as _license
 
-        _allowed, _refusal, _warning = _license.gate()
+        try:
+            _allowed, _refusal, _warning = _license.gate()
+        except Exception as e:
+            # The pre-check is advisory (the runner's locked gate
+            # is authoritative), but a state it cannot read must
+            # not surface as a raw traceback (swarm finding C8).
+            print(
+                "FAIL: the license gate could not read its state "
+                "(%s: %s). Nothing ran. Check RUNSEAL_HOME and try "
+                "again." % (type(e).__name__, e),
+                file=sys.stderr,
+            )
+            return 1
         if _warning:
             print(_warning, file=sys.stderr)
         if not _allowed:
@@ -1117,6 +1129,14 @@ def main(argv=None):
         return 0 if report["verdict"] == "PASS" else 1
 
     if args.cmd == "verify-pack":
+        if args.pubkey is not None and not str(args.pubkey).strip():
+            print(
+                "FAIL: --pubkey was given an empty value. Pass the signer's "
+                "public key (hex or did:key), or drop --pubkey to verify "
+                "unpinned. Nothing was verified."
+            )
+            print("VERDICT: FAIL")
+            return 1
         try:
             with open(args.pack) as f:
                 pack = json.load(f)
@@ -1162,6 +1182,14 @@ def main(argv=None):
         return 0 if ok else 1
 
     if args.cmd == "verify":
+        if args.pubkey is not None and not str(args.pubkey).strip():
+            print(
+                "FAIL: --pubkey was given an empty value. Pass the signer's "
+                "public key (hex or did:key), or drop --pubkey to verify "
+                "unpinned. Nothing was verified."
+            )
+            print("VERDICT: FAIL")
+            return 1
         try:
             with open(args.receipt, "rb") as f:
                 raw = f.read()
@@ -1301,14 +1329,32 @@ def main(argv=None):
         page = render_report(rows, log_count)
         with open(args.out, "w") as f:
             f.write(page)
-        passed = sum(1 for r in rows if r["ok"])
-        print(
-            "report written to %s (%d sealed runs, %d PASS, %d FAIL; every "
-            "verdict recomputed at generation time)"
-            % (args.out, len(rows), passed, len(rows) - passed),
-            file=sys.stderr,
-        )
-        return 0 if passed == len(rows) else 1
+        skipped = sum(1 for r in rows if r.get("skipped_duplicate"))
+        verdict_rows = [r for r in rows if not r.get("skipped_duplicate")]
+        passed = sum(1 for r in verdict_rows if r["ok"])
+        if skipped:
+            print(
+                "report written to %s (%d sealed runs, %d PASS, %d FAIL, "
+                "%d skipped duplicate%s named on the page; every verdict "
+                "recomputed at generation time)"
+                % (
+                    args.out,
+                    len(verdict_rows),
+                    passed,
+                    len(verdict_rows) - passed,
+                    skipped,
+                    "" if skipped == 1 else "s",
+                ),
+                file=sys.stderr,
+            )
+        else:
+            print(
+                "report written to %s (%d sealed runs, %d PASS, %d FAIL; every "
+                "verdict recomputed at generation time)"
+                % (args.out, len(verdict_rows), passed, len(verdict_rows) - passed),
+                file=sys.stderr,
+            )
+        return 0 if passed == len(verdict_rows) and not skipped else 1
 
     if args.cmd == "replay":
         try:

@@ -36,6 +36,18 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+
+def _declared_version():
+    """The version this tree's build metadata declares. The
+    version assertions in this file compare the package, the
+    CLI and the MCP server against it dynamically (0.6.11), so
+    they verify the wiring instead of pinning one release's
+    string and failing on every later release."""
+    import re
+
+    with open(os.path.join(ROOT, "pyproject.toml"), encoding="utf-8") as f:
+        return re.search(r'(?m)^version = "([^"]+)"', f.read()).group(1)
+
 import runseal  # noqa: E402
 from runseal import license as lic, signer  # noqa: E402
 from runseal.cli import main as cli_main  # noqa: E402
@@ -241,7 +253,7 @@ class TestManifestNewlineWarning(TwoHomeBase):
 
 class TestVersion(unittest.TestCase):
     def test_version_is_069(self):
-        self.assertEqual(runseal.__version__, "0.6.9")
+        self.assertEqual(runseal.__version__, _declared_version())
 
 
 if __name__ == "__main__":

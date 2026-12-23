@@ -47,7 +47,17 @@ def verify_receipt(receipt, log_entries=None, pinned_pubkey=None, checkpoints=No
     pinned_pubkey accepts a hex Ed25519 public key or the signer's
     did:key (DID-BINDING.md: the did:key encodes the same key, so
     pinning either form pins the same signer).
+
+    An empty pinned_pubkey (a caller passing an unset variable
+    through) is a FAIL by name, never a silent unpinned verify
+    (swarm finding B2-5).
     """
+    if pinned_pubkey is not None and not str(pinned_pubkey).strip():
+        return False, [
+            "FAIL: an empty pinned public key was supplied; pass the "
+            "signer's public key (hex or did:key), or pass no pin to "
+            "verify unpinned"
+        ]
     try:
         return _verify(
             receipt,

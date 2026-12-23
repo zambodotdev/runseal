@@ -28,6 +28,18 @@ from unittest import mock
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+
+def _declared_version():
+    """The version this tree's build metadata declares. The
+    version assertions in this file compare the package, the
+    CLI and the MCP server against it dynamically (0.6.11), so
+    they verify the wiring instead of pinning one release's
+    string and failing on every later release."""
+    import re
+
+    with open(os.path.join(ROOT, "pyproject.toml"), encoding="utf-8") as f:
+        return re.search(r'(?m)^version = "([^"]+)"', f.read()).group(1)
+
 from runseal import mcp_server  # noqa: E402
 from runseal.cli import main as cli_main  # noqa: E402
 
@@ -119,7 +131,7 @@ class TestScriptedClientWalk(_MeteredBase):
                 },
             ]
         )
-        self.assertEqual(responses[0]["result"]["serverInfo"]["version"], "0.6.9")
+        self.assertEqual(responses[0]["result"]["serverInfo"]["version"], _declared_version())
         run_result = json.loads(responses[1]["result"]["content"][0]["text"])
         self.assertEqual(run_result["stdout"], "42\n")
         self.assertIn('"receipt" field', run_result["next_step"])
@@ -149,7 +161,7 @@ class TestVersion(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 cli_main(["--version"])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(out.getvalue(), "runseal 0.6.9\n")
+        self.assertEqual(out.getvalue(), "runseal %s\n" % _declared_version())
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Runseal Security Audit
 
-Audit scope note, updated 2026-12-09: this audit covered runsealtech 0.5.1 (the scope text below names the 0.5.0/0.5.1 builds it ran against). The current release is runsealtech 0.6.10; later fixes are listed in the changelog.
+Audit scope note, updated 2026-12-23: sections 1 to 12 below covered runsealtech 0.5.1 (the scope text names the 0.5.0/0.5.1 builds it ran against). Section 13 is the 2026-12-23 swarm re-audit of runsealtech 0.6.10, with its fixes shipped in 0.6.11. The current release is runsealtech 0.6.11; every fix is also listed in the changelog.
 
 Date: 2026-12-08. Auditor: the Runseal security swarm (first-party,
 adversarial). Scope: the shipped `runsealtech` 0.5.0 package from
@@ -165,6 +165,15 @@ for AER-1 receipts. Local proof: genuine PASS (4 checks),
 re-wrapped output_hash FAIL, missing output_hash FAIL, store of a
 re-wrapped receipt refused. The fix ships in the rebuilt deploy
 zip and takes effect on the next redeploy (see Open items).
+4. **runsealtech 0.6.11 (2026-12-23)**: the section 13 fixes:
+   report skipped-duplicate rows with a nonzero exit while any
+   handed file is skipped, the grader copy entry cap, empty pin
+   refusal, MCP string receipts and NO VERDICT surfacing, signer
+   daemon version takeover, and the license month-boundary
+   settlement. The claim service fixes (the per-ID guard and the
+   annual term gate) are built into the claim worker source and
+   ride its next deploy; they are not live until that deploy and
+   the live race retest pass.
 
 ## 11. Site (runseal.tech)
 
@@ -186,10 +195,50 @@ zip and takes effect on the next redeploy (see Open items).
 | SECURITY.md claims vs the code | One stale claim found and FIXED: "The hosted service is not live yet" now states the exact split (the receipt registry is live and executes no code; the hosted running service is not live) |
 | Test suite | 133 tests pass against the fixed source (128 pre-existing plus 5 new in tests/test_051.py), and the shipped 0.5.1 wheel was installed fresh and re-attacked (section 2, 4, 9) |
 
+## 13. Swarm re-audit, 2026-12-23 (0.6.10 attacked; fixes in 0.6.11)
+
+A three-lane first-party swarm (attack, cold use, line-by-line
+audit) re-ran the batteries against the shipped 0.6.10 build and
+the live services. Only what was actually exercised is recorded
+here.
+
+| Attack or check | Verdict |
+|---|---|
+| Grader output copy symlink escape (privately reported by Stormproof, fixed in 0.6.10), re-raced: two racing batteries of 40 interleaved iterations each against the grader copy | HELD in 0.6.10: 0 leaks |
+| Receipt tamper battery on 0.6.10 (stdout, exit code, code, inputs, grader fields, hashes, timing, signer record, metadata) | HELD: every mutation FAILs by name |
+| Signature battery (foreign key, swapped, truncated, missing, garbage, signer-record swap) | HELD: all FAIL |
+| Evidence pack battery (member tamper, omission, extra member, merkle tamper, foreign pack) | HELD: all FAIL on the pack fingerprint; verify-pack pinning accepts the genuine signer and refuses a foreign one |
+| Report handed two files sharing one receipt id | **BROKE (integrity of the report, not of a receipt): the second file was dropped silently, order-dependently. FIXED in 0.6.11**: the duplicate gets a SKIPPED row naming the conflict, is excluded from the pass and fail counts, and the report exits nonzero while any handed file is skipped |
+| Grader output copy entry count | **GAP: no entry cap while the output collector caps at 1,024. FIXED in 0.6.11**: the copy mirrors the cap and the grader record counts any entries left out |
+| Empty pin value on verify and verify-pack | **GAP: an empty pin was treated as no pin. FIXED in 0.6.11**: refused with a clear error in the CLI and the library |
+| MCP verify tool handed a receipt as JSON text | **GAP: refused, though the CLI accepts the same receipt. FIXED in 0.6.11**: the string form is parsed and returns the identical structured verdict |
+| MCP run tool on a NO VERDICT run | **GAP: the error line was dropped, so an MCP client saw a bare result. FIXED in 0.6.11**: the result carries the NO VERDICT line in an error field |
+| Signer daemon reuse across package versions | **GAP: a protocol-compatible daemon from an older version kept stamping receipts after an upgrade. FIXED in 0.6.11**: a version mismatch replaces the daemon |
+| License reserve and release across a month boundary | **GAP: a run held in one month and released in the next settled against the wrong month. FIXED in 0.6.11**, with a cross-month regression test |
+| License battery (expired, forged signature, wrong key, clamped allowance, foreign plan, missing signature, taste edit) | HELD: every case invalid or expired as designed; the taste counter remains editable by the install's own user, the conceded property recorded in section 5's terms and never claimed otherwise |
+| Claim service, five concurrent claims on one payment ID (live) | **BROKE: four licenses minted. FIXED in source** (a per-ID serialized guard; the local suite fails the race checks on the pre-fix code and passes on the fix). The fix is packaged and rides the next claim deploy; until that deploy lands the live worker still races, and this item stays open on live evidence |
+| Claim service, annual subscription re-claim | **GAP in source: the monthly re-claim gate paired with a 366-day term let one subscription ID mint a fresh annual license every month. FIXED in source** with regression tests; rides the same deploy |
+| Bulk verify caps (taste 10, Starter 25, Pro 500, Eval 10,000 per call) | HELD: enforced server-side; an over-cap batch is refused |
+| Agent-facing metadata still routing plan claims to an email address | **BROKE (estate): eight served metadata files named a retired email claim route. FIXED**: plans claim on the claim page; the email route remains only for the verdict run, support and trial enrollment, which are live routes |
+
+Open items 1 to 10 below stand as written, with two updates:
+item 1 (the registry redeploy) is CLOSED by the swarm's live
+battery on 2026-12-23: the re-wrapped receipt now FAILs live
+on the "output hash matches payload" check, and a malformed
+JSON body returns the fixed 400 {"error":"invalid JSON body"}
+instead of the old 500 parser echo, so the patched functions
+are the live ones (the redeploy landed at some point after
+this audit was written; the freeze on NEW Netlify deploys
+stands). Item 2 is partly closed: the
+homepage demo was exercised in a real browser on 2026-12-23
+(sealing on arrival, the tamper flip to a FAIL verdict naming
+the changed field), with the phone-width verdict pass still
+owed.
+
 ## Fixes shipped
 
 1. **runsealtech 0.5.1, live on PyPI at the time** (the current release
-   is runsealtech 0.6.10): guest disk caps (RLIMIT_FSIZE 512 MiB; tmpfs size
+   is runsealtech 0.6.11): guest disk caps (RLIMIT_FSIZE 512 MiB; tmpfs size
    caps), signer daemon 64 MiB message cap, execute() rejects
    non-object inputs, tests/test_051.py, changelog entry in
    docs/changelog.html.

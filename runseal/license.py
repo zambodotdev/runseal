@@ -486,6 +486,15 @@ def gate_or_raise(home=None, now=None, reserve=False):
                     monthly_message(doc["plan"], allowance, key, home),
                     warning)
             state["months"][key] = state["months"].get(key, 0) + 1
+            # Remember which month this reservation charged, so
+            # release_reservation settles that same month even
+            # when the release lands after a month boundary
+            # (swarm finding C6).
+            pending = state.get("pending_month_reservations")
+            if not isinstance(pending, list):
+                pending = []
+            pending.append(key)
+            state["pending_month_reservations"] = pending
         else:
             if state["taste_runs"] >= TASTE_RUNS:
                 raise Refusal(taste_message(home), warning)
@@ -497,9 +506,14 @@ def gate_or_raise(home=None, now=None, reserve=False):
 def release_reservation(home=None, now=None):
     """Give back a slot taken by gate_or_raise(reserve=True)
     for a run that produced no sealed receipt. Decrements the
-    same counter the reservation incremented, floored at zero.
-    Never raises: an abandoned run must not take the caller
-    down with a metering error."""
+    same counter the reservation incremented, floored at zero:
+    the month settled is the month the reservation recorded
+    when it was taken, so a release landing after a month
+    boundary still settles the month that was charged (swarm
+    finding C6); a reservation taken before that recording
+    existed falls back to the current month. Never raises: an
+    abandoned run must not take the caller down with a
+    metering error."""
     try:
         home = home or key_dir()
         now = int(time.time()) if now is None else int(now)
@@ -509,7 +523,12 @@ def release_reservation(home=None, now=None):
             if status == "ok":
                 if PLAN_ALLOWANCES[doc["plan"]] is None:
                     return
-                key = _month_key(now)
+                pending = state.get("pending_month_reservations")
+                if isinstance(pending, list) and pending:
+                    key = pending.pop()
+                    state["pending_month_reservations"] = pending
+                else:
+                    key = _month_key(now)
                 if state["months"].get(key, 0) > 0:
                     state["months"][key] -= 1
             else:
@@ -521,10 +540,14 @@ def release_reservation(home=None, now=None):
 
 
 def record_sealed_run(home=None, now=None):
-    """Count one run that produced a sealed receipt. Licensed
-    sealing counts against the month; unlicensed sealing counts
-    against the lifetime taste. Eval sealing is unlimited and is
-    not counted. Never raises: metering must not break a run that
+    """Retained for compatibility; NOT the counting path.
+    Since 0.6.3 the reservation taken by gate_or_raise
+    (reserve=True) is the count, and no sealing path calls
+    this function. Do not call it for a reserved run: it would
+    count that run a second time. In isolation it counts one
+    run that produced a sealed receipt (licensed sealing
+    against the month, unlicensed against the lifetime taste,
+    Eval not counted). Never raises: metering must not break a run that
     already sealed."""
     try:
         home = home or key_dir()

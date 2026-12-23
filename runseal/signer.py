@@ -65,7 +65,17 @@ MAX_MESSAGE_BYTES = 64 * 1024 * 1024
 # Version 3 (0.5.6) changes no wire shape: it exists so a pre-0.5.6
 # daemon, whose sealing code still emits the dropped
 # execution_context member, is taken over instead of reused.
+# Since 0.6.11 the client also takes over from a daemon whose
+# package version differs from its own, within one protocol
+# version: sealing runs daemon-side and stamps the receipt with
+# the daemon's version, so a daemon left running across an
+# upgrade would seal new runs with old code and an old version
+# stamp (swarm finding C2). The daemon's state (key file,
+# transparency log) lives on disk in the home, not in daemon
+# memory, so the takeover loses nothing.
 PROTOCOL_VERSION = 3
+
+from ._version import __version__ as _CLIENT_VERSION
 
 
 def key_dir():
@@ -254,12 +264,19 @@ def ensure_signer(home=None):
         if token:
             ping = _ping(home, token)
             if ping and ping.get("ok"):
-                if ping.get("protocol") == PROTOCOL_VERSION:
+                if (
+                    ping.get("protocol") == PROTOCOL_VERSION
+                    and ping.get("version") == _CLIENT_VERSION
+                ):
                     return home, token
                 # A daemon answers but speaks another protocol (a
-                # missing field means a pre versioning 0.2.x daemon).
-                # Never seal against it: take over gracefully, still
-                # under the flock, then start a fresh daemon below.
+                # missing field means a pre versioning 0.2.x daemon)
+                # or is another package version within this
+                # protocol (a missing version field means a daemon
+                # from before the field existed, stale by
+                # definition). Never seal against it: take over
+                # gracefully, still under the flock, then start a
+                # fresh daemon below.
                 _take_over_stale_daemon(home, token)
         token = secrets.token_hex(TOKEN_BYTES)
         fd = os.open(_token_path(home), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)

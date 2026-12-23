@@ -23,6 +23,19 @@ grade equals the sealed grade), DIVERGED (it does not), GRADED
 receipt does not verify) or NO_VERDICT (the original run produced
 no verdict, or the grader itself could not run, so no grade
 exists to report).
+
+The grade, here and everywhere in Runseal, is the grader's exit
+code: MATCH means the recomputed grader exit code equals the
+sealed grader exit code, nothing more and nothing less (swarm
+finding C5, adjudicated). Grader stdout is commentary, not the
+grade: an honest grader prints timings, paths and free text
+that legitimately differ between two runs of the same code, so
+stdout is never compared for the status. A different grader is
+also a stated use (an independent grader agreeing), and its
+code differs from the sealed grader's by design. For a caller
+who wants the stricter reading, details always carries both
+stdout hashes and both code hashes, plus the booleans
+stdout_matches_sealed and grader_code_matches_sealed.
 """
 import base64
 import os
@@ -180,6 +193,16 @@ def regrade_receipt(receipt, grader_code, language=None, timeout=60):
         "duration_ms": record.get("duration_ms"),
         "guest_outputs_supplied": record.get("guest_outputs_supplied"),
     }
+    if sealed is not None:
+        # The stricter readings, for callers who want them
+        # (see the module docstring): they inform, they never
+        # gate the status.
+        details["stdout_matches_sealed"] = (
+            record.get("stdout_sha256") == sealed.get("stdout_sha256")
+        )
+        details["grader_code_matches_sealed"] = (
+            details["grader_code_sha256"] == sealed.get("code_sha256")
+        )
     if sealed is None:
         return "GRADED", details
     if record.get("exit_code") == sealed.get("exit_code"):

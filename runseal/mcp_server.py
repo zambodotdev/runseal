@@ -87,11 +87,18 @@ TOOLS = [
             "Verify a Runseal AER-1 receipt: recomputes every hash from "
             "the canonical payload and checks the Ed25519 signature. "
             "Returns PASS or FAIL with reasons. Verification is free "
-            "and offline."
+            "and offline. The receipt may be passed as an object or "
+            "as its JSON string, the form an agent holds after "
+            "reading a receipt file."
         ),
         "inputSchema": {
             "type": "object",
-            "properties": {"receipt": {"type": "object"}},
+            "properties": {
+                "receipt": {
+                    "anyOf": [{"type": "object"}, {"type": "string"}],
+                    "description": "The receipt object, or the receipt as a JSON string.",
+                }
+            },
             "required": ["receipt"],
         },
         # 0.6.4 (F2): the verdict also rides as structuredContent
@@ -126,7 +133,17 @@ def _tool_run_code(args):
     # below as the backstop.
     from . import license as _license
 
-    _allowed, _refusal, _warning = _license.gate()
+    try:
+        _allowed, _refusal, _warning = _license.gate()
+    except Exception as e:
+        # The pre-check is advisory (the runner's locked gate is
+        # authoritative), but a state it cannot read must not
+        # surface as a raw exception (swarm finding C8).
+        raise ValueError(
+            "the license gate could not read its state (%s: %s); "
+            "nothing ran. Check RUNSEAL_HOME and try again."
+            % (type(e).__name__, e)
+        )
     if not _allowed:
         raise ValueError(_refusal)
 
@@ -177,6 +194,12 @@ def _tool_run_code(args):
         "timeout_applied": timeout,
         "next_step": NEXT_STEP,
     }
+    if ex.error and (ex.outcome or {}).get("kind") == "no_verdict":
+        # An infrastructure-failure run surfaces the same NO
+        # VERDICT line the CLI prints (swarm finding C7); before
+        # this it arrived as exit_code null with empty streams
+        # and the fact existed only inside the receipt payload.
+        result["error"] = ex.error
     if _warning:
         result["license_note"] = _warning
     if timeout != requested_timeout:
@@ -190,10 +213,28 @@ def _tool_run_code(args):
 def _tool_verify_receipt(args):
     from .verify import verify_receipt
 
-    if not isinstance(args, dict) or not isinstance(args.get("receipt"), dict):
-        raise ValueError("verify_receipt needs a 'receipt' object argument")
+    if not isinstance(args, dict) or "receipt" not in args:
+        raise ValueError("verify_receipt needs a 'receipt' argument")
+    receipt = args.get("receipt")
+    if isinstance(receipt, str):
+        # The string form is what an agent naturally holds after
+        # reading a receipt file, and what the CLI world deals
+        # in (swarm finding B2-4): accept and parse it. The
+        # verdict, text and structured, is identical either way.
+        try:
+            receipt = json.loads(receipt)
+        except Exception:
+            raise ValueError(
+                "verify_receipt 'receipt' string is not valid JSON; "
+                "pass the receipt object or its JSON text"
+            )
+    if not isinstance(receipt, dict):
+        raise ValueError(
+            "verify_receipt needs a 'receipt' object argument "
+            "(or the receipt as a JSON string)"
+        )
 
-    ok, reasons = verify_receipt(args["receipt"])
+    ok, reasons = verify_receipt(receipt)
     text = ("VERDICT: %s\n" % ("PASS" if ok else "FAIL")) + "\n".join(reasons)
     if ok:
         text += "\n" + NEXT_STEP
