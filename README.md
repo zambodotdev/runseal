@@ -8,8 +8,8 @@ Runseal is verifiable eval proof for AI agent runs: it runs agent code in a sand
 
 - Free taste: your first 25 runs are sealed in your own workflow, on your real suite. Checking a receipt costs nothing and needs no account.
 - The wall: run 26 stops until a license is installed.
-- Paid: Starter $12/mo (500 sealed runs a month), Pro $49/mo (5,000 sealed runs a month), Eval $299/mo (unlimited sealed runs). Paid plans add the watched record: a named collection page where your receipts are re-verified every day, dated from the day you enroll, and the record cannot be backdated.
-- Getting a license takes four steps: pay for the plan on the pricing page https://runseal.tech/sandbox-pricing-compared (Starter $12/mo, Pro $49/mo, Pro annual $490 pay once, Eval $299/mo), claim your license on the claim page https://runseal.tech/claim in the same visit (enter your plan, the email you paid with, the amount, and the transaction ID on your PayPal receipt; the license file downloads there), save the file as license.json, and run `runseal activate license.json`. If the claim page cannot complete your claim, email rambozambo@muse.ai with your plan name and your PayPal receipt and support completes it.
+- Paid: Starter $12 once (500 sealed runs), Pro $49 once (5,000 sealed runs), Eval $299 once (unlimited sealed runs). Paid plans add the watched record: a named collection page where your receipts are re-verified every day, dated from the day you enroll, and the record cannot be backdated.
+- Getting a license takes four steps: pay for the plan on the pricing page https://runseal.tech/sandbox-pricing-compared (Starter $12, Pro $49, Eval $299), claim your license on the claim page https://runseal.tech/claim in the same visit (enter your plan, the email you paid with, the amount, and the transaction ID on your PayPal receipt; the license file downloads there), save the file as license.json, and run `runseal activate license.json`. If the claim page cannot complete your claim, email rambozambo@muse.ai with your plan name and your PayPal receipt and support completes it.
 - Watched-record trial: your project's first 25 receipts can be watched free for 72 hours from enrollment, ending at 72 hours or the 25th enrolled receipt, whichever comes first; then monitoring pauses and a paid plan resumes it. Enroll by email to rambozambo@muse.ai with the subject Runseal trial enrollment, or with the enrollment form on the home and pricing pages; no card.
 - Proof: the differential study (leaky pipeline 4 of 8 cheat runs passed, sealed pipeline 2 of 8, 16 verifiable receipts) at https://runseal.tech/differential-study and the public wall of sealed runs at https://runseal.tech/wall
 
@@ -61,7 +61,7 @@ https://doi.org/10.5281/zenodo.25104540
 
 ## Free and paid
 
-The taste: your first 25 runs, sealed, in your own workflow, on your real suite. Paid plans keep the runs sealing past the taste (Starter 500 sealed runs a month, Pro 5,000, Eval unlimited). What stays free: the package, offline verification, evidence packs, and storing and looking up receipts in the public registry (a stored receipt gets a proof page anyone can open). Verification is free on every plan and none. Paid plans buy the watched layer on the runs you seal yourself: a named collection page with daily re-verification monitoring and the verified badge for your own project, plus support with a first response within one business day (Starter $12/mo, Pro $49/mo, Eval $299/mo): https://runseal.tech/sandbox-pricing-compared
+The taste: your first 25 runs, sealed, in your own workflow, on your real suite. Paid plans keep the runs sealing past the taste (Starter 500 sealed runs, Pro 5,000, Eval unlimited). What stays free: the package, offline verification, evidence packs, and storing and looking up receipts in the public registry (a stored receipt gets a proof page anyone can open). Verification is free on every plan and none. Paid plans buy the watched layer on the runs you seal yourself: a named collection page with daily re-verification monitoring and the verified badge for your own project, plus support with a first response within one business day (Starter $12, Pro $49, Eval $299): https://runseal.tech/sandbox-pricing-compared
 The watched record has a trial: 72 hours from enrollment, your first project and its first 25 receipts re-verified daily, no card, ending at 72 hours or when the 25th receipt is enrolled, whichever comes first: https://runseal.tech/sandbox-pricing-compared#plan-trial
 For eval work, the receipts, the evidence packs and the watched record together form a sandbox with an audit trail for agent evals: every claim in the trail can be re-checked offline by whoever holds the record. And when someone asks how do I prove what my agent ran, the answer is the receipt: it was sealed at run time, and runseal verify re-checks it on any machine.
 
@@ -372,18 +372,18 @@ only.
 
 - Hobby $0: the local package, your first 25 runs sealed in
   your own workflow, receipts and verification free.
-- Starter $12/mo: 500 sealed runs a month, plus a named collection page for your project with
+- Starter $12: 500 sealed runs, plus a named collection page for your project with
   daily re-verification monitoring of up to 25 receipts, the
   verified receipt badge for your README and docs, and support
   with a first response within one business day. The receipt
   registry itself is public and free at
   https://runseal-registry.netlify.app, and storing, verifying
   and looking up receipts never sits behind a plan.
-- Pro $49/mo: 5,000 sealed runs a month, plus everything in Starter at working scale: up to 10
+- Pro $49: 5,000 sealed runs, plus everything in Starter at working scale: up to 10
   collection pages, monitoring of up to 500 receipts, and the
   monitoring history export. Storing, verifying and looking up
-  receipts in the registry is never behind a plan. Pro annual is $490, pay once for the year.
-- Eval $299/mo: unlimited sealed runs, plus everything in Pro, for benchmark owners: a
+  receipts in the registry is never behind a plan.
+- Eval $299: unlimited sealed runs, plus everything in Pro, for benchmark owners: a
   collection page per benchmark, monitoring of up to 10,000
   receipts, daily evidence-pack completeness re-checks on
   enrolled packs, and private namespaces with deletion: a
@@ -393,7 +393,7 @@ only.
   holder.
 
 E2B's first paid platform tier is Pro at $150/mo and Modal's is
-Team at $250/mo. Starter is $12/mo, and the price includes the
+Team at $250/mo. Starter is $12, and the price includes the
 watched record: your enrolled receipts re-verified every day.
 
 CI: gate merges on sealed runs with the Runseal Verify action
@@ -404,7 +404,7 @@ any FAIL; set as a required status check, a run that does not seal
 does not merge. The action is free to run on any plan or none,
 like all Runseal verification, and verification is never capped.
 What Pro and Eval add is what makes the gate load-bearing at team
-scale: the sealing allowances (5,000 runs a month on Pro, unlimited
+scale: the sealing allowances (5,000 runs on Pro, unlimited
 on Eval) and the monitored evidence packs the gate guards, the dated
 record that starts at enrollment and cannot be backdated.
 
