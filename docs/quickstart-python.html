@@ -607,7 +607,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 <main id="main"><section class="hero hero-light">
 <span class="tag">Docs</span>
 <h1>How do you use a Python sandbox library with receipts?</h1>
-<p>Install one package, run code, get a receipt. The receipt is the point: output on its own is a claim anyone can edit after the fact; the receipt binds the code, the inputs and the outputs under one seal, so someone who was not in the room can check exactly what ran. This page is tested against the shipped package, and the examples below work exactly as written. By the end you will have run code in Python, read its receipt, and run the same flow from the command line.</p>
+<p>Install one package, run code, get a receipt. It is a code execution sandbox with receipts: the sandbox runs the code, and the receipt is what makes the run provable afterwards. The receipt is the point: output on its own is a claim anyone can edit after the fact; the receipt binds the code, the inputs and the outputs under one seal, so someone who was not in the room can check exactly what ran. This page is tested against the shipped package, and the examples below work exactly as written. By the end you will have run code in Python, read its receipt, and run the same flow from the command line.</p>
 </section><h2>Install</h2>
 <pre><code>pip install runsealtech</code></pre>
 <p>You need Python 3.10 or later on Linux, and nothing else: the package has zero dependencies. The runner uses Linux namespaces, and a sealed eval requires them, so the graded flow below does not run on macOS or Windows today.</p>
