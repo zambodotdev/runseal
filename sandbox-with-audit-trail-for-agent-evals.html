@@ -623,6 +623,7 @@ runseal verify-pack pack.json      # a whole run set: VERDICT: PASS</pre>
 <p><strong>What is a sandbox with audit trail for agent evals?</strong><br>A sandbox where every eval run leaves a record a second party can re-check: a sealed receipt per run (code, inputs, environment, outputs, grader result), evidence packs that bundle a run set under one Merkle root so gaps fail the check, and daily re-verification of the enrolled receipts on a dated watched record. Runseal is that sandbox; the checks run offline with the free open source verifier.</p> <p><strong>Can you verify an AI agent run offline?</strong><br>Yes. Every Runseal receipt verifies offline with the free open source verifier: pip install runsealtech, then runseal verify receipt.json against the local file. The verifier recomputes the hashes over the code, inputs, environment and outputs and checks the Ed25519 seal over them. No account and no network are needed, and a changed record fails, naming the field that no longer matches. Evidence packs verify the same way with runseal verify-pack.</p>
 <h2>Related</h2>
 <ul>
+<li><a href="https://runseal.tech/agent-execution-audit-trail">sandbox with tamper evident logs</a></li>
 <li><a href="https://runseal.tech/evidence-pack">Evidence packs: a whole benchmark in one checkable bundle</a></li>
 <li><a href="https://runseal.tech/offline-verification-of-agent-runs">Offline verification of agent runs</a></li>
 <li><a href="https://runseal.tech/fix-sandbox-audit">No audit trail for agent execution: the fix</a></li>

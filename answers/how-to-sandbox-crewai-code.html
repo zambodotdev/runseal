@@ -606,7 +606,7 @@ pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
 </header>
 <main id="main"><section class="hero hero-light">
 <span class="tag">Answers</span>
-<h1>How do you sandbox CrewAI code?</h1>
+<h1>How do you sandbox CrewAI code?</h1><p class="needline">crewai-runseal gives you a CrewAI sandbox with receipts. Every run is sealed and returns a verifiable receipt anyone can check.</p>
 <p class="lead"><strong>In short:</strong> You sandbox CrewAI code by keeping CrewAI itself on your host and sending only the code the model writes into an isolated runner. The runner executes that code with no network and no host access, returns the output, and you store a verifiable record with the crew run.</p>
 </section><h2>What actually needs the sandbox</h2>
 <p>CrewAI itself is orchestration. It plans tasks, assigns agents, manages tools, and collects results on your machine or your server. That part does not need to move. The risk sits in the code the model writes during a run: a Python snippet from a code execution tool, a data transform, a file operation, or a shell style step that the agent invented on the spot. That code is untrusted by definition, because you did not write it and you cannot review it before it runs at agent speed.</p>
@@ -636,6 +636,7 @@ crew_record["receipt"] = result.receipt</code></pre>
 <h2>Sources</h2>
 <ul>
 <li><a href="https://docs.crewai.com/">CrewAI documentation</a></li>
+<li><a href="https://pypi.org/project/crewai-runseal/">crewai sandbox receipts</a></li>
 <li><a href="https://pypi.org/project/runsealtech/">Runseal on PyPI</a></li>
 <li><a href="https://github.com/zambodotdev/runseal">Runseal on GitHub</a></li>
 </ul>
